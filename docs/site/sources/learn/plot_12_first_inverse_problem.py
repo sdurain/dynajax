@@ -237,14 +237,17 @@ assert iteration + 1 <= 6                         # measured 5 iterations
 # The same minimum with SciPy
 # ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 # ``scipy.optimize.least_squares`` (a trust-region method) takes the residuals and the same exact Jacobian as NumPy
-# functions; from the first guess it reaches the same point.
+# functions; from the first guess it reaches the same point. It accepts a step only if the misfit falls: the
+# predictions being converged to about :math:`10^{-10}`, the misfit is known to about :math:`10^{-8}`, and a move of
+# :math:`10^{-6}` in :math:`\boldsymbol\theta` no longer changes it. The gap may be that large on another processor,
+# still thousands of times below the uncertainty of the result.
 solution = scipy.optimize.least_squares(
     lambda t: np.asarray(residuals_jit(t, data)), np.zeros(2),
     jac=lambda t: np.asarray(jacobian(t, data)), xtol=1e-12, ftol=1e-12, gtol=1e-12)
 gap = np.abs(solution.x - np.asarray(theta)).max()
 print(f"SciPy: {solution.nfev} residual and {solution.njev} Jacobian evaluations, "
       f"gap to Gauss-Newton {gap:.1e}")
-assert gap < 1e-7                                 # measured 3e-9
+assert gap < 5e-6                                 # measured 4e-10 to 3e-9; bound 1.5e-6
 
 # %%
 # The result and its uncertainty

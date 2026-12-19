@@ -60,7 +60,8 @@ def damping_and_radius(A):
 # :math:`u_0 = 1`, :math:`v_0 = 0` (its first acceleration is :math:`-\omega^2 u_0`), over 40 steps. The states
 # it returns are compared with :math:`\mathbf{A}^n \mathbf{x}_0`; then :math:`\mathbf{A}` is identified from
 # the computed states alone (least squares on :math:`\mathbf{x}_{n+1} = \mathbf{A}\mathbf{x}_n`) and its
-# spectral radius compared with that of the theory.
+# spectral radius compared with that of the theory. For ``rho_inf=1`` the states satisfy :math:`h^2 a = -\Omega^2 u`
+# at every step: they span a plane, the least squares leaves out the direction they never take (``rcond``).
 omega = 2 * np.pi                                       # rad/s, a period of 1 s
 oscillator = dj.model.MatrixModel(np.array([[omega**2]]), np.array([[1.0]]))
 rest = {"displacement": np.array([1.0]), "velocity": np.array([0.0])}
@@ -84,7 +85,7 @@ for rho_inf in rhos:
         for _ in range(40):
             theory.append(A @ theory[-1])
         gap = np.abs(np.array(theory) - x).max() / np.abs(x).max()
-        identified = np.linalg.lstsq(x[:-1], x[1:], rcond=None)[0].T
+        identified = np.linalg.lstsq(x[:-1], x[1:], rcond=1e-12)[0].T
         radius, xi = damping_and_radius(identified)
         measured[rho_inf].append((Omega, radius, xi))
         print(f"{rho_inf:7.1f} {Omega:7.1f} {gap:17.1e} {radius:17.6f} "
