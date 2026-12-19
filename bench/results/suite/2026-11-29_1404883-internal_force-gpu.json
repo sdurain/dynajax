@@ -1,0 +1,555 @@
+{
+ "schema": "dyna_jax-bench/1",
+ "date": "2026-11-29T19:32:09+01:00",
+ "commit": "1404883",
+ "dirty": false,
+ "base": "63005e6",
+ "library": "508dcfcd5a37e33933b7af67c6c7eeb32e64fd0f",
+ "mode": "partial",
+ "machine": {
+  "host": "the reference workstation",
+  "cpu": "Intel(R) Xeon(R) Gold 5215 CPU @ 2.50GHz",
+  "cores": 40,
+  "ram_bytes": 1081668464640,
+  "gpu": "Tesla V100S-PCIE-32GB",
+  "driver": "560.35.03"
+ },
+ "versions": {
+  "jax": "0.11.2",
+  "jaxlib": "0.11.2",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "diffrax": "0.7.2",
+  "lineax": "0.1.1",
+  "optimistix": "0.1.0",
+  "equinox": "0.13.8",
+  "dyna_jax": "0.1.0 (~/wt/dyna_jax-cell-matrices)"
+ },
+ "environment": {
+  "OPENBLAS_NUM_THREADS": "1",
+  "JAX_ENABLE_COMPILATION_CACHE": "false",
+  "XLA_FLAGS": "",
+  "DYNA_JAX_SOLVER": null,
+  "socket": 1,
+  "cpus": "1,3,5,7,9,11,13,15,17,19,21,23,25,27,29,31,33,35,37,39",
+  "repeats": 3,
+  "repeat_s": 60.0,
+  "budget_s": 600.0
+ },
+ "load_notes": [],
+ "gpu_load": [
+  {
+   "before": "internal_force {\"path\": \"energy\"} 8 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 20.0
+  },
+  {
+   "before": "internal_force {\"path\": \"energy\"} 16 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 20.0
+  },
+  {
+   "before": "internal_force {\"path\": \"cells\"} 8 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 20.0
+  },
+  {
+   "before": "internal_force {\"path\": \"cells\"} 16 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 20.0
+  },
+  {
+   "before": "explicit_hand {\"loop\": \"dyna_jax\"} 8 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 20.0
+  },
+  {
+   "before": "explicit_hand {\"loop\": \"dyna_jax\"} 16 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 20.0
+  },
+  {
+   "before": "explicit_hand {\"loop\": \"hand\"} 8 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 20.0
+  },
+  {
+   "before": "explicit_hand {\"loop\": \"hand\"} 16 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 20.0
+  }
+ ],
+ "runs": [
+  {
+   "case": "internal_force",
+   "variant": {
+    "path": "energy"
+   },
+   "n": 8,
+   "device": "gpu",
+   "free_dofs": 7776,
+   "nnz": null,
+   "build_s": 1.0797261372208595,
+   "first_s": 0.5041192583739758,
+   "warm_s": [
+    0.09627596288919449,
+    0.09192177280783653,
+    0.08858612924814224
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1094856704,
+    "device_peak_bytes": 153403904
+   },
+   "settings": [],
+   "warnings": [],
+   "check": -0.0016605038824987713,
+   "check_rtol": 1e-08,
+   "oracle": {
+    "name": "the deflection of the loop by hand (HandLeapfrog), the same steps",
+    "value": -0.0016605038824987713,
+    "reference": -0.0016605038824987766,
+    "gap": 2.105929378998529e-15,
+    "tol": 1e-11
+   },
+   "extra": {
+    "dt": 1.3756491973921596e-05,
+    "steps_per_call": 1000,
+    "cells": 2048,
+    "cell_bytes": 0
+   },
+   "status": "ok",
+   "reason": null,
+   "compilation": {
+    "trace_s": 0.0351,
+    "lower_s": 0.0251,
+    "compile_s": 0.3421,
+    "programs": 1,
+    "cache_hits": 0,
+    "cache_writes": 0
+   },
+   "compiles": true,
+   "wall_s": 10.12,
+   "load": {
+    "busy_cpus": 5.07,
+    "loadavg": [
+     15.44,
+     12.52,
+     7.11
+    ]
+   }
+  },
+  {
+   "case": "internal_force",
+   "variant": {
+    "path": "energy"
+   },
+   "n": 16,
+   "device": "gpu",
+   "free_dofs": 55488,
+   "nnz": null,
+   "build_s": 1.6164761371910572,
+   "first_s": 1.352375265210867,
+   "warm_s": [
+    0.7345648854970932,
+    0.7346799895167351,
+    0.7352363429963589
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1659305984,
+    "device_peak_bytes": 544043008
+   },
+   "settings": [],
+   "warnings": [],
+   "check": -0.001937868144540492,
+   "check_rtol": 1e-08,
+   "oracle": {
+    "name": "the deflection of the loop by hand (HandLeapfrog), the same steps",
+    "value": -0.001937868144540492,
+    "reference": -0.0019378681445404943,
+    "gap": 1.2308602038730024e-15,
+    "tol": 1e-11
+   },
+   "extra": {
+    "dt": 6.8782459869607965e-06,
+    "steps_per_call": 1000,
+    "cells": 16384,
+    "cell_bytes": 0
+   },
+   "status": "ok",
+   "reason": null,
+   "compilation": {
+    "trace_s": 0.0357,
+    "lower_s": 0.0256,
+    "compile_s": 0.5483,
+    "programs": 1,
+    "cache_hits": 0,
+    "cache_writes": 0
+   },
+   "compiles": true,
+   "wall_s": 15.8,
+   "load": {
+    "busy_cpus": 12.91,
+    "loadavg": [
+     16.29,
+     12.82,
+     7.27
+    ]
+   }
+  },
+  {
+   "case": "internal_force",
+   "variant": {
+    "path": "cells"
+   },
+   "n": 8,
+   "device": "gpu",
+   "free_dofs": 7776,
+   "nnz": null,
+   "build_s": 0.8083703331649303,
+   "first_s": 0.5009328573942184,
+   "warm_s": [
+    0.03593447431921959,
+    0.03603184223175049,
+    0.035809773951768875
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1110605824,
+    "device_peak_bytes": 153403904
+   },
+   "settings": [],
+   "warnings": [],
+   "check": -0.0016605038824987713,
+   "check_rtol": 1e-08,
+   "oracle": {
+    "name": "the deflection of the loop by hand (HandLeapfrog), the same steps",
+    "value": -0.0016605038824987713,
+    "reference": -0.001660503882498774,
+    "gap": 2.6324117237481604e-15,
+    "tol": 1e-11
+   },
+   "extra": {
+    "dt": 1.3756491973921596e-05,
+    "steps_per_call": 1000,
+    "cells": 2048,
+    "cell_bytes": 9437184
+   },
+   "status": "ok",
+   "reason": null,
+   "compilation": {
+    "trace_s": 0.0406,
+    "lower_s": 0.0392,
+    "compile_s": 0.3794,
+    "programs": 1,
+    "cache_hits": 0,
+    "cache_writes": 0
+   },
+   "compiles": true,
+   "wall_s": 9.85,
+   "load": {
+    "busy_cpus": 6.79,
+    "loadavg": [
+     14.75,
+     12.64,
+     7.3
+    ]
+   }
+  },
+  {
+   "case": "internal_force",
+   "variant": {
+    "path": "cells"
+   },
+   "n": 16,
+   "device": "gpu",
+   "free_dofs": 55488,
+   "nnz": null,
+   "build_s": 1.7552948035299778,
+   "first_s": 0.7584612965583801,
+   "warm_s": [
+    0.11034685373306274,
+    0.10798317939043045,
+    0.10675904899835587
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1663746048,
+    "device_peak_bytes": 544043008
+   },
+   "settings": [],
+   "warnings": [],
+   "check": -0.0019378681445404915,
+   "check_rtol": 1e-08,
+   "oracle": {
+    "name": "the deflection of the loop by hand (HandLeapfrog), the same steps",
+    "value": -0.0019378681445404915,
+    "reference": -0.0019378681445404943,
+    "gap": 1.4546529682135483e-15,
+    "tol": 1e-11
+   },
+   "extra": {
+    "dt": 6.8782459869607965e-06,
+    "steps_per_call": 1000,
+    "cells": 16384,
+    "cell_bytes": 75497472
+   },
+   "status": "ok",
+   "reason": null,
+   "compilation": {
+    "trace_s": 0.0428,
+    "lower_s": 0.0425,
+    "compile_s": 0.5528,
+    "programs": 1,
+    "cache_hits": 0,
+    "cache_writes": 0
+   },
+   "compiles": true,
+   "wall_s": 13.69,
+   "load": {
+    "busy_cpus": 4.46,
+    "loadavg": [
+     13.87,
+     12.52,
+     7.32
+    ]
+   }
+  },
+  {
+   "case": "explicit_hand",
+   "variant": {
+    "loop": "dyna_jax"
+   },
+   "n": 8,
+   "device": "gpu",
+   "free_dofs": 7776,
+   "nnz": 528750,
+   "build_s": 0.8448952324688435,
+   "first_s": 4.4966144151985645,
+   "warm_s": [
+    0.10859857499599457,
+    0.10822595283389091,
+    0.10645521059632301
+   ],
+   "iterations": null,
+   "steps": 1000,
+   "memory": {
+    "host_peak_bytes": 1109508096,
+    "device_peak_bytes": 148599552
+   },
+   "settings": [
+    "transient analysis: 7776 free dofs, 243 prescribed, central-difference, lumped mass, no damping, 11 instants, steps of at most the stable step 1.376e-05 (0.9 times Irons' bound), derivatives reverse, start rest, observe ['tip'], on gpu"
+   ],
+   "warnings": [],
+   "check": -0.001691061619728271,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {
+    "dt": 1.367244525547445e-05,
+    "steps_per_call": 1000,
+    "probe": {
+     "tau": 0.001367244525547445,
+     "k": 100
+    }
+   },
+   "status": "ok",
+   "reason": null,
+   "compilation": {
+    "trace_s": 0.6326,
+    "lower_s": 0.1825,
+    "compile_s": 3.5459,
+    "programs": 1,
+    "cache_hits": 0,
+    "cache_writes": 0
+   },
+   "compiles": true,
+   "wall_s": 14.06,
+   "load": {
+    "busy_cpus": 3.28,
+    "loadavg": [
+     13.96,
+     12.61,
+     7.43
+    ]
+   }
+  },
+  {
+   "case": "explicit_hand",
+   "variant": {
+    "loop": "dyna_jax"
+   },
+   "n": 16,
+   "device": "gpu",
+   "free_dofs": 55488,
+   "nnz": 4105710,
+   "build_s": 1.6122730784118176,
+   "first_s": 5.053662747144699,
+   "warm_s": [
+    0.22944831475615501,
+    0.23322738334536552,
+    0.23151815682649612
+   ],
+   "iterations": null,
+   "steps": 1000,
+   "memory": {
+    "host_peak_bytes": 1570861056,
+    "device_peak_bytes": 521498624
+   },
+   "settings": [
+    "transient analysis: 55488 free dofs, 867 prescribed, central-difference, lumped mass, no damping, 11 instants, steps of at most the stable step 6.878e-06 (0.9 times Irons' bound), derivatives reverse, start rest, observe ['tip'], on gpu"
+   ],
+   "warnings": [],
+   "check": -0.00192816155164679,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {
+    "dt": 6.842465753424657e-06,
+    "steps_per_call": 1000,
+    "probe": {
+     "tau": 0.0006842465753424657,
+     "k": 100
+    }
+   },
+   "status": "ok",
+   "reason": null,
+   "compilation": {
+    "trace_s": 0.6788,
+    "lower_s": 0.2009,
+    "compile_s": 3.9127,
+    "programs": 1,
+    "cache_hits": 0,
+    "cache_writes": 0
+   },
+   "compiles": true,
+   "wall_s": 16.37,
+   "load": {
+    "busy_cpus": 4.37,
+    "loadavg": [
+     14.05,
+     12.7,
+     7.55
+    ]
+   }
+  },
+  {
+   "case": "explicit_hand",
+   "variant": {
+    "loop": "hand"
+   },
+   "n": 8,
+   "device": "gpu",
+   "free_dofs": 7776,
+   "nnz": null,
+   "build_s": 0.8705062344670296,
+   "first_s": 0.4677651785314083,
+   "warm_s": [
+    0.08435653895139694,
+    0.07810050249099731,
+    0.07791595533490181
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1042300928,
+    "device_peak_bytes": 132018432
+   },
+   "settings": [],
+   "warnings": [],
+   "check": -0.001691061619728278,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {
+    "dt": 1.367244525547445e-05,
+    "steps_per_call": 1000,
+    "probe": {
+     "tau": 0.001367244525547445,
+     "k": 100,
+     "hint": true
+    }
+   },
+   "status": "ok",
+   "reason": null,
+   "compilation": {
+    "trace_s": 0.0242,
+    "lower_s": 0.0263,
+    "compile_s": 0.3258,
+    "programs": 1,
+    "cache_hits": 0,
+    "cache_writes": 0
+   },
+   "compiles": true,
+   "wall_s": 8.1,
+   "load": {
+    "busy_cpus": 4.26,
+    "loadavg": [
+     13.28,
+     12.6,
+     7.63
+    ]
+   }
+  },
+  {
+   "case": "explicit_hand",
+   "variant": {
+    "loop": "hand"
+   },
+   "n": 16,
+   "device": "gpu",
+   "free_dofs": 55488,
+   "nnz": null,
+   "build_s": 1.6341944821178913,
+   "first_s": 2.1563602313399315,
+   "warm_s": [
+    0.6021086126565933,
+    0.6021901220083237,
+    0.6020956039428711
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1575964672,
+    "device_peak_bytes": 314964224
+   },
+   "settings": [],
+   "warnings": [],
+   "check": -0.0019281615516467947,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {
+    "dt": 6.842465753424657e-06,
+    "steps_per_call": 1000,
+    "probe": {
+     "tau": 0.0006842465753424657,
+     "k": 100,
+     "hint": true
+    }
+   },
+   "status": "ok",
+   "reason": null,
+   "compilation": {
+    "trace_s": 0.0263,
+    "lower_s": 0.0439,
+    "compile_s": 1.458,
+    "programs": 1,
+    "cache_hits": 0,
+    "cache_writes": 0
+   },
+   "compiles": true,
+   "wall_s": 12.7,
+   "load": {
+    "busy_cpus": 7.78,
+    "loadavg": [
+     12.94,
+     12.54,
+     7.63
+    ]
+   }
+  }
+ ],
+ "duration_s": 107.5
+}

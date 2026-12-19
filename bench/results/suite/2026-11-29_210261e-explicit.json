@@ -1,0 +1,1540 @@
+{
+ "schema": "dyna_jax-bench/1",
+ "date": "2026-11-29T09:46:54+01:00",
+ "commit": "210261e",
+ "dirty": false,
+ "base": "7535095",
+ "library": "4fa74f2820410c448f92108f0f787c067d00061e",
+ "mode": "partial",
+ "machine": {
+  "host": "the reference workstation",
+  "cpu": "Intel(R) Xeon(R) Gold 5215 CPU @ 2.50GHz",
+  "cores": 40,
+  "ram_bytes": 1081668464640,
+  "gpu": "Tesla V100S-PCIE-32GB",
+  "driver": "560.35.03"
+ },
+ "versions": {
+  "jax": "0.11.2",
+  "jaxlib": "0.11.2",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "diffrax": "0.7.2",
+  "lineax": "0.1.1",
+  "optimistix": "0.1.0",
+  "equinox": "0.13.8",
+  "dyna_jax": "0.1.0 (~/wt/dyna_jax-explicit-overhead)"
+ },
+ "environment": {
+  "OPENBLAS_NUM_THREADS": "1",
+  "JAX_ENABLE_COMPILATION_CACHE": "false",
+  "XLA_FLAGS": "",
+  "DYNA_JAX_SOLVER": null,
+  "socket": 0,
+  "cpus": "0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38",
+  "repeats": 3,
+  "repeat_s": 60.0,
+  "budget_s": 600.0
+ },
+ "load_notes": [],
+ "gpu_load": [
+  {
+   "before": "transient_explicit {} 4 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 10.0
+  },
+  {
+   "before": "transient_explicit_contact {\"friction\": null} 2 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 10.0
+  },
+  {
+   "before": "transient_explicit_contact {\"friction\": 0.3} 2 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 10.0
+  },
+  {
+   "before": "explicit_hand {\"loop\": \"dyna_jax\"} 8 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 10.0
+  },
+  {
+   "before": "explicit_hand {\"loop\": \"dyna_jax\"} 16 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 10.0
+  },
+  {
+   "before": "explicit_hand {\"loop\": \"hand\"} 8 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 10.0
+  },
+  {
+   "before": "explicit_hand {\"loop\": \"hand\"} 16 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 10.0
+  },
+  {
+   "before": "explicit_batch {\"loop\": \"dyna_jax\"} 16 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 10.0
+  },
+  {
+   "before": "explicit_batch {\"loop\": \"dyna_jax\"} 256 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 10.0
+  },
+  {
+   "before": "explicit_batch {\"loop\": \"hand\"} 16 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 10.0
+  },
+  {
+   "before": "explicit_batch {\"loop\": \"hand\"} 256 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 10.0
+  },
+  {
+   "before": "explicit_grad {\"loop\": \"dyna_jax\"} 4 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 10.0
+  },
+  {
+   "before": "explicit_grad {\"loop\": \"hand\"} 4 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 10.0
+  }
+ ],
+ "runs": [
+  {
+   "case": "transient_explicit",
+   "variant": {},
+   "n": 4,
+   "device": "cpu",
+   "free_dofs": 1200,
+   "nnz": 69966,
+   "build_s": 0.6157439947128296,
+   "first_s": 1.7797768004238605,
+   "warm_s": [
+    0.22216752916574478,
+    0.23973030969500542,
+    0.22764073312282562
+   ],
+   "iterations": null,
+   "steps": 200,
+   "memory": {
+    "host_peak_bytes": 829722624,
+    "device_peak_bytes": null
+   },
+   "settings": [
+    "transient analysis: 1200 free dofs, 75 prescribed, central-difference, lumped mass, no damping, 11 instants, steps of at most the stable step 2.751e-05 (0.9 times Irons' bound), derivatives reverse, start rest, observe ['tip'], on cpu"
+   ],
+   "warnings": [],
+   "check": -0.0014566101067829183,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {
+    "dt": 2.73448905109489e-05,
+    "steps_per_call": 200,
+    "probe": {
+     "tau": 0.000546897810218978,
+     "k": 20
+    }
+   },
+   "status": "ok",
+   "reason": null,
+   "compilation": {
+    "trace_s": 0.5593,
+    "lower_s": 0.1344,
+    "compile_s": 0.8354,
+    "programs": 1,
+    "cache_hits": 0,
+    "cache_writes": 0
+   },
+   "compiles": true,
+   "wall_s": 7.42,
+   "load": {
+    "busy_cpus": 0.0,
+    "loadavg": [
+     2.68,
+     2.25,
+     2.86
+    ]
+   }
+  },
+  {
+   "case": "transient_explicit_contact",
+   "variant": {
+    "friction": null
+   },
+   "n": 2,
+   "device": "cpu",
+   "free_dofs": 225,
+   "nnz": 10647,
+   "build_s": 1.694866418838501,
+   "first_s": 2.056467942893505,
+   "warm_s": [
+    0.04297369346022606,
+    0.040530700236558914,
+    0.040586359798908234
+   ],
+   "iterations": null,
+   "steps": 200,
+   "memory": {
+    "host_peak_bytes": 869425152,
+    "device_peak_bytes": null
+   },
+   "settings": [
+    "transient analysis: 225 free dofs, 0 prescribed, central-difference, lumped mass, damping, 11 instants, steps of at most the stable step 3.728e-08 (0.9 times Irons' bound with the contact springs), derivatives reverse, start rest, observe ['momentum'], on cpu"
+   ],
+   "warnings": [
+    "transient analysis: central differences with the contacts ['touch'] and no damping of the stiffness: the pairs that open and close within a step give their springs energy that nothing takes out, and the energy balance drifts by the order of the kinetic energy (measured on the block of the prototype of 26/11: by its whole kinetic energy); stiffness=beta in the damping 'rayleigh', with beta = 1e-07 s = 2 / omega_max (omega_max 2e+07 rad/s, the bound of the stable step), damps the highest frequency critically and not the rigid motion (the stable step times sqrt(2) - 1)"
+   ],
+   "check": 2.5111538913459194e-07,
+   "check_rtol": 1e-06,
+   "oracle": null,
+   "extra": {
+    "beta": 1e-07,
+    "dt": 3.7e-08,
+    "steps_per_call": 200,
+    "probe": {
+     "tau": 7.4e-07,
+     "k": 20
+    }
+   },
+   "status": "ok",
+   "reason": null,
+   "compilation": {
+    "trace_s": 0.875,
+    "lower_s": 0.165,
+    "compile_s": 0.9446,
+    "programs": 1,
+    "cache_hits": 0,
+    "cache_writes": 0
+   },
+   "compiles": true,
+   "wall_s": 9.98,
+   "load": {
+    "busy_cpus": 0.18,
+    "loadavg": [
+     2.42,
+     2.21,
+     2.84
+    ]
+   }
+  },
+  {
+   "case": "transient_explicit_contact",
+   "variant": {
+    "friction": 0.3
+   },
+   "n": 2,
+   "device": "cpu",
+   "free_dofs": 225,
+   "nnz": 10647,
+   "build_s": 1.7325036525726318,
+   "first_s": 2.235342316329479,
+   "warm_s": [
+    0.04735599458217621,
+    0.04425506293773651,
+    0.04601452872157097
+   ],
+   "iterations": null,
+   "steps": 200,
+   "memory": {
+    "host_peak_bytes": 894869504,
+    "device_peak_bytes": null
+   },
+   "settings": [
+    "transient analysis: 225 free dofs, 0 prescribed, central-difference, lumped mass, damping, 11 instants, steps of at most the stable step 3.728e-08 (0.9 times Irons' bound with the contact springs), derivatives reverse, start rest, observe ['momentum'], on cpu"
+   ],
+   "warnings": [
+    "transient analysis: central differences with the contacts ['touch'] and no damping of the stiffness: the pairs that open and close within a step give their springs energy that nothing takes out, and the energy balance drifts by the order of the kinetic energy (measured on the block of the prototype of 26/11: by its whole kinetic energy); stiffness=beta in the damping 'rayleigh', with beta = 1e-07 s = 2 / omega_max (omega_max 2e+07 rad/s, the bound of the stable step), damps the highest frequency critically and not the rigid motion (the stable step times sqrt(2) - 1)"
+   ],
+   "check": 2.9336980944299615e-07,
+   "check_rtol": 1e-06,
+   "oracle": null,
+   "extra": {
+    "beta": 1e-07,
+    "dt": 3.7e-08,
+    "steps_per_call": 200,
+    "probe": {
+     "tau": 7.4e-07,
+     "k": 20
+    }
+   },
+   "status": "ok",
+   "reason": null,
+   "compilation": {
+    "trace_s": 0.9129,
+    "lower_s": 0.1776,
+    "compile_s": 1.0756,
+    "programs": 1,
+    "cache_hits": 0,
+    "cache_writes": 0
+   },
+   "compiles": true,
+   "wall_s": 10.47,
+   "load": {
+    "busy_cpus": 0.06,
+    "loadavg": [
+     3.8,
+     2.5,
+     2.93
+    ]
+   }
+  },
+  {
+   "case": "explicit_hand",
+   "variant": {
+    "loop": "dyna_jax"
+   },
+   "n": 8,
+   "device": "cpu",
+   "free_dofs": 7776,
+   "nnz": 528750,
+   "build_s": 0.7539726085960865,
+   "first_s": 3.1387923769652843,
+   "warm_s": [
+    1.637185499072075,
+    1.6363713406026363,
+    1.6342484019696712
+   ],
+   "iterations": null,
+   "steps": 200,
+   "memory": {
+    "host_peak_bytes": 896700416,
+    "device_peak_bytes": null
+   },
+   "settings": [
+    "transient analysis: 7776 free dofs, 243 prescribed, central-difference, lumped mass, no damping, 11 instants, steps of at most the stable step 1.376e-05 (0.9 times Irons' bound), derivatives reverse, start rest, observe ['tip'], on cpu"
+   ],
+   "warnings": [],
+   "check": -0.00048653200445682117,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {
+    "dt": 1.367244525547445e-05,
+    "steps_per_call": 200,
+    "probe": {
+     "tau": 0.000273448905109489,
+     "k": 20
+    }
+   },
+   "status": "ok",
+   "reason": null,
+   "compilation": {
+    "trace_s": 0.5627,
+    "lower_s": 0.1313,
+    "compile_s": 0.7691,
+    "programs": 1,
+    "cache_hits": 0,
+    "cache_writes": 0
+   },
+   "compiles": true,
+   "wall_s": 15.01,
+   "load": {
+    "busy_cpus": 0.18,
+    "loadavg": [
+     3.3,
+     2.44,
+     2.9
+    ]
+   }
+  },
+  {
+   "case": "explicit_hand",
+   "variant": {
+    "loop": "dyna_jax"
+   },
+   "n": 16,
+   "device": "cpu",
+   "free_dofs": 55488,
+   "nnz": 4105710,
+   "build_s": 1.546725295484066,
+   "first_s": 10.322339680045843,
+   "warm_s": [
+    8.691761903464794,
+    8.677681893110275,
+    8.663297295570374
+   ],
+   "iterations": null,
+   "steps": 200,
+   "memory": {
+    "host_peak_bytes": 1612230656,
+    "device_peak_bytes": null
+   },
+   "settings": [
+    "transient analysis: 55488 free dofs, 867 prescribed, central-difference, lumped mass, no damping, 11 instants, steps of at most the stable step 6.878e-06 (0.9 times Irons' bound), derivatives reverse, start rest, observe ['tip'], on cpu"
+   ],
+   "warnings": [],
+   "check": -0.00017682101184970442,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {
+    "dt": 6.8424657534246565e-06,
+    "steps_per_call": 200,
+    "probe": {
+     "tau": 0.00013684931506849314,
+     "k": 20
+    }
+   },
+   "status": "ok",
+   "reason": null,
+   "compilation": {
+    "trace_s": 0.5716,
+    "lower_s": 0.1328,
+    "compile_s": 0.8585,
+    "programs": 1,
+    "cache_hits": 0,
+    "cache_writes": 0
+   },
+   "compiles": true,
+   "wall_s": 54.56,
+   "load": {
+    "busy_cpus": 0.49,
+    "loadavg": [
+     2.92,
+     2.4,
+     2.88
+    ]
+   }
+  },
+  {
+   "case": "explicit_hand",
+   "variant": {
+    "loop": "hand"
+   },
+   "n": 8,
+   "device": "cpu",
+   "free_dofs": 7776,
+   "nnz": null,
+   "build_s": 0.7435790151357651,
+   "first_s": 0.7765110991895199,
+   "warm_s": [
+    0.42544449865818024,
+    0.42213258892297745,
+    0.42892204597592354
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 843075584,
+    "device_peak_bytes": null
+   },
+   "settings": [],
+   "warnings": [],
+   "check": -0.00048653200445682165,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {
+    "dt": 1.367244525547445e-05,
+    "steps_per_call": 200,
+    "probe": {
+     "tau": 0.000273448905109489,
+     "k": 20,
+     "hint": true
+    }
+   },
+   "status": "ok",
+   "reason": null,
+   "compilation": {
+    "trace_s": 0.0212,
+    "lower_s": 0.0166,
+    "compile_s": 0.2827,
+    "programs": 1,
+    "cache_hits": 0,
+    "cache_writes": 0
+   },
+   "compiles": true,
+   "wall_s": 6.93,
+   "load": {
+    "busy_cpus": 0.12,
+    "loadavg": [
+     2.2,
+     2.29,
+     2.82
+    ]
+   }
+  },
+  {
+   "case": "explicit_hand",
+   "variant": {
+    "loop": "hand"
+   },
+   "n": 16,
+   "device": "cpu",
+   "free_dofs": 55488,
+   "nnz": null,
+   "build_s": 1.5319049693644047,
+   "first_s": 2.6653000973165035,
+   "warm_s": [
+    1.4120818488299847,
+    1.4128809496760368,
+    1.4090105891227722
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1560961024,
+    "device_peak_bytes": null
+   },
+   "settings": [],
+   "warnings": [],
+   "check": -0.00017682101184970475,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {
+    "dt": 6.8424657534246565e-06,
+    "steps_per_call": 200,
+    "probe": {
+     "tau": 0.00013684931506849314,
+     "k": 20,
+     "hint": true
+    }
+   },
+   "status": "ok",
+   "reason": null,
+   "compilation": {
+    "trace_s": 0.0204,
+    "lower_s": 0.0234,
+    "compile_s": 1.1711,
+    "programs": 1,
+    "cache_hits": 0,
+    "cache_writes": 0
+   },
+   "compiles": true,
+   "wall_s": 13.15,
+   "load": {
+    "busy_cpus": 0.02,
+    "loadavg": [
+     2.08,
+     2.27,
+     2.8
+    ]
+   }
+  },
+  {
+   "case": "explicit_batch",
+   "variant": {
+    "loop": "dyna_jax"
+   },
+   "n": 16,
+   "device": "cpu",
+   "free_dofs": 1200,
+   "nnz": null,
+   "build_s": 0.6151432245969772,
+   "first_s": 4.376844618469477,
+   "warm_s": [
+    1.8085699118673801,
+    1.7836793512105942,
+    1.7892092689871788
+   ],
+   "iterations": null,
+   "steps": 2980,
+   "memory": {
+    "host_peak_bytes": 912203776,
+    "device_peak_bytes": null
+   },
+   "settings": [
+    "transient analysis: 1200 free dofs, 75 prescribed, central-difference, lumped mass, no damping, 11 instants, steps of at most the stable step of each case, derivatives reverse, start rest, observe ['tip'], on cpu"
+   ],
+   "warnings": [],
+   "check": -0.0012564961919936774,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {
+    "cases": 16,
+    "dt": 2.4975000000000004e-05,
+    "steps_per_case": 200,
+    "case_steps_per_call": 3200,
+    "probe": {
+     "tau": 0.0004995,
+     "k": 20
+    }
+   },
+   "status": "ok",
+   "reason": null,
+   "compilation": {
+    "trace_s": 1.2794,
+    "lower_s": 0.2411,
+    "compile_s": 0.9918,
+    "programs": 1,
+    "cache_hits": 0,
+    "cache_writes": 0
+   },
+   "compiles": true,
+   "wall_s": 14.92,
+   "load": {
+    "busy_cpus": 0.3,
+    "loadavg": [
+     2.39,
+     2.33,
+     2.82
+    ]
+   }
+  },
+  {
+   "case": "explicit_batch",
+   "variant": {
+    "loop": "hand"
+   },
+   "n": 16,
+   "device": "cpu",
+   "free_dofs": 1200,
+   "nnz": null,
+   "build_s": 0.6296805925667286,
+   "first_s": 1.1410337686538696,
+   "warm_s": [
+    0.8226119838654995,
+    0.8293614238500595,
+    0.8319628052413464
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 754970624,
+    "device_peak_bytes": null
+   },
+   "settings": [],
+   "warnings": [],
+   "check": -0.001256489844361621,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {
+    "cases": 16,
+    "dt": 2.4975000000000004e-05,
+    "steps_per_case": 200,
+    "case_steps_per_call": 3200,
+    "probe": {
+     "tau": 0.0004995,
+     "k": 20,
+     "hint": true
+    }
+   },
+   "status": "ok",
+   "reason": null,
+   "compilation": {
+    "trace_s": 0.041,
+    "lower_s": 0.0244,
+    "compile_s": 0.2343,
+    "programs": 1,
+    "cache_hits": 0,
+    "cache_writes": 0
+   },
+   "compiles": true,
+   "wall_s": 8.62,
+   "load": {
+    "busy_cpus": 0.38,
+    "loadavg": [
+     2.08,
+     2.26,
+     2.79
+    ]
+   }
+  },
+  {
+   "case": "explicit_grad",
+   "variant": {
+    "loop": "dyna_jax"
+   },
+   "n": 4,
+   "device": "cpu",
+   "free_dofs": 1200,
+   "nnz": null,
+   "build_s": 0.62441461160779,
+   "first_s": 9.327995534986258,
+   "warm_s": [
+    4.847549702972174,
+    4.888171352446079,
+    4.9158063642680645
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 938434560,
+    "device_peak_bytes": null
+   },
+   "settings": [
+    "transient analysis: 1200 free dofs, 75 prescribed, central-difference, lumped mass, no damping, 2 instants, steps of at most the stable step of each case, derivatives reverse, start rest, observe ['tip'], on cpu"
+   ],
+   "warnings": [],
+   "check": -5.505390066817226e-15,
+   "check_rtol": 1e-08,
+   "oracle": {
+    "name": "central finite differences (relative step 1e-6)",
+    "value": -5.505390066817226e-15,
+    "reference": -5.5053900798304344e-15,
+    "gap": 2.363721346693124e-09,
+    "tol": 1e-06
+   },
+   "extra": {
+    "dt": 2.7509950212222234e-05,
+    "steps_per_call": 994,
+    "probe": {
+     "tau": 0.0273448905109489,
+     "k": 994
+    }
+   },
+   "status": "ok",
+   "reason": null,
+   "compilation": {
+    "trace_s": 2.6504,
+    "lower_s": 0.31,
+    "compile_s": 1.451,
+    "programs": 1,
+    "cache_hits": 0,
+    "cache_writes": 0
+   },
+   "compiles": true,
+   "wall_s": 33.29,
+   "load": {
+    "busy_cpus": 0.0,
+    "loadavg": [
+     2.79,
+     2.4,
+     2.83
+    ]
+   }
+  },
+  {
+   "case": "explicit_grad",
+   "variant": {
+    "loop": "hand"
+   },
+   "n": 4,
+   "device": "cpu",
+   "free_dofs": 1200,
+   "nnz": null,
+   "build_s": 0.6255272477865219,
+   "first_s": 1.915022812783718,
+   "warm_s": [
+    1.5033716596662998,
+    1.593759335577488,
+    1.4957700222730637
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 915173376,
+    "device_peak_bytes": null
+   },
+   "settings": [],
+   "warnings": [],
+   "check": -5.5053900668188546e-15,
+   "check_rtol": 1e-08,
+   "oracle": {
+    "name": "central finite differences (relative step 1e-6)",
+    "value": -5.5053900668188546e-15,
+    "reference": -5.5053900798304344e-15,
+    "gap": 2.3634255985472585e-09,
+    "tol": 1e-06
+   },
+   "extra": {
+    "dt": 2.7509950212222234e-05,
+    "steps_per_call": 994,
+    "probe": {
+     "tau": 0.0273448905109489,
+     "k": 994,
+     "hint": true
+    }
+   },
+   "status": "ok",
+   "reason": null,
+   "compilation": {
+    "trace_s": 0.0842,
+    "lower_s": 0.0433,
+    "compile_s": 0.1948,
+    "programs": 1,
+    "cache_hits": 0,
+    "cache_writes": 0
+   },
+   "compiles": true,
+   "wall_s": 12.02,
+   "load": {
+    "busy_cpus": 0.0,
+    "loadavg": [
+     2.37,
+     2.34,
+     2.79
+    ]
+   }
+  },
+  {
+   "case": "transient_explicit",
+   "variant": {},
+   "n": 4,
+   "device": "gpu",
+   "free_dofs": 1200,
+   "nnz": 69966,
+   "build_s": 0.7026864998042583,
+   "first_s": 3.665293239057064,
+   "warm_s": [
+    0.0872497446835041,
+    0.08316440507769585,
+    0.07995020970702171
+   ],
+   "iterations": null,
+   "steps": 1000,
+   "memory": {
+    "host_peak_bytes": 1064476672,
+    "device_peak_bytes": 109614848
+   },
+   "settings": [
+    "transient analysis: 1200 free dofs, 75 prescribed, central-difference, lumped mass, no damping, 11 instants, steps of at most the stable step 2.751e-05 (0.9 times Irons' bound), derivatives reverse, start rest, observe ['tip'], on gpu"
+   ],
+   "warnings": [],
+   "check": -0.0021302834885283993,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {
+    "dt": 2.73448905109489e-05,
+    "steps_per_call": 1000,
+    "probe": {
+     "tau": 0.00273448905109489,
+     "k": 100
+    }
+   },
+   "status": "ok",
+   "reason": null,
+   "compilation": {
+    "trace_s": 0.5503,
+    "lower_s": 0.132,
+    "compile_s": 2.8732,
+    "programs": 1,
+    "cache_hits": 0,
+    "cache_writes": 0
+   },
+   "compiles": true,
+   "wall_s": 11.34,
+   "load": {
+    "busy_cpus": 0.1,
+    "loadavg": [
+     2.24,
+     2.31,
+     2.78
+    ]
+   }
+  },
+  {
+   "case": "transient_explicit_contact",
+   "variant": {
+    "friction": null
+   },
+   "n": 2,
+   "device": "gpu",
+   "free_dofs": 225,
+   "nnz": 10647,
+   "build_s": 2.4382312521338463,
+   "first_s": 4.444703325629234,
+   "warm_s": [
+    0.09371425583958626,
+    0.09073686972260475,
+    0.08716849982738495
+   ],
+   "iterations": null,
+   "steps": 1000,
+   "memory": {
+    "host_peak_bytes": 1130962944,
+    "device_peak_bytes": 105465856
+   },
+   "settings": [
+    "transient analysis: 225 free dofs, 0 prescribed, central-difference, lumped mass, damping, 11 instants, steps of at most the stable step 3.728e-08 (0.9 times Irons' bound with the contact springs), derivatives reverse, start rest, observe ['momentum'], on gpu"
+   ],
+   "warnings": [
+    "transient analysis: central differences with the contacts ['touch'] and no damping of the stiffness: the pairs that open and close within a step give their springs energy that nothing takes out, and the energy balance drifts by the order of the kinetic energy (measured on the block of the prototype of 26/11: by its whole kinetic energy); stiffness=beta in the damping 'rayleigh', with beta = 1e-07 s = 2 / omega_max (omega_max 2e+07 rad/s, the bound of the stable step), damps the highest frequency critically and not the rigid motion (the stable step times sqrt(2) - 1)"
+   ],
+   "check": 2.511153891345919e-07,
+   "check_rtol": 1e-06,
+   "oracle": null,
+   "extra": {
+    "beta": 1e-07,
+    "dt": 3.7e-08,
+    "steps_per_call": 1000,
+    "probe": {
+     "tau": 3.7e-06,
+     "k": 100
+    }
+   },
+   "status": "ok",
+   "reason": null,
+   "compilation": {
+    "trace_s": 0.8754,
+    "lower_s": 0.1629,
+    "compile_s": 3.2811,
+    "programs": 1,
+    "cache_hits": 0,
+    "cache_writes": 0
+   },
+   "compiles": true,
+   "wall_s": 16.09,
+   "load": {
+    "busy_cpus": 0.06,
+    "loadavg": [
+     2.18,
+     2.3,
+     2.76
+    ]
+   }
+  },
+  {
+   "case": "transient_explicit_contact",
+   "variant": {
+    "friction": 0.3
+   },
+   "n": 2,
+   "device": "gpu",
+   "free_dofs": 225,
+   "nnz": 10647,
+   "build_s": 2.4109955355525017,
+   "first_s": 4.898786678910255,
+   "warm_s": [
+    0.10604839026927948,
+    0.09829170629382133,
+    0.09739420562982559
+   ],
+   "iterations": null,
+   "steps": 1000,
+   "memory": {
+    "host_peak_bytes": 1147842560,
+    "device_peak_bytes": 105466368
+   },
+   "settings": [
+    "transient analysis: 225 free dofs, 0 prescribed, central-difference, lumped mass, damping, 11 instants, steps of at most the stable step 3.728e-08 (0.9 times Irons' bound with the contact springs), derivatives reverse, start rest, observe ['momentum'], on gpu"
+   ],
+   "warnings": [
+    "transient analysis: central differences with the contacts ['touch'] and no damping of the stiffness: the pairs that open and close within a step give their springs energy that nothing takes out, and the energy balance drifts by the order of the kinetic energy (measured on the block of the prototype of 26/11: by its whole kinetic energy); stiffness=beta in the damping 'rayleigh', with beta = 1e-07 s = 2 / omega_max (omega_max 2e+07 rad/s, the bound of the stable step), damps the highest frequency critically and not the rigid motion (the stable step times sqrt(2) - 1)"
+   ],
+   "check": 2.933698094429959e-07,
+   "check_rtol": 1e-06,
+   "oracle": null,
+   "extra": {
+    "beta": 1e-07,
+    "dt": 3.7e-08,
+    "steps_per_call": 1000,
+    "probe": {
+     "tau": 3.7e-06,
+     "k": 100
+    }
+   },
+   "status": "ok",
+   "reason": null,
+   "compilation": {
+    "trace_s": 0.9233,
+    "lower_s": 0.3025,
+    "compile_s": 3.5357,
+    "programs": 1,
+    "cache_hits": 0,
+    "cache_writes": 0
+   },
+   "compiles": true,
+   "wall_s": 16.96,
+   "load": {
+    "busy_cpus": 0.02,
+    "loadavg": [
+     1.83,
+     2.21,
+     2.72
+    ]
+   }
+  },
+  {
+   "case": "explicit_hand",
+   "variant": {
+    "loop": "dyna_jax"
+   },
+   "n": 8,
+   "device": "gpu",
+   "free_dofs": 7776,
+   "nnz": 528750,
+   "build_s": 0.7553657181560993,
+   "first_s": 3.7874216064810753,
+   "warm_s": [
+    0.14101606979966164,
+    0.14158716425299644,
+    0.14419284090399742
+   ],
+   "iterations": null,
+   "steps": 1000,
+   "memory": {
+    "host_peak_bytes": 1103187968,
+    "device_peak_bytes": 143567104
+   },
+   "settings": [
+    "transient analysis: 7776 free dofs, 243 prescribed, central-difference, lumped mass, no damping, 11 instants, steps of at most the stable step 1.376e-05 (0.9 times Irons' bound), derivatives reverse, start rest, observe ['tip'], on gpu"
+   ],
+   "warnings": [],
+   "check": -0.001691061619728274,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {
+    "dt": 1.367244525547445e-05,
+    "steps_per_call": 1000,
+    "probe": {
+     "tau": 0.001367244525547445,
+     "k": 100
+    }
+   },
+   "status": "ok",
+   "reason": null,
+   "compilation": {
+    "trace_s": 0.563,
+    "lower_s": 0.1338,
+    "compile_s": 2.9274,
+    "programs": 1,
+    "cache_hits": 0,
+    "cache_writes": 0
+   },
+   "compiles": true,
+   "wall_s": 11.97,
+   "load": {
+    "busy_cpus": 0.0,
+    "loadavg": [
+     1.73,
+     2.17,
+     2.7
+    ]
+   }
+  },
+  {
+   "case": "explicit_hand",
+   "variant": {
+    "loop": "dyna_jax"
+   },
+   "n": 16,
+   "device": "gpu",
+   "free_dofs": 55488,
+   "nnz": 4105710,
+   "build_s": 1.380523357540369,
+   "first_s": 4.6317201890051365,
+   "warm_s": [
+    0.8523475863039494,
+    0.8516927547752857,
+    0.85136853531003
+   ],
+   "iterations": null,
+   "steps": 1000,
+   "memory": {
+    "host_peak_bytes": 1557323776,
+    "device_peak_bytes": 504012800
+   },
+   "settings": [
+    "transient analysis: 55488 free dofs, 867 prescribed, central-difference, lumped mass, no damping, 11 instants, steps of at most the stable step 6.878e-06 (0.9 times Irons' bound), derivatives reverse, start rest, observe ['tip'], on gpu"
+   ],
+   "warnings": [],
+   "check": -0.00192816155164679,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {
+    "dt": 6.842465753424657e-06,
+    "steps_per_call": 1000,
+    "probe": {
+     "tau": 0.0006842465753424657,
+     "k": 100
+    }
+   },
+   "status": "ok",
+   "reason": null,
+   "compilation": {
+    "trace_s": 0.549,
+    "lower_s": 0.1346,
+    "compile_s": 3.075,
+    "programs": 1,
+    "cache_hits": 0,
+    "cache_writes": 0
+   },
+   "compiles": true,
+   "wall_s": 15.95,
+   "load": {
+    "busy_cpus": 0.02,
+    "loadavg": [
+     1.63,
+     2.12,
+     2.68
+    ]
+   }
+  },
+  {
+   "case": "explicit_hand",
+   "variant": {
+    "loop": "hand"
+   },
+   "n": 8,
+   "device": "gpu",
+   "free_dofs": 7776,
+   "nnz": null,
+   "build_s": 0.7551940530538559,
+   "first_s": 0.4399754926562309,
+   "warm_s": [
+    0.06736313179135323,
+    0.06719521060585976,
+    0.0671883150935173
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1042251776,
+    "device_peak_bytes": 127520768
+   },
+   "settings": [],
+   "warnings": [],
+   "check": -0.0016910616197282765,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {
+    "dt": 1.367244525547445e-05,
+    "steps_per_call": 1000,
+    "probe": {
+     "tau": 0.001367244525547445,
+     "k": 100,
+     "hint": true
+    }
+   },
+   "status": "ok",
+   "reason": null,
+   "compilation": {
+    "trace_s": 0.0243,
+    "lower_s": 0.0234,
+    "compile_s": 0.3183,
+    "programs": 1,
+    "cache_hits": 0,
+    "cache_writes": 0
+   },
+   "compiles": true,
+   "wall_s": 7.45,
+   "load": {
+    "busy_cpus": 0.0,
+    "loadavg": [
+     1.64,
+     2.1,
+     2.66
+    ]
+   }
+  },
+  {
+   "case": "explicit_hand",
+   "variant": {
+    "loop": "hand"
+   },
+   "n": 16,
+   "device": "gpu",
+   "free_dofs": 55488,
+   "nnz": null,
+   "build_s": 1.391184464097023,
+   "first_s": 2.090781480073929,
+   "warm_s": [
+    0.601205337792635,
+    0.601290799677372,
+    0.6014253757894039
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1554350080,
+    "device_peak_bytes": 305172736
+   },
+   "settings": [],
+   "warnings": [],
+   "check": -0.0019281615516467932,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {
+    "dt": 6.842465753424657e-06,
+    "steps_per_call": 1000,
+    "probe": {
+     "tau": 0.0006842465753424657,
+     "k": 100,
+     "hint": true
+    }
+   },
+   "status": "ok",
+   "reason": null,
+   "compilation": {
+    "trace_s": 0.0206,
+    "lower_s": 0.0546,
+    "compile_s": 1.3935,
+    "programs": 1,
+    "cache_hits": 0,
+    "cache_writes": 0
+   },
+   "compiles": true,
+   "wall_s": 11.45,
+   "load": {
+    "busy_cpus": 0.0,
+    "loadavg": [
+     1.59,
+     2.08,
+     2.65
+    ]
+   }
+  },
+  {
+   "case": "explicit_batch",
+   "variant": {
+    "loop": "dyna_jax"
+   },
+   "n": 16,
+   "device": "gpu",
+   "free_dofs": 1200,
+   "nnz": null,
+   "build_s": 0.7260315157473087,
+   "first_s": 3.3531364165246487,
+   "warm_s": [
+    0.13839303702116013,
+    0.12673723325133324,
+    0.1283055953681469
+   ],
+   "iterations": null,
+   "steps": 14580,
+   "memory": {
+    "host_peak_bytes": 1082183680,
+    "device_peak_bytes": 157587456
+   },
+   "settings": [
+    "transient analysis: 1200 free dofs, 75 prescribed, central-difference, lumped mass, no damping, 11 instants, steps of at most the stable step of each case, derivatives reverse, start rest, observe ['tip'], on gpu"
+   ],
+   "warnings": [],
+   "check": -0.001348980770475083,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {
+    "cases": 16,
+    "dt": 2.4974999999999997e-05,
+    "steps_per_case": 1000,
+    "case_steps_per_call": 16000,
+    "probe": {
+     "tau": 0.0024974999999999997,
+     "k": 100
+    }
+   },
+   "status": "ok",
+   "reason": null,
+   "compilation": {
+    "trace_s": 1.2629,
+    "lower_s": 0.2117,
+    "compile_s": 1.7028,
+    "programs": 1,
+    "cache_hits": 0,
+    "cache_writes": 0
+   },
+   "compiles": true,
+   "wall_s": 11.46,
+   "load": {
+    "busy_cpus": 0.02,
+    "loadavg": [
+     1.54,
+     2.05,
+     2.63
+    ]
+   }
+  },
+  {
+   "case": "explicit_batch",
+   "variant": {
+    "loop": "dyna_jax"
+   },
+   "n": 256,
+   "device": "gpu",
+   "free_dofs": 1200,
+   "nnz": null,
+   "build_s": 0.6985335536301136,
+   "first_s": 4.779070354998112,
+   "warm_s": [
+    1.3704730309545994,
+    1.3706865943968296,
+    1.3703750669956207
+   ],
+   "iterations": null,
+   "steps": 233290,
+   "memory": {
+    "host_peak_bytes": 1223696384,
+    "device_peak_bytes": 1471220480
+   },
+   "settings": [
+    "transient analysis: 1200 free dofs, 75 prescribed, central-difference, lumped mass, no damping, 11 instants, steps of at most the stable step of each case, derivatives reverse, start rest, observe ['tip'], on gpu"
+   ],
+   "warnings": [],
+   "check": -0.0013588117892800104,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {
+    "cases": 256,
+    "dt": 2.4974999999999997e-05,
+    "steps_per_case": 1000,
+    "case_steps_per_call": 256000,
+    "probe": {
+     "tau": 0.0024974999999999997,
+     "k": 100
+    }
+   },
+   "status": "ok",
+   "reason": null,
+   "compilation": {
+    "trace_s": 1.2855,
+    "lower_s": 0.2067,
+    "compile_s": 1.845,
+    "programs": 1,
+    "cache_hits": 0,
+    "cache_writes": 0
+   },
+   "compiles": true,
+   "wall_s": 16.58,
+   "load": {
+    "busy_cpus": 0.0,
+    "loadavg": [
+     1.68,
+     2.06,
+     2.63
+    ]
+   }
+  },
+  {
+   "case": "explicit_batch",
+   "variant": {
+    "loop": "hand"
+   },
+   "n": 16,
+   "device": "gpu",
+   "free_dofs": 1200,
+   "nnz": null,
+   "build_s": 0.7013417184352875,
+   "first_s": 0.38486624881625175,
+   "warm_s": [
+    0.03105110675096512,
+    0.031031932681798935,
+    0.03098924830555916
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 985071616,
+    "device_peak_bytes": 110504960
+   },
+   "settings": [],
+   "warnings": [],
+   "check": -0.0013490519212873812,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {
+    "cases": 16,
+    "dt": 2.4974999999999997e-05,
+    "steps_per_case": 1000,
+    "case_steps_per_call": 16000,
+    "probe": {
+     "tau": 0.0024974999999999997,
+     "k": 100,
+     "hint": true
+    }
+   },
+   "status": "ok",
+   "reason": null,
+   "compilation": {
+    "trace_s": 0.0399,
+    "lower_s": 0.0281,
+    "compile_s": 0.2811,
+    "programs": 1,
+    "cache_hits": 0,
+    "cache_writes": 0
+   },
+   "compiles": true,
+   "wall_s": 7.34,
+   "load": {
+    "busy_cpus": 0.02,
+    "loadavg": [
+     2.91,
+     2.33,
+     2.71
+    ]
+   }
+  },
+  {
+   "case": "explicit_batch",
+   "variant": {
+    "loop": "hand"
+   },
+   "n": 256,
+   "device": "gpu",
+   "free_dofs": 1200,
+   "nnz": null,
+   "build_s": 0.7376968413591385,
+   "first_s": 1.1332806013524532,
+   "warm_s": [
+    0.7226032242178917,
+    0.7232011817395687,
+    0.7226863950490952
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 991186944,
+    "device_peak_bytes": 210162176
+   },
+   "settings": [],
+   "warnings": [],
+   "check": -0.001358796946422821,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {
+    "cases": 256,
+    "dt": 2.4974999999999997e-05,
+    "steps_per_case": 1000,
+    "case_steps_per_call": 256000,
+    "probe": {
+     "tau": 0.0024974999999999997,
+     "k": 100,
+     "hint": true
+    }
+   },
+   "status": "ok",
+   "reason": null,
+   "compilation": {
+    "trace_s": 0.0409,
+    "lower_s": 0.0291,
+    "compile_s": 0.3356,
+    "programs": 1,
+    "cache_hits": 0,
+    "cache_writes": 0
+   },
+   "compiles": true,
+   "wall_s": 10.27,
+   "load": {
+    "busy_cpus": 0.3,
+    "loadavg": [
+     2.75,
+     2.31,
+     2.7
+    ]
+   }
+  },
+  {
+   "case": "explicit_grad",
+   "variant": {
+    "loop": "dyna_jax"
+   },
+   "n": 4,
+   "device": "gpu",
+   "free_dofs": 1200,
+   "nnz": null,
+   "build_s": 0.7023680470883846,
+   "first_s": 6.4741238206624985,
+   "warm_s": [
+    0.6118422895669937,
+    0.611678134649992,
+    0.611283503472805
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1130250240,
+    "device_peak_bytes": 109614848
+   },
+   "settings": [
+    "transient analysis: 1200 free dofs, 75 prescribed, central-difference, lumped mass, no damping, 2 instants, steps of at most the stable step of each case, derivatives reverse, start rest, observe ['tip'], on gpu"
+   ],
+   "warnings": [],
+   "check": -5.505390066817522e-15,
+   "check_rtol": 1e-08,
+   "oracle": {
+    "name": "central finite differences (relative step 1e-6)",
+    "value": -5.505390066817522e-15,
+    "reference": -5.5053900808630084e-15,
+    "gap": 2.551224524382708e-09,
+    "tol": 1e-06
+   },
+   "extra": {
+    "dt": 2.7509950212222234e-05,
+    "steps_per_call": 994,
+    "probe": {
+     "tau": 0.0273448905109489,
+     "k": 994
+    }
+   },
+   "status": "ok",
+   "reason": null,
+   "compilation": {
+    "trace_s": 2.6769,
+    "lower_s": 0.2872,
+    "compile_s": 2.7811,
+    "programs": 1,
+    "cache_hits": 0,
+    "cache_writes": 0
+   },
+   "compiles": true,
+   "wall_s": 17.41,
+   "load": {
+    "busy_cpus": 0.3,
+    "loadavg": [
+     2.48,
+     2.26,
+     2.68
+    ]
+   }
+  },
+  {
+   "case": "explicit_grad",
+   "variant": {
+    "loop": "hand"
+   },
+   "n": 4,
+   "device": "gpu",
+   "free_dofs": 1200,
+   "nnz": null,
+   "build_s": 0.709126353263855,
+   "first_s": 0.7289239168167114,
+   "warm_s": [
+    0.059607744216918945,
+    0.05860688537359238,
+    0.059634868055582047
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1018712064,
+    "device_peak_bytes": 309884672
+   },
+   "settings": [],
+   "warnings": [],
+   "check": -5.5053900668187836e-15,
+   "check_rtol": 1e-08,
+   "oracle": {
+    "name": "central finite differences (relative step 1e-6)",
+    "value": -5.5053900668187836e-15,
+    "reference": -5.505390076732714e-15,
+    "gap": 1.800768047694482e-09,
+    "tol": 1e-06
+   },
+   "extra": {
+    "dt": 2.7509950212222234e-05,
+    "steps_per_call": 994,
+    "probe": {
+     "tau": 0.0273448905109489,
+     "k": 994,
+     "hint": true
+    }
+   },
+   "status": "ok",
+   "reason": null,
+   "compilation": {
+    "trace_s": 0.0851,
+    "lower_s": 0.0485,
+    "compile_s": 0.5213,
+    "programs": 1,
+    "cache_hits": 0,
+    "cache_writes": 0
+   },
+   "compiles": true,
+   "wall_s": 7.71,
+   "load": {
+    "busy_cpus": 0.0,
+    "loadavg": [
+     2.06,
+     2.18,
+     2.64
+    ]
+   }
+  }
+ ],
+ "duration_s": 363.2,
+ "notes": [
+  "suite.py --quick --cases (the explicit cases only) labelled this campaign quick: set to partial by task P4, so that it is no baseline of main for the other cases"
+ ]
+}

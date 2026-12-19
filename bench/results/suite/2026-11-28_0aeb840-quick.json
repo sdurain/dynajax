@@ -1,0 +1,4582 @@
+{
+ "schema": "dyna_jax-bench/1",
+ "date": "2026-11-28T21:45:14+01:00",
+ "commit": "0aeb840",
+ "dirty": false,
+ "base": "890fbff",
+ "library": "edb3e0f692ea574fc5e8022f9610f9277aa3f2bc",
+ "mode": "quick",
+ "machine": {
+  "host": "the reference workstation",
+  "cpu": "Intel(R) Xeon(R) Gold 5215 CPU @ 2.50GHz",
+  "cores": 40,
+  "ram_bytes": 1081668464640,
+  "gpu": "Tesla V100S-PCIE-32GB",
+  "driver": "560.35.03"
+ },
+ "versions": {
+  "jax": "0.11.2",
+  "jaxlib": "0.11.2",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "diffrax": "0.7.2",
+  "lineax": "0.1.1",
+  "optimistix": "0.1.0",
+  "equinox": "0.13.8",
+  "dyna_jax": "0.1.0 (~/wt/dyna_jax-compile-cache)"
+ },
+ "environment": {
+  "OPENBLAS_NUM_THREADS": "1",
+  "JAX_ENABLE_COMPILATION_CACHE": "false",
+  "XLA_FLAGS": "",
+  "DYNA_JAX_SOLVER": null,
+  "socket": 0,
+  "cpus": "0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38",
+  "repeats": 3,
+  "repeat_s": 60.0,
+  "budget_s": 600.0
+ },
+ "load_notes": [
+  "socket 0 was busy; calm after 218 s (7.73 busy CPUs on socket 0)"
+ ],
+ "gpu_load": [
+  {
+   "before": "assembly {} 4 gpu",
+   "utilization_percent": 5.0,
+   "memory_used_mib": 731.0
+  },
+  {
+   "before": "assembly {} 8 gpu",
+   "utilization_percent": 3.0,
+   "memory_used_mib": 733.0
+  },
+  {
+   "before": "static {\"preconditioner\": \"auto\"} 4 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 733.0
+  },
+  {
+   "before": "static {\"preconditioner\": \"auto\"} 8 gpu",
+   "utilization_percent": 1.0,
+   "memory_used_mib": 733.0
+  },
+  {
+   "before": "static {\"preconditioner\": \"factorization\"} 4 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 737.0
+  },
+  {
+   "before": "static {\"preconditioner\": \"factorization\"} 8 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 739.0
+  },
+  {
+   "before": "static {\"preconditioner\": \"jacobi\"} 4 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 741.0
+  },
+  {
+   "before": "static {\"preconditioner\": \"jacobi\"} 8 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 727.0
+  },
+  {
+   "before": "static_contact {\"friction\": null, \"method\": \"penalty\"} 4 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 727.0
+  },
+  {
+   "before": "static_contact {\"friction\": null, \"method\": \"augmented\"} 4 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 727.0
+  },
+  {
+   "before": "static_contact {\"friction\": null, \"method\": \"lagrange\"} 4 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 777.0
+  },
+  {
+   "before": "static_contact {\"friction\": 0.3, \"method\": \"penalty\"} 4 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 777.0
+  },
+  {
+   "before": "static_contact {\"friction\": 0.3, \"method\": \"augmented\"} 4 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 781.0
+  },
+  {
+   "before": "static_contact {\"friction\": 0.3, \"method\": \"lagrange\"} 4 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 785.0
+  },
+  {
+   "before": "modal {\"method\": null} 4 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 785.0
+  },
+  {
+   "before": "modal {\"method\": null} 8 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 785.0
+  },
+  {
+   "before": "modal {\"method\": \"dense\"} 4 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 785.0
+  },
+  {
+   "before": "transient_implicit {\"preconditioner\": \"auto\"} 4 gpu",
+   "utilization_percent": 90.0,
+   "memory_used_mib": 829.0
+  },
+  {
+   "before": "transient_implicit {\"preconditioner\": \"factorization\"} 4 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 829.0
+  },
+  {
+   "before": "transient_implicit {\"preconditioner\": \"jacobi\"} 4 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 829.0
+  },
+  {
+   "before": "transient_implicit_contact {\"preconditioner\": \"auto\"} 2 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 829.0
+  },
+  {
+   "before": "transient_implicit_contact {\"preconditioner\": \"factorization\"} 2 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 803.0
+  },
+  {
+   "before": "transient_implicit_contact {\"preconditioner\": \"jacobi\"} 2 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 803.0
+  },
+  {
+   "before": "transient_explicit {} 4 gpu",
+   "utilization_percent": 98.0,
+   "memory_used_mib": 837.0
+  },
+  {
+   "before": "transient_explicit_contact {\"friction\": null} 2 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 841.0
+  },
+  {
+   "before": "transient_explicit_contact {\"friction\": 0.3} 2 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 851.0
+  },
+  {
+   "before": "explicit_hand {\"loop\": \"dyna_jax\"} 8 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 837.0
+  },
+  {
+   "before": "explicit_hand {\"loop\": \"dyna_jax\"} 16 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 837.0
+  },
+  {
+   "before": "explicit_hand {\"loop\": \"hand\"} 8 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 837.0
+  },
+  {
+   "before": "explicit_hand {\"loop\": \"hand\"} 16 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 837.0
+  },
+  {
+   "before": "explicit_batch {\"loop\": \"dyna_jax\"} 16 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 1157.0
+  },
+  {
+   "before": "explicit_batch {\"loop\": \"dyna_jax\"} 256 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 1157.0
+  },
+  {
+   "before": "explicit_batch {\"loop\": \"hand\"} 16 gpu",
+   "utilization_percent": 99.0,
+   "memory_used_mib": 5273.0
+  },
+  {
+   "before": "explicit_batch {\"loop\": \"hand\"} 256 gpu",
+   "utilization_percent": 99.0,
+   "memory_used_mib": 5273.0
+  },
+  {
+   "before": "explicit_grad {\"loop\": \"dyna_jax\"} 4 gpu",
+   "utilization_percent": 99.0,
+   "memory_used_mib": 5273.0
+  },
+  {
+   "before": "explicit_grad {\"loop\": \"hand\"} 4 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 5253.0
+  },
+  {
+   "before": "tm_static {\"solver\": \"static_analysis\"} 0.1 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 5253.0
+  },
+  {
+   "before": "tm_static {\"solver\": \"static_analysis\"} 0.06 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 5253.0
+  },
+  {
+   "before": "tm_static {\"solver\": \"jax_cg\"} 0.1 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 5253.0
+  },
+  {
+   "before": "tm_static {\"solver\": \"jax_cg\"} 0.06 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 5253.0
+  },
+  {
+   "before": "batch {\"over\": \"vmap\", \"preconditioner\": \"auto\"} 4 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 5253.0
+  },
+  {
+   "before": "batch {\"over\": \"vmap\", \"preconditioner\": \"factorization\"} 4 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 5253.0
+  },
+  {
+   "before": "batch {\"over\": \"vmap\", \"preconditioner\": \"jacobi\"} 4 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 5253.0
+  },
+  {
+   "before": "batch {\"over\": \"doe\", \"preconditioner\": \"auto\"} 4 gpu",
+   "utilization_percent": 52.0,
+   "memory_used_mib": 5253.0
+  }
+ ],
+ "runs": [
+  {
+   "case": "assembly",
+   "variant": {},
+   "n": 4,
+   "device": "cpu",
+   "free_dofs": 1200,
+   "nnz": 69966,
+   "build_s": 0.8160928338766098,
+   "first_s": 0.3004736937582493,
+   "warm_s": [
+    0.0032412558794021606,
+    0.002999585121870041,
+    0.0028147585690021515
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 711819264,
+    "device_peak_bytes": null
+   },
+   "settings": [],
+   "warnings": [],
+   "check": 1776923076923.0776,
+   "check_rtol": 1e-10,
+   "oracle": null,
+   "extra": {},
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 3.53,
+   "load": {
+    "busy_cpus": 9.92,
+    "loadavg": [
+     25.89,
+     27.23,
+     25.34
+    ]
+   }
+  },
+  {
+   "case": "assembly",
+   "variant": {},
+   "n": 8,
+   "device": "cpu",
+   "free_dofs": 7776,
+   "nnz": 528750,
+   "build_s": 0.9549943991005421,
+   "first_s": 0.3966531977057457,
+   "warm_s": [
+    0.024097051471471786,
+    0.013284046202898026,
+    0.011241938918828964
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 832368640,
+    "device_peak_bytes": null
+   },
+   "settings": [],
+   "warnings": [],
+   "check": 3553846153846.157,
+   "check_rtol": 1e-10,
+   "oracle": null,
+   "extra": {},
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 3.8,
+   "load": {
+    "busy_cpus": 12.94,
+    "loadavg": [
+     27.02,
+     27.44,
+     25.42
+    ]
+   }
+  },
+  {
+   "case": "static",
+   "variant": {
+    "preconditioner": "auto"
+   },
+   "n": 4,
+   "device": "cpu",
+   "free_dofs": 1200,
+   "nnz": 69966,
+   "build_s": 0.880254253745079,
+   "first_s": 2.0930215939879417,
+   "warm_s": [
+    0.046810332685709,
+    0.05666222795844078,
+    0.052426159381866455
+   ],
+   "iterations": 2,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 814026752,
+    "device_peak_bytes": null
+   },
+   "settings": [
+    "static analysis: 1200 free dofs, Newton-CG preconditioned by factorization (superlu), tol 1e-10, at most 50 steps"
+   ],
+   "warnings": [],
+   "check": -0.0012034506769989309,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {},
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 5.58,
+   "load": {
+    "busy_cpus": 6.5,
+    "loadavg": [
+     26.46,
+     27.32,
+     25.39
+    ]
+   }
+  },
+  {
+   "case": "static",
+   "variant": {
+    "preconditioner": "auto"
+   },
+   "n": 8,
+   "device": "cpu",
+   "free_dofs": 7776,
+   "nnz": 528750,
+   "build_s": 1.0039213113486767,
+   "first_s": 2.9736938141286373,
+   "warm_s": [
+    0.7726683840155602,
+    0.7629555277526379,
+    0.790338184684515
+   ],
+   "iterations": 2,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1353199616,
+    "device_peak_bytes": null
+   },
+   "settings": [
+    "static analysis: 7776 free dofs, Newton-CG preconditioned by factorization (superlu), tol 1e-10, at most 50 steps"
+   ],
+   "warnings": [],
+   "check": -0.0012410500141224526,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {},
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 8.85,
+   "load": {
+    "busy_cpus": 14.35,
+    "loadavg": [
+     27.22,
+     27.46,
+     25.45
+    ]
+   }
+  },
+  {
+   "case": "static",
+   "variant": {
+    "preconditioner": "factorization"
+   },
+   "n": 4,
+   "device": "cpu",
+   "free_dofs": 1200,
+   "nnz": 69966,
+   "build_s": 0.917162150144577,
+   "first_s": 2.997366275638342,
+   "warm_s": [
+    0.04543018713593483,
+    0.05564519390463829,
+    0.0625290758907795
+   ],
+   "iterations": 2,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 799059968,
+    "device_peak_bytes": null
+   },
+   "settings": [
+    "static analysis: 1200 free dofs, Newton-CG preconditioned by factorization (superlu), tol 1e-10, at most 50 steps"
+   ],
+   "warnings": [],
+   "check": -0.0012034506769989309,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {},
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 6.44,
+   "load": {
+    "busy_cpus": 13.41,
+    "loadavg": [
+     26.04,
+     27.2,
+     25.38
+    ]
+   }
+  },
+  {
+   "case": "static",
+   "variant": {
+    "preconditioner": "factorization"
+   },
+   "n": 8,
+   "device": "cpu",
+   "free_dofs": 7776,
+   "nnz": 528750,
+   "build_s": 1.0180206894874573,
+   "first_s": 3.061890982091427,
+   "warm_s": [
+    0.7626889161765575,
+    0.6914386563003063,
+    0.8327385485172272
+   ],
+   "iterations": 2,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1348128768,
+    "device_peak_bytes": null
+   },
+   "settings": [
+    "static analysis: 7776 free dofs, Newton-CG preconditioned by factorization (superlu), tol 1e-10, at most 50 steps"
+   ],
+   "warnings": [],
+   "check": -0.0012410500141224526,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {},
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 8.91,
+   "load": {
+    "busy_cpus": 7.35,
+    "loadavg": [
+     29.48,
+     27.89,
+     25.62
+    ]
+   }
+  },
+  {
+   "case": "static",
+   "variant": {
+    "preconditioner": "jacobi"
+   },
+   "n": 4,
+   "device": "cpu",
+   "free_dofs": 1200,
+   "nnz": 69966,
+   "build_s": 0.7296641618013382,
+   "first_s": 2.300355587154627,
+   "warm_s": [
+    0.07228618487715721,
+    0.048676617443561554,
+    0.052506253123283386
+   ],
+   "iterations": 2,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 781594624,
+    "device_peak_bytes": null
+   },
+   "settings": [
+    "static analysis: 1200 free dofs, Newton-CG preconditioned by jacobi, tol 1e-10, at most 50 steps"
+   ],
+   "warnings": [],
+   "check": -0.0012034506769987995,
+   "check_rtol": 1e-06,
+   "oracle": null,
+   "extra": {},
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 5.84,
+   "load": {
+    "busy_cpus": 8.99,
+    "loadavg": [
+     28.48,
+     27.71,
+     25.58
+    ]
+   }
+  },
+  {
+   "case": "static",
+   "variant": {
+    "preconditioner": "jacobi"
+   },
+   "n": 8,
+   "device": "cpu",
+   "free_dofs": 7776,
+   "nnz": 528750,
+   "build_s": 1.0189074613153934,
+   "first_s": 2.6293620876967907,
+   "warm_s": [
+    0.6498428583145142,
+    0.661365881562233,
+    0.647944238036871
+   ],
+   "iterations": 2,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 876105728,
+    "device_peak_bytes": null
+   },
+   "settings": [
+    "static analysis: 7776 free dofs, Newton-CG preconditioned by jacobi, tol 1e-10, at most 50 steps"
+   ],
+   "warnings": [],
+   "check": -0.0012410500141223893,
+   "check_rtol": 1e-06,
+   "oracle": null,
+   "extra": {},
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 8.43,
+   "load": {
+    "busy_cpus": 9.47,
+    "loadavg": [
+     27.37,
+     27.49,
+     25.53
+    ]
+   }
+  },
+  {
+   "case": "static_contact",
+   "variant": {
+    "friction": null,
+    "method": "penalty"
+   },
+   "n": 4,
+   "device": "cpu",
+   "free_dofs": 972,
+   "nnz": 56250,
+   "build_s": 2.346240174025297,
+   "first_s": 1.870340969413519,
+   "warm_s": [
+    0.06125945597887039,
+    0.06539697200059891,
+    0.08152740821242332
+   ],
+   "iterations": 3,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 820318208,
+    "device_peak_bytes": null
+   },
+   "settings": [
+    "static analysis: 972 free dofs, 81 contact pairs, Newton-CG preconditioned by factorization (superlu), tol 1e-10, at most 50 steps"
+   ],
+   "warnings": [],
+   "check": -2.0913122448240706,
+   "check_rtol": 1e-06,
+   "oracle": null,
+   "extra": {},
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 6.96,
+   "load": {
+    "busy_cpus": 7.51,
+    "loadavg": [
+     25.4,
+     27.06,
+     25.41
+    ]
+   }
+  },
+  {
+   "case": "static_contact",
+   "variant": {
+    "friction": null,
+    "method": "augmented"
+   },
+   "n": 4,
+   "device": "cpu",
+   "free_dofs": 972,
+   "nnz": 56250,
+   "build_s": 2.166785404086113,
+   "first_s": 4.973757665604353,
+   "warm_s": [
+    0.13687045499682426,
+    0.14409906789660454,
+    0.13884981349110603
+   ],
+   "iterations": 7,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 848478208,
+    "device_peak_bytes": null
+   },
+   "settings": [
+    "static analysis: 972 free dofs, 81 contact pairs, Newton-CG inside the augmented Lagrangian (contact_tol 0.0001) preconditioned by factorization (superlu), tol 1e-10, at most 50 steps"
+   ],
+   "warnings": [],
+   "check": -2.147651595561351,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {},
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 10.03,
+   "load": {
+    "busy_cpus": 8.96,
+    "loadavg": [
+     24.48,
+     26.84,
+     25.35
+    ]
+   }
+  },
+  {
+   "case": "static_contact",
+   "variant": {
+    "friction": null,
+    "method": "lagrange"
+   },
+   "n": 4,
+   "device": "cpu",
+   "free_dofs": 972,
+   "nnz": 56250,
+   "build_s": 2.0765522122383118,
+   "first_s": 1.720110908150673,
+   "warm_s": [
+    0.07457295805215836,
+    0.06327324733138084,
+    0.06597119942307472
+   ],
+   "iterations": 2,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 822243328,
+    "device_peak_bytes": null
+   },
+   "settings": [
+    "static analysis: 972 free dofs, 81 contact pairs, a semi-smooth Newton on the bordered system of the Lagrange multipliers factorized by superlu, tol 1e-10, at most 50 steps"
+   ],
+   "warnings": [],
+   "check": -2.1476912144856675,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {},
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 6.21,
+   "load": {
+    "busy_cpus": 10.36,
+    "loadavg": [
+     26.71,
+     27.23,
+     25.49
+    ]
+   }
+  },
+  {
+   "case": "static_contact",
+   "variant": {
+    "friction": 0.3,
+    "method": "penalty"
+   },
+   "n": 4,
+   "device": "cpu",
+   "free_dofs": 972,
+   "nnz": 56250,
+   "build_s": 2.353791519999504,
+   "first_s": 4.763619635254145,
+   "warm_s": [
+    0.7031700424849987,
+    0.6729852892458439,
+    0.6401239261031151
+   ],
+   "iterations": 6,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 868958208,
+    "device_peak_bytes": null
+   },
+   "settings": [
+    "static analysis: 972 free dofs, 81 contact pairs, damped Newton-BiCGStab (friction or large sliding) preconditioned by factorization (superlu), tol 1e-10, at most 50 steps"
+   ],
+   "warnings": [],
+   "check": -2.2283320266534012,
+   "check_rtol": 1e-06,
+   "oracle": null,
+   "extra": {},
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 11.43,
+   "load": {
+    "busy_cpus": 6.88,
+    "loadavg": [
+     27.14,
+     27.31,
+     25.53
+    ]
+   }
+  },
+  {
+   "case": "static_contact",
+   "variant": {
+    "friction": 0.3,
+    "method": "augmented"
+   },
+   "n": 4,
+   "device": "cpu",
+   "free_dofs": 972,
+   "nnz": 56250,
+   "build_s": 2.196782637387514,
+   "first_s": 9.89760272949934,
+   "warm_s": [
+    1.8168678507208824,
+    2.1066715344786644,
+    1.9466946572065353
+   ],
+   "iterations": 18,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 945950720,
+    "device_peak_bytes": null
+   },
+   "settings": [
+    "static analysis: 972 free dofs, 81 contact pairs, damped Newton-BiCGStab (friction or large sliding) inside the augmented Lagrangian (contact_tol 0.0001) preconditioned by factorization (superlu), tol 1e-10, at most 50 steps"
+   ],
+   "warnings": [],
+   "check": -2.2953735138559734,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {},
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 21.44,
+   "load": {
+    "busy_cpus": 15.45,
+    "loadavg": [
+     25.49,
+     26.94,
+     25.43
+    ]
+   }
+  },
+  {
+   "case": "static_contact",
+   "variant": {
+    "friction": 0.3,
+    "method": "lagrange"
+   },
+   "n": 4,
+   "device": "cpu",
+   "free_dofs": 972,
+   "nnz": 56250,
+   "build_s": 2.309801612049341,
+   "first_s": 3.423456449061632,
+   "warm_s": [
+    0.18144673854112625,
+    0.172783050686121,
+    0.1812785640358925
+   ],
+   "iterations": 5,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 920084480,
+    "device_peak_bytes": null
+   },
+   "settings": [
+    "static analysis: 972 free dofs, 81 contact pairs, a semi-smooth Newton on the bordered system of the Lagrange multipliers factorized by superlu, tol 1e-10, at most 50 steps"
+   ],
+   "warnings": [],
+   "check": -2.295449368307989,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {},
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 8.87,
+   "load": {
+    "busy_cpus": 18.5,
+    "loadavg": [
+     25.45,
+     26.84,
+     25.43
+    ]
+   }
+  },
+  {
+   "case": "modal",
+   "variant": {
+    "method": null
+   },
+   "n": 4,
+   "device": "cpu",
+   "free_dofs": 1200,
+   "nnz": 69966,
+   "build_s": 0.8006896749138832,
+   "first_s": 0.8400141894817352,
+   "warm_s": [
+    0.11265672743320465,
+    0.11289161443710327,
+    0.1416182667016983
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 718819328,
+    "device_peak_bytes": null
+   },
+   "settings": [
+    "modal analysis: 10 modes, 1200 dofs, lanczos (superlu), shift auto, mass normalization",
+    "lanczos: shift -27.1632, superlu factorization 0.0309 s, eigsh 0.0697 s (41 solves); 10 modes: 51.52, 51.52, 189.88, 262.78, 262.78, 326.38, 571.9, 608.65, 608.65, 960.75 Hz"
+   ],
+   "warnings": [],
+   "check": 571.9029757289871,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {},
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 6.21,
+   "load": {
+    "busy_cpus": 17.48,
+    "loadavg": [
+     26.51,
+     27.01,
+     25.5
+    ]
+   }
+  },
+  {
+   "case": "modal",
+   "variant": {
+    "method": null
+   },
+   "n": 8,
+   "device": "cpu",
+   "free_dofs": 7776,
+   "nnz": 528750,
+   "build_s": 1.1548258550465107,
+   "first_s": 1.9295473508536816,
+   "warm_s": [
+    1.5263545848429203,
+    1.2700516916811466,
+    1.413882914930582
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 926896128,
+    "device_peak_bytes": null
+   },
+   "settings": [
+    "modal analysis: 10 modes, 7776 dofs, lanczos (superlu), shift auto, mass normalization",
+    "lanczos: shift -108.653, superlu factorization 0.706 s, eigsh 0.611 s (41 solves); 10 modes: 50.703, 50.703, 186.26, 257.22, 257.22, 325.71, 559.28, 591.37, 591.37, 933.81 Hz"
+   ],
+   "warnings": [],
+   "check": 559.2753419580887,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {},
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 11.29,
+   "load": {
+    "busy_cpus": 9.26,
+    "loadavg": [
+     27.19,
+     27.15,
+     25.56
+    ]
+   }
+  },
+  {
+   "case": "modal",
+   "variant": {
+    "method": "dense"
+   },
+   "n": 4,
+   "device": "cpu",
+   "free_dofs": 1200,
+   "nnz": 69966,
+   "build_s": 0.9329231530427933,
+   "first_s": 3.206588037312031,
+   "warm_s": [
+    1.1472266018390656,
+    1.0739962235093117,
+    1.1681363694369793
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1139720192,
+    "device_peak_bytes": null
+   },
+   "settings": [
+    "modal analysis: 10 modes, 1200 dofs, dense, shift auto, mass normalization",
+    "dense: shift -27.1632; 10 modes: 51.52, 51.52, 189.88, 262.78, 262.78, 326.38, 571.9, 608.65, 608.65, 960.75 Hz"
+   ],
+   "warnings": [],
+   "check": 571.9029757289965,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {},
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 11.98,
+   "load": {
+    "busy_cpus": 10.84,
+    "loadavg": [
+     27.16,
+     27.14,
+     25.58
+    ]
+   }
+  },
+  {
+   "case": "modal",
+   "variant": {
+    "method": "dense"
+   },
+   "n": 8,
+   "device": "cpu",
+   "free_dofs": null,
+   "nnz": null,
+   "build_s": null,
+   "first_s": null,
+   "warm_s": [],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": null,
+    "device_peak_bytes": null
+   },
+   "settings": [],
+   "warnings": [],
+   "check": null,
+   "check_rtol": null,
+   "oracle": null,
+   "extra": {},
+   "status": "skipped",
+   "reason": "n = 8: 7776 free dofs > DENSE_LIMIT = 6000",
+   "load": {
+    "busy_cpus": 9.04,
+    "loadavg": [
+     26.99,
+     27.1,
+     25.58
+    ]
+   }
+  },
+  {
+   "case": "transient_implicit",
+   "variant": {
+    "preconditioner": "auto"
+   },
+   "n": 4,
+   "device": "cpu",
+   "free_dofs": 1200,
+   "nnz": 69966,
+   "build_s": 0.920478094369173,
+   "first_s": 3.7891434878110886,
+   "warm_s": [
+    0.24687528982758522,
+    0.26337262615561485,
+    0.2501646354794502
+   ],
+   "iterations": 50,
+   "steps": 50,
+   "memory": {
+    "host_peak_bytes": 836554752,
+    "device_peak_bytes": null
+   },
+   "settings": [
+    "transient analysis: 1200 free dofs, 75 prescribed, generalized-alpha (rho_inf 0.5), consistent mass, no damping, 51 instants, 50 steps, the step by factorization (superlu), derivatives reverse, start rest, observe ['tip']"
+   ],
+   "warnings": [],
+   "check": -2.9992780086858825e-05,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {
+    "instants": 51
+   },
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 8.4,
+   "load": {
+    "busy_cpus": 11.59,
+    "loadavg": [
+     26.99,
+     27.1,
+     25.58
+    ]
+   }
+  },
+  {
+   "case": "transient_implicit",
+   "variant": {
+    "preconditioner": "factorization"
+   },
+   "n": 4,
+   "device": "cpu",
+   "free_dofs": 1200,
+   "nnz": 69966,
+   "build_s": 1.1907863654196262,
+   "first_s": 3.5902463793754578,
+   "warm_s": [
+    0.26142241805791855,
+    0.2630911096930504,
+    0.2561986707150936
+   ],
+   "iterations": 50,
+   "steps": 50,
+   "memory": {
+    "host_peak_bytes": 843468800,
+    "device_peak_bytes": null
+   },
+   "settings": [
+    "transient analysis: 1200 free dofs, 75 prescribed, generalized-alpha (rho_inf 0.5), consistent mass, no damping, 51 instants, 50 steps, the step by factorization (superlu), derivatives reverse, start rest, observe ['tip']"
+   ],
+   "warnings": [],
+   "check": -2.9992780086858825e-05,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {
+    "instants": 51
+   },
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 8.2,
+   "load": {
+    "busy_cpus": 7.36,
+    "loadavg": [
+     29.7,
+     27.7,
+     25.8
+    ]
+   }
+  },
+  {
+   "case": "transient_implicit",
+   "variant": {
+    "preconditioner": "jacobi"
+   },
+   "n": 4,
+   "device": "cpu",
+   "free_dofs": 1200,
+   "nnz": 69966,
+   "build_s": 0.8045579716563225,
+   "first_s": 5.279530070722103,
+   "warm_s": [
+    1.0713272206485271,
+    1.1915307119488716,
+    1.1906978338956833
+   ],
+   "iterations": 50,
+   "steps": 50,
+   "memory": {
+    "host_peak_bytes": 811462656,
+    "device_peak_bytes": null
+   },
+   "settings": [
+    "transient analysis: 1200 free dofs, 75 prescribed, generalized-alpha (rho_inf 0.5), consistent mass, no damping, 51 instants, 50 steps, the step by conjugate gradient (jacobi), derivatives reverse, start rest, observe ['tip']"
+   ],
+   "warnings": [],
+   "check": -2.999278008694912e-05,
+   "check_rtol": 1e-06,
+   "oracle": null,
+   "extra": {
+    "instants": 51
+   },
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 11.99,
+   "load": {
+    "busy_cpus": 11.9,
+    "loadavg": [
+     28.2,
+     27.45,
+     25.73
+    ]
+   }
+  },
+  {
+   "case": "transient_implicit_contact",
+   "variant": {
+    "preconditioner": "auto"
+   },
+   "n": 2,
+   "device": "cpu",
+   "free_dofs": 150,
+   "nnz": 6084,
+   "build_s": 2.501037869602442,
+   "first_s": 11.59782887622714,
+   "warm_s": [
+    1.637433148920536,
+    1.7195787467062473,
+    1.5590335801243782
+   ],
+   "iterations": 78,
+   "steps": 20,
+   "memory": {
+    "host_peak_bytes": 923463680,
+    "device_peak_bytes": null
+   },
+   "settings": [
+    "transient analysis: 150 free dofs, 75 prescribed, generalized-alpha (rho_inf 0.5), consistent mass, no damping, 21 instants, 20 steps, the step by factorization (superlu), derivatives reverse, start rest, observe ['press']"
+   ],
+   "warnings": [],
+   "check": -1.0874319879921441,
+   "check_rtol": 1e-06,
+   "oracle": null,
+   "extra": {},
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 21.87,
+   "load": {
+    "busy_cpus": 11.98,
+    "loadavg": [
+     27.17,
+     27.25,
+     25.69
+    ]
+   }
+  },
+  {
+   "case": "transient_implicit_contact",
+   "variant": {
+    "preconditioner": "factorization"
+   },
+   "n": 2,
+   "device": "cpu",
+   "free_dofs": 150,
+   "nnz": 6084,
+   "build_s": 2.1129396222531796,
+   "first_s": 12.099909968674183,
+   "warm_s": [
+    1.5580990687012672,
+    1.568597923964262,
+    1.5670403763651848
+   ],
+   "iterations": 78,
+   "steps": 20,
+   "memory": {
+    "host_peak_bytes": 929824768,
+    "device_peak_bytes": null
+   },
+   "settings": [
+    "transient analysis: 150 free dofs, 75 prescribed, generalized-alpha (rho_inf 0.5), consistent mass, no damping, 21 instants, 20 steps, the step by factorization (superlu), derivatives reverse, start rest, observe ['press']"
+   ],
+   "warnings": [],
+   "check": -1.0874319879921441,
+   "check_rtol": 1e-06,
+   "oracle": null,
+   "extra": {},
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 22.14,
+   "load": {
+    "busy_cpus": 9.44,
+    "loadavg": [
+     28.0,
+     27.5,
+     25.82
+    ]
+   }
+  },
+  {
+   "case": "transient_implicit_contact",
+   "variant": {
+    "preconditioner": "jacobi"
+   },
+   "n": 2,
+   "device": "cpu",
+   "free_dofs": 150,
+   "nnz": 6084,
+   "build_s": 2.46269353851676,
+   "first_s": 11.02924470230937,
+   "warm_s": [
+    0.2228168174624443,
+    0.20029711723327637,
+    0.20668409392237663
+   ],
+   "iterations": 78,
+   "steps": 20,
+   "memory": {
+    "host_peak_bytes": 922353664,
+    "device_peak_bytes": null
+   },
+   "settings": [
+    "transient analysis: 150 free dofs, 75 prescribed, generalized-alpha (rho_inf 0.5), consistent mass, no damping, 21 instants, 20 steps, the step by conjugate gradient (jacobi), derivatives reverse, start rest, observe ['press']"
+   ],
+   "warnings": [],
+   "check": -1.087431987992156,
+   "check_rtol": 1e-06,
+   "oracle": null,
+   "extra": {},
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 17.15,
+   "load": {
+    "busy_cpus": 17.75,
+    "loadavg": [
+     25.4,
+     26.94,
+     25.66
+    ]
+   }
+  },
+  {
+   "case": "transient_explicit",
+   "variant": {},
+   "n": 4,
+   "device": "cpu",
+   "free_dofs": 1200,
+   "nnz": 69966,
+   "build_s": 0.8137918747961521,
+   "first_s": 3.651200942695141,
+   "warm_s": [
+    0.604684378951788,
+    0.744865421205759,
+    0.7761737294495106
+   ],
+   "iterations": null,
+   "steps": 200,
+   "memory": {
+    "host_peak_bytes": 876593152,
+    "device_peak_bytes": null
+   },
+   "settings": [
+    "transient analysis: 1200 free dofs, 75 prescribed, central-difference, lumped mass, no damping, 11 instants, steps of at most the stable step 2.751e-05 (0.9 times Irons' bound), derivatives reverse, start rest, observe ['tip']"
+   ],
+   "warnings": [],
+   "check": -0.0014566101067829183,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {
+    "dt": 2.73448905109489e-05,
+    "steps_per_call": 200,
+    "probe": {
+     "tau": 0.000546897810218978,
+     "k": 20
+    }
+   },
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 17.29,
+   "load": {
+    "busy_cpus": 8.8,
+    "loadavg": [
+     31.95,
+     28.27,
+     26.13
+    ]
+   }
+  },
+  {
+   "case": "transient_explicit_contact",
+   "variant": {
+    "friction": null
+   },
+   "n": 2,
+   "device": "cpu",
+   "free_dofs": 225,
+   "nnz": 10647,
+   "build_s": 2.3033567667007446,
+   "first_s": 3.9220913536846638,
+   "warm_s": [
+    0.37396612390875816,
+    0.3569973520934582,
+    0.3820110633969307
+   ],
+   "iterations": null,
+   "steps": 200,
+   "memory": {
+    "host_peak_bytes": 906977280,
+    "device_peak_bytes": null
+   },
+   "settings": [
+    "transient analysis: 225 free dofs, 0 prescribed, central-difference, lumped mass, damping, 11 instants, steps of at most the stable step 3.728e-08 (0.9 times Irons' bound with the contact springs), derivatives reverse, start rest, observe ['momentum']"
+   ],
+   "warnings": [
+    "transient analysis: central differences with the contacts ['touch'] and no damping of the stiffness: the pairs that open and close within a step give their springs energy that nothing takes out, and the energy balance drifts by the order of the kinetic energy (measured on the block of the prototype of 26/11: by its whole kinetic energy); stiffness=beta in the damping 'rayleigh', with beta = 1e-07 s = 2 / omega_max (omega_max 2e+07 rad/s, the bound of the stable step), damps the highest frequency critically and not the rigid motion (the stable step times sqrt(2) - 1)"
+   ],
+   "check": 2.5111538913459194e-07,
+   "check_rtol": 1e-06,
+   "oracle": null,
+   "extra": {
+    "beta": 1e-07,
+    "dt": 3.7e-08,
+    "steps_per_call": 200,
+    "probe": {
+     "tau": 7.4e-07,
+     "k": 20
+    }
+   },
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 19.94,
+   "load": {
+    "busy_cpus": 11.22,
+    "loadavg": [
+     32.57,
+     28.64,
+     26.29
+    ]
+   }
+  },
+  {
+   "case": "transient_explicit_contact",
+   "variant": {
+    "friction": 0.3
+   },
+   "n": 2,
+   "device": "cpu",
+   "free_dofs": 225,
+   "nnz": 10647,
+   "build_s": 2.1909386292099953,
+   "first_s": 4.24045791849494,
+   "warm_s": [
+    0.4203752391040325,
+    0.3846503011882305,
+    0.39603475481271744
+   ],
+   "iterations": null,
+   "steps": 200,
+   "memory": {
+    "host_peak_bytes": 922980352,
+    "device_peak_bytes": null
+   },
+   "settings": [
+    "transient analysis: 225 free dofs, 0 prescribed, central-difference, lumped mass, damping, 11 instants, steps of at most the stable step 3.728e-08 (0.9 times Irons' bound with the contact springs), derivatives reverse, start rest, observe ['momentum']"
+   ],
+   "warnings": [
+    "transient analysis: central differences with the contacts ['touch'] and no damping of the stiffness: the pairs that open and close within a step give their springs energy that nothing takes out, and the energy balance drifts by the order of the kinetic energy (measured on the block of the prototype of 26/11: by its whole kinetic energy); stiffness=beta in the damping 'rayleigh', with beta = 1e-07 s = 2 / omega_max (omega_max 2e+07 rad/s, the bound of the stable step), damps the highest frequency critically and not the rigid motion (the stable step times sqrt(2) - 1)"
+   ],
+   "check": 2.9336980944299615e-07,
+   "check_rtol": 1e-06,
+   "oracle": null,
+   "extra": {
+    "beta": 1e-07,
+    "dt": 3.7e-08,
+    "steps_per_call": 200,
+    "probe": {
+     "tau": 7.4e-07,
+     "k": 20
+    }
+   },
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 21.62,
+   "load": {
+    "busy_cpus": 9.42,
+    "loadavg": [
+     34.03,
+     29.28,
+     26.56
+    ]
+   }
+  },
+  {
+   "case": "explicit_hand",
+   "variant": {
+    "loop": "dyna_jax"
+   },
+   "n": 8,
+   "device": "cpu",
+   "free_dofs": 7776,
+   "nnz": 528750,
+   "build_s": 1.2907370626926422,
+   "first_s": 5.349409781396389,
+   "warm_s": [
+    2.3036425597965717,
+    2.109265260398388,
+    2.0852535367012024
+   ],
+   "iterations": null,
+   "steps": 200,
+   "memory": {
+    "host_peak_bytes": 1157758976,
+    "device_peak_bytes": null
+   },
+   "settings": [
+    "transient analysis: 7776 free dofs, 243 prescribed, central-difference, lumped mass, no damping, 11 instants, steps of at most the stable step 1.376e-05 (0.9 times Irons' bound), derivatives reverse, start rest, observe ['tip']"
+   ],
+   "warnings": [],
+   "check": -0.00048653200445682117,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {
+    "dt": 1.367244525547445e-05,
+    "steps_per_call": 200,
+    "probe": {
+     "tau": 0.000273448905109489,
+     "k": 20
+    }
+   },
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 28.14,
+   "load": {
+    "busy_cpus": 13.31,
+    "loadavg": [
+     31.59,
+     29.04,
+     26.54
+    ]
+   }
+  },
+  {
+   "case": "explicit_hand",
+   "variant": {
+    "loop": "dyna_jax"
+   },
+   "n": 16,
+   "device": "cpu",
+   "free_dofs": 55488,
+   "nnz": 4105710,
+   "build_s": 1.8977485820651054,
+   "first_s": 17.212477456778288,
+   "warm_s": [
+    12.613323166966438,
+    11.964535675942898,
+    12.803167078644037
+   ],
+   "iterations": null,
+   "steps": 200,
+   "memory": {
+    "host_peak_bytes": 1644195840,
+    "device_peak_bytes": null
+   },
+   "settings": [
+    "transient analysis: 55488 free dofs, 867 prescribed, central-difference, lumped mass, no damping, 11 instants, steps of at most the stable step 6.878e-06 (0.9 times Irons' bound), derivatives reverse, start rest, observe ['tip']"
+   ],
+   "warnings": [],
+   "check": -0.00017682101184970442,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {
+    "dt": 6.8424657534246565e-06,
+    "steps_per_call": 200,
+    "probe": {
+     "tau": 0.00013684931506849314,
+     "k": 20
+    }
+   },
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 102.96,
+   "load": {
+    "busy_cpus": 13.48,
+    "loadavg": [
+     34.48,
+     29.98,
+     26.93
+    ]
+   }
+  },
+  {
+   "case": "explicit_hand",
+   "variant": {
+    "loop": "hand"
+   },
+   "n": 8,
+   "device": "cpu",
+   "free_dofs": 7776,
+   "nnz": null,
+   "build_s": 0.9661321975290775,
+   "first_s": 0.8541392125189304,
+   "warm_s": [
+    0.26869192719459534,
+    0.27218474820256233,
+    0.24102822318673134
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 850460672,
+    "device_peak_bytes": null
+   },
+   "settings": [],
+   "warnings": [],
+   "check": -0.00048653200445682165,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {
+    "dt": 1.367244525547445e-05,
+    "steps_per_call": 200,
+    "probe": {
+     "tau": 0.000273448905109489,
+     "k": 20,
+     "hint": true
+    }
+   },
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 8.29,
+   "load": {
+    "busy_cpus": 11.99,
+    "loadavg": [
+     37.64,
+     31.94,
+     27.91
+    ]
+   }
+  },
+  {
+   "case": "explicit_hand",
+   "variant": {
+    "loop": "hand"
+   },
+   "n": 16,
+   "device": "cpu",
+   "free_dofs": 55488,
+   "nnz": null,
+   "build_s": 2.1588227301836014,
+   "first_s": 3.70508998259902,
+   "warm_s": [
+    1.8937492482364178,
+    1.8893433660268784,
+    1.9182745441794395
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1476530176,
+    "device_peak_bytes": null
+   },
+   "settings": [],
+   "warnings": [],
+   "check": -0.00017682101184970475,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {
+    "dt": 6.8424657534246565e-06,
+    "steps_per_call": 200,
+    "probe": {
+     "tau": 0.00013684931506849314,
+     "k": 20,
+     "hint": true
+    }
+   },
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 18.19,
+   "load": {
+    "busy_cpus": 11.35,
+    "loadavg": [
+     35.3,
+     31.63,
+     27.86
+    ]
+   }
+  },
+  {
+   "case": "explicit_batch",
+   "variant": {
+    "loop": "dyna_jax"
+   },
+   "n": 16,
+   "device": "cpu",
+   "free_dofs": 1200,
+   "nnz": null,
+   "build_s": 1.0133581794798374,
+   "first_s": 5.491119306534529,
+   "warm_s": [
+    1.6827232614159584,
+    2.1380472481250763,
+    2.4802464209496975
+   ],
+   "iterations": null,
+   "steps": 2980,
+   "memory": {
+    "host_peak_bytes": 934981632,
+    "device_peak_bytes": null
+   },
+   "settings": [
+    "transient analysis: 1200 free dofs, 75 prescribed, central-difference, lumped mass, no damping, 11 instants, steps of at most the stable step of each case, derivatives reverse, start rest, observe ['tip']"
+   ],
+   "warnings": [],
+   "check": -0.0012564961919936774,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {
+    "cases": 16,
+    "dt": 2.4975000000000004e-05,
+    "steps_per_case": 200,
+    "case_steps_per_call": 3200,
+    "probe": {
+     "tau": 0.0004995,
+     "k": 20
+    }
+   },
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 23.45,
+   "load": {
+    "busy_cpus": 9.84,
+    "loadavg": [
+     41.36,
+     33.2,
+     28.45
+    ]
+   }
+  },
+  {
+   "case": "explicit_batch",
+   "variant": {
+    "loop": "hand"
+   },
+   "n": 16,
+   "device": "cpu",
+   "free_dofs": 1200,
+   "nnz": null,
+   "build_s": 0.9554336741566658,
+   "first_s": 1.0443779863417149,
+   "warm_s": [
+    0.6168230399489403,
+    0.5888890810310841,
+    0.6401901617646217
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 752783360,
+    "device_peak_bytes": null
+   },
+   "settings": [],
+   "warnings": [],
+   "check": -0.001256489844361621,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {
+    "cases": 16,
+    "dt": 2.4975000000000004e-05,
+    "steps_per_case": 200,
+    "case_steps_per_call": 3200,
+    "probe": {
+     "tau": 0.0004995,
+     "k": 20,
+     "hint": true
+    }
+   },
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 9.97,
+   "load": {
+    "busy_cpus": 18.77,
+    "loadavg": [
+     46.29,
+     34.98,
+     29.16
+    ]
+   }
+  },
+  {
+   "case": "explicit_grad",
+   "variant": {
+    "loop": "dyna_jax"
+   },
+   "n": 4,
+   "device": "cpu",
+   "free_dofs": 1200,
+   "nnz": null,
+   "build_s": 0.9221123941242695,
+   "first_s": 10.432575032114983,
+   "warm_s": [
+    3.994315702468157,
+    3.9147865548729897,
+    3.9509164094924927
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 964096000,
+    "device_peak_bytes": null
+   },
+   "settings": [
+    "transient analysis: 1200 free dofs, 75 prescribed, central-difference, lumped mass, no damping, 2 instants, steps of at most the stable step of each case, derivatives reverse, start rest, observe ['tip']"
+   ],
+   "warnings": [],
+   "check": -5.505390066817226e-15,
+   "check_rtol": 1e-08,
+   "oracle": {
+    "name": "central finite differences (relative step 1e-6)",
+    "value": -5.505390066817226e-15,
+    "reference": -5.5053900798304344e-15,
+    "gap": 2.363721346693124e-09,
+    "tol": 1e-06
+   },
+   "extra": {
+    "dt": 2.7509950212222234e-05,
+    "steps_per_call": 994,
+    "probe": {
+     "tau": 0.0273448905109489,
+     "k": 994
+    }
+   },
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 37.33,
+   "load": {
+    "busy_cpus": 13.38,
+    "loadavg": [
+     42.25,
+     34.48,
+     29.07
+    ]
+   }
+  },
+  {
+   "case": "explicit_grad",
+   "variant": {
+    "loop": "hand"
+   },
+   "n": 4,
+   "device": "cpu",
+   "free_dofs": 1200,
+   "nnz": null,
+   "build_s": 0.912391908466816,
+   "first_s": 1.9535192772746086,
+   "warm_s": [
+    1.4914696142077446,
+    1.6850579492747784,
+    1.6042213328182697
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 918892544,
+    "device_peak_bytes": null
+   },
+   "settings": [],
+   "warnings": [],
+   "check": -5.5053900668188546e-15,
+   "check_rtol": 1e-08,
+   "oracle": {
+    "name": "central finite differences (relative step 1e-6)",
+    "value": -5.5053900668188546e-15,
+    "reference": -5.5053900798304344e-15,
+    "gap": 2.3634255985472585e-09,
+    "tol": 1e-06
+   },
+   "extra": {
+    "dt": 2.7509950212222234e-05,
+    "steps_per_call": 994,
+    "probe": {
+     "tau": 0.0273448905109489,
+     "k": 994,
+     "hint": true
+    }
+   },
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 14.66,
+   "load": {
+    "busy_cpus": 15.68,
+    "loadavg": [
+     36.09,
+     33.85,
+     29.06
+    ]
+   }
+  },
+  {
+   "case": "tm_static",
+   "variant": {
+    "solver": "static_analysis"
+   },
+   "n": 0.1,
+   "device": "cpu",
+   "free_dofs": 723,
+   "nnz": 16209,
+   "build_s": 1.0592297911643982,
+   "first_s": 1.8672023080289364,
+   "warm_s": [
+    0.038759589195251465,
+    0.03334364295005798,
+    0.034799639135599136
+   ],
+   "iterations": 2,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 831651840,
+    "device_peak_bytes": null
+   },
+   "settings": [
+    "static analysis: 723 free dofs, Newton-CG preconditioned by factorization (superlu), tol 1e-10, at most 50 steps"
+   ],
+   "warnings": [],
+   "check": 0.01685084864506883,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {
+    "h": 0.1
+   },
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 9.32,
+   "load": {
+    "busy_cpus": 10.73,
+    "loadavg": [
+     35.29,
+     33.81,
+     29.12
+    ]
+   }
+  },
+  {
+   "case": "tm_static",
+   "variant": {
+    "solver": "static_analysis"
+   },
+   "n": 0.06,
+   "device": "cpu",
+   "free_dofs": 6375,
+   "nnz": 240687,
+   "build_s": 1.5129822492599487,
+   "first_s": 4.140618208795786,
+   "warm_s": [
+    2.4676972404122353,
+    2.3408002890646458,
+    2.479527771472931
+   ],
+   "iterations": 2,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1498824704,
+    "device_peak_bytes": null
+   },
+   "settings": [
+    "static analysis: 6375 free dofs, Newton-CG preconditioned by factorization (superlu), tol 1e-10, at most 50 steps"
+   ],
+   "warnings": [],
+   "check": 0.022914121090756898,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {
+    "h": 0.06
+   },
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 19.39,
+   "load": {
+    "busy_cpus": 10.66,
+    "loadavg": [
+     35.87,
+     33.97,
+     29.23
+    ]
+   }
+  },
+  {
+   "case": "tm_static",
+   "variant": {
+    "solver": "jax_cg"
+   },
+   "n": 0.1,
+   "device": "cpu",
+   "free_dofs": 723,
+   "nnz": 16209,
+   "build_s": 1.133736476302147,
+   "first_s": 0.2756635323166847,
+   "warm_s": [
+    0.007315758615732193,
+    0.00705869123339653,
+    0.006965890526771545
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 758788096,
+    "device_peak_bytes": null
+   },
+   "settings": [],
+   "warnings": [],
+   "check": 0.01685084864506883,
+   "check_rtol": 1e-06,
+   "oracle": {
+    "name": "relative residual",
+    "value": 1.911669106933315e-09,
+    "gap": 1.911669106933315e-09,
+    "tol": 1e-07
+   },
+   "extra": {
+    "h": 0.1
+   },
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 8.69,
+   "load": {
+    "busy_cpus": 11.49,
+    "loadavg": [
+     32.9,
+     33.41,
+     29.14
+    ]
+   }
+  },
+  {
+   "case": "tm_static",
+   "variant": {
+    "solver": "jax_cg"
+   },
+   "n": 0.06,
+   "device": "cpu",
+   "free_dofs": 6375,
+   "nnz": 240687,
+   "build_s": 1.693032905459404,
+   "first_s": 0.34691742807626724,
+   "warm_s": [
+    0.14657951518893242,
+    0.1342288926243782,
+    0.13373281434178352
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 986628096,
+    "device_peak_bytes": null
+   },
+   "settings": [],
+   "warnings": [],
+   "check": 0.0229141210907569,
+   "check_rtol": 1e-06,
+   "oracle": {
+    "name": "relative residual",
+    "value": 3.774041873256003e-09,
+    "gap": 3.774041873256003e-09,
+    "tol": 1e-07
+   },
+   "extra": {
+    "h": 0.06
+   },
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 13.98,
+   "load": {
+    "busy_cpus": 16.08,
+    "loadavg": [
+     33.4,
+     33.48,
+     29.21
+    ]
+   }
+  },
+  {
+   "case": "tm_static",
+   "variant": {
+    "solver": "scipy_cg"
+   },
+   "n": 0.1,
+   "device": "cpu",
+   "free_dofs": 723,
+   "nnz": 16209,
+   "build_s": 1.4380534961819649,
+   "first_s": 0.005062732845544815,
+   "warm_s": [
+    0.005062732845544815,
+    0.0049826353788375854,
+    0.005007360130548477
+   ],
+   "iterations": 31,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 758628352,
+    "device_peak_bytes": null
+   },
+   "settings": [],
+   "warnings": [],
+   "check": 0.01685084864506883,
+   "check_rtol": 1e-06,
+   "oracle": {
+    "name": "relative residual",
+    "value": 1.911669135137365e-09,
+    "gap": 1.911669135137365e-09,
+    "tol": 1e-07
+   },
+   "extra": {
+    "h": 0.1
+   },
+   "status": "ok",
+   "reason": null,
+   "compiles": false,
+   "wall_s": 8.7,
+   "load": {
+    "busy_cpus": 15.45,
+    "loadavg": [
+     36.85,
+     34.27,
+     29.54
+    ]
+   }
+  },
+  {
+   "case": "tm_static",
+   "variant": {
+    "solver": "scipy_cg"
+   },
+   "n": 0.06,
+   "device": "cpu",
+   "free_dofs": 6375,
+   "nnz": 240687,
+   "build_s": 1.6725240796804428,
+   "first_s": 0.054609064012765884,
+   "warm_s": [
+    0.054609064012765884,
+    0.06047603115439415,
+    0.06236543878912926
+   ],
+   "iterations": 59,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 943226880,
+    "device_peak_bytes": null
+   },
+   "settings": [],
+   "warnings": [],
+   "check": 0.0229141210907569,
+   "check_rtol": 1e-06,
+   "oracle": {
+    "name": "relative residual",
+    "value": 3.774041767620502e-09,
+    "gap": 3.774041767620502e-09,
+    "tol": 1e-07
+   },
+   "extra": {
+    "h": 0.06
+   },
+   "status": "ok",
+   "reason": null,
+   "compiles": false,
+   "wall_s": 12.42,
+   "load": {
+    "busy_cpus": 11.02,
+    "loadavg": [
+     35.4,
+     34.04,
+     29.51
+    ]
+   }
+  },
+  {
+   "case": "superlu_factor",
+   "variant": {
+    "backend": "superlu"
+   },
+   "n": 0.05,
+   "device": "cpu",
+   "free_dofs": 10350,
+   "nnz": 407178,
+   "build_s": 1.7365387417376041,
+   "first_s": 7.240489847958088,
+   "warm_s": [
+    7.240489847958088,
+    7.882927514612675,
+    8.5154072009027
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1520635904,
+    "device_peak_bytes": null
+   },
+   "settings": [],
+   "warnings": [],
+   "check": 0.0235984990947512,
+   "check_rtol": 1e-08,
+   "oracle": {
+    "name": "normwise backward error |K x - f| / (|K| |x| + |f|) (infinity norms)",
+    "value": 3.072061851276429e-16,
+    "gap": 3.072061851276429e-16,
+    "tol": 1e-12,
+    "relative_residual": 7.730661115764634e-15
+   },
+   "extra": {
+    "model": "hollow cube tet4 h = 0.05",
+    "fill": 5439492,
+    "factor_bytes": 65605104
+   },
+   "status": "ok",
+   "reason": null,
+   "compiles": false,
+   "wall_s": 36.33,
+   "load": {
+    "busy_cpus": 12.3,
+    "loadavg": [
+     38.05,
+     34.64,
+     29.76
+    ]
+   }
+  },
+  {
+   "case": "superlu_factor",
+   "variant": {
+    "backend": "superlu"
+   },
+   "n": 8,
+   "device": "cpu",
+   "free_dofs": 7776,
+   "nnz": 528750,
+   "build_s": 1.1198749616742134,
+   "first_s": 0.7332954965531826,
+   "warm_s": [
+    0.7332954965531826,
+    0.7353962920606136,
+    0.6447696723043919
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 990298112,
+    "device_peak_bytes": null
+   },
+   "settings": [],
+   "warnings": [],
+   "check": 1242.532948328461,
+   "check_rtol": 1e-08,
+   "oracle": {
+    "name": "normwise backward error |K x - f| / (|K| |x| + |f|) (infinity norms)",
+    "value": 3.572746491993836e-16,
+    "gap": 3.572746491993836e-16,
+    "tol": 1e-12,
+    "relative_residual": 4.448504064538937e-12
+   },
+   "extra": {
+    "model": "beam hex8 n = 8",
+    "fill": 4573054,
+    "factor_bytes": 55125480
+   },
+   "status": "ok",
+   "reason": null,
+   "compiles": false,
+   "wall_s": 9.85,
+   "load": {
+    "busy_cpus": 12.71,
+    "loadavg": [
+     39.17,
+     35.33,
+     30.19
+    ]
+   }
+  },
+  {
+   "case": "batch",
+   "variant": {
+    "over": "vmap",
+    "preconditioner": "auto"
+   },
+   "n": 4,
+   "device": "cpu",
+   "free_dofs": 1200,
+   "nnz": 69966,
+   "build_s": 0.8551354184746742,
+   "first_s": 2.807875517755747,
+   "warm_s": [
+    0.6371086128056049,
+    0.6533478833734989,
+    0.6151069141924381
+   ],
+   "iterations": 32,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1246969856,
+    "device_peak_bytes": null
+   },
+   "settings": [
+    "static analysis: 1200 free dofs, Newton-CG preconditioned by factorization (superlu), tol 1e-10, at most 50 steps"
+   ],
+   "warnings": [],
+   "check": -0.0012221445475636367,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {
+    "cases": 16
+   },
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 8.87,
+   "load": {
+    "busy_cpus": 10.54,
+    "loadavg": [
+     37.0,
+     35.01,
+     30.14
+    ]
+   }
+  },
+  {
+   "case": "batch",
+   "variant": {
+    "over": "vmap",
+    "preconditioner": "factorization"
+   },
+   "n": 4,
+   "device": "cpu",
+   "free_dofs": 1200,
+   "nnz": 69966,
+   "build_s": 0.8969366662204266,
+   "first_s": 3.147384390234947,
+   "warm_s": [
+    0.6524606309831142,
+    0.6054239310324192,
+    0.6157702878117561
+   ],
+   "iterations": 32,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1248661504,
+    "device_peak_bytes": null
+   },
+   "settings": [
+    "static analysis: 1200 free dofs, Newton-CG preconditioned by factorization (superlu), tol 1e-10, at most 50 steps"
+   ],
+   "warnings": [],
+   "check": -0.0012221445475636367,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {
+    "cases": 16
+   },
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 8.96,
+   "load": {
+    "busy_cpus": 9.62,
+    "loadavg": [
+     36.96,
+     35.05,
+     30.21
+    ]
+   }
+  },
+  {
+   "case": "batch",
+   "variant": {
+    "over": "vmap",
+    "preconditioner": "jacobi"
+   },
+   "n": 4,
+   "device": "cpu",
+   "free_dofs": 1200,
+   "nnz": 69966,
+   "build_s": 0.8857477121055126,
+   "first_s": 2.972829096019268,
+   "warm_s": [
+    0.42664285376667976,
+    0.42788246646523476,
+    0.3704945296049118
+   ],
+   "iterations": 32,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 834678784,
+    "device_peak_bytes": null
+   },
+   "settings": [
+    "static analysis: 1200 free dofs, Newton-CG preconditioned by jacobi, tol 1e-10, at most 50 steps"
+   ],
+   "warnings": [],
+   "check": -0.0012221445475636477,
+   "check_rtol": 1e-06,
+   "oracle": null,
+   "extra": {
+    "cases": 16
+   },
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 7.98,
+   "load": {
+    "busy_cpus": 10.97,
+    "loadavg": [
+     37.09,
+     35.15,
+     30.3
+    ]
+   }
+  },
+  {
+   "case": "batch",
+   "variant": {
+    "over": "doe",
+    "preconditioner": "auto"
+   },
+   "n": 4,
+   "device": "cpu",
+   "free_dofs": 1200,
+   "nnz": 69966,
+   "build_s": 0.8481154479086399,
+   "first_s": 4.8901025131344795,
+   "warm_s": [
+    3.8454333916306496,
+    3.7528147771954536,
+    3.788412556052208
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 2409959424,
+    "device_peak_bytes": null
+   },
+   "settings": [
+    "static analysis: 1200 free dofs, Newton-CG preconditioned by factorization (superlu), tol 1e-10, at most 50 steps",
+    "static analysis: 1200 free dofs, Newton-CG preconditioned by factorization (superlu), tol 1e-10, at most 50 steps"
+   ],
+   "warnings": [],
+   "check": -0.0012193878397848592,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {
+    "cases": 64
+   },
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 20.35,
+   "load": {
+    "busy_cpus": 12.86,
+    "loadavg": [
+     39.08,
+     35.6,
+     30.47
+    ]
+   }
+  },
+  {
+   "case": "assembly",
+   "variant": {},
+   "n": 4,
+   "device": "gpu",
+   "free_dofs": 1200,
+   "nnz": 69966,
+   "build_s": 0.8769985772669315,
+   "first_s": 0.3763861805200577,
+   "warm_s": [
+    0.0036755725741386414,
+    0.0004368796944618225,
+    0.00025299564003944397
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 936067072,
+    "device_peak_bytes": 109616640
+   },
+   "settings": [],
+   "warnings": [],
+   "check": 1776923076923.076,
+   "check_rtol": 1e-10,
+   "oracle": null,
+   "extra": {},
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 4.23,
+   "load": {
+    "busy_cpus": 8.31,
+    "loadavg": [
+     34.32,
+     34.8,
+     30.34
+    ]
+   }
+  },
+  {
+   "case": "assembly",
+   "variant": {},
+   "n": 8,
+   "device": "gpu",
+   "free_dofs": 7776,
+   "nnz": 528750,
+   "build_s": 0.9346372410655022,
+   "first_s": 0.5016439408063889,
+   "warm_s": [
+    0.0007010847330093384,
+    0.0005051977932453156,
+    0.00045690685510635376
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 970371072,
+    "device_peak_bytes": 143583232
+   },
+   "settings": [],
+   "warnings": [],
+   "check": 3553846153846.1523,
+   "check_rtol": 1e-10,
+   "oracle": null,
+   "extra": {},
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 4.57,
+   "load": {
+    "busy_cpus": 15.65,
+    "loadavg": [
+     33.73,
+     34.67,
+     30.32
+    ]
+   }
+  },
+  {
+   "case": "static",
+   "variant": {
+    "preconditioner": "auto"
+   },
+   "n": 4,
+   "device": "gpu",
+   "free_dofs": 1200,
+   "nnz": 69966,
+   "build_s": 0.82824382558465,
+   "first_s": 3.177831068634987,
+   "warm_s": [
+    0.01197020336985588,
+    0.011835303157567978,
+    0.01197103038430214
+   ],
+   "iterations": 2,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1026904064,
+    "device_peak_bytes": 109616896
+   },
+   "settings": [
+    "static analysis: 1200 free dofs, Newton-CG preconditioned by jacobi, tol 1e-10, at most 50 steps"
+   ],
+   "warnings": [],
+   "check": -0.0012034506769989437,
+   "check_rtol": 1e-06,
+   "oracle": null,
+   "extra": {},
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 6.98,
+   "load": {
+    "busy_cpus": 14.27,
+    "loadavg": [
+     32.31,
+     34.36,
+     30.25
+    ]
+   }
+  },
+  {
+   "case": "static",
+   "variant": {
+    "preconditioner": "auto"
+   },
+   "n": 8,
+   "device": "gpu",
+   "free_dofs": 7776,
+   "nnz": 528750,
+   "build_s": 1.2464474476873875,
+   "first_s": 3.1391717679798603,
+   "warm_s": [
+    0.028413400053977966,
+    0.027778223156929016,
+    0.02749379724264145
+   ],
+   "iterations": 2,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1054814208,
+    "device_peak_bytes": 142520576
+   },
+   "settings": [
+    "static analysis: 7776 free dofs, Newton-CG preconditioned by jacobi, tol 1e-10, at most 50 steps"
+   ],
+   "warnings": [],
+   "check": -0.0012410500141227057,
+   "check_rtol": 1e-06,
+   "oracle": null,
+   "extra": {},
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 7.73,
+   "load": {
+    "busy_cpus": 17.02,
+    "loadavg": [
+     32.55,
+     34.34,
+     30.28
+    ]
+   }
+  },
+  {
+   "case": "static",
+   "variant": {
+    "preconditioner": "factorization"
+   },
+   "n": 4,
+   "device": "gpu",
+   "free_dofs": 1200,
+   "nnz": 69966,
+   "build_s": 1.0025927685201168,
+   "first_s": 3.5447331815958023,
+   "warm_s": [
+    0.04736350104212761,
+    0.04324505478143692,
+    0.04738609492778778
+   ],
+   "iterations": 2,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1047261184,
+    "device_peak_bytes": 109616896
+   },
+   "settings": [
+    "static analysis: 1200 free dofs, Newton-CG preconditioned by factorization (superlu), tol 1e-10, at most 50 steps"
+   ],
+   "warnings": [],
+   "check": -0.0012034506769989272,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {},
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 7.87,
+   "load": {
+    "busy_cpus": 10.94,
+    "loadavg": [
+     31.7,
+     34.13,
+     30.24
+    ]
+   }
+  },
+  {
+   "case": "static",
+   "variant": {
+    "preconditioner": "factorization"
+   },
+   "n": 8,
+   "device": "gpu",
+   "free_dofs": 7776,
+   "nnz": 528750,
+   "build_s": 0.8930726088583469,
+   "first_s": 4.0550261698663235,
+   "warm_s": [
+    0.7761988900601864,
+    0.7670565545558929,
+    0.9235103353857994
+   ],
+   "iterations": 2,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1490890752,
+    "device_peak_bytes": 143569152
+   },
+   "settings": [
+    "static analysis: 7776 free dofs, Newton-CG preconditioned by factorization (superlu), tol 1e-10, at most 50 steps"
+   ],
+   "warnings": [],
+   "check": -0.0012410500141224285,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {},
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 10.92,
+   "load": {
+    "busy_cpus": 14.39,
+    "loadavg": [
+     32.92,
+     34.33,
+     30.34
+    ]
+   }
+  },
+  {
+   "case": "static",
+   "variant": {
+    "preconditioner": "jacobi"
+   },
+   "n": 4,
+   "device": "gpu",
+   "free_dofs": 1200,
+   "nnz": 69966,
+   "build_s": 0.9099850654602051,
+   "first_s": 3.1371817849576473,
+   "warm_s": [
+    0.012202262878417969,
+    0.012127559632062912,
+    0.012010566890239716
+   ],
+   "iterations": 2,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1027903488,
+    "device_peak_bytes": 109616896
+   },
+   "settings": [
+    "static analysis: 1200 free dofs, Newton-CG preconditioned by jacobi, tol 1e-10, at most 50 steps"
+   ],
+   "warnings": [],
+   "check": -0.0012034506769988266,
+   "check_rtol": 1e-06,
+   "oracle": null,
+   "extra": {},
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 7.13,
+   "load": {
+    "busy_cpus": 14.16,
+    "loadavg": [
+     31.09,
+     33.9,
+     30.24
+    ]
+   }
+  },
+  {
+   "case": "static",
+   "variant": {
+    "preconditioner": "jacobi"
+   },
+   "n": 8,
+   "device": "gpu",
+   "free_dofs": 7776,
+   "nnz": 528750,
+   "build_s": 0.8964272066950798,
+   "first_s": 3.469123639166355,
+   "warm_s": [
+    0.03033185377717018,
+    0.03106629103422165,
+    0.03039678931236267
+   ],
+   "iterations": 2,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1045512192,
+    "device_peak_bytes": 143569152
+   },
+   "settings": [
+    "static analysis: 7776 free dofs, Newton-CG preconditioned by jacobi, tol 1e-10, at most 50 steps"
+   ],
+   "warnings": [],
+   "check": -0.0012410500141226788,
+   "check_rtol": 1e-06,
+   "oracle": null,
+   "extra": {},
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 7.54,
+   "load": {
+    "busy_cpus": 8.47,
+    "loadavg": [
+     29.95,
+     33.57,
+     30.18
+    ]
+   }
+  },
+  {
+   "case": "static_contact",
+   "variant": {
+    "friction": null,
+    "method": "penalty"
+   },
+   "n": 4,
+   "device": "gpu",
+   "free_dofs": 972,
+   "nnz": 56250,
+   "build_s": 3.149560809135437,
+   "first_s": 3.0985766388475895,
+   "warm_s": [
+    0.008351217955350876,
+    0.00815219059586525,
+    0.007657002657651901
+   ],
+   "iterations": 3,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1042964480,
+    "device_peak_bytes": 109594880
+   },
+   "settings": [
+    "static analysis: 972 free dofs, 81 contact pairs, Newton-CG preconditioned by jacobi, tol 1e-10, at most 50 steps"
+   ],
+   "warnings": [],
+   "check": -2.09131224482367,
+   "check_rtol": 1e-06,
+   "oracle": null,
+   "extra": {},
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 9.7,
+   "load": {
+    "busy_cpus": 7.56,
+    "loadavg": [
+     29.39,
+     33.39,
+     30.14
+    ]
+   }
+  },
+  {
+   "case": "static_contact",
+   "variant": {
+    "friction": null,
+    "method": "augmented"
+   },
+   "n": 4,
+   "device": "gpu",
+   "free_dofs": 972,
+   "nnz": 56250,
+   "build_s": 2.715289480984211,
+   "first_s": 5.440426368266344,
+   "warm_s": [
+    0.018774602562189102,
+    0.01834096387028694,
+    0.01845046877861023
+   ],
+   "iterations": 8,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1107791872,
+    "device_peak_bytes": 109596160
+   },
+   "settings": [
+    "static analysis: 972 free dofs, 81 contact pairs, Newton-CG inside the augmented Lagrangian (contact_tol 0.0001) preconditioned by jacobi, tol 1e-10, at most 50 steps"
+   ],
+   "warnings": [],
+   "check": -2.1476515955613533,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {},
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 11.88,
+   "load": {
+    "busy_cpus": 11.28,
+    "loadavg": [
+     27.72,
+     32.9,
+     30.01
+    ]
+   }
+  },
+  {
+   "case": "static_contact",
+   "variant": {
+    "friction": null,
+    "method": "lagrange"
+   },
+   "n": 4,
+   "device": "gpu",
+   "free_dofs": 972,
+   "nnz": 56250,
+   "build_s": 3.292717259377241,
+   "first_s": null,
+   "warm_s": [],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 936374272,
+    "device_peak_bytes": null
+   },
+   "settings": [],
+   "warnings": [],
+   "check": null,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {},
+   "status": "skipped",
+   "reason": "refused by the library: static_analysis: the contact 'touch' is of method 'lagrange': its bordered system (the displacements, the kinematics of the pairs and their multipliers) is factorized by a sparse direct solver on the host, at every Newton step, which runs on the CPU; this computation runs on gpu: run it on the CPU (jax.default_device(jax.devices('cpu')[0])). Take method='augmented' (the exact contact to contact_tol, on any device) for the GPU",
+   "wall_s": 5.9,
+   "load": {
+    "busy_cpus": 15.94,
+    "loadavg": [
+     30.43,
+     33.31,
+     30.2
+    ]
+   }
+  },
+  {
+   "case": "static_contact",
+   "variant": {
+    "friction": 0.3,
+    "method": "penalty"
+   },
+   "n": 4,
+   "device": "gpu",
+   "free_dofs": 972,
+   "nnz": 56250,
+   "build_s": 2.5868022069334984,
+   "first_s": 6.4733127281069756,
+   "warm_s": [
+    0.02351349964737892,
+    0.023456424474716187,
+    0.023050904273986816
+   ],
+   "iterations": 6,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1089179648,
+    "device_peak_bytes": 109595648
+   },
+   "settings": [
+    "static analysis: 972 free dofs, 81 contact pairs, damped Newton-BiCGStab (friction or large sliding) preconditioned by jacobi, tol 1e-10, at most 50 steps"
+   ],
+   "warnings": [],
+   "check": -2.228332026646801,
+   "check_rtol": 1e-06,
+   "oracle": null,
+   "extra": {},
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 11.92,
+   "load": {
+    "busy_cpus": 8.44,
+    "loadavg": [
+     32.72,
+     33.74,
+     30.35
+    ]
+   }
+  },
+  {
+   "case": "static_contact",
+   "variant": {
+    "friction": 0.3,
+    "method": "augmented"
+   },
+   "n": 4,
+   "device": "gpu",
+   "free_dofs": 972,
+   "nnz": 56250,
+   "build_s": 2.612974137067795,
+   "first_s": 13.831411950290203,
+   "warm_s": [
+    0.07349370419979095,
+    0.07014518231153488,
+    0.06852898746728897
+   ],
+   "iterations": 18,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1192271872,
+    "device_peak_bytes": 109597440
+   },
+   "settings": [
+    "static analysis: 972 free dofs, 81 contact pairs, damped Newton-BiCGStab (friction or large sliding) inside the augmented Lagrangian (contact_tol 0.0001) preconditioned by jacobi, tol 1e-10, at most 50 steps"
+   ],
+   "warnings": [],
+   "check": -2.295373513858638,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {},
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 19.53,
+   "load": {
+    "busy_cpus": 13.11,
+    "loadavg": [
+     29.09,
+     32.89,
+     30.13
+    ]
+   }
+  },
+  {
+   "case": "static_contact",
+   "variant": {
+    "friction": 0.3,
+    "method": "lagrange"
+   },
+   "n": 4,
+   "device": "gpu",
+   "free_dofs": 972,
+   "nnz": 56250,
+   "build_s": 2.682908322662115,
+   "first_s": null,
+   "warm_s": [],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 931168256,
+    "device_peak_bytes": null
+   },
+   "settings": [],
+   "warnings": [],
+   "check": null,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {},
+   "status": "skipped",
+   "reason": "refused by the library: static_analysis: the contact 'touch' is of method 'lagrange': its bordered system (the displacements, the kinematics of the pairs and their multipliers) is factorized by a sparse direct solver on the host, at every Newton step, which runs on the CPU; this computation runs on gpu: run it on the CPU (jax.default_device(jax.devices('cpu')[0])). Take method='augmented' (the exact contact to contact_tol, on any device) for the GPU",
+   "wall_s": 5.38,
+   "load": {
+    "busy_cpus": 7.78,
+    "loadavg": [
+     26.86,
+     32.13,
+     29.94
+    ]
+   }
+  },
+  {
+   "case": "modal",
+   "variant": {
+    "method": null
+   },
+   "n": 4,
+   "device": "gpu",
+   "free_dofs": 1200,
+   "nnz": 69966,
+   "build_s": 0.8743996508419514,
+   "first_s": 0.9025341980159283,
+   "warm_s": [
+    0.153856061398983,
+    0.2000294290482998,
+    0.10622506216168404
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 961630208,
+    "device_peak_bytes": 110032384
+   },
+   "settings": [
+    "modal analysis: 10 modes, 1200 dofs, lanczos (superlu), shift auto, mass normalization",
+    "lanczos: shift -27.1632, superlu factorization 0.024 s, eigsh 0.0597 s (41 solves); 10 modes: 51.52, 51.52, 189.88, 262.78, 262.78, 326.38, 571.9, 608.65, 608.65, 960.75 Hz"
+   ],
+   "warnings": [],
+   "check": 571.9029757289856,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {},
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 6.42,
+   "load": {
+    "busy_cpus": 6.53,
+    "loadavg": [
+     26.23,
+     31.91,
+     29.88
+    ]
+   }
+  },
+  {
+   "case": "modal",
+   "variant": {
+    "method": null
+   },
+   "n": 8,
+   "device": "gpu",
+   "free_dofs": 7776,
+   "nnz": 528750,
+   "build_s": 0.8144399598240852,
+   "first_s": 2.0305033773183823,
+   "warm_s": [
+    1.6144907027482986,
+    1.693615611642599,
+    1.2902409248054028
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1107959808,
+    "device_peak_bytes": 147696128
+   },
+   "settings": [
+    "modal analysis: 10 modes, 7776 dofs, lanczos (superlu), shift auto, mass normalization",
+    "lanczos: shift -108.653, superlu factorization 0.636 s, eigsh 0.563 s (41 solves); 10 modes: 50.703, 50.703, 186.26, 257.22, 257.22, 325.71, 559.28, 591.37, 591.37, 933.81 Hz"
+   ],
+   "warnings": [],
+   "check": 559.2753419580887,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {},
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 11.58,
+   "load": {
+    "busy_cpus": 11.66,
+    "loadavg": [
+     26.13,
+     31.8,
+     29.85
+    ]
+   }
+  },
+  {
+   "case": "modal",
+   "variant": {
+    "method": "dense"
+   },
+   "n": 4,
+   "device": "gpu",
+   "free_dofs": 1200,
+   "nnz": 69966,
+   "build_s": 0.7676072902977467,
+   "first_s": 4.900603834539652,
+   "warm_s": [
+    0.061415765434503555,
+    0.06189889460802078,
+    0.06866380199790001
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1060593664,
+    "device_peak_bytes": 149636608
+   },
+   "settings": [
+    "modal analysis: 10 modes, 1200 dofs, dense, shift auto, mass normalization",
+    "dense: shift -27.1632; 10 modes: 51.52, 51.52, 189.88, 262.78, 262.78, 326.38, 571.9, 608.65, 608.65, 960.75 Hz"
+   ],
+   "warnings": [],
+   "check": 571.9029757289778,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {},
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 10.05,
+   "load": {
+    "busy_cpus": 9.13,
+    "loadavg": [
+     23.87,
+     31.02,
+     29.63
+    ]
+   }
+  },
+  {
+   "case": "modal",
+   "variant": {
+    "method": "dense"
+   },
+   "n": 8,
+   "device": "gpu",
+   "free_dofs": null,
+   "nnz": null,
+   "build_s": null,
+   "first_s": null,
+   "warm_s": [],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": null,
+    "device_peak_bytes": null
+   },
+   "settings": [],
+   "warnings": [],
+   "check": null,
+   "check_rtol": null,
+   "oracle": null,
+   "extra": {},
+   "status": "skipped",
+   "reason": "n = 8: 7776 free dofs > DENSE_LIMIT = 6000",
+   "load": {
+    "busy_cpus": 3.4,
+    "loadavg": [
+     26.36,
+     31.32,
+     29.74
+    ]
+   }
+  },
+  {
+   "case": "transient_implicit",
+   "variant": {
+    "preconditioner": "auto"
+   },
+   "n": 4,
+   "device": "gpu",
+   "free_dofs": 1200,
+   "nnz": 69966,
+   "build_s": 0.914728194475174,
+   "first_s": 7.203437607735395,
+   "warm_s": [
+    0.21677938103675842,
+    0.20871476083993912,
+    0.22477104142308235
+   ],
+   "iterations": 50,
+   "steps": 50,
+   "memory": {
+    "host_peak_bytes": 1054703616,
+    "device_peak_bytes": 109615104
+   },
+   "settings": [
+    "transient analysis: 1200 free dofs, 75 prescribed, generalized-alpha (rho_inf 0.5), consistent mass, no damping, 51 instants, 50 steps, the step by conjugate gradient (jacobi), derivatives reverse, start rest, observe ['tip']"
+   ],
+   "warnings": [],
+   "check": -2.999278008694796e-05,
+   "check_rtol": 1e-06,
+   "oracle": null,
+   "extra": {
+    "instants": 51
+   },
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 11.95,
+   "load": {
+    "busy_cpus": 3.4,
+    "loadavg": [
+     26.36,
+     31.32,
+     29.74
+    ]
+   }
+  },
+  {
+   "case": "transient_implicit",
+   "variant": {
+    "preconditioner": "factorization"
+   },
+   "n": 4,
+   "device": "gpu",
+   "free_dofs": 1200,
+   "nnz": 69966,
+   "build_s": 0.7827853411436081,
+   "first_s": 7.081853315234184,
+   "warm_s": [
+    0.10775427892804146,
+    0.09283545985817909,
+    0.09522479400038719
+   ],
+   "iterations": 50,
+   "steps": 50,
+   "memory": {
+    "host_peak_bytes": 1073258496,
+    "device_peak_bytes": 109615104
+   },
+   "settings": [
+    "transient analysis: 1200 free dofs, 75 prescribed, generalized-alpha (rho_inf 0.5), consistent mass, no damping, 51 instants, 50 steps, the step by factorization (superlu), derivatives reverse, start rest, observe ['tip']"
+   ],
+   "warnings": [],
+   "check": -2.9992780086857846e-05,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {
+    "instants": 51
+   },
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 11.07,
+   "load": {
+    "busy_cpus": 3.76,
+    "loadavg": [
+     24.7,
+     30.8,
+     29.59
+    ]
+   }
+  },
+  {
+   "case": "transient_implicit",
+   "variant": {
+    "preconditioner": "jacobi"
+   },
+   "n": 4,
+   "device": "gpu",
+   "free_dofs": 1200,
+   "nnz": 69966,
+   "build_s": 0.8882145620882511,
+   "first_s": 6.6157896146178246,
+   "warm_s": [
+    0.18794263154268265,
+    0.18813730031251907,
+    0.19451358169317245
+   ],
+   "iterations": 50,
+   "steps": 50,
+   "memory": {
+    "host_peak_bytes": 1055535104,
+    "device_peak_bytes": 109615104
+   },
+   "settings": [
+    "transient analysis: 1200 free dofs, 75 prescribed, generalized-alpha (rho_inf 0.5), consistent mass, no damping, 51 instants, 50 steps, the step by conjugate gradient (jacobi), derivatives reverse, start rest, observe ['tip']"
+   ],
+   "warnings": [],
+   "check": -2.9992780086944046e-05,
+   "check_rtol": 1e-06,
+   "oracle": null,
+   "extra": {
+    "instants": 51
+   },
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 10.85,
+   "load": {
+    "busy_cpus": 6.32,
+    "loadavg": [
+     25.09,
+     30.57,
+     29.53
+    ]
+   }
+  },
+  {
+   "case": "transient_implicit_contact",
+   "variant": {
+    "preconditioner": "auto"
+   },
+   "n": 2,
+   "device": "gpu",
+   "free_dofs": 150,
+   "nnz": 6084,
+   "build_s": 2.6898125745356083,
+   "first_s": 14.991271581500769,
+   "warm_s": [
+    0.15493672341108322,
+    0.1429791823029518,
+    0.1364806927740574
+   ],
+   "iterations": 78,
+   "steps": 20,
+   "memory": {
+    "host_peak_bytes": 1205207040,
+    "device_peak_bytes": 105353216
+   },
+   "settings": [
+    "transient analysis: 150 free dofs, 75 prescribed, generalized-alpha (rho_inf 0.5), consistent mass, no damping, 21 instants, 20 steps, the step by conjugate gradient (jacobi), derivatives reverse, start rest, observe ['press']"
+   ],
+   "warnings": [],
+   "check": -1.0874319879921577,
+   "check_rtol": 1e-06,
+   "oracle": null,
+   "extra": {},
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 21.14,
+   "load": {
+    "busy_cpus": 9.76,
+    "loadavg": [
+     25.72,
+     30.5,
+     29.52
+    ]
+   }
+  },
+  {
+   "case": "transient_implicit_contact",
+   "variant": {
+    "preconditioner": "factorization"
+   },
+   "n": 2,
+   "device": "gpu",
+   "free_dofs": 150,
+   "nnz": 6084,
+   "build_s": 2.703018520027399,
+   "first_s": 16.953132774680853,
+   "warm_s": [
+    1.4111543893814087,
+    1.458975125104189,
+    1.3897573910653591
+   ],
+   "iterations": 78,
+   "steps": 20,
+   "memory": {
+    "host_peak_bytes": 1215561728,
+    "device_peak_bytes": 105353216
+   },
+   "settings": [
+    "transient analysis: 150 free dofs, 75 prescribed, generalized-alpha (rho_inf 0.5), consistent mass, no damping, 21 instants, 20 steps, the step by factorization (superlu), derivatives reverse, start rest, observe ['press']"
+   ],
+   "warnings": [],
+   "check": -1.0874319879921441,
+   "check_rtol": 1e-06,
+   "oracle": null,
+   "extra": {},
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 26.75,
+   "load": {
+    "busy_cpus": 6.56,
+    "loadavg": [
+     23.58,
+     29.67,
+     29.26
+    ]
+   }
+  },
+  {
+   "case": "transient_implicit_contact",
+   "variant": {
+    "preconditioner": "jacobi"
+   },
+   "n": 2,
+   "device": "gpu",
+   "free_dofs": 150,
+   "nnz": 6084,
+   "build_s": 2.6851882115006447,
+   "first_s": 16.96971506252885,
+   "warm_s": [
+    0.1581062152981758,
+    0.14600152149796486,
+    1.0893003828823566
+   ],
+   "iterations": 78,
+   "steps": 20,
+   "memory": {
+    "host_peak_bytes": 1206882304,
+    "device_peak_bytes": 105353216
+   },
+   "settings": [
+    "transient analysis: 150 free dofs, 75 prescribed, generalized-alpha (rho_inf 0.5), consistent mass, no damping, 21 instants, 20 steps, the step by conjugate gradient (jacobi), derivatives reverse, start rest, observe ['press']"
+   ],
+   "warnings": [],
+   "check": -1.0874319879921572,
+   "check_rtol": 1e-06,
+   "oracle": null,
+   "extra": {},
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 24.0,
+   "load": {
+    "busy_cpus": 3.21,
+    "loadavg": [
+     20.53,
+     28.31,
+     28.82
+    ]
+   }
+  },
+  {
+   "case": "transient_explicit",
+   "variant": {},
+   "n": 4,
+   "device": "gpu",
+   "free_dofs": 1200,
+   "nnz": 69966,
+   "build_s": 0.8572405278682709,
+   "first_s": 5.51330779120326,
+   "warm_s": [
+    0.4494313895702362,
+    0.4205341450870037,
+    0.4483325928449631
+   ],
+   "iterations": null,
+   "steps": 1000,
+   "memory": {
+    "host_peak_bytes": 1105137664,
+    "device_peak_bytes": 110032640
+   },
+   "settings": [
+    "transient analysis: 1200 free dofs, 75 prescribed, central-difference, lumped mass, no damping, 11 instants, steps of at most the stable step 2.751e-05 (0.9 times Irons' bound), derivatives reverse, start rest, observe ['tip']"
+   ],
+   "warnings": [],
+   "check": -0.002130283488528399,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {
+    "dt": 2.73448905109489e-05,
+    "steps_per_call": 1000,
+    "probe": {
+     "tau": 0.00273448905109489,
+     "k": 100
+    }
+   },
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 19.07,
+   "load": {
+    "busy_cpus": 3.82,
+    "loadavg": [
+     23.88,
+     28.36,
+     28.82
+    ]
+   }
+  },
+  {
+   "case": "transient_explicit_contact",
+   "variant": {
+    "friction": null
+   },
+   "n": 2,
+   "device": "gpu",
+   "free_dofs": 225,
+   "nnz": 10647,
+   "build_s": 2.7986969277262688,
+   "first_s": 6.061062101274729,
+   "warm_s": [
+    0.4342341534793377,
+    0.41250739619135857,
+    0.4257064424455166
+   ],
+   "iterations": null,
+   "steps": 1000,
+   "memory": {
+    "host_peak_bytes": 1169416192,
+    "device_peak_bytes": 105518336
+   },
+   "settings": [
+    "transient analysis: 225 free dofs, 0 prescribed, central-difference, lumped mass, damping, 11 instants, steps of at most the stable step 3.728e-08 (0.9 times Irons' bound with the contact springs), derivatives reverse, start rest, observe ['momentum']"
+   ],
+   "warnings": [
+    "transient analysis: central differences with the contacts ['touch'] and no damping of the stiffness: the pairs that open and close within a step give their springs energy that nothing takes out, and the energy balance drifts by the order of the kinetic energy (measured on the block of the prototype of 26/11: by its whole kinetic energy); stiffness=beta in the damping 'rayleigh', with beta = 1e-07 s = 2 / omega_max (omega_max 2e+07 rad/s, the bound of the stable step), damps the highest frequency critically and not the rigid motion (the stable step times sqrt(2) - 1)"
+   ],
+   "check": 2.511153891345921e-07,
+   "check_rtol": 1e-06,
+   "oracle": null,
+   "extra": {
+    "beta": 1e-07,
+    "dt": 3.7e-08,
+    "steps_per_call": 1000,
+    "probe": {
+     "tau": 3.7e-06,
+     "k": 100
+    }
+   },
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 26.69,
+   "load": {
+    "busy_cpus": 6.9,
+    "loadavg": [
+     20.09,
+     27.2,
+     28.43
+    ]
+   }
+  },
+  {
+   "case": "transient_explicit_contact",
+   "variant": {
+    "friction": 0.3
+   },
+   "n": 2,
+   "device": "gpu",
+   "free_dofs": 225,
+   "nnz": 10647,
+   "build_s": 2.8904152289032936,
+   "first_s": 6.6855830401182175,
+   "warm_s": [
+    0.5504447109997272,
+    0.447839442640543,
+    0.43916089832782745
+   ],
+   "iterations": null,
+   "steps": 1000,
+   "memory": {
+    "host_peak_bytes": 1180340224,
+    "device_peak_bytes": 105518848
+   },
+   "settings": [
+    "transient analysis: 225 free dofs, 0 prescribed, central-difference, lumped mass, damping, 11 instants, steps of at most the stable step 3.728e-08 (0.9 times Irons' bound with the contact springs), derivatives reverse, start rest, observe ['momentum']"
+   ],
+   "warnings": [
+    "transient analysis: central differences with the contacts ['touch'] and no damping of the stiffness: the pairs that open and close within a step give their springs energy that nothing takes out, and the energy balance drifts by the order of the kinetic energy (measured on the block of the prototype of 26/11: by its whole kinetic energy); stiffness=beta in the damping 'rayleigh', with beta = 1e-07 s = 2 / omega_max (omega_max 2e+07 rad/s, the bound of the stable step), damps the highest frequency critically and not the rigid motion (the stable step times sqrt(2) - 1)"
+   ],
+   "check": 2.933698094429959e-07,
+   "check_rtol": 1e-06,
+   "oracle": null,
+   "extra": {
+    "beta": 1e-07,
+    "dt": 3.7e-08,
+    "steps_per_call": 1000,
+    "probe": {
+     "tau": 3.7e-06,
+     "k": 100
+    }
+   },
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 27.08,
+   "load": {
+    "busy_cpus": 3.96,
+    "loadavg": [
+     22.68,
+     27.21,
+     28.39
+    ]
+   }
+  },
+  {
+   "case": "explicit_hand",
+   "variant": {
+    "loop": "dyna_jax"
+   },
+   "n": 8,
+   "device": "gpu",
+   "free_dofs": 7776,
+   "nnz": 528750,
+   "build_s": 0.8616024255752563,
+   "first_s": 5.322433467954397,
+   "warm_s": [
+    0.5944931618869305,
+    0.5848699659109116,
+    0.5823568552732468
+   ],
+   "iterations": null,
+   "steps": 1000,
+   "memory": {
+    "host_peak_bytes": 1143050240,
+    "device_peak_bytes": 147696384
+   },
+   "settings": [
+    "transient analysis: 7776 free dofs, 243 prescribed, central-difference, lumped mass, no damping, 11 instants, steps of at most the stable step 1.376e-05 (0.9 times Irons' bound), derivatives reverse, start rest, observe ['tip']"
+   ],
+   "warnings": [],
+   "check": -0.0016910616197282735,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {
+    "dt": 1.367244525547445e-05,
+    "steps_per_call": 1000,
+    "probe": {
+     "tau": 0.001367244525547445,
+     "k": 100
+    }
+   },
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 19.98,
+   "load": {
+    "busy_cpus": 3.18,
+    "loadavg": [
+     26.01,
+     27.72,
+     28.54
+    ]
+   }
+  },
+  {
+   "case": "explicit_hand",
+   "variant": {
+    "loop": "dyna_jax"
+   },
+   "n": 16,
+   "device": "gpu",
+   "free_dofs": 55488,
+   "nnz": 4105710,
+   "build_s": 1.867910098284483,
+   "first_s": 7.440399758517742,
+   "warm_s": [
+    1.9400232657790184,
+    1.3375218696892262,
+    1.3263035081326962
+   ],
+   "iterations": null,
+   "steps": 1000,
+   "memory": {
+    "host_peak_bytes": 1553121280,
+    "device_peak_bytes": 526557440
+   },
+   "settings": [
+    "transient analysis: 55488 free dofs, 867 prescribed, central-difference, lumped mass, no damping, 11 instants, steps of at most the stable step 6.878e-06 (0.9 times Irons' bound), derivatives reverse, start rest, observe ['tip']"
+   ],
+   "warnings": [],
+   "check": -0.0019281615516467884,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {
+    "dt": 6.842465753424657e-06,
+    "steps_per_call": 1000,
+    "probe": {
+     "tau": 0.0006842465753424657,
+     "k": 100
+    }
+   },
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 26.8,
+   "load": {
+    "busy_cpus": 8.72,
+    "loadavg": [
+     24.94,
+     27.38,
+     28.41
+    ]
+   }
+  },
+  {
+   "case": "explicit_hand",
+   "variant": {
+    "loop": "hand"
+   },
+   "n": 8,
+   "device": "gpu",
+   "free_dofs": 7776,
+   "nnz": null,
+   "build_s": 0.8448839411139488,
+   "first_s": 0.47947897389531136,
+   "warm_s": [
+    0.08089696243405342,
+    0.0777248740196228,
+    0.07495389506220818
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1034801152,
+    "device_peak_bytes": 127520768
+   },
+   "settings": [],
+   "warnings": [],
+   "check": -0.0016910616197282754,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {
+    "dt": 1.367244525547445e-05,
+    "steps_per_call": 1000,
+    "probe": {
+     "tau": 0.001367244525547445,
+     "k": 100,
+     "hint": true
+    }
+   },
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 8.4,
+   "load": {
+    "busy_cpus": 2.95,
+    "loadavg": [
+     23.78,
+     26.98,
+     28.25
+    ]
+   }
+  },
+  {
+   "case": "explicit_hand",
+   "variant": {
+    "loop": "hand"
+   },
+   "n": 16,
+   "device": "gpu",
+   "free_dofs": 55488,
+   "nnz": null,
+   "build_s": 1.9194840006530285,
+   "first_s": 2.2727322429418564,
+   "warm_s": [
+    0.600779015570879,
+    0.6005693227052689,
+    0.6006129719316959
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1583013888,
+    "device_peak_bytes": 305172736
+   },
+   "settings": [],
+   "warnings": [],
+   "check": -0.0019281615516467943,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {
+    "dt": 6.842465753424657e-06,
+    "steps_per_call": 1000,
+    "probe": {
+     "tau": 0.0006842465753424657,
+     "k": 100,
+     "hint": true
+    }
+   },
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 13.29,
+   "load": {
+    "busy_cpus": 8.22,
+    "loadavg": [
+     24.36,
+     27.0,
+     28.24
+    ]
+   }
+  },
+  {
+   "case": "explicit_batch",
+   "variant": {
+    "loop": "dyna_jax"
+   },
+   "n": 16,
+   "device": "gpu",
+   "free_dofs": 1200,
+   "nnz": null,
+   "build_s": 0.787331860512495,
+   "first_s": 5.449739318341017,
+   "warm_s": [
+    0.18233857676386833,
+    0.17981409281492233,
+    0.18769916519522667
+   ],
+   "iterations": null,
+   "steps": 14580,
+   "memory": {
+    "host_peak_bytes": 1124802560,
+    "device_peak_bytes": 157587456
+   },
+   "settings": [
+    "transient analysis: 1200 free dofs, 75 prescribed, central-difference, lumped mass, no damping, 11 instants, steps of at most the stable step of each case, derivatives reverse, start rest, observe ['tip']"
+   ],
+   "warnings": [],
+   "check": -0.0013489807704750829,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {
+    "cases": 16,
+    "dt": 2.4974999999999997e-05,
+    "steps_per_case": 1000,
+    "case_steps_per_call": 16000,
+    "probe": {
+     "tau": 0.0024974999999999997,
+     "k": 100
+    }
+   },
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 20.04,
+   "load": {
+    "busy_cpus": 6.65,
+    "loadavg": [
+     21.86,
+     26.31,
+     28.0
+    ]
+   }
+  },
+  {
+   "case": "explicit_batch",
+   "variant": {
+    "loop": "dyna_jax"
+   },
+   "n": 256,
+   "device": "gpu",
+   "free_dofs": 1200,
+   "nnz": null,
+   "build_s": 1.105230450630188,
+   "first_s": 11.014943439513445,
+   "warm_s": [
+    6.152020245790482,
+    6.139515295624733,
+    6.13055707514286,
+    1.7651548460125923,
+    2.276932619512081,
+    1.9617187678813934
+   ],
+   "iterations": null,
+   "steps": 233290,
+   "memory": {
+    "host_peak_bytes": 1252687872,
+    "device_peak_bytes": 1470919680
+   },
+   "settings": [
+    "transient analysis: 1200 free dofs, 75 prescribed, central-difference, lumped mass, no damping, 11 instants, steps of at most the stable step of each case, derivatives reverse, start rest, observe ['tip']"
+   ],
+   "warnings": [],
+   "check": -0.0013588117892800104,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {
+    "cases": 256,
+    "dt": 2.4974999999999997e-05,
+    "steps_per_case": 1000,
+    "case_steps_per_call": 256000,
+    "probe": {
+     "tau": 0.0024974999999999997,
+     "k": 100
+    }
+   },
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 46.18,
+   "load": {
+    "busy_cpus": 11.66,
+    "loadavg": [
+     24.84,
+     26.68,
+     28.08
+    ]
+   },
+   "confirmed": {
+    "warm_s": [
+     1.7651548460125923,
+     2.276932619512081,
+     1.9617187678813934
+    ],
+    "first_s": 7.0075505040585995
+   }
+  },
+  {
+   "case": "explicit_batch",
+   "variant": {
+    "loop": "hand"
+   },
+   "n": 16,
+   "device": "gpu",
+   "free_dofs": 1200,
+   "nnz": null,
+   "build_s": 0.8364887125790119,
+   "first_s": 0.602500207722187,
+   "warm_s": [
+    0.0764429122209549,
+    0.06474510952830315,
+    0.06064417213201523
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 976359424,
+    "device_peak_bytes": 110511872
+   },
+   "settings": [],
+   "warnings": [],
+   "check": -0.0013490519212873817,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {
+    "cases": 16,
+    "dt": 2.4974999999999997e-05,
+    "steps_per_case": 1000,
+    "case_steps_per_call": 16000,
+    "probe": {
+     "tau": 0.0024974999999999997,
+     "k": 100,
+     "hint": true
+    }
+   },
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 9.26,
+   "load": {
+    "busy_cpus": 12.3,
+    "loadavg": [
+     27.48,
+     27.3,
+     28.24
+    ]
+   }
+  },
+  {
+   "case": "explicit_batch",
+   "variant": {
+    "loop": "hand"
+   },
+   "n": 256,
+   "device": "gpu",
+   "free_dofs": 1200,
+   "nnz": null,
+   "build_s": 1.0052345879375935,
+   "first_s": 2.0976498797535896,
+   "warm_s": [
+    1.582971677184105,
+    1.5720728561282158,
+    1.578020602464676,
+    0.7227084524929523,
+    0.7228746451437473,
+    0.7230005152523518
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 980983808,
+    "device_peak_bytes": 210162176
+   },
+   "settings": [],
+   "warnings": [],
+   "check": -0.001358796946422821,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {
+    "cases": 256,
+    "dt": 2.4974999999999997e-05,
+    "steps_per_case": 1000,
+    "case_steps_per_call": 256000,
+    "probe": {
+     "tau": 0.0024974999999999997,
+     "k": 100,
+     "hint": true
+    }
+   },
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 15.33,
+   "load": {
+    "busy_cpus": 13.25,
+    "loadavg": [
+     34.38,
+     28.75,
+     28.7
+    ]
+   },
+   "confirmed": {
+    "warm_s": [
+     0.7227084524929523,
+     0.7228746451437473,
+     0.7230005152523518
+    ],
+    "first_s": 1.3293828815221786
+   }
+  },
+  {
+   "case": "explicit_grad",
+   "variant": {
+    "loop": "dyna_jax"
+   },
+   "n": 4,
+   "device": "gpu",
+   "free_dofs": 1200,
+   "nnz": null,
+   "build_s": 1.2937626987695694,
+   "first_s": 10.104921869933605,
+   "warm_s": [
+    0.755426213145256,
+    0.7271204553544521,
+    0.7465239875018597
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1165422592,
+    "device_peak_bytes": 110032640
+   },
+   "settings": [
+    "transient analysis: 1200 free dofs, 75 prescribed, central-difference, lumped mass, no damping, 2 instants, steps of at most the stable step of each case, derivatives reverse, start rest, observe ['tip']"
+   ],
+   "warnings": [],
+   "check": -5.505390066819576e-15,
+   "check_rtol": 1e-08,
+   "oracle": {
+    "name": "central finite differences (relative step 1e-6)",
+    "value": -5.505390066819576e-15,
+    "reference": -5.5053900808630084e-15,
+    "gap": 2.550851543557348e-09,
+    "tol": 1e-06
+   },
+   "extra": {
+    "dt": 2.7509950212222234e-05,
+    "steps_per_call": 994,
+    "probe": {
+     "tau": 0.0273448905109489,
+     "k": 994
+    }
+   },
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 37.38,
+   "load": {
+    "busy_cpus": 13.68,
+    "loadavg": [
+     34.02,
+     28.96,
+     28.77
+    ]
+   }
+  },
+  {
+   "case": "explicit_grad",
+   "variant": {
+    "loop": "hand"
+   },
+   "n": 4,
+   "device": "gpu",
+   "free_dofs": 1200,
+   "nnz": null,
+   "build_s": 1.0472802184522152,
+   "first_s": 1.4247219078242779,
+   "warm_s": [
+    0.06664944067597389,
+    0.06239670515060425,
+    0.06055419519543648
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1019035648,
+    "device_peak_bytes": 309884416
+   },
+   "settings": [],
+   "warnings": [],
+   "check": -5.5053900668179285e-15,
+   "check_rtol": 1e-08,
+   "oracle": {
+    "name": "central finite differences (relative step 1e-6)",
+    "value": -5.5053900668179285e-15,
+    "reference": -5.505390076732714e-15,
+    "gap": 1.8009233727866808e-09,
+    "tol": 1e-06
+   },
+   "extra": {
+    "dt": 2.7509950212222234e-05,
+    "steps_per_call": 994,
+    "probe": {
+     "tau": 0.0273448905109489,
+     "k": 994,
+     "hint": true
+    }
+   },
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 10.32,
+   "load": {
+    "busy_cpus": 13.44,
+    "loadavg": [
+     40.1,
+     31.19,
+     29.53
+    ]
+   }
+  },
+  {
+   "case": "tm_static",
+   "variant": {
+    "solver": "static_analysis"
+   },
+   "n": 0.1,
+   "device": "gpu",
+   "free_dofs": 723,
+   "nnz": 16209,
+   "build_s": 1.2764371037483215,
+   "first_s": 2.2915741838514805,
+   "warm_s": [
+    0.0036623962223529816,
+    0.0037124864757061005,
+    0.0037639066576957703
+   ],
+   "iterations": 2,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1035444224,
+    "device_peak_bytes": 137509376
+   },
+   "settings": [
+    "static analysis: 723 free dofs, Newton-CG preconditioned by jacobi, tol 1e-10, at most 50 steps"
+   ],
+   "warnings": [],
+   "check": 0.016850848645068826,
+   "check_rtol": 1e-06,
+   "oracle": null,
+   "extra": {
+    "h": 0.1
+   },
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 10.9,
+   "load": {
+    "busy_cpus": 12.67,
+    "loadavg": [
+     41.02,
+     31.67,
+     29.7
+    ]
+   }
+  },
+  {
+   "case": "tm_static",
+   "variant": {
+    "solver": "static_analysis"
+   },
+   "n": 0.06,
+   "device": "gpu",
+   "free_dofs": 6375,
+   "nnz": 240687,
+   "build_s": 1.49937978759408,
+   "first_s": 2.877147052437067,
+   "warm_s": [
+    0.009353771805763245,
+    0.008908875286579132,
+    0.008687153458595276
+   ],
+   "iterations": 2,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1080508416,
+    "device_peak_bytes": 204972032
+   },
+   "settings": [
+    "static analysis: 6375 free dofs, Newton-CG preconditioned by jacobi, tol 1e-10, at most 50 steps"
+   ],
+   "warnings": [],
+   "check": 0.0229141210907569,
+   "check_rtol": 1e-06,
+   "oracle": null,
+   "extra": {
+    "h": 0.06
+   },
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 11.53,
+   "load": {
+    "busy_cpus": 12.69,
+    "loadavg": [
+     39.5,
+     31.82,
+     29.79
+    ]
+   }
+  },
+  {
+   "case": "tm_static",
+   "variant": {
+    "solver": "jax_cg"
+   },
+   "n": 0.1,
+   "device": "gpu",
+   "free_dofs": 723,
+   "nnz": 16209,
+   "build_s": 1.4337874092161655,
+   "first_s": 0.5973940677940845,
+   "warm_s": [
+    0.0014788135886192322,
+    0.0013884268701076508,
+    0.0013311952352523804
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1003978752,
+    "device_peak_bytes": 140126464
+   },
+   "settings": [],
+   "warnings": [],
+   "check": 0.016850848645068833,
+   "check_rtol": 1e-06,
+   "oracle": {
+    "name": "relative residual",
+    "value": 1.9116691374289665e-09,
+    "gap": 1.9116691374289665e-09,
+    "tol": 1e-07
+   },
+   "extra": {
+    "h": 0.1
+   },
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 10.06,
+   "load": {
+    "busy_cpus": 11.85,
+    "loadavg": [
+     41.07,
+     32.38,
+     29.99
+    ]
+   }
+  },
+  {
+   "case": "tm_static",
+   "variant": {
+    "solver": "jax_cg"
+   },
+   "n": 0.06,
+   "device": "gpu",
+   "free_dofs": 6375,
+   "nnz": 240687,
+   "build_s": 1.636896524578333,
+   "first_s": 0.44521038606762886,
+   "warm_s": [
+    0.005178108811378479,
+    0.005305301398038864,
+    0.005195781588554382
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1077342208,
+    "device_peak_bytes": 208876800
+   },
+   "settings": [],
+   "warnings": [],
+   "check": 0.0229141210907569,
+   "check_rtol": 1e-06,
+   "oracle": {
+    "name": "relative residual",
+    "value": 3.774041799517778e-09,
+    "gap": 3.774041799517778e-09,
+    "tol": 1e-07
+   },
+   "extra": {
+    "h": 0.06
+   },
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 15.22,
+   "load": {
+    "busy_cpus": 11.28,
+    "loadavg": [
+     40.21,
+     32.5,
+     30.05
+    ]
+   }
+  },
+  {
+   "case": "tm_static",
+   "variant": {
+    "solver": "scipy_cg"
+   },
+   "n": 0.1,
+   "device": "gpu",
+   "free_dofs": null,
+   "nnz": null,
+   "build_s": null,
+   "first_s": null,
+   "warm_s": [],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": null,
+    "device_peak_bytes": null
+   },
+   "settings": [],
+   "warnings": [],
+   "check": null,
+   "check_rtol": null,
+   "oracle": null,
+   "extra": {},
+   "status": "skipped",
+   "reason": "scipy's conjugate gradient runs on the host: measured on the cpu device",
+   "load": {
+    "busy_cpus": 11.81,
+    "loadavg": [
+     42.85,
+     33.45,
+     30.4
+    ]
+   }
+  },
+  {
+   "case": "tm_static",
+   "variant": {
+    "solver": "scipy_cg"
+   },
+   "n": 0.06,
+   "device": "gpu",
+   "free_dofs": null,
+   "nnz": null,
+   "build_s": null,
+   "first_s": null,
+   "warm_s": [],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": null,
+    "device_peak_bytes": null
+   },
+   "settings": [],
+   "warnings": [],
+   "check": null,
+   "check_rtol": null,
+   "oracle": null,
+   "extra": {},
+   "status": "skipped",
+   "reason": "scipy's conjugate gradient runs on the host: measured on the cpu device",
+   "load": {
+    "busy_cpus": 12.73,
+    "loadavg": [
+     42.85,
+     33.45,
+     30.4
+    ]
+   }
+  },
+  {
+   "case": "batch",
+   "variant": {
+    "over": "vmap",
+    "preconditioner": "auto"
+   },
+   "n": 4,
+   "device": "gpu",
+   "free_dofs": 1200,
+   "nnz": 69966,
+   "build_s": 0.8938643895089626,
+   "first_s": 3.5552461110055447,
+   "warm_s": [
+    0.015108298510313034,
+    0.014953680336475372,
+    0.014946483075618744
+   ],
+   "iterations": 32,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1030045696,
+    "device_peak_bytes": 157588480
+   },
+   "settings": [
+    "static analysis: 1200 free dofs, Newton-CG preconditioned by jacobi, tol 1e-10, at most 50 steps"
+   ],
+   "warnings": [],
+   "check": -0.0012221445475636755,
+   "check_rtol": 1e-06,
+   "oracle": null,
+   "extra": {
+    "cases": 16
+   },
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 7.88,
+   "load": {
+    "busy_cpus": 11.78,
+    "loadavg": [
+     42.85,
+     33.45,
+     30.4
+    ]
+   }
+  },
+  {
+   "case": "batch",
+   "variant": {
+    "over": "vmap",
+    "preconditioner": "factorization"
+   },
+   "n": 4,
+   "device": "gpu",
+   "free_dofs": 1200,
+   "nnz": 69966,
+   "build_s": 1.2552420049905777,
+   "first_s": 4.963139347732067,
+   "warm_s": [
+    0.5971435718238354,
+    0.5458474718034267,
+    0.48575570061802864
+   ],
+   "iterations": 32,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1435131904,
+    "device_peak_bytes": 157588480
+   },
+   "settings": [
+    "static analysis: 1200 free dofs, Newton-CG preconditioned by factorization (superlu), tol 1e-10, at most 50 steps"
+   ],
+   "warnings": [],
+   "check": -0.0012221445475636868,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {
+    "cases": 16
+   },
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 11.59,
+   "load": {
+    "busy_cpus": 15.88,
+    "loadavg": [
+     41.17,
+     33.39,
+     30.42
+    ]
+   }
+  },
+  {
+   "case": "batch",
+   "variant": {
+    "over": "vmap",
+    "preconditioner": "jacobi"
+   },
+   "n": 4,
+   "device": "gpu",
+   "free_dofs": 1200,
+   "nnz": 69966,
+   "build_s": 0.913823526352644,
+   "first_s": 3.474481638520956,
+   "warm_s": [
+    0.015082009136676788,
+    0.014606393873691559,
+    0.014664079993963242
+   ],
+   "iterations": 32,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1033056256,
+    "device_peak_bytes": 157588480
+   },
+   "settings": [
+    "static analysis: 1200 free dofs, Newton-CG preconditioned by jacobi, tol 1e-10, at most 50 steps"
+   ],
+   "warnings": [],
+   "check": -0.001222144547563659,
+   "check_rtol": 1e-06,
+   "oracle": null,
+   "extra": {
+    "cases": 16
+   },
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 7.79,
+   "load": {
+    "busy_cpus": 12.07,
+    "loadavg": [
+     40.89,
+     33.75,
+     30.59
+    ]
+   }
+  },
+  {
+   "case": "batch",
+   "variant": {
+    "over": "doe",
+    "preconditioner": "auto"
+   },
+   "n": 4,
+   "device": "gpu",
+   "free_dofs": 1200,
+   "nnz": 69966,
+   "build_s": 0.905527014285326,
+   "first_s": 3.803126983344555,
+   "warm_s": [
+    1.9940630607306957,
+    2.4608041159808636,
+    2.0868432447314262
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1076445184,
+    "device_peak_bytes": 157588480
+   },
+   "settings": [
+    "static analysis: 1200 free dofs, Newton-CG preconditioned by jacobi, tol 1e-10, at most 50 steps",
+    "static analysis: 1200 free dofs, Newton-CG preconditioned by jacobi, tol 1e-10, at most 50 steps"
+   ],
+   "warnings": [],
+   "check": -0.00121938783978485,
+   "check_rtol": 1e-06,
+   "oracle": null,
+   "extra": {
+    "cases": 64
+   },
+   "status": "ok",
+   "reason": null,
+   "compiles": true,
+   "wall_s": 15.28,
+   "load": {
+    "busy_cpus": 10.18,
+    "loadavg": [
+     38.97,
+     33.47,
+     30.51
+    ]
+   }
+  }
+ ],
+ "duration_s": 1380.6
+}

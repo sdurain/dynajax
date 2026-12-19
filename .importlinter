@@ -1,0 +1,27 @@
+; Architecture contracts of dyna_jax, checked by `lint-imports` (tools/check.sh).
+; The map they enforce is docs/architecture.md: change both together, in the same commit.
+; Modules joined by | on one layer are independent: they may not import one another.
+
+[importlinter]
+root_package = dyna_jax
+include_external_packages = False
+
+[importlinter:contract:layers]
+name = Layers: compositions and the viewer over the analyses, the analyses over the reduction, the reduction over the model, the model over its bricks, everything over linalg
+type = layers
+layers =
+    dyna_jax.doe | dyna_jax.view
+    dyna_jax.analysis
+    dyna_jax.reduction
+    dyna_jax.integrators | dyna_jax.model
+    dyna_jax.assembly | dyna_jax.elements | dyna_jax.exchange
+    dyna_jax.linalg
+exhaustive = false
+
+[importlinter:contract:readers]
+name = The mesh readers know no solver: exchange does not import linalg (the layers forbid the rest)
+type = forbidden
+source_modules =
+    dyna_jax.exchange
+forbidden_modules =
+    dyna_jax.linalg

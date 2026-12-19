@@ -1,0 +1,671 @@
+{
+ "schema": "dyna_jax-bench/1",
+ "date": "2026-12-11T14:13:22+01:00",
+ "commit": "07c59f9",
+ "dirty": false,
+ "base": "18235a7",
+ "library": "bddb015d398f3999ec9f9757910455c05e8fe4f2",
+ "mode": "quick",
+ "machine": {
+  "host": "the reference workstation",
+  "cpu": "Intel(R) Xeon(R) Gold 5215 CPU @ 2.50GHz",
+  "cores": 40,
+  "ram_bytes": 1081668464640,
+  "gpu": "Tesla V100S-PCIE-32GB",
+  "driver": "560.35.03"
+ },
+ "versions": {
+  "jax": "0.11.2",
+  "jaxlib": "0.11.2",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "diffrax": "0.7.2",
+  "lineax": "0.1.1",
+  "optimistix": "0.1.0",
+  "equinox": "0.13.8",
+  "dyna_jax": "0.1.0 (~/wt/dyna_jax-lobpcg-modes)"
+ },
+ "environment": {
+  "OPENBLAS_NUM_THREADS": "1",
+  "JAX_ENABLE_COMPILATION_CACHE": "false",
+  "XLA_FLAGS": "",
+  "DYNA_JAX_SOLVER": null,
+  "socket": 0,
+  "cpus": "0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38",
+  "repeats": 3,
+  "repeat_s": 60.0,
+  "budget_s": 600.0
+ },
+ "load_notes": [],
+ "gpu_load": [
+  {
+   "before": "modal {\"method\": null} 4 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 8378.0
+  },
+  {
+   "before": "modal {\"method\": null} 8 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 3048.0
+  },
+  {
+   "before": "modal {\"method\": \"dense\"} 4 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 3048.0
+  },
+  {
+   "before": "modal {\"method\": \"lobpcg\"} 4 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 3048.0
+  },
+  {
+   "before": "modal {\"method\": \"lobpcg\"} 8 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 3048.0
+  }
+ ],
+ "runs": [
+  {
+   "case": "modal",
+   "variant": {
+    "method": null
+   },
+   "n": 4,
+   "device": "cpu",
+   "free_dofs": 1200,
+   "nnz": 69966,
+   "build_s": 0.8057129085063934,
+   "first_s": 0.7111368216574192,
+   "warm_s": [
+    0.0781024880707264,
+    0.07386436685919762,
+    0.06979753822088242
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 755163136,
+    "device_peak_bytes": null
+   },
+   "settings": [
+    "modal analysis: 10 modes, 1200 dofs, lanczos (pardiso, default), shift auto, mass normalization, on cpu",
+    "lanczos: shift -27.1632, pardiso factorization 0.0194 s, eigsh 0.0461 s (41 solves); 10 modes: 51.52, 51.52, 189.88, 262.78, 262.78, 326.38, 571.9, 608.65, 608.65, 960.75 Hz"
+   ],
+   "warnings": [],
+   "check": 571.9029757289857,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {},
+   "status": "ok",
+   "reason": null,
+   "compilation": {
+    "trace_s": 0.0099,
+    "lower_s": 0.0289,
+    "compile_s": 0.5122,
+    "programs": 15,
+    "cache_hits": 0,
+    "cache_writes": 0
+   },
+   "compiles": true,
+   "wall_s": 4.84,
+   "load": {
+    "busy_cpus": 2.27,
+    "loadavg": [
+     3.77,
+     8.03,
+     13.6
+    ]
+   }
+  },
+  {
+   "case": "modal",
+   "variant": {
+    "method": null
+   },
+   "n": 8,
+   "device": "cpu",
+   "free_dofs": 7776,
+   "nnz": 528750,
+   "build_s": 0.9554103389382362,
+   "first_s": 1.0298397168517113,
+   "warm_s": [
+    0.5147844143211842,
+    0.5082399286329746,
+    0.49979422986507416
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 896180224,
+    "device_peak_bytes": null
+   },
+   "settings": [
+    "modal analysis: 10 modes, 7776 dofs, lanczos (pardiso, default), shift auto, mass normalization, on cpu",
+    "lanczos: shift -108.653, pardiso factorization 0.139 s, eigsh 0.392 s (41 solves); 10 modes: 50.703, 50.703, 186.26, 257.22, 257.22, 325.71, 559.28, 591.37, 591.37, 933.81 Hz"
+   ],
+   "warnings": [],
+   "check": 559.2753419580878,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {},
+   "status": "ok",
+   "reason": null,
+   "compilation": {
+    "trace_s": 0.0085,
+    "lower_s": 0.028,
+    "compile_s": 0.3702,
+    "programs": 15,
+    "cache_hits": 0,
+    "cache_writes": 0
+   },
+   "compiles": true,
+   "wall_s": 6.48,
+   "load": {
+    "busy_cpus": 2.48,
+    "loadavg": [
+     3.79,
+     7.97,
+     13.55
+    ]
+   }
+  },
+  {
+   "case": "modal",
+   "variant": {
+    "method": "dense"
+   },
+   "n": 4,
+   "device": "cpu",
+   "free_dofs": 1200,
+   "nnz": 69966,
+   "build_s": 0.8291719779372215,
+   "first_s": 2.7571752704679966,
+   "warm_s": [
+    0.6142766065895557,
+    0.6097314767539501,
+    0.6160143166780472
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1023746048,
+    "device_peak_bytes": null
+   },
+   "settings": [
+    "modal analysis: 10 modes, 1200 dofs, dense, shift auto, mass normalization, on cpu",
+    "dense: shift -27.1632; 10 modes: 51.52, 51.52, 189.88, 262.78, 262.78, 326.38, 571.9, 608.65, 608.65, 960.75 Hz"
+   ],
+   "warnings": [],
+   "check": 571.9029757289965,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {},
+   "status": "ok",
+   "reason": null,
+   "compilation": {
+    "trace_s": 0.0481,
+    "lower_s": 0.1197,
+    "compile_s": 2.2294,
+    "programs": 61,
+    "cache_hits": 0,
+    "cache_writes": 0
+   },
+   "compiles": true,
+   "wall_s": 8.53,
+   "load": {
+    "busy_cpus": 2.26,
+    "loadavg": [
+     4.07,
+     7.89,
+     13.47
+    ]
+   }
+  },
+  {
+   "case": "modal",
+   "variant": {
+    "method": "dense"
+   },
+   "n": 8,
+   "device": "cpu",
+   "free_dofs": null,
+   "nnz": null,
+   "build_s": null,
+   "first_s": null,
+   "warm_s": [],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": null,
+    "device_peak_bytes": null
+   },
+   "settings": [],
+   "warnings": [],
+   "check": null,
+   "check_rtol": null,
+   "oracle": null,
+   "extra": {},
+   "status": "skipped",
+   "reason": "n = 8: 7776 free dofs > DENSE_LIMIT = 6000",
+   "load": {
+    "busy_cpus": 1.14,
+    "loadavg": [
+     3.89,
+     7.72,
+     13.35
+    ]
+   }
+  },
+  {
+   "case": "modal",
+   "variant": {
+    "method": "lobpcg"
+   },
+   "n": 4,
+   "device": "cpu",
+   "free_dofs": 1200,
+   "nnz": 69966,
+   "build_s": 0.7568331658840179,
+   "first_s": 2.1903026662766933,
+   "warm_s": [
+    0.756618682295084,
+    0.7521684840321541,
+    0.733028806746006
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 797675520,
+    "device_peak_bytes": null
+   },
+   "settings": [
+    "modal analysis: 10 modes, 1200 dofs, lobpcg (jacobi preconditioner, block 14), shift auto, mass normalization, on cpu",
+    "lobpcg: shift -27.1632, 105 iterations in 0.791 s (block 14, jacobi preconditioner); 10 modes: 51.52, 51.52, 189.88, 262.78, 262.78, 326.38, 571.9, 608.65, 608.65, 960.75 Hz"
+   ],
+   "warnings": [],
+   "check": 571.9029757289811,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {},
+   "status": "ok",
+   "reason": null,
+   "compilation": {
+    "trace_s": 0.1359,
+    "lower_s": 0.1228,
+    "compile_s": 1.0916,
+    "programs": 17,
+    "cache_hits": 0,
+    "cache_writes": 0
+   },
+   "compiles": true,
+   "wall_s": 8.14,
+   "load": {
+    "busy_cpus": 1.06,
+    "loadavg": [
+     3.89,
+     7.72,
+     13.35
+    ]
+   }
+  },
+  {
+   "case": "modal",
+   "variant": {
+    "method": "lobpcg"
+   },
+   "n": 8,
+   "device": "cpu",
+   "free_dofs": 7776,
+   "nnz": 528750,
+   "build_s": 0.8803658597171307,
+   "first_s": 3.7353005185723305,
+   "warm_s": [
+    2.088497020304203,
+    2.1590195670723915,
+    2.0747402533888817
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 934653952,
+    "device_peak_bytes": null
+   },
+   "settings": [
+    "modal analysis: 10 modes, 7776 dofs, lobpcg (jacobi preconditioner, block 14), shift auto, mass normalization, on cpu",
+    "lobpcg: shift -108.653, 250 iterations in 2.13 s (block 14, jacobi preconditioner); 10 modes: 50.703, 50.703, 186.26, 257.22, 257.22, 325.71, 559.28, 591.37, 591.37, 933.81 Hz"
+   ],
+   "warnings": [],
+   "check": 559.2753419580439,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {},
+   "status": "ok",
+   "reason": null,
+   "compilation": {
+    "trace_s": 0.124,
+    "lower_s": 0.1026,
+    "compile_s": 1.3144,
+    "programs": 17,
+    "cache_hits": 0,
+    "cache_writes": 0
+   },
+   "compiles": true,
+   "wall_s": 13.85,
+   "load": {
+    "busy_cpus": 4.99,
+    "loadavg": [
+     3.82,
+     7.64,
+     13.3
+    ]
+   }
+  },
+  {
+   "case": "modal",
+   "variant": {
+    "method": null
+   },
+   "n": 4,
+   "device": "gpu",
+   "free_dofs": 1200,
+   "nnz": 69966,
+   "build_s": 0.8869627565145493,
+   "first_s": 2.414949305355549,
+   "warm_s": [
+    0.22050443664193153,
+    0.21375900134444237,
+    0.21268923208117485,
+    0.9267282038927078,
+    0.7950963564217091,
+    0.8132387846708298
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1122623488,
+    "device_peak_bytes": 110201344
+   },
+   "settings": [
+    "modal analysis: 10 modes, 1200 dofs, lobpcg (jacobi preconditioner, block 14), shift auto, mass normalization, on gpu",
+    "lobpcg: shift -27.1632, 105 iterations in 0.256 s (block 14, jacobi preconditioner); 10 modes: 51.52, 51.52, 189.88, 262.78, 262.78, 326.38, 571.9, 608.65, 608.65, 960.75 Hz"
+   ],
+   "warnings": [],
+   "check": 571.90297572897,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {},
+   "status": "ok",
+   "reason": null,
+   "compilation": {
+    "trace_s": 0.1414,
+    "lower_s": 0.1168,
+    "compile_s": 1.8403,
+    "programs": 17,
+    "cache_hits": 0,
+    "cache_writes": 0
+   },
+   "compiles": true,
+   "wall_s": 7.76,
+   "load": {
+    "busy_cpus": 1.04,
+    "loadavg": [
+     4.87,
+     7.68,
+     13.22
+    ]
+   },
+   "confirmed": {
+    "warm_s": [
+     0.9267282038927078,
+     0.7950963564217091,
+     0.8132387846708298
+    ],
+    "first_s": 3.724983885884285
+   }
+  },
+  {
+   "case": "modal",
+   "variant": {
+    "method": null
+   },
+   "n": 8,
+   "device": "gpu",
+   "free_dofs": 7776,
+   "nnz": 528750,
+   "build_s": 1.0060106441378593,
+   "first_s": 3.302243087440729,
+   "warm_s": [
+    0.928283829241991,
+    0.8770405761897564,
+    0.8853592462837696
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1153413120,
+    "device_peak_bytes": 153403904
+   },
+   "settings": [
+    "modal analysis: 10 modes, 7776 dofs, lobpcg (jacobi preconditioner, block 14), shift auto, mass normalization, on gpu",
+    "lobpcg: shift -108.653, 243 iterations in 0.919 s (block 14, jacobi preconditioner); 10 modes: 50.703, 50.703, 186.26, 257.22, 257.22, 325.71, 559.28, 591.37, 591.37, 933.81 Hz"
+   ],
+   "warnings": [],
+   "check": 559.2753419580401,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {},
+   "status": "ok",
+   "reason": null,
+   "compilation": {
+    "trace_s": 0.1385,
+    "lower_s": 0.1202,
+    "compile_s": 2.0585,
+    "programs": 17,
+    "cache_hits": 0,
+    "cache_writes": 0
+   },
+   "compiles": true,
+   "wall_s": 11.33,
+   "load": {
+    "busy_cpus": 8.87,
+    "loadavg": [
+     4.74,
+     7.56,
+     13.12
+    ]
+   }
+  },
+  {
+   "case": "modal",
+   "variant": {
+    "method": "dense"
+   },
+   "n": 4,
+   "device": "gpu",
+   "free_dofs": 1200,
+   "nnz": 69966,
+   "build_s": 1.0250627920031548,
+   "first_s": 4.91365959495306,
+   "warm_s": [
+    0.07166710123419762,
+    0.057938605546951294,
+    0.05795076861977577
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1076441088,
+    "device_peak_bytes": 151212544
+   },
+   "settings": [
+    "modal analysis: 10 modes, 1200 dofs, dense, shift auto, mass normalization, on gpu",
+    "dense: shift -27.1632; 10 modes: 51.52, 51.52, 189.88, 262.78, 262.78, 326.38, 571.9, 608.65, 608.65, 960.75 Hz"
+   ],
+   "warnings": [],
+   "check": 571.902975728979,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {},
+   "status": "ok",
+   "reason": null,
+   "compilation": {
+    "trace_s": 0.0516,
+    "lower_s": 0.1419,
+    "compile_s": 4.4563,
+    "programs": 61,
+    "cache_hits": 0,
+    "cache_writes": 0
+   },
+   "compiles": true,
+   "wall_s": 10.29,
+   "load": {
+    "busy_cpus": 5.66,
+    "loadavg": [
+     10.49,
+     8.76,
+     13.42
+    ]
+   }
+  },
+  {
+   "case": "modal",
+   "variant": {
+    "method": "dense"
+   },
+   "n": 8,
+   "device": "gpu",
+   "free_dofs": null,
+   "nnz": null,
+   "build_s": null,
+   "first_s": null,
+   "warm_s": [],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": null,
+    "device_peak_bytes": null
+   },
+   "settings": [],
+   "warnings": [],
+   "check": null,
+   "check_rtol": null,
+   "oracle": null,
+   "extra": {},
+   "status": "skipped",
+   "reason": "n = 8: 7776 free dofs > DENSE_LIMIT = 6000",
+   "load": {
+    "busy_cpus": 5.89,
+    "loadavg": [
+     10.57,
+     8.83,
+     13.4
+    ]
+   }
+  },
+  {
+   "case": "modal",
+   "variant": {
+    "method": "lobpcg"
+   },
+   "n": 4,
+   "device": "gpu",
+   "free_dofs": 1200,
+   "nnz": 69966,
+   "build_s": 1.0581830516457558,
+   "first_s": 2.590575084090233,
+   "warm_s": [
+    0.2186763919889927,
+    0.21130451187491417,
+    0.21192212775349617
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1126313984,
+    "device_peak_bytes": 110201344
+   },
+   "settings": [
+    "modal analysis: 10 modes, 1200 dofs, lobpcg (jacobi preconditioner, block 14), shift auto, mass normalization, on gpu",
+    "lobpcg: shift -27.1632, 106 iterations in 0.232 s (block 14, jacobi preconditioner); 10 modes: 51.52, 51.52, 189.88, 262.78, 262.78, 326.38, 571.9, 608.65, 608.65, 960.75 Hz"
+   ],
+   "warnings": [],
+   "check": 571.9029757289645,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {},
+   "status": "ok",
+   "reason": null,
+   "compilation": {
+    "trace_s": 0.1612,
+    "lower_s": 0.125,
+    "compile_s": 2.0094,
+    "programs": 17,
+    "cache_hits": 0,
+    "cache_writes": 0
+   },
+   "compiles": true,
+   "wall_s": 8.83,
+   "load": {
+    "busy_cpus": 6.11,
+    "loadavg": [
+     10.57,
+     8.83,
+     13.4
+    ]
+   }
+  },
+  {
+   "case": "modal",
+   "variant": {
+    "method": "lobpcg"
+   },
+   "n": 8,
+   "device": "gpu",
+   "free_dofs": 7776,
+   "nnz": 528750,
+   "build_s": 0.9936426989734173,
+   "first_s": 3.183222249150276,
+   "warm_s": [
+    0.8476163558661938,
+    0.9378602840006351,
+    0.9135339818894863
+   ],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1157873664,
+    "device_peak_bytes": 153403904
+   },
+   "settings": [
+    "modal analysis: 10 modes, 7776 dofs, lobpcg (jacobi preconditioner, block 14), shift auto, mass normalization, on gpu",
+    "lobpcg: shift -108.653, 241 iterations in 0.984 s (block 14, jacobi preconditioner); 10 modes: 50.703, 50.703, 186.26, 257.22, 257.22, 325.71, 559.28, 591.37, 591.37, 933.81 Hz"
+   ],
+   "warnings": [],
+   "check": 559.275341958039,
+   "check_rtol": 1e-08,
+   "oracle": null,
+   "extra": {},
+   "status": "ok",
+   "reason": null,
+   "compilation": {
+    "trace_s": 0.1369,
+    "lower_s": 0.1162,
+    "compile_s": 1.8852,
+    "programs": 17,
+    "cache_hits": 0,
+    "cache_writes": 0
+   },
+   "compiles": true,
+   "wall_s": 11.08,
+   "load": {
+    "busy_cpus": 8.78,
+    "loadavg": [
+     11.67,
+     9.12,
+     13.44
+    ]
+   }
+  }
+ ],
+ "duration_s": 99.6
+}

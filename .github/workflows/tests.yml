@@ -1,0 +1,33 @@
+# The gates of DynaJAX (tools/check.sh: pyflakes, the API audit, the import contracts and the tests on the CPU) on
+# every push and pull request.
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      JAX_PLATFORMS: cpu
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Off-screen rendering for the 3D figures (pyvista)
+        uses: pyvista/setup-headless-display-action@v3
+      - name: Install dyna_jax with the extras of the tests
+        run: python -m pip install -e ".[dev,readers,view,notebooks]"
+      - name: The gates
+        run: PYTHON="$(which python)" tools/check.sh --jobs 4

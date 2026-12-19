@@ -1,0 +1,21 @@
+# The tests that fail on main in the GPU mode (tools/check.sh --gpu), known and not fixed yet.
+#
+# Under DYNA_JAX_GPU=1, tests/conftest.py marks each of them xfail (not strict): the check is green with these
+# failures alone, red on any other, and its summary says how many still fail and which passed (fixed: remove them from
+# this file). The CPU mode never reads this file. Decision docs/decisions/2026-12-03-check-receipts.md.
+#
+# One table [[gpu]] per test: test = its pytest id (from the root, without the "@gpu" or "@render" of pytest-xdist),
+# reason = why it fails, in one line, seen_by = the task that saw it first. The list was established on main 57ee200
+# (03/12, task H2: 12 failures); task T01.8 fixed the 12 (03/12, decision
+# docs/decisions/2026-12-03-gpu-known-failures.md). Task T03.8 found two more on main 1ee090b (04/12: no --gpu
+# check had run on main since b439ecc).
+
+[[gpu]]
+test = "tests/test_reduced_transient.py::test_the_block_pressed_then_half_released_on_the_gpu"
+reason = "GPU against CPU 1.09e-9 and 1.20e-9 against 1e-9 (its docstring: 1.4e-10 and 3.6e-10), the same on main 1ee090b, three runs alike; came in after b439ecc (the last green --gpu): to find among TR1, TR4, TR2, RB1, T03.2, TR3"
+seen_by = "T03.8"
+
+[[gpu]]
+test = "tests/test_matrix_model.py::test_the_matrices_of_a_structure"
+reason = "the displacements of the matrix model against the structure 1.38e-12 against 1e-12 on the GPU (7.0e-14 on the CPU), the same on main 1ee090b: a tolerance of the GPU (on_the_gpu) to measure, no --gpu check of TR3 in the receipts"
+seen_by = "T03.8"

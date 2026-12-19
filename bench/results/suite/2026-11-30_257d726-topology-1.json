@@ -1,0 +1,742 @@
+{
+ "schema": "dyna_jax-bench/1",
+ "date": "2026-11-30T23:12:00+01:00",
+ "commit": "257d726",
+ "dirty": false,
+ "base": "0a68731",
+ "library": "e9724250e2024168c8e13552dfc04ae6b25d1c09",
+ "mode": "partial",
+ "machine": {
+  "host": "the reference workstation",
+  "cpu": "Intel(R) Xeon(R) Gold 5215 CPU @ 2.50GHz",
+  "cores": 40,
+  "ram_bytes": 1081668464640,
+  "gpu": "Tesla V100S-PCIE-32GB",
+  "driver": "560.35.03"
+ },
+ "versions": {
+  "jax": "0.11.2",
+  "jaxlib": "0.11.2",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "diffrax": "0.7.2",
+  "lineax": "0.1.1",
+  "optimistix": "0.1.0",
+  "equinox": "0.13.8",
+  "dyna_jax": "0.1.0 (<scratch>/branch-257d726)"
+ },
+ "environment": {
+  "OPENBLAS_NUM_THREADS": "1",
+  "JAX_ENABLE_COMPILATION_CACHE": "false",
+  "XLA_FLAGS": "",
+  "DYNA_JAX_SOLVER": null,
+  "socket": 0,
+  "cpus": "0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38",
+  "repeats": 3,
+  "repeat_s": 60.0,
+  "budget_s": 600.0
+ },
+ "load_notes": [],
+ "gpu_load": [
+  {
+   "before": "topology_gradient {\"preconditioner\": \"auto\"} 60 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 10.0
+  },
+  {
+   "before": "topology_gradient {\"preconditioner\": \"auto\"} 120 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 10.0
+  },
+  {
+   "before": "topology_gradient {\"preconditioner\": \"factorization\"} 60 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 10.0
+  },
+  {
+   "before": "topology_gradient {\"preconditioner\": \"factorization\"} 120 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 10.0
+  },
+  {
+   "before": "topology_gradient {\"preconditioner\": \"multigrid\"} 60 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 10.0
+  },
+  {
+   "before": "topology_gradient {\"preconditioner\": \"multigrid\"} 120 gpu",
+   "utilization_percent": 0.0,
+   "memory_used_mib": 10.0
+  }
+ ],
+ "runs": [
+  {
+   "case": "topology_gradient",
+   "variant": {
+    "preconditioner": "auto"
+   },
+   "n": 60,
+   "device": "cpu",
+   "free_dofs": 3720,
+   "nnz": 64792,
+   "build_s": 0.6333610750734806,
+   "first_s": 2.5889579616487026,
+   "warm_s": [
+    0.04427019879221916,
+    0.04602675884962082,
+    0.04727884754538536
+   ],
+   "iterations": 2,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 863694848,
+    "device_peak_bytes": null
+   },
+   "settings": [
+    "static analysis: 3720 free dofs, Newton with exact solves by factorization (superlu), tol 1e-10, at most 50 steps, on cpu"
+   ],
+   "warnings": [],
+   "check": 426.6779594768758,
+   "check_rtol": 1e-08,
+   "oracle": {
+    "name": "jax.grad against the closed form -p rho^(p-1) (E_max - E_min) u_e^T K0_e u_e (max gap over max |dC|)",
+    "value": 2.2205676740008256e-12,
+    "gap": 1.2260398586027092e-09,
+    "tol": 1e-08,
+    "compliance": 426.6779594768758,
+    "reference": 426.67796,
+    "compliance_gap": 1.2260398586027092e-09
+   },
+   "extra": {
+    "cells": 1800
+   },
+   "status": "ok",
+   "reason": null,
+   "compilation": {
+    "trace_s": 1.335,
+    "lower_s": 0.2566,
+    "compile_s": 0.8875,
+    "programs": 4,
+    "cache_hits": 0,
+    "cache_writes": 0
+   },
+   "compiles": true,
+   "wall_s": 5.23,
+   "load": {
+    "busy_cpus": 0.0,
+    "loadavg": [
+     2.34,
+     1.79,
+     1.96
+    ]
+   }
+  },
+  {
+   "case": "topology_gradient",
+   "variant": {
+    "preconditioner": "auto"
+   },
+   "n": 120,
+   "device": "cpu",
+   "free_dofs": 14640,
+   "nnz": 259192,
+   "build_s": 0.6958276219666004,
+   "first_s": 2.7578727304935455,
+   "warm_s": [
+    0.18156110122799873,
+    0.18171784281730652,
+    0.1834356151521206
+   ],
+   "iterations": 2,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1088585728,
+    "device_peak_bytes": null
+   },
+   "settings": [
+    "static analysis: 14640 free dofs, Newton with exact solves by factorization (superlu), tol 1e-10, at most 50 steps, on cpu"
+   ],
+   "warnings": [],
+   "check": 428.1616820459694,
+   "check_rtol": 1e-08,
+   "oracle": {
+    "name": "jax.grad against the closed form -p rho^(p-1) (E_max - E_min) u_e^T K0_e u_e (max gap over max |dC|)",
+    "value": 7.346321163398954e-12,
+    "gap": 7.346321163398954e-12,
+    "tol": 1e-08
+   },
+   "extra": {
+    "cells": 7200
+   },
+   "status": "ok",
+   "reason": null,
+   "compilation": {
+    "trace_s": 1.3494,
+    "lower_s": 0.248,
+    "compile_s": 0.8716,
+    "programs": 4,
+    "cache_hits": 0,
+    "cache_writes": 0
+   },
+   "compiles": true,
+   "wall_s": 6.02,
+   "load": {
+    "busy_cpus": 0.0,
+    "loadavg": [
+     2.31,
+     1.79,
+     1.96
+    ]
+   }
+  },
+  {
+   "case": "topology_gradient",
+   "variant": {
+    "preconditioner": "factorization"
+   },
+   "n": 60,
+   "device": "cpu",
+   "free_dofs": null,
+   "nnz": null,
+   "build_s": null,
+   "first_s": null,
+   "warm_s": [],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": null,
+    "device_peak_bytes": null
+   },
+   "settings": [],
+   "warnings": [],
+   "check": null,
+   "check_rtol": null,
+   "oracle": null,
+   "extra": {},
+   "status": "skipped",
+   "reason": "on the CPU 'auto' is the factorization: measured by the variant {'preconditioner': 'auto'}",
+   "load": {
+    "busy_cpus": 0.15,
+    "loadavg": [
+     2.21,
+     1.78,
+     1.96
+    ]
+   }
+  },
+  {
+   "case": "topology_gradient",
+   "variant": {
+    "preconditioner": "factorization"
+   },
+   "n": 120,
+   "device": "cpu",
+   "free_dofs": null,
+   "nnz": null,
+   "build_s": null,
+   "first_s": null,
+   "warm_s": [],
+   "iterations": null,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": null,
+    "device_peak_bytes": null
+   },
+   "settings": [],
+   "warnings": [],
+   "check": null,
+   "check_rtol": null,
+   "oracle": null,
+   "extra": {},
+   "status": "skipped",
+   "reason": "on the CPU 'auto' is the factorization: measured by the variant {'preconditioner': 'auto'}",
+   "load": {
+    "busy_cpus": 0.02,
+    "loadavg": [
+     2.21,
+     1.78,
+     1.96
+    ]
+   }
+  },
+  {
+   "case": "topology_gradient",
+   "variant": {
+    "preconditioner": "multigrid"
+   },
+   "n": 60,
+   "device": "cpu",
+   "free_dofs": 3720,
+   "nnz": 64792,
+   "build_s": 0.6464527100324631,
+   "first_s": 3.6202236227691174,
+   "warm_s": [
+    0.1842210814356804,
+    0.1734517253935337,
+    0.1813836395740509
+   ],
+   "iterations": 2,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 889204736,
+    "device_peak_bytes": null
+   },
+   "settings": [
+    "static analysis: 3720 free dofs, Newton-CG preconditioned by multigrid (2 levels of 3720 and 660 unknowns, built on the host), tol 1e-10, at most 50 steps, on cpu"
+   ],
+   "warnings": [],
+   "check": 426.6779594769582,
+   "check_rtol": 1e-06,
+   "oracle": {
+    "name": "jax.grad against the closed form -p rho^(p-1) (E_max - E_min) u_e^T K0_e u_e (max gap over max |dC|)",
+    "value": 1.3385590617226263e-11,
+    "gap": 1.2258466849094906e-09,
+    "tol": 1e-06,
+    "compliance": 426.6779594769582,
+    "reference": 426.67796,
+    "compliance_gap": 1.2258466849094906e-09
+   },
+   "extra": {
+    "cells": 1800
+   },
+   "status": "ok",
+   "reason": null,
+   "compilation": {
+    "trace_s": 1.5942,
+    "lower_s": 0.4685,
+    "compile_s": 1.3314,
+    "programs": 6,
+    "cache_hits": 0,
+    "cache_writes": 0
+   },
+   "compiles": true,
+   "wall_s": 6.71,
+   "load": {
+    "busy_cpus": 0.04,
+    "loadavg": [
+     2.21,
+     1.78,
+     1.96
+    ]
+   }
+  },
+  {
+   "case": "topology_gradient",
+   "variant": {
+    "preconditioner": "multigrid"
+   },
+   "n": 120,
+   "device": "cpu",
+   "free_dofs": 14640,
+   "nnz": 259192,
+   "build_s": 0.6996707543730736,
+   "first_s": 4.550409313291311,
+   "warm_s": [
+    0.4487803503870964,
+    0.501177441328764,
+    0.477783914655447
+   ],
+   "iterations": 2,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1028456448,
+    "device_peak_bytes": null
+   },
+   "settings": [
+    "static analysis: 14640 free dofs, Newton-CG preconditioned by multigrid (3 levels of 14640, 2520 and 294 unknowns, built on the host), tol 1e-10, at most 50 steps, on cpu"
+   ],
+   "warnings": [],
+   "check": 428.1616820459537,
+   "check_rtol": 1e-06,
+   "oracle": {
+    "name": "jax.grad against the closed form -p rho^(p-1) (E_max - E_min) u_e^T K0_e u_e (max gap over max |dC|)",
+    "value": 2.213531388115014e-11,
+    "gap": 2.213531388115014e-11,
+    "tol": 1e-06
+   },
+   "extra": {
+    "cells": 7200
+   },
+   "status": "ok",
+   "reason": null,
+   "compilation": {
+    "trace_s": 1.9105,
+    "lower_s": 0.4428,
+    "compile_s": 1.6114,
+    "programs": 8,
+    "cache_hits": 0,
+    "cache_writes": 0
+   },
+   "compiles": true,
+   "wall_s": 8.75,
+   "load": {
+    "busy_cpus": 0.0,
+    "loadavg": [
+     2.02,
+     1.75,
+     1.95
+    ]
+   }
+  },
+  {
+   "case": "topology_gradient",
+   "variant": {
+    "preconditioner": "auto"
+   },
+   "n": 60,
+   "device": "gpu",
+   "free_dofs": 3720,
+   "nnz": 64792,
+   "build_s": 0.7057090252637863,
+   "first_s": 3.913307160139084,
+   "warm_s": [
+    0.0581049919128418,
+    0.05692468211054802,
+    0.057129502296447754
+   ],
+   "iterations": 2,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1060020224,
+    "device_peak_bytes": 109105664
+   },
+   "settings": [
+    "static analysis: 3720 free dofs, Newton-CG preconditioned by jacobi, tol 1e-10, at most 50 steps, on gpu"
+   ],
+   "warnings": [],
+   "check": 426.6779594772272,
+   "check_rtol": 1e-06,
+   "oracle": {
+    "name": "jax.grad against the closed form -p rho^(p-1) (E_max - E_min) u_e^T K0_e u_e (max gap over max |dC|)",
+    "value": 2.2058869883524265e-12,
+    "gap": 1.2252162725534145e-09,
+    "tol": 1e-06,
+    "compliance": 426.6779594772272,
+    "reference": 426.67796,
+    "compliance_gap": 1.2252162725534145e-09
+   },
+   "extra": {
+    "cells": 1800
+   },
+   "status": "ok",
+   "reason": null,
+   "compilation": {
+    "trace_s": 1.3975,
+    "lower_s": 0.2912,
+    "compile_s": 2.1647,
+    "programs": 4,
+    "cache_hits": 0,
+    "cache_writes": 0
+   },
+   "compiles": true,
+   "wall_s": 6.94,
+   "load": {
+    "busy_cpus": 0.06,
+    "loadavg": [
+     2.01,
+     1.76,
+     1.95
+    ]
+   }
+  },
+  {
+   "case": "topology_gradient",
+   "variant": {
+    "preconditioner": "auto"
+   },
+   "n": 120,
+   "device": "gpu",
+   "free_dofs": 14640,
+   "nnz": 259192,
+   "build_s": 0.758184902369976,
+   "first_s": 3.822927925735712,
+   "warm_s": [
+    0.12792959809303284,
+    0.12259209528565407,
+    0.11564700677990913
+   ],
+   "iterations": 2,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1090494464,
+    "device_peak_bytes": 121339136
+   },
+   "settings": [
+    "static analysis: 14640 free dofs, Newton-CG preconditioned by jacobi, tol 1e-10, at most 50 steps, on gpu"
+   ],
+   "warnings": [],
+   "check": 428.16168204606504,
+   "check_rtol": 1e-06,
+   "oracle": {
+    "name": "jax.grad against the closed form -p rho^(p-1) (E_max - E_min) u_e^T K0_e u_e (max gap over max |dC|)",
+    "value": 7.278084702366002e-12,
+    "gap": 7.278084702366002e-12,
+    "tol": 1e-06
+   },
+   "extra": {
+    "cells": 7200
+   },
+   "status": "ok",
+   "reason": null,
+   "compilation": {
+    "trace_s": 1.3895,
+    "lower_s": 0.2894,
+    "compile_s": 2.0099,
+    "programs": 4,
+    "cache_hits": 0,
+    "cache_writes": 0
+   },
+   "compiles": true,
+   "wall_s": 7.27,
+   "load": {
+    "busy_cpus": 0.1,
+    "loadavg": [
+     1.93,
+     1.75,
+     1.94
+    ]
+   }
+  },
+  {
+   "case": "topology_gradient",
+   "variant": {
+    "preconditioner": "factorization"
+   },
+   "n": 60,
+   "device": "gpu",
+   "free_dofs": 3720,
+   "nnz": 64792,
+   "build_s": 0.7304002270102501,
+   "first_s": 4.044306017458439,
+   "warm_s": [
+    0.01933564618229866,
+    0.01897355541586876,
+    0.018652912229299545
+   ],
+   "iterations": 2,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1119780864,
+    "device_peak_bytes": 109105664
+   },
+   "settings": [
+    "static analysis: 3720 free dofs, Newton with exact solves by factorization (cudss), tol 1e-10, at most 50 steps, on gpu",
+    "cuDSS 1.0.0 loaded from ~/venv-dyna-jax/lib/python3.12/site-packages/nvidia/cu12/lib/libcudss.so.1 (device 0)"
+   ],
+   "warnings": [],
+   "check": 426.6779594772562,
+   "check_rtol": 1e-08,
+   "oracle": {
+    "name": "jax.grad against the closed form -p rho^(p-1) (E_max - E_min) u_e^T K0_e u_e (max gap over max |dC|)",
+    "value": 1.69042057404417e-12,
+    "gap": 1.225148328702696e-09,
+    "tol": 1e-08,
+    "compliance": 426.6779594772562,
+    "reference": 426.67796,
+    "compliance_gap": 1.225148328702696e-09
+   },
+   "extra": {
+    "cells": 1800
+   },
+   "status": "ok",
+   "reason": null,
+   "compilation": {
+    "trace_s": 1.3832,
+    "lower_s": 0.2774,
+    "compile_s": 2.3012,
+    "programs": 4,
+    "cache_hits": 0,
+    "cache_writes": 0
+   },
+   "compiles": true,
+   "wall_s": 7.0,
+   "load": {
+    "busy_cpus": 0.0,
+    "loadavg": [
+     2.03,
+     1.77,
+     1.95
+    ]
+   }
+  },
+  {
+   "case": "topology_gradient",
+   "variant": {
+    "preconditioner": "factorization"
+   },
+   "n": 120,
+   "device": "gpu",
+   "free_dofs": 14640,
+   "nnz": 259192,
+   "build_s": 0.7613232731819153,
+   "first_s": 3.9398126751184464,
+   "warm_s": [
+    0.051531776785850525,
+    0.050722990185022354,
+    0.05057395249605179
+   ],
+   "iterations": 2,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1155076096,
+    "device_peak_bytes": 121339136
+   },
+   "settings": [
+    "static analysis: 14640 free dofs, Newton with exact solves by factorization (cudss), tol 1e-10, at most 50 steps, on gpu",
+    "cuDSS 1.0.0 loaded from ~/venv-dyna-jax/lib/python3.12/site-packages/nvidia/cu12/lib/libcudss.so.1 (device 0)"
+   ],
+   "warnings": [],
+   "check": 428.161682046132,
+   "check_rtol": 1e-08,
+   "oracle": {
+    "name": "jax.grad against the closed form -p rho^(p-1) (E_max - E_min) u_e^T K0_e u_e (max gap over max |dC|)",
+    "value": 4.610927436079772e-12,
+    "gap": 4.610927436079772e-12,
+    "tol": 1e-08
+   },
+   "extra": {
+    "cells": 7200
+   },
+   "status": "ok",
+   "reason": null,
+   "compilation": {
+    "trace_s": 1.3808,
+    "lower_s": 0.2754,
+    "compile_s": 2.155,
+    "programs": 4,
+    "cache_hits": 0,
+    "cache_writes": 0
+   },
+   "compiles": true,
+   "wall_s": 7.2,
+   "load": {
+    "busy_cpus": 0.0,
+    "loadavg": [
+     2.01,
+     1.78,
+     1.95
+    ]
+   }
+  },
+  {
+   "case": "topology_gradient",
+   "variant": {
+    "preconditioner": "multigrid"
+   },
+   "n": 60,
+   "device": "gpu",
+   "free_dofs": 3720,
+   "nnz": 64792,
+   "build_s": 0.7511692680418491,
+   "first_s": 5.139121286571026,
+   "warm_s": [
+    0.0331353098154068,
+    0.03159094974398613,
+    0.030842669308185577
+   ],
+   "iterations": 2,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1115357184,
+    "device_peak_bytes": 109503232
+   },
+   "settings": [
+    "static analysis: 3720 free dofs, Newton-CG preconditioned by multigrid (2 levels of 3720 and 660 unknowns, built on the host), tol 1e-10, at most 50 steps, on gpu"
+   ],
+   "warnings": [],
+   "check": 426.6779594772391,
+   "check_rtol": 1e-06,
+   "oracle": {
+    "name": "jax.grad against the closed form -p rho^(p-1) (E_max - E_min) u_e^T K0_e u_e (max gap over max |dC|)",
+    "value": 1.315050298293637e-11,
+    "gap": 1.2251884288969437e-09,
+    "tol": 1e-06,
+    "compliance": 426.6779594772391,
+    "reference": 426.67796,
+    "compliance_gap": 1.2251884288969437e-09
+   },
+   "extra": {
+    "cells": 1800
+   },
+   "status": "ok",
+   "reason": null,
+   "compilation": {
+    "trace_s": 1.6208,
+    "lower_s": 0.4715,
+    "compile_s": 3.0089,
+    "programs": 6,
+    "cache_hits": 0,
+    "cache_writes": 0
+   },
+   "compiles": true,
+   "wall_s": 8.18,
+   "load": {
+    "busy_cpus": 0.0,
+    "loadavg": [
+     1.93,
+     1.77,
+     1.94
+    ]
+   }
+  },
+  {
+   "case": "topology_gradient",
+   "variant": {
+    "preconditioner": "multigrid"
+   },
+   "n": 120,
+   "device": "gpu",
+   "free_dofs": 14640,
+   "nnz": 259192,
+   "build_s": 0.7507221922278404,
+   "first_s": 6.393270779401064,
+   "warm_s": [
+    0.10592715442180634,
+    0.1066441535949707,
+    0.10170374810695648
+   ],
+   "iterations": 2,
+   "steps": null,
+   "memory": {
+    "host_peak_bytes": 1170546688,
+    "device_peak_bytes": 123080192
+   },
+   "settings": [
+    "static analysis: 14640 free dofs, Newton-CG preconditioned by multigrid (3 levels of 14640, 2520 and 294 unknowns, built on the host), tol 1e-10, at most 50 steps, on gpu"
+   ],
+   "warnings": [],
+   "check": 428.1616820457598,
+   "check_rtol": 1e-06,
+   "oracle": {
+    "name": "jax.grad against the closed form -p rho^(p-1) (E_max - E_min) u_e^T K0_e u_e (max gap over max |dC|)",
+    "value": 2.280103760689902e-11,
+    "gap": 2.280103760689902e-11,
+    "tol": 1e-06
+   },
+   "extra": {
+    "cells": 7200
+   },
+   "status": "ok",
+   "reason": null,
+   "compilation": {
+    "trace_s": 1.9323,
+    "lower_s": 0.443,
+    "compile_s": 3.9175,
+    "programs": 8,
+    "cache_hits": 0,
+    "cache_writes": 0
+   },
+   "compiles": true,
+   "wall_s": 9.84,
+   "load": {
+    "busy_cpus": 0.0,
+    "loadavg": [
+     1.71,
+     1.72,
+     1.93
+    ]
+   }
+  }
+ ],
+ "duration_s": 81.5
+}
