@@ -1,0 +1,99 @@
+.. _api-analysis:
+
+Analyses: ``dyna_jax.analysis``
+===============================
+
+.. automodule:: dyna_jax.analysis
+   :no-members:
+
+.. currentmodule:: dyna_jax.analysis
+
+Functions
+---------
+
+.. autosummary::
+   :toctree: generated
+   :template: autosummary/dj_function.rst
+   :nosignatures:
+
+   harmonic_analysis
+   harmonic_settings
+   linearize
+   mac
+   modal_analysis
+   modal_settings
+   operating_shapes
+   static_analysis
+   transient_analysis
+   transient_settings
+
+Classes and results
+-------------------
+
+.. autosummary::
+   :toctree: generated
+   :template: autosummary/dj_class.rst
+   :nosignatures:
+
+   HarmonicResult
+   HarmonicSettings
+   LinearizedSystem
+   ModalResult
+   StaticResult
+   TransientResult
+   TransientSettings
+   TransientState
+
+Constants
+---------
+
+.. py:data:: COMPLEX_METHODS
+   :value: ('arnoldi', 'dense', 'homotopy')
+
+   Methods of the complex modes of `modal_analysis` (C given, or ``symmetric=False``: `linalg.eigen_complex`): ``"arnoldi"`` (ARPACK on the state form, shift-invert, on the host; the default of sparse matrices) and ``"dense"`` (the state form and ``jax.lax.linalg.eig``, on the device of the arrays; the default of dense ones) and ``"homotopy"`` (the projection on the real modes of a symmetric nominal problem and their perturbed modes of the homotopy perturbation method, `linalg._homotopy`: only when asked, an approximation).
+
+.. py:data:: DENSE_LIMIT
+   :value: 6000
+
+   Largest number of free dofs for ``method="dense"`` on sparse matrices, which it makes dense. Its forward pass holds about eight n x n float64 matrices (K, M, L, the triangular solves, A, the eigenvectors: 2.3 GB at 6000); the bordered solves of the eigenvector derivatives run one mode after the other (two (n + 1)^2 matrices at a time). Dense matrices, given as they are, have no limit.
+
+.. py:data:: DERIVATIVES
+   :value: ('reverse', 'forward', 'both')
+
+   The derivatives of `transient_settings`: the adjoint of Diffrax that each one takes.
+
+.. py:data:: HARMONIC_METHODS
+   :value: ('direct', 'modal')
+
+   The methods of `harmonic_settings`: the direct solve of Z(omega) at each frequency, and the modal superposition (the modes, then a small dense system per frequency).
+
+.. py:data:: HARMONIC_SOLVERS
+   :value: ('auto', 'factorization', 'dense')
+
+   The solvers of `harmonic_settings`: ``"factorization"`` (a sparse complex factorization on the host), ``"dense"`` (a dense complex LU in JAX, on the device of the arrays), ``"auto"`` (the best of the device: `linalg._devices`).
+
+.. py:data:: MASSES
+   :value: ('consistent', 'lumped')
+
+   The masses of `transient_settings` (``mass=None``: consistent with generalized-alpha).
+
+.. py:data:: METHODS
+   :value: ('lanczos', 'dense', 'lobpcg')
+
+   Eigenvalue methods of `modal_analysis`; ``method=None`` takes ``"lanczos"`` for sparse matrices on the CPU, ``"lobpcg"`` for sparse matrices on the GPU, ``"dense"`` for dense ones (`linalg._devices`).
+
+.. py:data:: NORMALIZATIONS
+   :value: ('mass', 'max')
+
+   Normalisations of the modes: ``"mass"`` (phi^T M phi = 1), ``"max"`` (largest \|component\| = 1).
+
+.. py:data:: PRECONDITIONERS
+   :value: ('auto', 'factorization', 'jacobi', 'multigrid')
+
+   Preconditioners of the conjugate gradient: ``"auto"`` follows the device of the computation (`linalg._devices`).
+
+.. py:data:: SCHEMES
+   :value: ('generalized-alpha', 'central-difference')
+
+   The structural schemes of `transient_settings`: Chung and Hulbert's generalized-alpha (step I1 of the plan) and central differences (step X1); ``scheme`` also takes the name of a solver of Diffrax, or an instance.
+

@@ -1,0 +1,33 @@
+.. _api-integrators:
+
+Integrators (Diffrax): ``dyna_jax.integrators``
+===============================================
+
+.. automodule:: dyna_jax.integrators
+   :no-members:
+
+.. currentmodule:: dyna_jax.integrators
+
+Classes and results
+-------------------
+
+.. autosummary::
+   :toctree: generated
+   :template: autosummary/dj_class.rst
+   :nosignatures:
+
+   CentralDifference
+   GeneralizedAlpha
+   PathSteps
+   SecondOrderState
+   SecondOrderSystem
+   StepSolution
+
+Constants
+---------
+
+.. py:data:: TERM
+   :value: ODETerm(vector_field=<function _field>)
+
+   The one term of ``diffrax.diffeqsolve`` with the schemes of the library (`GeneralizedAlpha`, `CentralDifference`), whatever the system: they read the system in ``args`` and never call the term, which Diffrax evaluates on ``y0`` at the start (zeros of the shape of a `SecondOrderState`; another ``y0`` is refused, ValueError). ``diffrax.diffeqsolve(TERM, GeneralizedAlpha(0.5), ..., y0=SecondOrderState(...), args=system)``.
+

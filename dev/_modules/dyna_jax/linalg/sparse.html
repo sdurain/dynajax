@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>dyna_jax.linalg.sparse &#8212; DynaJAX</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/dynajax.css?v=f5b3d650" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/dyna_jax/linalg/sparse';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://sdurain.github.io/dynajax/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://sdurain.github.io/dynajax/dev/_modules/dyna_jax/linalg/sparse.html" />
+    <link rel="icon" href="../../../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="dev" />
+    <meta name="docbuild:last-update" content="19 Dec 2026"/>
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs..."
+         aria-label="Search the docs..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo-light.svg" class="logo__image only-light" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+    <img src="../../../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+  
+  
+    <p class="title logo__title">DynaJAX</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">dyna_jax.linalg.sparse</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for dyna_jax.linalg.sparse</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Sparse matrices on a fixed pattern.</span>
+
+<span class="sd">The pattern (which entries exist) is computed once on the host; a computation only produces values.</span>
+<span class="sd">Two objects carry it:</span>
+
+<span class="sd">* `_CSCStructure` (host, NumPy, private): the compressed-column index arrays handed to SciPy. It is static</span>
+<span class="sd">  data for JAX, compared by identity. A SciPy copy of a matrix is ``SparseMatrix.to_scipy()``.</span>
+<span class="sd">* `SparsePattern` (JAX pytree): the same entries as int32 arrays ``rows`` and ``cols``, in CSC order.</span>
+<span class="sd">  They are pytree leaves, so jitted functions receive them as arguments instead of baking large</span>
+<span class="sd">  constants into the compiled program. A pattern built on the host also carries, as private leaves, the</span>
+<span class="sd">  order of its entries by rows (``csr``: the compressed-row layout of the product, `SparseMatrix.__matmul__`).</span>
+
+<span class="sd">`SparseMatrix` pairs a pattern with a values array [nnz]; the values are what JAX differentiates.</span>
+
+<span class="sd">The product ``A @ x`` (decision ``docs/decisions/2026-11-28-sparse-matvec.md``) is a gather of x on the columns and</span>
+<span class="sd">a scatter-add on the rows (``segment_sum``, `_scattered`: the fastest measured on the CPU for a vector and on the GPU),</span>
+<span class="sd">but on a pattern built on the host, for x of at least `CSR_COLUMNS` columns on the CPU (XLA's compressed-row kernel,</span>
+<span class="sd">`_by_rows`, 2 to 20 times faster) and on the GPU when XLA's operations are deterministic (sums over padded rows,</span>
+<span class="sd">`_padded_rows`, 17 to 23 times faster than the scatter-add made deterministic): one function, the formulation chosen</span>
+<span class="sd">per platform by ``jax.lax.platform_dependent``, differentiated by JAX (no rule of its own).</span>
+<span class="sd">"""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">partial</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">jax</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">jax.numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jnp</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">scipy.sparse</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">jax.experimental</span><span class="w"> </span><span class="kn">import</span> <span class="n">sparse</span> <span class="k">as</span> <span class="n">jsparse</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">jax.tree_util</span><span class="w"> </span><span class="kn">import</span> <span class="n">register_pytree_node_class</span>
+
+<span class="c1">#: The fewest columns of x for which ``A @ x`` on the CPU takes XLA's compressed-row kernel (`_by_rows`): measured</span>
+<span class="c1">#: 2 to 4 times faster than the scatter-add on one thread from 10 columns, 5 to 20 times on a socket of 10 cores,</span>
+<span class="c1">#: slower at 2 to 4 columns (decision ``docs/decisions/2026-11-28-sparse-matvec.md``).</span>
+<span class="n">CSR_COLUMNS</span> <span class="o">=</span> <span class="mi">8</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_CSCStructure</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Host-side compressed sparse column structure of a square pattern (static, identity-hashed), private: the</span>
+<span class="sd">    host callbacks build their SciPy matrices with it (``matrix``); the public copy is `SparseMatrix.to_scipy`."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">indptr</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">indices</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">n</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">indptr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ascontiguousarray</span><span class="p">(</span><span class="n">indptr</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">indices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ascontiguousarray</span><span class="p">(</span><span class="n">indices</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">nnz</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">indices</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_derived</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="p">{}</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">matrix</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">values</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">sp</span><span class="o">.</span><span class="n">csc_matrix</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""SciPy CSC matrix with these values (no copy of the index arrays, no sorting)."""</span>
+        <span class="k">return</span> <span class="n">sp</span><span class="o">.</span><span class="n">csc_matrix</span><span class="p">((</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">values</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">indices</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">indptr</span><span class="p">),</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">n</span><span class="p">),</span> <span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">column_of_entries</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Column index of each stored entry, [nnz]."""</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">repeat</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">indptr</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">derived</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">build</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Cache of structures derived from this one (e.g. bordered patterns), built on first use."""</span>
+        <span class="k">if</span> <span class="n">key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_derived</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_derived</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">build</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_derived</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_row_layout</span><span class="p">(</span><span class="n">csc</span><span class="p">:</span> <span class="n">_CSCStructure</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The entries of ``csc`` in compressed-row order (host): ``(by_row, indices, indptr)``, ``by_row`` [nnz] the</span>
+<span class="sd">    position in CSC order of each entry taken by rows (then by columns in each row), ``indices`` [nnz] their columns</span>
+<span class="sd">    and ``indptr`` [n + 1] where each row starts; ``indices`` is None for a structurally symmetric pattern (every</span>
+<span class="sd">    assembled matrix), whose rows are its columns: its CSC ``indices`` (the leaf ``rows``) serve. The transposition of</span>
+<span class="sd">    SciPy (a counting sort, O(nnz)) of the positions 0..nnz-1, in int32 (nnz &lt; 2^31, as the leaves). The most entries</span>
+<span class="sd">    of a row (the width of the padded rows of `_padded_rows`) is kept on ``csc`` (``"row width"``). It runs once per</span>
+<span class="sd">    pattern, eagerly: a leaf cannot be built on first use (inside a trace it would be a constant of the program)."""</span>
+    <span class="n">by_rows</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csc_matrix</span><span class="p">((</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">csc</span><span class="o">.</span><span class="n">nnz</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">),</span> <span class="n">csc</span><span class="o">.</span><span class="n">indices</span><span class="p">,</span> <span class="n">csc</span><span class="o">.</span><span class="n">indptr</span><span class="p">),</span>
+                            <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">csc</span><span class="o">.</span><span class="n">n</span><span class="p">,</span> <span class="n">csc</span><span class="o">.</span><span class="n">n</span><span class="p">))</span><span class="o">.</span><span class="n">tocsr</span><span class="p">()</span>
+    <span class="n">by_rows</span><span class="o">.</span><span class="n">sort_indices</span><span class="p">()</span>                                            <span class="c1"># already sorted (CSC is): kept as a guard</span>
+    <span class="n">symmetric</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span><span class="n">by_rows</span><span class="o">.</span><span class="n">indptr</span><span class="p">,</span> <span class="n">csc</span><span class="o">.</span><span class="n">indptr</span><span class="p">)</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span><span class="n">by_rows</span><span class="o">.</span><span class="n">indices</span><span class="p">,</span> <span class="n">csc</span><span class="o">.</span><span class="n">indices</span><span class="p">)</span>
+    <span class="n">csc</span><span class="o">.</span><span class="n">derived</span><span class="p">(</span><span class="s2">"row width"</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">_</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">by_rows</span><span class="o">.</span><span class="n">indptr</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">initial</span><span class="o">=</span><span class="mi">0</span><span class="p">)))</span>
+    <span class="k">return</span> <span class="n">by_rows</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">symmetric</span> <span class="k">else</span> <span class="n">by_rows</span><span class="o">.</span><span class="n">indices</span><span class="p">,</span> <span class="n">by_rows</span><span class="o">.</span><span class="n">indptr</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_row_width</span><span class="p">(</span><span class="n">csc</span><span class="p">:</span> <span class="n">_CSCStructure</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The most entries of a row of ``csc`` (host), when `_row_layout` did not keep it."""</span>
+    <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span><span class="n">csc</span><span class="o">.</span><span class="n">indices</span><span class="p">,</span> <span class="n">minlength</span><span class="o">=</span><span class="n">csc</span><span class="o">.</span><span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">initial</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
+
+
+<span class="c1">#: The flags of ``XLA_FLAGS`` that make XLA's operations deterministic on the GPU, its scatter-adds among them.</span>
+<span class="n">_DETERMINISTIC_FLAGS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"xla_gpu_deterministic_ops"</span><span class="p">,</span> <span class="s2">"xla_gpu_exclude_nondeterministic_ops"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_deterministic_gpu</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Whether ``XLA_FLAGS`` asks XLA for deterministic operations on the GPU (`_DETERMINISTIC_FLAGS`, each bare or</span>
+<span class="sd">    ``=true``, its last occurrence counting), as the GPU mode of the tests does (``--xla_gpu_deterministic_ops=true``):</span>
+<span class="sd">    XLA then makes its scatter-adds deterministic, 14 to 32 times slower for the product (decision</span>
+<span class="sd">    ``docs/decisions/2026-11-28-sparse-matvec.md``). Read when the product is traced (a compiled program keeps the</span>
+<span class="sd">    formulation of its trace), from the environment only (a ``--flagfile`` is not read)."""</span>
+    <span class="n">given</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">flag</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"XLA_FLAGS"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">():</span>
+        <span class="n">name</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">value</span> <span class="o">=</span> <span class="n">flag</span><span class="o">.</span><span class="n">lstrip</span><span class="p">(</span><span class="s2">"-"</span><span class="p">)</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">"="</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">_DETERMINISTIC_FLAGS</span><span class="p">:</span>
+            <span class="n">given</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">""</span><span class="p">,</span> <span class="s2">"true"</span><span class="p">,</span> <span class="s2">"1"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">any</span><span class="p">(</span><span class="n">given</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+
+
+<div class="viewcode-block" id="SparsePattern">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.linalg.SparsePattern.html#dyna_jax.linalg.SparsePattern">[docs]</a>
+<span class="nd">@register_pytree_node_class</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SparsePattern</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Fixed sparsity pattern: entry ``p`` sits at ``(rows[p], cols[p])``, in CSC order.</span>
+
+<span class="sd">    ``csr`` (private, optional): the compressed-row layout of the product (`_row_layout`), int32 leaves ``(by_row,</span>
+<span class="sd">    indptr)``, and ``(by_row, indptr, indices)`` for a pattern that is not structurally symmetric (on a symmetric one</span>
+<span class="sd">    the columns of the rows are the leaf ``rows``, passed again by the product: no second copy, carried or counted);</span>
+<span class="sd">    4 bytes per entry beside the 8 of ``rows`` and ``cols``. Built with the pattern on the host (`from_coordinates`,</span>
+<span class="sd">    `assembly.Assembler`), None for a pattern computed in JAX (the bordered systems of `linalg.eigen` and of</span>
+<span class="sd">    `analysis.static`, factorized on the host), whose product is the scatter-add."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rows</span><span class="p">,</span> <span class="n">cols</span><span class="p">,</span> <span class="n">csc</span><span class="p">:</span> <span class="n">_CSCStructure</span><span class="p">,</span> <span class="n">csr</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">rows</span> <span class="o">=</span> <span class="n">rows</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cols</span> <span class="o">=</span> <span class="n">cols</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">csc</span> <span class="o">=</span> <span class="n">csc</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">csr</span> <span class="o">=</span> <span class="n">csr</span>
+
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_on_host</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">indices</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">columns</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">csc</span><span class="p">:</span> <span class="n">_CSCStructure</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"SparsePattern"</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The pattern of ``csc`` from its host arrays (the row and the column of each entry, CSC order), with its</span>
+<span class="sd">        compressed-row layout ``csr``: the constructor of the patterns built on the host."""</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">indices</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">jnp</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+        <span class="n">by_row</span><span class="p">,</span> <span class="n">row_columns</span><span class="p">,</span> <span class="n">indptr</span> <span class="o">=</span> <span class="n">_row_layout</span><span class="p">(</span><span class="n">csc</span><span class="p">)</span>
+        <span class="n">csr</span> <span class="o">=</span> <span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">by_row</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">jnp</span><span class="o">.</span><span class="n">int32</span><span class="p">),</span> <span class="n">jnp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">indptr</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">jnp</span><span class="o">.</span><span class="n">int32</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">row_columns</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">csr</span> <span class="o">+=</span> <span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">row_columns</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">jnp</span><span class="o">.</span><span class="n">int32</span><span class="p">),)</span>
+        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">jnp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">columns</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">jnp</span><span class="o">.</span><span class="n">int32</span><span class="p">),</span> <span class="n">csc</span><span class="p">,</span> <span class="n">csr</span><span class="p">)</span>
+
+<div class="viewcode-block" id="SparsePattern.from_coordinates">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.linalg.SparsePattern.html#dyna_jax.linalg.SparsePattern.from_coordinates">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_coordinates</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">rows</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">cols</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">SparsePattern</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Return the pattern of the coordinates ``(rows, cols)`` of a square matrix, and their slots.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        rows, cols : array of int</span>
+<span class="sd">            Coordinates of the entries (duplicates allowed).</span>
+<span class="sd">        n : int</span>
+<span class="sd">            Order of the matrix.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        pattern : SparsePattern</span>
+<span class="sd">            The distinct coordinates.</span>
+<span class="sd">        slots : array of int</span>
+<span class="sd">            Position of each coordinate in the values array; ``segment_sum(contrib, slots, nnz)`` assembles the matrix.</span>
+<span class="sd">        """</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">cols</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span> <span class="o">*</span> <span class="n">n</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+        <span class="n">unique</span><span class="p">,</span> <span class="n">slots</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">return_inverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>       <span class="c1"># sorted by column, then row: CSC order</span>
+        <span class="n">indices</span><span class="p">,</span> <span class="n">columns</span> <span class="o">=</span> <span class="n">unique</span> <span class="o">%</span> <span class="n">n</span><span class="p">,</span> <span class="n">unique</span> <span class="o">//</span> <span class="n">n</span>
+        <span class="n">indptr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">columns</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">indptr</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"the pattern has an empty column: some unknowns are not connected to any cell"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_on_host</span><span class="p">(</span><span class="n">indices</span><span class="p">,</span> <span class="n">columns</span><span class="p">,</span> <span class="n">_CSCStructure</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">indptr</span><span class="p">,</span> <span class="n">indices</span><span class="p">)),</span> <span class="n">slots</span></div>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">n</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The order of the square matrix."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">csc</span><span class="o">.</span><span class="n">n</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">nnz</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The number of stored entries (the distinct coordinates)."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">csc</span><span class="o">.</span><span class="n">nnz</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">tree_flatten</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Flatten for JAX: the coordinates and the row layout are the children, the CSC layout is static.</span>
+
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">cols</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">csr</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">csc</span>
+
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">tree_unflatten</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">csc</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">children</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SparsePattern</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Rebuild the pattern from its static ``csc`` layout and its ``children`` (the pytree protocol of JAX).</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        csc : object</span>
+<span class="sd">            The CSC layout, as `tree_flatten` gave it.</span>
+<span class="sd">        children : tuple</span>
+<span class="sd">            The coordinates and the row layout, as `tree_flatten` gave them.</span>
+<span class="sd">        """</span>
+        <span class="n">rows</span><span class="p">,</span> <span class="n">cols</span><span class="p">,</span> <span class="n">csr</span> <span class="o">=</span> <span class="n">children</span>
+        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">cols</span><span class="p">,</span> <span class="n">csc</span><span class="p">,</span> <span class="n">csr</span><span class="p">)</span></div>
+
+
+
+<span class="c1"># ---------------------------------------------------------------------------------------------------- the product</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_scattered</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">rows</span><span class="p">,</span> <span class="n">cols</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""y_i = sum over the entries p of row i of values_p x_cols_p: a gather of x on the columns and a scatter-add on</span>
+<span class="sd">    the rows (``segment_sum``; the rows are not sorted in CSC order). On the CPU it adds the terms of a row in</span>
+<span class="sd">    increasing columns, as SciPy's CSC product does: the same result bit for bit. JAX differentiates it: its tangent</span>
+<span class="sd">    is the same product, its transpose in x a gather on the rows and a scatter-add on the columns."""</span>
+    <span class="n">terms</span> <span class="o">=</span> <span class="n">values</span> <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="n">values</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">jax</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">segment_sum</span><span class="p">(</span><span class="n">terms</span> <span class="o">*</span> <span class="n">x</span><span class="p">[</span><span class="n">cols</span><span class="p">],</span> <span class="n">rows</span><span class="p">,</span> <span class="n">num_segments</span><span class="o">=</span><span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_scattered_of_all</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">rows</span><span class="p">,</span> <span class="n">cols</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="o">*</span><span class="n">csr</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""`_scattered` with the arguments of `_by_rows` (the other branch of ``platform_dependent``)."""</span>
+    <span class="k">return</span> <span class="n">_scattered</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">rows</span><span class="p">,</span> <span class="n">cols</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_padded_rows</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">rows</span><span class="p">,</span> <span class="n">cols</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">by_row</span><span class="p">,</span> <span class="n">indptr</span><span class="p">,</span> <span class="o">*</span><span class="n">columns</span><span class="p">,</span> <span class="n">width</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""``A @ x`` on rows padded to the longest (``width`` entries, the ELL layout), built in JAX from the leaves</span>
+<span class="sd">    ``csr``: a gather of the values and of x in row order, then a sum over each row; no scatter, so no atomic</span>
+<span class="sd">    addition and no sort: the formulation of the GPU when XLA's operations are made deterministic</span>
+<span class="sd">    (`_deterministic_gpu`), where it runs 17 to 23 times faster than the scatter-add made deterministic, and identical</span>
+<span class="sd">    from a run to the next. ``columns``: the columns of the entries in row order, ``rows`` on a symmetric pattern. A pad</span>
+<span class="sd">    multiplies a zero value by a zero of x (both masked before the product: an inf or a NaN of x or of the values</span>
+<span class="sd">    reaches only the rows that hold its entry, in the product and in its derivatives, as with the scatter-add). Its</span>
+<span class="sd">    transposes (the reverse mode in x and in the values) are scatter-adds, deterministic in that mode as before."""</span>
+    <span class="n">indices</span> <span class="o">=</span> <span class="n">columns</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="n">columns</span> <span class="k">else</span> <span class="n">rows</span>
+    <span class="n">nnz</span> <span class="o">=</span> <span class="n">values</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">position</span> <span class="o">=</span> <span class="n">indptr</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">+</span> <span class="n">jnp</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">width</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">indptr</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>                <span class="c1"># [n, width]</span>
+    <span class="n">real</span> <span class="o">=</span> <span class="n">position</span> <span class="o">&lt;</span> <span class="n">indptr</span><span class="p">[</span><span class="mi">1</span><span class="p">:,</span> <span class="kc">None</span><span class="p">]</span>
+    <span class="n">position</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">position</span><span class="p">,</span> <span class="n">nnz</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>                                          <span class="c1"># a pad: any valid entry</span>
+    <span class="n">padded</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">real</span><span class="p">,</span> <span class="n">values</span><span class="p">[</span><span class="n">by_row</span><span class="p">[</span><span class="n">position</span><span class="p">]],</span> <span class="mf">0.0</span><span class="p">)</span>
+    <span class="n">gathered</span> <span class="o">=</span> <span class="n">x</span><span class="p">[</span><span class="n">indices</span><span class="p">[</span><span class="n">position</span><span class="p">]]</span>
+    <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">jnp</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">padded</span> <span class="o">*</span> <span class="n">jnp</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">real</span><span class="p">,</span> <span class="n">gathered</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">jnp</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">padded</span><span class="p">[:,</span> <span class="p">:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">jnp</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">real</span><span class="p">[:,</span> <span class="p">:,</span> <span class="kc">None</span><span class="p">],</span> <span class="n">gathered</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_by_rows</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">rows</span><span class="p">,</span> <span class="n">cols</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">by_row</span><span class="p">,</span> <span class="n">indptr</span><span class="p">,</span> <span class="o">*</span><span class="n">columns</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""``A @ x`` by XLA's compressed-row kernel on the CPU (``jax.experimental.sparse.BCSR``, a custom call that</span>
+<span class="sd">    runs on the threads of XLA): the values taken in row order (a gather of nnz by a permutation), the columns of the</span>
+<span class="sd">    entries in row order (``columns``, else ``rows`` on a symmetric pattern) sorted in each row, ``indptr`` where each</span>
+<span class="sd">    row starts. JAX's rules of BCSR give the derivatives (its transpose and its ``vmap`` take a generic path: correct,</span>
+<span class="sd">    not faster)."""</span>
+    <span class="n">indices</span> <span class="o">=</span> <span class="n">columns</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="n">columns</span> <span class="k">else</span> <span class="n">rows</span>
+    <span class="n">by_rows</span> <span class="o">=</span> <span class="n">values</span><span class="o">.</span><span class="n">at</span><span class="p">[</span><span class="n">by_row</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">unique_indices</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"promise_in_bounds"</span><span class="p">)</span>
+    <span class="n">matrix</span> <span class="o">=</span> <span class="n">jsparse</span><span class="o">.</span><span class="n">BCSR</span><span class="p">((</span><span class="n">by_rows</span><span class="p">,</span> <span class="n">indices</span><span class="p">,</span> <span class="n">indptr</span><span class="p">),</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="n">indices_sorted</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                          <span class="n">unique_indices</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">matrix</span> <span class="o">@</span> <span class="n">x</span>
+
+
+<div class="viewcode-block" id="SparseMatrix">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.linalg.SparseMatrix.html#dyna_jax.linalg.SparseMatrix">[docs]</a>
+<span class="nd">@register_pytree_node_class</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SparseMatrix</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Square sparse matrix: a values array [nnz] on a `SparsePattern`.</span>
+
+<span class="sd">    Matrices on the same pattern combine linearly (``a * M + b * K``) by combining their values.</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">values</span><span class="p">,</span> <span class="n">pattern</span><span class="p">:</span> <span class="n">SparsePattern</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">values</span> <span class="o">=</span> <span class="n">values</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pattern</span> <span class="o">=</span> <span class="n">pattern</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">tree_flatten</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Flatten for JAX: the values and the pattern are the children.</span>
+
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pattern</span><span class="p">),</span> <span class="kc">None</span>
+
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">tree_unflatten</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">_</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="n">children</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SparseMatrix</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Rebuild the matrix from its ``children`` (the pytree protocol of JAX).</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        _ : None</span>
+<span class="sd">            The static data: none here.</span>
+<span class="sd">        children : tuple</span>
+<span class="sd">            The values and the pattern, as `tree_flatten` gave them.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="o">*</span><span class="n">children</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">n</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The order of the square matrix."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">pattern</span><span class="o">.</span><span class="n">n</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">shape</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""The shape of the matrix: ``(n, n)``."""</span>
+        <span class="k">return</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pattern</span><span class="o">.</span><span class="n">n</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pattern</span><span class="o">.</span><span class="n">n</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">nnz</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The number of stored entries of the pattern."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">pattern</span><span class="o">.</span><span class="n">nnz</span>
+
+<div class="viewcode-block" id="SparseMatrix.with_values">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.linalg.SparseMatrix.html#dyna_jax.linalg.SparseMatrix.with_values">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">with_values</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">values</span><span class="p">:</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"SparseMatrix"</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the matrix with the same pattern and new stored entries.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        values : array [nnz]</span>
+<span class="sd">            The stored entries, in the order of the pattern.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="n">SparseMatrix</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pattern</span><span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__matmul__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""``A @ x`` for x [n] or [n, k], differentiable in the values and in x (to any order), under ``jit`` and</span>
+<span class="sd">        ``vmap``, on every device; x of another shape raises a ValueError. The scatter-add of `_scattered`, or, on a</span>
+<span class="sd">        pattern built on the host: for x of at least `CSR_COLUMNS` columns on the CPU, XLA's compressed-row kernel</span>
+<span class="sd">        (`_by_rows`); on the GPU when ``XLA_FLAGS`` makes XLA deterministic (``--xla_gpu_deterministic_ops=true``,</span>
+<span class="sd">        `_deterministic_gpu`), the sums over padded rows (`_padded_rows`). The same result to round-off, bit for bit</span>
+<span class="sd">        on the CPU (decision</span>
+<span class="sd">        ``docs/decisions/2026-11-28-sparse-matvec.md``).</span>
+
+<span class="sd">        Example: ``K @ u`` (the internal forces of a linear structure), ``M @ modes`` ([n, k]),</span>
+<span class="sd">        ``jax.vmap(lambda s: (s * K) @ u)(scales)``."""</span>
+        <span class="n">pattern</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pattern</span>
+        <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">ndim</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="ow">or</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">n</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"A @ x: x must be [</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">n</span><span class="si">}</span><span class="s2">] or [</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">n</span><span class="si">}</span><span class="s2">, k], got </span><span class="si">{</span><span class="nb">tuple</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">wide</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">2</span> <span class="ow">and</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">CSR_COLUMNS</span> <span class="ow">and</span> <span class="n">x</span><span class="o">.</span><span class="n">dtype</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">values</span><span class="o">.</span><span class="n">dtype</span>
+        <span class="n">deterministic</span> <span class="o">=</span> <span class="n">_deterministic_gpu</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">pattern</span><span class="o">.</span><span class="n">csr</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">values</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">1</span> <span class="ow">or</span> <span class="ow">not</span> <span class="p">(</span><span class="n">wide</span> <span class="ow">or</span> <span class="n">deterministic</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">_scattered</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">pattern</span><span class="o">.</span><span class="n">rows</span><span class="p">,</span> <span class="n">pattern</span><span class="o">.</span><span class="n">cols</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+        <span class="n">branches</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"cpu"</span><span class="p">:</span> <span class="n">_by_rows</span><span class="p">}</span> <span class="k">if</span> <span class="n">wide</span> <span class="k">else</span> <span class="p">{}</span>
+        <span class="k">if</span> <span class="n">deterministic</span><span class="p">:</span>
+            <span class="n">branches</span><span class="p">[</span><span class="s2">"cuda"</span><span class="p">]</span> <span class="o">=</span> <span class="n">partial</span><span class="p">(</span><span class="n">_padded_rows</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="n">pattern</span><span class="o">.</span><span class="n">csc</span><span class="o">.</span><span class="n">derived</span><span class="p">(</span><span class="s2">"row width"</span><span class="p">,</span> <span class="n">_row_width</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">jax</span><span class="o">.</span><span class="n">lax</span><span class="o">.</span><span class="n">platform_dependent</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">pattern</span><span class="o">.</span><span class="n">rows</span><span class="p">,</span> <span class="n">pattern</span><span class="o">.</span><span class="n">cols</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="o">*</span><span class="n">pattern</span><span class="o">.</span><span class="n">csr</span><span class="p">,</span>
+                                          <span class="n">default</span><span class="o">=</span><span class="n">_scattered_of_all</span><span class="p">,</span> <span class="o">**</span><span class="n">branches</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_transposed_product</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""``A^T @ x`` for x [n] or [n, k] (private: the transposed solves of `linalg.factorization` and the left</span>
+<span class="sd">        modes of `linalg.eigen_complex`): the scatter-add of `_scattered` with the rows and the columns exchanged,</span>
+<span class="sd">        never conjugated; differentiable in the values and in x, under ``jit`` and ``vmap``."""</span>
+        <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">ndim</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="ow">or</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">n</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"A^T @ x: x must be [</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">n</span><span class="si">}</span><span class="s2">] or [</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">n</span><span class="si">}</span><span class="s2">, k], got </span><span class="si">{</span><span class="nb">tuple</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">_scattered</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pattern</span><span class="o">.</span><span class="n">cols</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pattern</span><span class="o">.</span><span class="n">rows</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+
+<div class="viewcode-block" id="SparseMatrix.diagonal">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.linalg.SparseMatrix.html#dyna_jax.linalg.SparseMatrix.diagonal">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">diagonal</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the diagonal [n], read from the stored entries (zero where the pattern has none).</span>
+
+<span class="sd">        JAX, on the device of the values, differentiable in the values, under ``jit`` and ``vmap``. """</span>
+        <span class="n">rows</span><span class="p">,</span> <span class="n">cols</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pattern</span><span class="o">.</span><span class="n">rows</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pattern</span><span class="o">.</span><span class="n">cols</span>
+        <span class="k">return</span> <span class="n">jax</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">segment_sum</span><span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">rows</span> <span class="o">==</span> <span class="n">cols</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">rows</span><span class="p">,</span> <span class="n">num_segments</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">n</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="SparseMatrix.todense">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.linalg.SparseMatrix.html#dyna_jax.linalg.SparseMatrix.todense">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">todense</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Dense copy [n, n] (small matrices only: tests and debugging)."""</span>
+        <span class="k">return</span> <span class="n">jnp</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">values</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span><span class="o">.</span><span class="n">at</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">pattern</span><span class="o">.</span><span class="n">rows</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pattern</span><span class="o">.</span><span class="n">cols</span><span class="p">]</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">values</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="SparseMatrix.to_scipy">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.linalg.SparseMatrix.html#dyna_jax.linalg.SparseMatrix.to_scipy">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_scipy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">sp</span><span class="o">.</span><span class="n">csc_matrix</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""SciPy CSC copy (host, concrete values only)."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">pattern</span><span class="o">.</span><span class="n">csc</span><span class="o">.</span><span class="n">matrix</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">values</span><span class="p">))</span></div>
+
+
+    <span class="c1"># -- linear combinations on a shared pattern ------------------------------------------------</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_check_same_pattern</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="s2">"SparseMatrix"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">other</span><span class="o">.</span><span class="n">pattern</span><span class="o">.</span><span class="n">csc</span> <span class="ow">is</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">pattern</span><span class="o">.</span><span class="n">csc</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"sparse matrices must share the same pattern to be combined"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__add__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="s2">"SparseMatrix"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"SparseMatrix"</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_check_same_pattern</span><span class="p">(</span><span class="n">other</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">with_values</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">values</span> <span class="o">+</span> <span class="n">other</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__sub__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="s2">"SparseMatrix"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"SparseMatrix"</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_check_same_pattern</span><span class="p">(</span><span class="n">other</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">with_values</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">values</span> <span class="o">-</span> <span class="n">other</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__mul__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">scalar</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"SparseMatrix"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">with_values</span><span class="p">(</span><span class="n">scalar</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
+
+    <span class="fm">__rmul__</span> <span class="o">=</span> <span class="fm">__mul__</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__neg__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"SparseMatrix"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">with_values</span><span class="p">(</span><span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">values</span><span class="p">)</span></div>
+
+
+
+<span class="c1"># ------------------------------------------------------------------------------------------- one pattern for several</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_of_scipy</span><span class="p">(</span><span class="n">A</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SparseMatrix</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A matrix of ``scipy.sparse`` as a `SparseMatrix` on its own pattern (host): its stored entries (explicit zeros</span>
+<span class="sd">    kept, duplicates summed), the pattern built by `SparsePattern._on_host` (its compressed-row layout too) out of any</span>
+<span class="sd">    trace (`jax.ensure_compile_time_eval`: a pattern is static, and its leaves must not be tracers of the trace that</span>
+<span class="sd">    built it), the values as they are stored (float64 or complex128)."""</span>
+    <span class="n">A</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csc_matrix</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"a sparse matrix of scipy is taken square, got shape </span><span class="si">{</span><span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">A</span><span class="o">.</span><span class="n">sum_duplicates</span><span class="p">()</span>
+    <span class="n">A</span><span class="o">.</span><span class="n">sort_indices</span><span class="p">()</span>
+    <span class="n">csc</span> <span class="o">=</span> <span class="n">_CSCStructure</span><span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">A</span><span class="o">.</span><span class="n">indptr</span><span class="p">,</span> <span class="n">A</span><span class="o">.</span><span class="n">indices</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">jax</span><span class="o">.</span><span class="n">ensure_compile_time_eval</span><span class="p">():</span>
+        <span class="n">pattern</span> <span class="o">=</span> <span class="n">SparsePattern</span><span class="o">.</span><span class="n">_on_host</span><span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">indices</span><span class="p">,</span> <span class="n">csc</span><span class="o">.</span><span class="n">column_of_entries</span><span class="p">(),</span> <span class="n">csc</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">SparseMatrix</span><span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">data</span><span class="p">),</span> <span class="n">pattern</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_bordered_structure</span><span class="p">(</span><span class="n">csc</span><span class="p">:</span> <span class="n">_CSCStructure</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">_CSCStructure</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""CSC structure of [[A, c], [r^T, d]] where A has the pattern ``csc``, c is a dense column and r^T a dense row.</span>
+
+<span class="sd">    Column j &lt; n holds the entries of A then the border entry (n, j); column n holds rows 0..n.</span>
+<span class="sd">    """</span>
+    <span class="n">n</span><span class="p">,</span> <span class="n">nnz</span> <span class="o">=</span> <span class="n">csc</span><span class="o">.</span><span class="n">n</span><span class="p">,</span> <span class="n">csc</span><span class="o">.</span><span class="n">nnz</span>
+    <span class="n">indptr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">csc</span><span class="o">.</span><span class="n">indptr</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span> <span class="n">nnz</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">indices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">nnz</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+    <span class="n">indices</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">nnz</span><span class="p">)</span> <span class="o">+</span> <span class="n">csc</span><span class="o">.</span><span class="n">column_of_entries</span><span class="p">()]</span> <span class="o">=</span> <span class="n">csc</span><span class="o">.</span><span class="n">indices</span>
+    <span class="n">indices</span><span class="p">[</span><span class="n">csc</span><span class="o">.</span><span class="n">indptr</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="p">)]</span> <span class="o">=</span> <span class="n">n</span>
+    <span class="n">indices</span><span class="p">[</span><span class="n">nnz</span> <span class="o">+</span> <span class="n">n</span><span class="p">:]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">_CSCStructure</span><span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">indptr</span><span class="p">,</span> <span class="n">indices</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_bordered_layout</span><span class="p">(</span><span class="n">pattern</span><span class="p">:</span> <span class="n">SparsePattern</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The pattern of A bordered by a dense row and a dense column (`_bordered_structure`, kept on the host with that of</span>
+<span class="sd">    A), plus the positions of the entries of A, of the row and of the column [n] in its values; the corner is the last</span>
+<span class="sd">    of them. The eigenvector tangents (a zero corner: `linalg.eigen`, `linalg.eigen_complex`)."""</span>
+    <span class="n">csc</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">nnz</span> <span class="o">=</span> <span class="n">pattern</span><span class="o">.</span><span class="n">csc</span><span class="p">,</span> <span class="n">pattern</span><span class="o">.</span><span class="n">n</span><span class="p">,</span> <span class="n">pattern</span><span class="o">.</span><span class="n">nnz</span>
+    <span class="n">csc_b</span> <span class="o">=</span> <span class="n">csc</span><span class="o">.</span><span class="n">derived</span><span class="p">(</span><span class="s2">"bordered"</span><span class="p">,</span> <span class="n">_bordered_structure</span><span class="p">)</span>
+    <span class="n">a_pos</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">nnz</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">jnp</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span> <span class="o">+</span> <span class="n">pattern</span><span class="o">.</span><span class="n">cols</span>            <span class="c1"># entries of A shift by their column</span>
+    <span class="n">row_pos</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">csc</span><span class="o">.</span><span class="n">indptr</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">jnp</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+    <span class="n">col_pos</span> <span class="o">=</span> <span class="n">nnz</span> <span class="o">+</span> <span class="n">n</span> <span class="o">+</span> <span class="n">jnp</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">jnp</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>               <span class="c1"># last one is the corner</span>
+    <span class="n">border</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">jnp</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">csc_b</span><span class="o">.</span><span class="n">nnz</span><span class="p">,</span> <span class="n">jnp</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span><span class="o">.</span><span class="n">at</span><span class="p">[</span><span class="n">a_pos</span><span class="p">]</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">pattern</span><span class="o">.</span><span class="n">rows</span><span class="p">)</span><span class="o">.</span><span class="n">at</span><span class="p">[</span><span class="n">row_pos</span><span class="p">]</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">at</span><span class="p">[</span><span class="n">col_pos</span><span class="p">]</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">border</span><span class="p">)</span>
+    <span class="n">cols</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">csc_b</span><span class="o">.</span><span class="n">nnz</span><span class="p">,</span> <span class="n">jnp</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span><span class="o">.</span><span class="n">at</span><span class="p">[</span><span class="n">a_pos</span><span class="p">]</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">pattern</span><span class="o">.</span><span class="n">cols</span><span class="p">)</span><span class="o">.</span><span class="n">at</span><span class="p">[</span><span class="n">row_pos</span><span class="p">]</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">border</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span><span class="o">.</span><span class="n">at</span><span class="p">[</span><span class="n">col_pos</span><span class="p">]</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">SparsePattern</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">cols</span><span class="p">,</span> <span class="n">csc_b</span><span class="p">),</span> <span class="n">a_pos</span><span class="p">,</span> <span class="n">row_pos</span><span class="p">,</span> <span class="n">col_pos</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_union</span><span class="p">(</span><span class="n">structures</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""``(pattern, places)``: the `SparsePattern` of the union of the entries of the square ``structures``</span>
+<span class="sd">    (`_CSCStructure`, of one size), built on the host out of any trace, and per structure the positions of its entries</span>
+<span class="sd">    among those of the union [nnz_i] (NumPy, CSC order)."""</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">structures</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">n</span>
+    <span class="n">keys</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span><span class="o">.</span><span class="n">column_of_entries</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span> <span class="o">*</span> <span class="n">n</span> <span class="o">+</span> <span class="n">c</span><span class="o">.</span><span class="n">indices</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">structures</span><span class="p">]</span>
+    <span class="n">unique</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">keys</span><span class="p">))</span>                  <span class="c1"># sorted by column, then row: the CSC order</span>
+    <span class="n">indices</span><span class="p">,</span> <span class="n">columns</span> <span class="o">=</span> <span class="n">unique</span> <span class="o">%</span> <span class="n">n</span><span class="p">,</span> <span class="n">unique</span> <span class="o">//</span> <span class="n">n</span>
+    <span class="n">csc</span> <span class="o">=</span> <span class="n">_CSCStructure</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">columns</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)),</span> <span class="n">indices</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">jax</span><span class="o">.</span><span class="n">ensure_compile_time_eval</span><span class="p">():</span>
+        <span class="n">pattern</span> <span class="o">=</span> <span class="n">SparsePattern</span><span class="o">.</span><span class="n">_on_host</span><span class="p">(</span><span class="n">indices</span><span class="p">,</span> <span class="n">columns</span><span class="p">,</span> <span class="n">csc</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">pattern</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">unique</span><span class="p">,</span> <span class="n">key</span><span class="p">)</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_on_one_pattern</span><span class="p">(</span><span class="o">*</span><span class="n">matrices</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""``matrices`` on one pattern, the union of theirs: the one place of the library that puts sparse matrices of</span>
+<span class="sd">    different patterns together (task TR3, `model.MatrixModel`, whose step matrix c_a M + c_v C + c_u K needs one</span>
+<span class="sd">    pattern; `SparseMatrix.__add__` refuses two). Each is a `SparseMatrix` (its values may be traced: they are put at</span>
+<span class="sd">    their places in the union, differentiable) or a matrix of ``scipy.sparse`` (concrete: `_of_scipy`), None kept</span>
+<span class="sd">    None; all of one size. Matrices already on one pattern come back as they are. The union of the same patterns is</span>
+<span class="sd">    built once (kept on the first one, `_CSCStructure.derived`), so that a model built again on the same `SparseMatrix`</span>
+<span class="sd">    objects compiles nothing again (a pattern is static data, compared by identity); a matrix of ``scipy.sparse`` is</span>
+<span class="sd">    converted at each call, a new pattern (compiled again: convert once, then reuse the `SparseMatrix`)."""</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="p">[</span><span class="n">m</span> <span class="k">if</span> <span class="n">m</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">SparseMatrix</span><span class="p">)</span> <span class="k">else</span> <span class="n">_of_scipy</span><span class="p">(</span><span class="n">m</span><span class="p">)</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">matrices</span><span class="p">]</span>
+    <span class="n">given</span> <span class="o">=</span> <span class="p">[</span><span class="n">m</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">out</span> <span class="k">if</span> <span class="n">m</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">]</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">({</span><span class="n">m</span><span class="o">.</span><span class="n">n</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">given</span><span class="p">})</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"the matrices to put on one pattern are of one size, got </span><span class="si">{</span><span class="p">[</span><span class="n">m</span><span class="o">.</span><span class="n">shape</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">given</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">structures</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">pattern</span><span class="o">.</span><span class="n">csc</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">given</span><span class="p">))</span>          <span class="c1"># by identity, in their order</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">structures</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">out</span><span class="p">)</span>
+    <span class="n">pattern</span><span class="p">,</span> <span class="n">places</span> <span class="o">=</span> <span class="n">structures</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">derived</span><span class="p">((</span><span class="s2">"union"</span><span class="p">,</span> <span class="n">structures</span><span class="p">[</span><span class="mi">1</span><span class="p">:]),</span> <span class="k">lambda</span> <span class="n">_</span><span class="p">:</span> <span class="n">_union</span><span class="p">(</span><span class="n">structures</span><span class="p">))</span>
+    <span class="n">nnz</span> <span class="o">=</span> <span class="n">pattern</span><span class="o">.</span><span class="n">nnz</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">m</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">out</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">m</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">place</span> <span class="o">=</span> <span class="n">places</span><span class="p">[</span><span class="n">structures</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">pattern</span><span class="o">.</span><span class="n">csc</span><span class="p">)]</span>
+            <span class="n">values</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">values</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="n">nnz</span><span class="p">,),</span> <span class="n">m</span><span class="o">.</span><span class="n">values</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span><span class="o">.</span><span class="n">at</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">place</span><span class="p">]</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
+            <span class="n">out</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">SparseMatrix</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">pattern</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">out</span><span class="p">)</span>
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Sacha Durain.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 19 Dec 2026.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

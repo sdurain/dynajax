@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Writing the documentation &#8212; DynaJAX</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/dynajax.css?v=f5b3d650" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'developer/writing_docs';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://sdurain.github.io/dynajax/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://sdurain.github.io/dynajax/dev/developer/writing_docs.html" />
+    <link rel="icon" href="../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Docstrings" href="docstrings.html" />
+    <link rel="prev" title="Contributing" href="contributing.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="dev" />
+    <meta name="docbuild:last-update" content="19 Dec 2026"/>
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs..."
+         aria-label="Search the docs..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo-light.svg" class="logo__image only-light" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+    <img src="../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+  
+  
+    <p class="title logo__title">DynaJAX</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gradients.html">Implementing gradients</a></li>
+<li class="toctree-l1"><a class="reference internal" href="adding_an_element.html">Adding an element</a></li>
+<li class="toctree-l1"><a class="reference internal" href="adding_a_law.html">Adding a constitutive law</a></li>
+<li class="toctree-l1"><a class="reference internal" href="adding_a_solver.html">Adding a solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testing.html">Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Writing the documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="docstrings.html">Docstrings</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Developer guide</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Writing the documentation</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="writing-the-documentation">
+<h1>Writing the documentation<a class="headerlink" href="#writing-the-documentation" title="Link to this heading">#</a></h1>
+<p>This page is the contract of the documentation site: where each kind of page lives, how it is written, and how it is
+checked. It is also the brief of anyone who adds a page.</p>
+<section id="the-rules-that-never-bend">
+<h2>The rules that never bend<a class="headerlink" href="#the-rules-that-never-bend" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>Document what exists.</strong> Every name, keyword and behaviour described here is in the code of the tree being
+documented. A feature that is planned is not described, not even as “coming soon”; a limit is described as a limit.</p></li>
+<li><p><strong>Every figure is measured.</strong> A number written in the prose (an error against a closed form, a computing time, a
+speed-up) comes from a script of the site that prints it at each build, or from a test or a benchmark of the
+repository that is named next to it, with its date and machine. A benchmark that was not run is not a result.</p></li>
+<li><p><strong>Every example runs.</strong> The scripts of <code class="docutils literal notranslate"><span class="pre">docs/site/sources/</span></code> are executed at each build of the site and by
+<code class="docutils literal notranslate"><span class="pre">tests/test_docs_site.py</span></code> in <code class="docutils literal notranslate"><span class="pre">tools/check.sh</span></code>; the Python blocks of the Markdown pages are executed by the same
+test. A snippet that cannot run alone does not belong on a page: write it completely, or make it a script.</p></li>
+<li><p><strong>The public API is not changed for the documentation.</strong> If a page needs a name that is private, the page shows
+the public way, or says that there is none.</p></li>
+<li><p><strong>References are verified.</strong> A reference enters <code class="docutils literal notranslate"><span class="pre">docs/site/references.bib</span></code> only when its authors, title, venue and
+year are certain; a DOI is written only when it is known exactly.</p></li>
+</ol>
+</section>
+<section id="where-the-pages-live">
+<h2>Where the pages live<a class="headerlink" href="#where-the-pages-live" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What</p></th>
+<th class="head"><p>Source</p></th>
+<th class="head"><p>Format</p></th>
+<th class="head"><p>Built into</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Landing page, prose sections</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">docs/site/&lt;section&gt;/*.md</span></code></p></td>
+<td><p>MyST Markdown</p></td>
+<td><p>the same path</p></td>
+</tr>
+<tr class="row-odd"><td><p>First steps, learning path, checks of the verification</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">docs/site/sources/{first_steps,learn,checks}/</span></code></p></td>
+<td><p>Sphinx-Gallery scripts</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">getting_started/first_steps/</span></code>, <code class="docutils literal notranslate"><span class="pre">learn/</span></code>, <code class="docutils literal notranslate"><span class="pre">verification/checks/</span></code> (generated, ignored by git)</p></td>
+</tr>
+<tr class="row-even"><td><p>Examples</p></td>
+<td><p>the notebooks of <code class="docutils literal notranslate"><span class="pre">examples/</span></code></p></td>
+<td><p>Jupyter</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">examples/&lt;notebook&gt;.md</span></code> and <code class="docutils literal notranslate"><span class="pre">examples/images/</span></code> (written by <code class="docutils literal notranslate"><span class="pre">tools/site/examples.py</span></code>, committed)</p></td>
+</tr>
+<tr class="row-odd"><td><p>API reference</p></td>
+<td><p>the docstrings of <code class="docutils literal notranslate"><span class="pre">dyna_jax/</span></code>, <code class="docutils literal notranslate"><span class="pre">docs/site/api/index.rst</span></code></p></td>
+<td><p>reST (autodoc)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">api/&lt;package&gt;.rst</span></code> and <code class="docutils literal notranslate"><span class="pre">api/generated/</span></code> (generated at each build by <code class="docutils literal notranslate"><span class="pre">_ext/dyna_jax_docs.py</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p>Bibliography</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">docs/site/references.bib</span></code></p></td>
+<td><p>BibTeX</p></td>
+<td><p>cited with <code class="docutils literal notranslate"><span class="pre">{cite:p}`key`</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The sections of the site follow Diátaxis and are fixed: Get started, Tutorials (DynaJAX 101), How-to guides (one
+task a page, <code class="docutils literal notranslate"><span class="pre">howto/</span></code>), Examples, Reference (API, user guide, glossary), Background (why, theory, verification),
+Developer guide. A new page goes into the <code class="docutils literal notranslate"><span class="pre">toctree</span></code> of its folder’s <code class="docutils literal notranslate"><span class="pre">index.md</span></code> (a section groups folders by its own
+index page). No page names a task, a plan or a person of the development (<code class="docutils literal notranslate"><span class="pre">tests/test_site_wording.py</span></code>).</p>
+</section>
+<section id="a-script-of-docs-site-sources">
+<span id="a-script-of-docssitesources"></span><h2>A script of <code class="docutils literal notranslate"><span class="pre">docs/site/sources/</span></code><a class="headerlink" href="#a-script-of-docs-site-sources" title="Link to this heading">#</a></h2>
+<p>A script is a Python file named <code class="docutils literal notranslate"><span class="pre">plot_&lt;nn&gt;_&lt;subject&gt;.py</span></code> (the number orders the scripts of a folder). Sphinx-Gallery
+runs it, captures its printed output and its figures, and offers it for download as a <code class="docutils literal notranslate"><span class="pre">.py</span></code> script and a <code class="docutils literal notranslate"><span class="pre">.ipynb</span></code>
+notebook from the same source. Its first lines are its title and its metadata:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>"""
+Modal analysis of a free plate
+==============================
+
+.. example-meta::
+   :level: beginner
+   :domain: Modal analysis
+   :features: jax.grad
+   :runtime: about 10 s
+
+One or two sentences: what the reader learns, and the result checked.
+"""
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">:level:</span></code> is one of <code class="docutils literal notranslate"><span class="pre">beginner</span></code>, <code class="docutils literal notranslate"><span class="pre">intermediate</span></code>, <code class="docutils literal notranslate"><span class="pre">advanced</span></code>, <code class="docutils literal notranslate"><span class="pre">research</span></code>; <code class="docutils literal notranslate"><span class="pre">:domain:</span></code> lists the domains, comma
+separated; <code class="docutils literal notranslate"><span class="pre">:runtime:</span></code> is the measured CPU time of the script. The badges under the title and the index of the
+examples by level are made from these lines.</p></li>
+<li><p>The text cells start with <code class="docutils literal notranslate"><span class="pre">#</span> <span class="pre">%%</span></code> and are reStructuredText: <code class="docutils literal notranslate"><span class="pre">:func:</span></code>, <code class="docutils literal notranslate"><span class="pre">:class:</span></code>, <code class="docutils literal notranslate"><span class="pre">:math:</span></code>, <code class="docutils literal notranslate"><span class="pre">:doc:</span></code>. Keep them
+short: one idea, then the code that does it, then what its output means.</p></li>
+<li><p><strong>Each script runs on its own.</strong> DynaJAX has no mesher: a script builds its mesh with NumPy (a dozen lines,
+written in the script) or writes the deck it reads. It never imports a file of the repository outside <code class="docutils literal notranslate"><span class="pre">dyna_jax</span></code>.</p></li>
+<li><p>Lines of code are at most 88 characters (they are read in a narrow window and pasted without wrapping).</p></li>
+<li><p>A script prints the figures it claims, with their reference and the relative error, and draws its figures with
+Matplotlib (labels with units, a legend, a title). A script that renders with PyVista keeps <code class="docutils literal notranslate"><span class="pre">pyvista.OFF_SCREEN</span></code>
+(the build sets it) and calls <code class="docutils literal notranslate"><span class="pre">plotter.show()</span></code>: the scraper takes the image.</p></li>
+<li><p>A script takes less than a minute on one CPU, and says how long in its <code class="docutils literal notranslate"><span class="pre">:runtime:</span></code>. <code class="docutils literal notranslate"><span class="pre">tests/test_docs_site.py</span></code> runs
+the first steps in every check and the other scripts with <code class="docutils literal notranslate"><span class="pre">--slow</span></code> (<code class="docutils literal notranslate"><span class="pre">tools/check.sh</span> <span class="pre">--full</span></code>); the build of the site
+runs them all. After a change of the public API: <code class="docutils literal notranslate"><span class="pre">pytest</span> <span class="pre">tests/test_docs_site.py</span> <span class="pre">--slow</span></code>.</p></li>
+</ul>
+</section>
+<section id="a-chapter-of-dynajax-101">
+<h2>A chapter of DynaJAX 101<a class="headerlink" href="#a-chapter-of-dynajax-101" title="Link to this heading">#</a></h2>
+<p>The chapters of the learning path (<code class="docutils literal notranslate"><span class="pre">sources/learn/</span></code>) follow the same twelve headings, in this order, each a
+<code class="docutils literal notranslate"><span class="pre">#</span> <span class="pre">%%</span></code> cell with a reST title: <em>Learning objectives</em>, <em>Prerequisites</em>, <em>Physical problem</em>, <em>Mathematical
+formulation</em>, <em>Model description</em>, <em>Step-by-step implementation</em> (several cells), <em>Results and visualization</em>,
+<em>Physical interpretation</em>, <em>Common mistakes</em>, <em>Exercises</em>, <em>Related API and theory</em>, <em>References</em>. A chapter uses
+only what the chapters before it introduced, and introduces one notion at a time.</p>
+</section>
+<section id="a-markdown-page">
+<h2>A Markdown page<a class="headerlink" href="#a-markdown-page" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Math: <code class="docutils literal notranslate"><span class="pre">$...$</span></code> inline and <code class="docutils literal notranslate"><span class="pre">$$...$$</span></code> displayed (MathJax). Equations are numbered with a label,
+<code class="docutils literal notranslate"><span class="pre">$$</span> <span class="pre">...</span> <span class="pre">$$</span> <span class="pre">(eq-label)</span></code>, and referred to with <code class="docutils literal notranslate"><span class="pre">{eq}`eq-label`</span></code>.</p></li>
+<li><p>Links to the API: <code class="docutils literal notranslate"><span class="pre">{py:func}`dyna_jax.analysis.static_analysis`</span></code>,
+<code class="docutils literal notranslate"><span class="pre">{py:class}`~dyna_jax.model.Setup`</span></code> (the tilde shows the short name).</p></li>
+<li><p>Admonitions: <code class="docutils literal notranslate"><span class="pre">:::{note}</span></code>, <code class="docutils literal notranslate"><span class="pre">:::{warning}</span></code>, <code class="docutils literal notranslate"><span class="pre">:::{admonition}</span> <span class="pre">Differentiability</span></code> with <code class="docutils literal notranslate"><span class="pre">:class:</span> <span class="pre">dj-differentiable</span></code>
+for what a reader must know about the derivatives of an operation.</p></li>
+<li><p><strong>Every <code class="docutils literal notranslate"><span class="pre">```python</span></code> block of a page runs</strong>, in order, in one namespace per page (<code class="docutils literal notranslate"><span class="pre">tests/test_docs_site.py</span></code>).
+A block that only illustrates a signature is written <code class="docutils literal notranslate"><span class="pre">```text</span></code>; a shell command <code class="docutils literal notranslate"><span class="pre">```bash</span></code>.</p></li>
+<li><p>Lines of code are at most 88 characters; lines of prose are free (one sentence per line reads well in a diff).</p></li>
+<li><p>No backticks on the line that opens a backtick fence: <code class="docutils literal notranslate"><span class="pre">```{list-table}</span> <span class="pre">The</span> <span class="pre">`mass=`</span> <span class="pre">values</span></code> ends the fence
+for CommonMark, and <strong>everything after the table disappears without a warning</strong> (the only symptom: “undefined
+label” warnings in other pages). Write the caption without backticks, or open the directive with a colon fence,
+<code class="docutils literal notranslate"><span class="pre">:::{list-table}</span></code>.</p></li>
+<li><p>An unresolved name outside <code class="docutils literal notranslate"><span class="pre">dyna_jax</span></code> (<code class="docutils literal notranslate"><span class="pre">jax.jit</span></code>, a type of a docstring) is shown as code without a link
+(<code class="docutils literal notranslate"><span class="pre">soft_reference</span></code> in <code class="docutils literal notranslate"><span class="pre">_ext/dyna_jax_docs.py</span></code>); a <code class="docutils literal notranslate"><span class="pre">dyna_jax.</span></code> name that does not resolve fails the build.</p></li>
+</ul>
+</section>
+<section id="an-example-a-notebook-of-examples">
+<h2>An example: a notebook of <code class="docutils literal notranslate"><span class="pre">examples/</span></code><a class="headerlink" href="#an-example-a-notebook-of-examples" title="Link to this heading">#</a></h2>
+<p>The Examples section shows the notebooks of <code class="docutils literal notranslate"><span class="pre">examples/</span></code> and nothing else. To add or change one, edit the notebook
+(text in English, sections <code class="docutils literal notranslate"><span class="pre">##</span></code>, what each result means), then write its page:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>tools/site/examples.py<span class="w"> </span>examples/usecase/CEA_homotopique.ipynb<span class="w">   </span><span class="c1"># every notebook without an argument</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>The tool runs the notebook when its code or its mesh changed (it then needs <code class="docutils literal notranslate"><span class="pre">nbclient</span></code>: <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">nbclient</span></code>), and keeps the outputs (<code class="docutils literal notranslate"><span class="pre">~/.cache/dyna_jax/site_examples</span></code>); a
+change of its text alone writes the page at once. The build of the site runs no notebook.</p></li>
+<li><p>Commit the notebook, its page and its figures together: <code class="docutils literal notranslate"><span class="pre">tests/test_site_examples.py</span></code> refuses a page that is not
+that of its notebook. A new notebook also has its line in <code class="docutils literal notranslate"><span class="pre">RELATED</span></code> of the tool (the pages to read next), its card
+and its line of the <code class="docutils literal notranslate"><span class="pre">toctree</span></code> in <code class="docutils literal notranslate"><span class="pre">docs/site/examples/index.md</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tests/test_examples.py</span></code> checks the notebook itself: its mesh is read from a gmsh file of a <code class="docutils literal notranslate"><span class="pre">geom_*</span></code> folder, its
+lines of code are at most 88 characters, and it holds no saved output.</p></li>
+</ul>
+</section>
+<section id="building-and-checking">
+<h2>Building and checking<a class="headerlink" href="#building-and-checking" title="Link to this heading">#</a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>tools/docs.sh<span class="w">            </span><span class="c1"># the site, its scripts executed, every warning an error</span>
+tools/docs.sh<span class="w"> </span>--fast<span class="w">     </span><span class="c1"># the prose and the API alone</span>
+tools/docs.sh<span class="w"> </span>--clean<span class="w">    </span><span class="c1"># from scratch</span>
+python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/test_docs_site.py<span class="w">    </span><span class="c1"># the scripts and the blocks of the pages, as check.sh runs them</span>
+</pre></div>
+</div>
+<p>The build is strict: an unknown page, an undefined label, a malformed table or a failing example stops it. The markup
+warnings of the docstrings are counted and left out (the prose of the docstrings was written before the site; it is
+migrated to the NumPy format package by package, see <a class="reference internal" href="docstrings.html"><span class="doc">Docstrings</span></a>).</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="contributing.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Contributing</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="docstrings.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Docstrings</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-rules-that-never-bend">The rules that never bend</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#where-the-pages-live">Where the pages live</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-script-of-docs-site-sources">A script of <code class="docutils literal notranslate"><span class="pre">docs/site/sources/</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-chapter-of-dynajax-101">A chapter of DynaJAX 101</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-markdown-page">A Markdown page</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an-example-a-notebook-of-examples">An example: a notebook of <code class="docutils literal notranslate"><span class="pre">examples/</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#building-and-checking">Building and checking</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Sacha Durain.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 19 Dec 2026.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

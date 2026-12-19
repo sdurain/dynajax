@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Sparse linear algebra &#8212; DynaJAX</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/dynajax.css?v=f5b3d650" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>window.MathJax = {"tex": {"macros": {"bm": ["\\boldsymbol{#1}", 1], "K": "\\mathbf{K}", "M": "\\mathbf{M}", "C": "\\mathbf{C}", "uu": "\\mathbf{u}", "ff": "\\mathbf{f}", "dd": "\\mathrm{d}", "grad": "\\nabla", "tr": "\\operatorname{tr}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'theory/linear_algebra';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://sdurain.github.io/dynajax/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://sdurain.github.io/dynajax/dev/theory/linear_algebra.html" />
+    <link rel="icon" href="../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Eigenproblems" href="eigenproblems.html" />
+    <link rel="prev" title="Solvers of the static equilibrium" href="nonlinear_solvers.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="dev" />
+    <meta name="docbuild:last-update" content="19 Dec 2026"/>
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs..."
+         aria-label="Search the docs..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo-light.svg" class="logo__image only-light" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+    <img src="../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+  
+  
+    <p class="title logo__title">DynaJAX</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/why_differentiable.html">Why a differentiable solver?</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Theory manual</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="finite_elements.html">Finite elements of the continuum</a></li>
+<li class="toctree-l2"><a class="reference internal" href="structural_elements.html">Structural elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="constitutive_laws.html">Constitutive laws</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nonlinear_solvers.html">Solvers of the static equilibrium</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Sparse linear algebra</a></li>
+<li class="toctree-l2"><a class="reference internal" href="eigenproblems.html">Eigenproblems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="time_integration.html">Time integration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frequency_response.html">Frequency response</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contact.html">Contact and friction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reduction.html">Model reduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="differentiation.html">Differentiation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="inverse_problems.html">Inverse problems and designs of experiments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bibliography.html">Bibliography</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../verification/index.html">Verification, validation and benchmarks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../verification/verification.html">Verification: does DynaJAX solve its equations right?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verification/gradients.html">Verification of the gradients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verification/validation.html">Validation: does the model describe the real structure?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verification/performance.html">Performance: measured computing times</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../verification/checks/index.html">Checks run at each build</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../verification/checks/plot_01_spatial_convergence.html">Convergence in space: Lamé’s cylinder and the patch test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../verification/checks/plot_02_temporal_convergence.html">Convergence in time: generalized-alpha and central differences</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../verification/checks/plot_03_gradient_checks.html">Gradient checks: every analysis against finite differences</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../verification/checks/plot_04_compile_and_run_times.html">Compile and run times</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../background/index.html" class="nav-link">Background</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Theory manual</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Sparse linear algebra</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="sparse-linear-algebra">
+<h1>Sparse linear algebra<a class="headerlink" href="#sparse-linear-algebra" title="Link to this heading">#</a></h1>
+<p>Every analysis ends in linear systems: the Newton steps of the statics, the implicit time steps, the shifts of the
+eigensolvers, the impedance of a harmonic response, and the adjoint of each of them. This page describes the sparse
+matrices of DynaJAX, the rule that makes any linear solve differentiable, the direct solvers (backends) and their
+store of factorizations, the Krylov wrappers of the nonlinear solvers of <a class="reference internal" href="nonlinear_solvers.html"><span class="doc">Solvers of the static equilibrium</span></a>, and the two
+preconditioners that are more than a diagonal: smoothed-aggregation multigrid and Woodbury’s exact solve on the
+contact dofs. The notation is that of <a class="reference internal" href="index.html#th-notation"><span class="std std-ref">Notation</span></a>.</p>
+<section id="th-la-sparse">
+<span id="sparse-matrices-on-a-fixed-pattern"></span><h2>Sparse matrices on a fixed pattern<a class="headerlink" href="#th-la-sparse" title="Link to this heading">#</a></h2>
+<p><strong>Pattern.</strong> The pattern (which entries exist) is computed once on the host from the cells; a computation produces
+only values <span class="math notranslate nohighlight">\(\mathbf a \in \mathbb R^{\text{nnz}}\)</span>, which are what JAX differentiates. The pattern is built on <strong>node
+pairs</strong>: the unique pairs (row node, column node) touched by a cell, each carrying a <span class="math notranslate nohighlight">\(d\times d\)</span> block of dofs (<span class="math notranslate nohighlight">\(d\)</span> the
+dofs per node: 2 for planar cells, 3 for solids, 6 with rotations). Deduplication works on node pairs (64 for a hex8)
+rather than dof pairs (576), and the compressed-column (CSC) structure of the dofs follows by a closed formula without
+a sort: a column node <span class="math notranslate nohighlight">\(j\)</span> with row nodes <span class="math notranslate nohighlight">\(i_0 &lt; i_1 &lt; \dots\)</span> gives, for its component <span class="math notranslate nohighlight">\(b\)</span>, the rows <span class="math notranslate nohighlight">\((d i_0, \dots,
+d i_0 + d - 1, d i_1, \dots)\)</span>, so that the entry (pair <span class="math notranslate nohighlight">\(p\)</span>, component <span class="math notranslate nohighlight">\(b\)</span>, component <span class="math notranslate nohighlight">\(a\)</span>) sits at</p>
+<div class="math notranslate nohighlight" id="equation-eq-la-position">
+<span class="eqno">(1)<a class="headerlink" href="#equation-eq-la-position" title="Link to this equation">#</a></span>\[\text{position} = d^2\,\mathrm{ptr}_j + d\,\mathrm{deg}_j\, b + d\,(p - \mathrm{ptr}_j) + a,\]</div>
+<p><span class="math notranslate nohighlight">\(\mathrm{ptr}\)</span>, <span class="math notranslate nohighlight">\(\mathrm{deg}\)</span> the CSC arrays of the node pairs. The fixed dofs are then dropped from the structure.
+An assembly is a gather of the element matrices and one <code class="docutils literal notranslate"><span class="pre">segment_sum</span></code> onto the positions. With linear relations
+<span class="math notranslate nohighlight">\(\mathbf u = \mathbf T\mathbf q + \mathbf u_0\)</span> the assembled matrix is <span class="math notranslate nohighlight">\(\mathbf T^{\mathsf T}\mathbf K\mathbf T\)</span> on
+the independent dofs: each element term <span class="math notranslate nohighlight">\((a, b)\)</span> goes to the couples <span class="math notranslate nohighlight">\((i, j)\)</span> that <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> reach through
+<span class="math notranslate nohighlight">\(\mathbf T\)</span>, times <span class="math notranslate nohighlight">\(T_{ai}T_{bj}\)</span>. With rotations, the dof pairs that no block touches (the rotation of a shell node
+against the translation of a solid node) are dropped, so that <span class="math notranslate nohighlight">\(\mathbf K\)</span> holds the non-zeros of the elements alone.</p>
+<p><strong>Product.</strong> <span class="math notranslate nohighlight">\(\mathbf y = \mathbf A\mathbf x\)</span> is, entry by entry,</p>
+<div class="math notranslate nohighlight" id="equation-eq-la-product">
+<span class="eqno">(2)<a class="headerlink" href="#equation-eq-la-product" title="Link to this equation">#</a></span>\[y_i = \sum_{k\,:\, \mathrm{row}_k = i} a_k\, x_{\mathrm{col}_k},\]</div>
+<p>computed as a gather of <span class="math notranslate nohighlight">\(\mathbf x\)</span> on the columns and a scatter-add on the rows (<code class="docutils literal notranslate"><span class="pre">segment_sum</span></code>), the fastest
+formulation measured on the CPU for one vector and on the GPU. Two other formulations are taken for the same product,
+chosen per platform by <code class="docutils literal notranslate"><span class="pre">jax.lax.platform_dependent</span></code>: on the CPU, for <span class="math notranslate nohighlight">\(\mathbf x\)</span> with at least <code class="docutils literal notranslate"><span class="pre">CSR_COLUMNS</span></code> = 8
+columns, XLA’s compressed-row kernel; on the GPU, when XLA’s operations are made deterministic, sums over padded rows
+(an ELL-like layout), the scatter-add being slow there. The
+product has no differentiation rule of its own: JAX differentiates the gather and the sum.</p>
+</section>
+<section id="th-la-solve">
+<span id="the-differentiable-linear-solve"></span><h2>The differentiable linear solve<a class="headerlink" href="#th-la-solve" title="Link to this heading">#</a></h2>
+<p>A solve <span class="math notranslate nohighlight">\(\mathbf x = \mathbf A^{-1}\mathbf b\)</span> is a <code class="docutils literal notranslate"><span class="pre">jax.lax.custom_linear_solve</span></code> whose <code class="docutils literal notranslate"><span class="pre">matvec</span></code> is the product
+<a class="reference internal" href="#equation-eq-la-product">(2)</a> in JAX and whose <code class="docutils literal notranslate"><span class="pre">solve</span></code> and <code class="docutils literal notranslate"><span class="pre">transpose_solve</span></code> use stored factors. JAX then derives the
+derivatives <strong>from the linear equation</strong> <span class="math notranslate nohighlight">\(\mathbf A\mathbf x = \mathbf b\)</span>, never from the factorization:</p>
+<div class="math notranslate nohighlight" id="equation-eq-la-solve-derivative">
+<span class="eqno">(3)<a class="headerlink" href="#equation-eq-la-solve-derivative" title="Link to this equation">#</a></span>\[\dot{\mathbf x} = \mathbf A^{-1}\big(\dot{\mathbf b} - \dot{\mathbf A}\,\mathbf x\big),
+\qquad
+\mathbf A^{\mathsf T}\boldsymbol\lambda = \bar{\mathbf x},\quad \bar{\mathbf b} = \boldsymbol\lambda,\quad
+\bar a_k = -\lambda_{\mathrm{row}_k}\, x_{\mathrm{col}_k}.\]</div>
+<p>The tangent costs one more solve with the same factors; the cotangent one solve with <span class="math notranslate nohighlight">\(\mathbf A^{\mathsf T}\)</span> on the
+same factors (trans <code class="docutils literal notranslate"><span class="pre">&quot;T&quot;</span></code>), and <span class="math notranslate nohighlight">\(\bar{\mathbf a}\)</span> is read on the pattern by differentiating the product. The
+transposed solve is with <span class="math notranslate nohighlight">\(\mathbf A^{\mathsf T}\)</span>, <strong>never with the conjugate</strong> <span class="math notranslate nohighlight">\(\mathbf A^{\mathsf H}\)</span>: JAX transposes
+linear maps without conjugating, so that the derivatives of a complex solve (the impedance of
+<a class="reference internal" href="frequency_response.html"><span class="doc">Frequency response</span></a>) are right. A real factorization solves the real and imaginary parts of a complex
+right-hand side together.</p>
+<div class="dj-differentiable admonition">
+<p class="admonition-title">Differentiability</p>
+<p>Every linear solve of the library, direct or iterative, follows <a class="reference internal" href="#equation-eq-la-solve-derivative">(3)</a>: forward and reverse
+mode, any order (the rule is applied again to its own solves), under <code class="docutils literal notranslate"><span class="pre">jax.jit</span></code> and <code class="docutils literal notranslate"><span class="pre">jax.vmap</span></code>. The factorizations,
+preconditioners and their host callbacks are built on values under <code class="docutils literal notranslate"><span class="pre">stop_gradient</span></code> (lineax refuses a solver with a
+tangent): they change the cost of a solve, never its derivative. The products <span class="math notranslate nohighlight">\(\dot{\mathbf A}\mathbf x\)</span> and
+<span class="math notranslate nohighlight">\(\bar a_k\)</span> need only the values of the pattern, so that the derivative with respect to a modulus or a node position
+flows through the assembly by automatic differentiation.</p>
+</div>
+<p><strong>Host callbacks.</strong> A backend of the host is called through a callback: in a program for the CPU, a
+<code class="docutils literal notranslate"><span class="pre">jax.experimental.buffer_callback</span></code> that writes the solution in XLA’s buffer; elsewhere (the factors on the host, the
+program on the GPU) a <code class="docutils literal notranslate"><span class="pre">jax.pure_callback</span></code>, which copies its arguments. The callbacks exchange arrays only: the factors
+stay in a store and JAX carries their integer handle, so that the values of the matrix never cross the boundary again
+after the factorization.</p>
+</section>
+<section id="th-la-backends">
+<span id="direct-solvers"></span><h2>Direct solvers<a class="headerlink" href="#th-la-backends" title="Link to this heading">#</a></h2>
+<p>A backend factorizes a matrix of the fixed pattern and solves with it (<code class="docutils literal notranslate"><span class="pre">&quot;N&quot;</span></code> for <span class="math notranslate nohighlight">\(\mathbf A\)</span>, <code class="docutils literal notranslate"><span class="pre">&quot;T&quot;</span></code> for <span class="math notranslate nohighlight">\(\mathbf
+A^{\mathsf T}\)</span>). Three are provided; others plug in through <a class="reference internal" href="../api/generated/dyna_jax.linalg.register_backend.html#dyna_jax.linalg.register_backend" title="dyna_jax.linalg.register_backend"><code class="xref py py-func docutils literal notranslate"><span class="pre">register_backend()</span></code></a>.</p>
+<ul class="simple">
+<li><p><strong>SuperLU</strong> <a class="footnote-reference brackets" href="#footcite-li2005" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> (SciPy, BSD, always present), ordering <code class="docutils literal notranslate"><span class="pre">permc_spec=&quot;MMD_AT_PLUS_A&quot;</span></code>, a minimum-degree
+ordering on the pattern of <span class="math notranslate nohighlight">\(\mathbf A + \mathbf A^{\mathsf T}\)</span> <a class="footnote-reference brackets" href="#footcite-george1973" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a><a class="footnote-reference brackets" href="#footcite-davis2006" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a>, the right model for
+the symmetric patterns of finite elements. General matrices get partial pivoting (threshold 1). A matrix that the
+library builds symmetric and knows positive definite (the stiffness of a held structure, the step matrix of an
+implicit scheme, <span class="math notranslate nohighlight">\(\mathbf K - \sigma\mathbf M\)</span> at a shift <span class="math notranslate nohighlight">\(\sigma \le 0\)</span>) is factorized in <strong>symmetric mode</strong>: the
+ordering applied to rows and columns, <code class="docutils literal notranslate"><span class="pre">diag_pivot_thresh=0</span></code> so that each pivot is the diagonal entry. Gaussian
+elimination without pivoting exists and is stable for a symmetric positive definite matrix
+<a class="footnote-reference brackets" href="#footcite-golub2013" id="id4" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a>; a pivot <span class="math notranslate nohighlight">\(\le 0\)</span>, an exchanged row or a zero pivot prove the matrix is not definite, and it is
+factorized again with partial pivoting (one INFO message). SuperLU is the only backend of complex matrices.</p></li>
+<li><p><strong>PARDISO</strong> <a class="footnote-reference brackets" href="#footcite-schenk2004" id="id5" role="doc-noteref"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></a> (Intel MKL, optional), nested-dissection ordering by METIS. A matrix whose
+equilibrated asymmetry <span class="math notranslate nohighlight">\(\max|a_{ij} - a_{ji}|/\sqrt{c_i c_j}\)</span> (<span class="math notranslate nohighlight">\(c\)</span> the largest magnitude of each column) is below
+<code class="docutils literal notranslate"><span class="pre">SYMMETRY</span></code> = <span class="math notranslate nohighlight">\(10^{-13}\)</span> is factorized as symmetric indefinite (<code class="docutils literal notranslate"><span class="pre">mtype</span> <span class="pre">=</span> <span class="pre">-2</span></code>, <span class="math notranslate nohighlight">\(\mathbf L\mathbf D\mathbf L^{\mathsf
+T}\)</span> with Bunch-Kaufman pivots <a class="footnote-reference brackets" href="#footcite-bunch1977" id="id6" role="doc-noteref"><span class="fn-bracket">[</span>6<span class="fn-bracket">]</span></a>), any other as unsymmetric (<code class="docutils literal notranslate"><span class="pre">mtype</span> <span class="pre">=</span> <span class="pre">11</span></code>). A symmetric
+factorization that perturbed pivots (below <span class="math notranslate nohighlight">\(10^{-8}|\mathbf A|\)</span>: a saddle point, a structure not held) is made again
+as unsymmetric, whose matching and scaling perturb only below <span class="math notranslate nohighlight">\(10^{-13}|\mathbf A|\)</span>.</p></li>
+<li><p><strong>cuDSS</strong> (NVIDIA, optional, on the GPU): values, factors, right-hand sides and solutions stay on the card, called
+from a <code class="docutils literal notranslate"><span class="pre">buffer_callback</span></code>. A matrix symmetric to <code class="docutils literal notranslate"><span class="pre">SYMMETRY_TOL</span></code> = <span class="math notranslate nohighlight">\(10^{-12}\)</span> (row by row, <span class="math notranslate nohighlight">\(|\mathbf A\mathbf z -
+\mathbf A^{\mathsf T}\mathbf z|_i \le 10^{-12}(|\mathbf A||\mathbf z| + |\mathbf A^{\mathsf T}||\mathbf z|)_i\)</span> for
+two fixed random vectors, decided in JAX) is factorized by Cholesky, or by the symmetric indefinite factorization if
+Cholesky fails or perturbs pivots; another by LU.</p></li>
+</ul>
+<p>The default (<code class="docutils literal notranslate"><span class="pre">backend=None</span></code>): on the CPU, PARDISO from <code class="docutils literal notranslate"><span class="pre">SMALL</span></code> = 1000 rows when MKL is installed, SuperLU below and
+without MKL (variable <code class="docutils literal notranslate"><span class="pre">DYNA_JAX_SOLVER</span></code> to force one); on the GPU, cuDSS when installed; SuperLU for complex
+matrices. A dense matrix (a reduced model) is factorized by LU in JAX on its device.</p>
+</section>
+<section id="th-la-singular">
+<span id="detection-of-singular-matrices"></span><h2>Detection of singular matrices<a class="headerlink" href="#th-la-singular" title="Link to this heading">#</a></h2>
+<p>A free-floating body leaves a pivot of round-off size instead of zero, which a sparse LU factorizes silently; the
+solution is then noise. The pivot ratio alone depends on the scaling, so it only triggers a test: when
+<span class="math notranslate nohighlight">\(\min|U_{ii}|/\max|U_{ii}| \le\)</span> <code class="docutils literal notranslate"><span class="pre">PIVOT_RATIO</span></code> (or when PARDISO or cuDSS perturbed pivots), three probes with fixed
+random vectors <span class="math notranslate nohighlight">\(\mathbf z\)</span> (<code class="docutils literal notranslate"><span class="pre">default_rng(0)</span></code>) measure</p>
+<div class="math notranslate nohighlight" id="equation-eq-la-probe">
+<span class="eqno">(4)<a class="headerlink" href="#equation-eq-la-probe" title="Link to this equation">#</a></span>\[e = \max_{\mathbf z}\frac{|\mathbf A^{-1}(\mathbf A\mathbf z) - \mathbf z|}{|\mathbf z|},\]</div>
+<p>and a <code class="docutils literal notranslate"><span class="pre">SingularMatrixError</span></code> is raised above <code class="docutils literal notranslate"><span class="pre">PROBE_TOL</span></code>. For PARDISO and cuDSS the probes are those of the
+equilibrated matrix <span class="math notranslate nohighlight">\(\mathbf D\mathbf A\mathbf D\)</span>, <span class="math notranslate nohighlight">\(\mathbf D = \operatorname{diag}(1/\sqrt{\max_i|a_{ij}|})\)</span>, made
+with the factors of <span class="math notranslate nohighlight">\(\mathbf A\)</span>: the error of a probe is about the condition number times the round-off, and
+equilibrated it no longer depends on the units of the unknowns (the regular bordered systems of the mode derivatives
+of <a class="reference internal" href="eigenproblems.html"><span class="doc">Eigenproblems</span></a> have blocks of <span class="math notranslate nohighlight">\(10^{11}\)</span> and 1).</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Constant</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>Role</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PIVOT_RATIO</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(10^{-12}\)</span></p></td>
+<td><p>pivot ratio below which a factorization is probed</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PROBE_TOL</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(10^{-6}\)</span></p></td>
+<td><p>relative error of a probe above which the matrix is singular</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SYMMETRY</span></code> (PARDISO)</p></td>
+<td><p><span class="math notranslate nohighlight">\(10^{-13}\)</span></p></td>
+<td><p>equilibrated asymmetry of a symmetric factorization</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SYMMETRY_TOL</span></code> (cuDSS)</p></td>
+<td><p><span class="math notranslate nohighlight">\(10^{-12}\)</span></p></td>
+<td><p>relative asymmetry of a symmetric factorization</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SMALL</span></code></p></td>
+<td><p>1000</p></td>
+<td><p>rows below which the CPU default is SuperLU</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="th-la-store">
+<span id="the-store-of-factorizations"></span><h2>The store of factorizations<a class="headerlink" href="#th-la-store" title="Link to this heading">#</a></h2>
+<p>The factors live in <a class="reference internal" href="../api/linalg.html#dyna_jax.linalg.STORE" title="dyna_jax.linalg.STORE"><code class="xref py py-data docutils literal notranslate"><span class="pre">STORE</span></code></a>, addressed by integer handles, which keeps the most recent ones
+within a count and two memory budgets: <code class="docutils literal notranslate"><span class="pre">max_count</span></code> = 64, <code class="docutils literal notranslate"><span class="pre">max_bytes</span></code> = 16 GiB on the host and <code class="docutils literal notranslate"><span class="pre">max_device_bytes</span></code> =
+4 GiB on the GPU (the card is shared). A solve that refers to an evicted factorization raises
+<a class="reference internal" href="../api/generated/dyna_jax.linalg.FactorizationEvictedError.html#dyna_jax.linalg.FactorizationEvictedError" title="dyna_jax.linalg.FactorizationEvictedError"><code class="xref py py-class docutils literal notranslate"><span class="pre">FactorizationEvictedError</span></code></a>: a large <code class="docutils literal notranslate"><span class="pre">jax.vmap</span></code> over values that change the matrix keeps one
+factorization per case, and the budgets are raised with <code class="docutils literal notranslate"><span class="pre">STORE.configure</span></code>. The reverse pass solves on the factors of
+the forward pass, which must still be stored when it runs.</p>
+</section>
+<section id="th-la-krylov">
+<span id="the-krylov-wrappers"></span><h2>The Krylov wrappers<a class="headerlink" href="#th-la-krylov" title="Link to this heading">#</a></h2>
+<p>The Newton steps of the statics and their implicit adjoint use two wrappers of lineax’s solvers, which carry their
+preconditioner <span class="math notranslate nohighlight">\(\mathbf P\)</span> and the operator <span class="math notranslate nohighlight">\(\mathbf z \mapsto |\mathbf J|\mathbf z\)</span> (<span class="math notranslate nohighlight">\(|\mathbf J|\)</span> entrywise, or a
+bound of it), both on values without gradient:</p>
+<ul class="simple">
+<li><p>the <strong>preconditioned conjugate gradient</strong> <a class="footnote-reference brackets" href="#footcite-hestenes1952" id="id7" role="doc-noteref"><span class="fn-bracket">[</span>7<span class="fn-bracket">]</span></a><a class="footnote-reference brackets" href="#footcite-saad2003" id="id8" role="doc-noteref"><span class="fn-bracket">[</span>8<span class="fn-bracket">]</span></a> for the symmetric tangents, written in
+the library with the arithmetic of lineax’s <code class="docutils literal notranslate"><span class="pre">lx.CG</span></code> step for step, plus a stall test;</p></li>
+<li><p><strong>BiCGStab</strong> <a class="footnote-reference brackets" href="#footcite-vandervorst1992" id="id9" role="doc-noteref"><span class="fn-bracket">[</span>9<span class="fn-bracket">]</span></a> with right preconditioning for the non-symmetric tangents (friction, large
+sliding); the preconditioner is symmetric, so the transposed solve uses it unchanged.</p></li>
+</ul>
+<p>A solve of <span class="math notranslate nohighlight">\(\mathbf J\mathbf z = \mathbf b\)</span> stops when, in max norms,</p>
+<div class="math notranslate nohighlight" id="equation-eq-la-krylov-stop">
+<span class="eqno">(5)<a class="headerlink" href="#equation-eq-la-krylov-stop" title="Link to this equation">#</a></span>\[|\mathbf b - \mathbf J\mathbf z| \le 2\max\big(\mathrm{atol},\ \mathrm{rtol}\,|\mathbf b|,\
+\varphi\,|\mathbf J||\mathbf P\mathbf b|\big),\]</div>
+<p><span class="math notranslate nohighlight">\(\varphi\)</span> = <code class="docutils literal notranslate"><span class="pre">FLOOR</span></code> for the CG and <code class="docutils literal notranslate"><span class="pre">BICGSTAB_FLOOR</span></code> for BiCGStab: the last term is the round-off level of a residual
+evaluated in floating point. Lineax tests the residual component by component against <span class="math notranslate nohighlight">\(\mathrm{atol} + \mathrm{rtol}
+|b_i|\)</span> and the step against <span class="math notranslate nohighlight">\(\mathrm{atol} + \mathrm{rtol}|z_i|\)</span>: the wrappers run it on <span class="math notranslate nohighlight">\(\mathbf b/c\)</span> with <span class="math notranslate nohighlight">\(c\)</span> the
+maximum above, and on the unknown in the unit <code class="docutils literal notranslate"><span class="pre">UNIT</span></code> <span class="math notranslate nohighlight">\(|\mathbf P\mathbf b|\)</span>, so that its step test always passes and
+its residual test becomes <a class="reference internal" href="#equation-eq-la-krylov-stop">(5)</a>. The relative tolerance of a Newton step is <code class="docutils literal notranslate"><span class="pre">CG_FRACTION</span></code> times the
+Newton tolerance (an inexact Newton, <a class="reference internal" href="nonlinear_solvers.html"><span class="doc">Solvers of the static equilibrium</span></a>); the budget is 10 iterations per free dof.</p>
+<p><strong>Stall.</strong> <span class="math notranslate nohighlight">\(\mathbf P\mathbf b\)</span> can be far from <span class="math notranslate nohighlight">\(\mathbf z\)</span> (a slender beam preconditioned by Jacobi), and then the
+bound <a class="reference internal" href="#equation-eq-la-krylov-stop">(5)</a> asks for a residual below what float64 reaches. The CG computes its true residual every
+<code class="docutils literal notranslate"><span class="pre">STABILISE</span></code> iterations; when it has not decreased <code class="docutils literal notranslate"><span class="pre">STALLS</span></code> times in a row and lies below <code class="docutils literal notranslate"><span class="pre">FLOOR</span></code> <span class="math notranslate nohighlight">\(|\mathbf J||\mathbf
+z|\)</span> and below <code class="docutils literal notranslate"><span class="pre">STALL_RESIDUAL</span></code> <span class="math notranslate nohighlight">\(|\mathbf b|\)</span>, the solve stops at the round-off of its iterate. A singular <span class="math notranslate nohighlight">\(\mathbf K\)</span>
+under a load it cannot balance keeps a residual of the order of <span class="math notranslate nohighlight">\(|\mathbf b|\)</span> and still runs to its limit.</p>
+<p><strong>BiCGStab safeguards.</strong> A zero right-hand side gives 0 (lineax’s BiCGStab gives <span class="math notranslate nohighlight">\(0/0\)</span> there); the start is
+<span class="math notranslate nohighlight">\(\mathbf P\mathbf b + \mathrm{START}\max|\mathbf P\mathbf b|\,\boldsymbol\xi\)</span>, <span class="math notranslate nohighlight">\(\boldsymbol\xi\)</span> a fixed normal vector
+(lineax takes the initial residual as shadow vector, which a right-hand side on a few dofs breaks down); at the end
+the true residual is checked against <code class="docutils literal notranslate"><span class="pre">RESIDUAL_CHECK</span></code> times the bound, and above it (or after a breakdown) BiCGStab
+runs again from its iterate, at most <code class="docutils literal notranslate"><span class="pre">BICGSTAB_RESTARTS</span></code> times within the same budget; then it raises.</p>
+<p><strong>Exact solves.</strong> Without contact, with linear laws and the factorization as preconditioner, <span class="math notranslate nohighlight">\(\mathbf P =
+\mathbf K^{-1}\)</span> to round-off: each solve applies <span class="math notranslate nohighlight">\(\mathbf P\)</span> once, checks <a class="reference internal" href="#equation-eq-la-krylov-stop">(5)</a> and refines only
+where it misses (iterative refinement <a class="footnote-reference brackets" href="#footcite-wilkinson1965" id="id10" role="doc-noteref"><span class="fn-bracket">[</span>10<span class="fn-bracket">]</span></a><a class="footnote-reference brackets" href="#footcite-higham2002" id="id11" role="doc-noteref"><span class="fn-bracket">[</span>11<span class="fn-bracket">]</span></a>),</p>
+<div class="math notranslate nohighlight" id="equation-eq-la-refine">
+<span class="eqno">(6)<a class="headerlink" href="#equation-eq-la-refine" title="Link to this equation">#</a></span>\[\mathbf z \leftarrow \mathbf z + \mathbf P(\mathbf b - \mathbf J\mathbf z),\quad\text{at most `REFINEMENTS` times},\]</div>
+<p>one host solve per linear solve: a linear equilibrium costs two host solves and its gradient three
+(<code class="docutils literal notranslate"><span class="pre">tests/test_static_analysis.py::test_a_linear_equilibrium_makes_two_host_solves_and_its_gradient_three</span></code>).</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Constant (<code class="docutils literal notranslate"><span class="pre">dyna_jax/analysis/static.py</span></code>)</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>Role</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">CG_FRACTION</span></code></p></td>
+<td><p>0.1</p></td>
+<td><p>relative tolerance of a Newton step, times the Newton <code class="docutils literal notranslate"><span class="pre">tol</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FLOOR</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(10^3\varepsilon\)</span></p></td>
+<td><p>round-off level of the CG residual relative to <span class="math notranslate nohighlight">\(|\mathbf J||\mathbf z|\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BICGSTAB_FLOOR</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(10\varepsilon\)</span></p></td>
+<td><p>the same for BiCGStab</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">STABILISE</span></code></p></td>
+<td><p>10</p></td>
+<td><p>iterations between two true residuals of the CG</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">STALLS</span></code></p></td>
+<td><p>3</p></td>
+<td><p>true residuals without decrease that make a stall</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">STALL_RESIDUAL</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(10^{-6}\)</span></p></td>
+<td><p>a stall stops only below this times <span class="math notranslate nohighlight">\(|\mathbf b|\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UNIT</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(10^{20}\)</span></p></td>
+<td><p>unit of the unknown, times <span class="math notranslate nohighlight">\(|\mathbf P\mathbf b|\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">START</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(10^{-2}\)</span></p></td>
+<td><p>random part of the BiCGStab start</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">RESIDUAL_CHECK</span></code></p></td>
+<td><p>10</p></td>
+<td><p>final check of a BiCGStab or exact solve, times the bound</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">BICGSTAB_RESTARTS</span></code></p></td>
+<td><p>10</p></td>
+<td><p>runs of BiCGStab after its first</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">REFINEMENTS</span></code></p></td>
+<td><p>10</p></td>
+<td><p>refinements of an exact solve</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="th-la-amg">
+<span id="smoothed-aggregation-multigrid"></span><h2>Smoothed-aggregation multigrid<a class="headerlink" href="#th-la-amg" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">preconditioner=&quot;multigrid&quot;</span></code> is one V-cycle of algebraic multigrid by smoothed aggregation <a class="footnote-reference brackets" href="#footcite-vanek1996" id="id12" role="doc-noteref"><span class="fn-bracket">[</span>12<span class="fn-bracket">]</span></a> for
+a symmetric positive definite matrix, given the node of each unknown and the near-null space <span class="math notranslate nohighlight">\(\mathbf B_0\)</span> (the rigid
+modes of the free dofs; in axisymmetry also the radial translation). From level <span class="math notranslate nohighlight">\(l\)</span> to <span class="math notranslate nohighlight">\(l+1\)</span>:</p>
+<ol class="arabic">
+<li><p><em>Graph</em>: two nodes are neighbours when <span class="math notranslate nohighlight">\(\mathbf A_l\)</span> couples one of their unknowns; no filter of the strength of
+the connections (it would depend on the values, and the shapes must not).</p></li>
+<li><p><em>Aggregation</em> in three deterministic phases, in the order of the nodes: each node whose neighbours are all free
+becomes an aggregate with them; each node left joins the aggregate holding most of its neighbours; the nodes still
+left form aggregates with their neighbours still left.</p></li>
+<li><p><em>Tentative prolongator</em>: on each aggregate <span class="math notranslate nohighlight">\(a\)</span>, the thin SVD <span class="math notranslate nohighlight">\(\mathbf B_a = \mathbf U\mathbf S\mathbf V^{\mathsf
+T}\)</span> of its rows of the near-null space, kept to the singular values above <code class="docutils literal notranslate"><span class="pre">RANK</span></code> times the largest; <span class="math notranslate nohighlight">\(\mathbf T_l\)</span>
+holds the blocks <span class="math notranslate nohighlight">\(\mathbf U\)</span> (<span class="math notranslate nohighlight">\(\mathbf T^{\mathsf T}\mathbf T = \mathbf I\)</span>, <span class="math notranslate nohighlight">\(\mathbf T\mathbf R = \mathbf B\)</span>), and
+<span class="math notranslate nohighlight">\(\mathbf B_{l+1}\)</span> stacks the <span class="math notranslate nohighlight">\(\mathbf S\mathbf V^{\mathsf T}\)</span>.</p></li>
+<li><p><em>Smoothing and Galerkin product</em>:</p>
+<div class="math notranslate nohighlight" id="equation-eq-la-prolongator">
+<span class="eqno">(7)<a class="headerlink" href="#equation-eq-la-prolongator" title="Link to this equation">#</a></span>\[   \mathbf P_l = \big(\mathbf I - \omega_l\mathbf D_l^{-1}\mathbf A_l\big)\mathbf T_l,\quad
+   \omega_l = \frac{4}{3\rho_l},\quad
+   \mathbf A_{l+1} = \mathbf P_l^{\mathsf T}\mathbf A_l\mathbf P_l,\]</div>
+<p><span class="math notranslate nohighlight">\(\rho_l\)</span> = <code class="docutils literal notranslate"><span class="pre">MARGIN</span></code> times the largest eigenvalue of <span class="math notranslate nohighlight">\(\mathbf D_l^{-1}\mathbf A_l\)</span> (<span class="math notranslate nohighlight">\(\mathbf D_l\)</span> the diagonal),
+computed by ARPACK’s Lanczos on <span class="math notranslate nohighlight">\(\mathbf D^{-1/2}\mathbf A\mathbf D^{-1/2}\)</span> at <span class="math notranslate nohighlight">\(10^{-3}\)</span> from a fixed start, or
+densely below 300 unknowns; <span class="math notranslate nohighlight">\(\mathbf A_{l+1}\)</span> made exactly symmetric.</p>
+</li>
+<li><p><em>Stop</em> when <span class="math notranslate nohighlight">\(n_{l+1} \le\)</span> <code class="docutils literal notranslate"><span class="pre">COARSEST</span></code>, at <code class="docutils literal notranslate"><span class="pre">MAX_LEVELS</span></code>, or when the coarsening ratio <span class="math notranslate nohighlight">\(n_l/n_{l+1}\)</span> falls below
+<code class="docutils literal notranslate"><span class="pre">RATIO</span></code> (that level is not added). The coarsest matrix is dense and factorized by Cholesky in JAX, on the device;
+a coarsest level above <code class="docutils literal notranslate"><span class="pre">COARSEST_MAX</span></code> unknowns is refused.</p></li>
+</ol>
+<p>The patterns of <span class="math notranslate nohighlight">\(\mathbf T_l\)</span>, <span class="math notranslate nohighlight">\(\mathbf P_l\)</span>, <span class="math notranslate nohighlight">\(\mathbf A_{l+1}\)</span> come from the pattern of <span class="math notranslate nohighlight">\(\mathbf A_0\)</span> and the mesh
+alone and are built once per pattern; the values are made by SciPy in one host callback for all the cases of a
+<code class="docutils literal notranslate"><span class="pre">jax.vmap</span></code>. The <strong>V-cycle</strong> <a class="footnote-reference brackets" href="#footcite-briggs2000" id="id13" role="doc-noteref"><span class="fn-bracket">[</span>13<span class="fn-bracket">]</span></a> is symmetric, so that the conjugate gradient stays valid:</p>
+<div class="math notranslate nohighlight" id="equation-eq-la-vcycle">
+<span class="eqno">(8)<a class="headerlink" href="#equation-eq-la-vcycle" title="Link to this equation">#</a></span>\[\mathbf x_1 = \mathbf S_l\mathbf b,\quad
+\mathbf x_2 = \mathbf x_1 + \mathbf P_l V_{l+1}\big(\mathbf P_l^{\mathsf T}(\mathbf b - \mathbf A_l\mathbf x_1)\big),
+\quad
+V_l(\mathbf b) = \mathbf x_2 + \mathbf S_l(\mathbf b - \mathbf A_l\mathbf x_2),\]</div>
+<p><span class="math notranslate nohighlight">\(V_L\)</span> the Cholesky solve, <span class="math notranslate nohighlight">\(\mathbf S_l = p(\mathbf D^{-1}\mathbf A)\mathbf D^{-1}\)</span> the Chebyshev smoother
+<a class="footnote-reference brackets" href="#footcite-adams2003" id="id14" role="doc-noteref"><span class="fn-bracket">[</span>14<span class="fn-bracket">]</span></a> of degree <code class="docutils literal notranslate"><span class="pre">CHEBYSHEV_DEGREE</span></code> over <span class="math notranslate nohighlight">\([\rho_l/\mathrm{CHEBYSHEV\_RATIO},\ \rho_l]\)</span>, symmetric and
+positive since <span class="math notranslate nohighlight">\(\rho_l\)</span> bounds the spectrum. The cycle runs in JAX on the device of the right-hand side.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Constant (<code class="docutils literal notranslate"><span class="pre">dyna_jax/linalg/_multigrid.py</span></code>)</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>Role</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">COARSEST</span></code></p></td>
+<td><p>2000</p></td>
+<td><p>unknowns of a coarsest level</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">COARSEST_MAX</span></code></p></td>
+<td><p>6000</p></td>
+<td><p>largest coarsest level accepted</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MAX_LEVELS</span></code></p></td>
+<td><p>10</p></td>
+<td><p>levels, the matrix itself included</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">RATIO</span></code></p></td>
+<td><p>1.5</p></td>
+<td><p>least coarsening ratio of a level</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">RANK</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(10^{-10}\)</span></p></td>
+<td><p>relative singular value kept in the tentative prolongator</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MARGIN</span></code></p></td>
+<td><p>1.1</p></td>
+<td><p>factor on the estimate of <span class="math notranslate nohighlight">\(\lambda_{\max}(\mathbf D^{-1}\mathbf A)\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">CHEBYSHEV_DEGREE</span></code></p></td>
+<td><p>2</p></td>
+<td><p>degree of the smoother</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">CHEBYSHEV_RATIO</span></code></p></td>
+<td><p>30</p></td>
+<td><p>the smoother acts on <span class="math notranslate nohighlight">\([\rho/30, \rho]\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SINGULAR</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(10^{-14}\)</span></p></td>
+<td><p>relative Cholesky pivot of a coarsest matrix not definite</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Limits.</strong> Without a strength filter, materials of very different stiffnesses or bodies joined only by contact
+springs coarsen as if they were one, and the convergence degrades; a structure not held raises (its rigid modes are in
+the coarse space exactly); the near-null space is that of the build coordinates.</p>
+</section>
+<section id="th-la-woodbury">
+<span id="exact-solves-on-the-contact-dofs"></span><h2>Exact solves on the contact dofs<a class="headerlink" href="#th-la-woodbury" title="Link to this heading">#</a></h2>
+<p>With a contact (every method but the Lagrange multipliers), the contact forces depend on and act on the free contact
+dofs <span class="math notranslate nohighlight">\(\mathbf E\)</span> alone (<span class="math notranslate nohighlight">\(m\)</span> of them), so that the Jacobian is</p>
+<div class="math notranslate nohighlight" id="equation-eq-la-contact-jacobian">
+<span class="eqno">(9)<a class="headerlink" href="#equation-eq-la-contact-jacobian" title="Link to this equation">#</a></span>\[\mathbf J = \mathbf B + \mathbf E\mathbf H\mathbf E^{\mathsf T},\]</div>
+<p><span class="math notranslate nohighlight">\(\mathbf B = \mathbf K\)</span> (or the step matrix of an implicit step) sparse and symmetric, <span class="math notranslate nohighlight">\(\mathbf H\)</span> a dense <span class="math notranslate nohighlight">\(m\times m\)</span>
+block, not symmetric with friction or large sliding, zero on the open pairs. <span class="math notranslate nohighlight">\(\mathbf H\)</span> is read <strong>on the operator
+itself</strong>: <span class="math notranslate nohighlight">\(\mathbf J_{EE} = (\mathbf J\mathbf e_j)_E\)</span> by products on probe vectors, one per colour of a colouring of
+the contact dofs <a class="footnote-reference brackets" href="#footcite-curtis1974" id="id15" role="doc-noteref"><span class="fn-bracket">[</span>15<span class="fn-bracket">]</span></a><a class="footnote-reference brackets" href="#footcite-coleman1983" id="id16" role="doc-noteref"><span class="fn-bracket">[</span>16<span class="fn-bracket">]</span></a> in small sliding and one per contact dof in large sliding, <code class="docutils literal notranslate"><span class="pre">32</span></code>
+at a time; then <span class="math notranslate nohighlight">\(\mathbf H = \mathbf J_{EE} - \mathbf B_{EE}\)</span>. With the factorization of <span class="math notranslate nohighlight">\(\mathbf B\)</span> and the columns
+<span class="math notranslate nohighlight">\(\mathbf Z = \mathbf B^{-1}\mathbf E\)</span>, the Sherman-Morrison-Woodbury formula
+<a class="footnote-reference brackets" href="#footcite-sherman1950" id="id17" role="doc-noteref"><span class="fn-bracket">[</span>17<span class="fn-bracket">]</span></a><a class="footnote-reference brackets" href="#footcite-woodbury1950" id="id18" role="doc-noteref"><span class="fn-bracket">[</span>18<span class="fn-bracket">]</span></a><a class="footnote-reference brackets" href="#footcite-golub2013" id="id19" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a> gives, for any <span class="math notranslate nohighlight">\(\mathbf H\)</span>,</p>
+<div class="math notranslate nohighlight" id="equation-eq-la-woodbury">
+<span class="eqno">(10)<a class="headerlink" href="#equation-eq-la-woodbury" title="Link to this equation">#</a></span>\[\mathbf J^{-1}\mathbf b = \mathbf y - \mathbf Z\mathbf H\mathbf C^{-1}\mathbf y_E,
+\qquad
+\mathbf J^{-\mathsf T}\mathbf b = \mathbf y - \mathbf Z\mathbf C^{-\mathsf T}\mathbf H^{\mathsf T}\mathbf y_E,
+\qquad
+\mathbf y = \mathbf B^{-1}\mathbf b,\ \mathbf C = \mathbf I + \mathbf Z_E\mathbf H,\]</div>
+<p><span class="math notranslate nohighlight">\(\mathbf Z_E = \mathbf E^{\mathsf T}\mathbf Z\)</span>, <span class="math notranslate nohighlight">\(\mathbf C\)</span> factorized by LU in JAX (declared singular, and the
+solve NaN, when its pivot ratio is below <span class="math notranslate nohighlight">\(10^3\varepsilon\)</span>). Each solve applies <a class="reference internal" href="#equation-eq-la-woodbury">(10)</a> once, checks
+<a class="reference internal" href="#equation-eq-la-krylov-stop">(5)</a> and refines as <a class="reference internal" href="#equation-eq-la-refine">(6)</a>; a residual still above <code class="docutils literal notranslate"><span class="pre">RESIDUAL_CHECK</span></code> times the bound is
+a failure, never a silent result. The exact solve is used when <span class="math notranslate nohighlight">\(m \le\)</span> <code class="docutils literal notranslate"><span class="pre">WOODBURY_DOFS</span></code> = 1024, <span class="math notranslate nohighlight">\(\mathbf Z\)</span> holds at
+most <code class="docutils literal notranslate"><span class="pre">WOODBURY_BYTES</span></code> = <span class="math notranslate nohighlight">\(2^{28}\)</span> bytes and a solve needs at most <code class="docutils literal notranslate"><span class="pre">WOODBURY_PROBES</span></code> = 128 probes; beyond, the Krylov
+wrappers with the preconditioner alone.</p>
+<p><strong>Block Jacobi on the GPU.</strong> With <code class="docutils literal notranslate"><span class="pre">preconditioner=&quot;jacobi&quot;</span></code> the wrappers take <span class="math notranslate nohighlight">\(\mathbf P\mathbf r = \mathbf r /
+\operatorname{diag}\mathbf B\)</span> off <span class="math notranslate nohighlight">\(\mathbf E\)</span> and <span class="math notranslate nohighlight">\(\mathbf J_{EE}^{-1}\mathbf r_E\)</span> on <span class="math notranslate nohighlight">\(\mathbf E\)</span> (its transpose in a
+transposed solve; the inverse diagonal of <span class="math notranslate nohighlight">\(\mathbf B\)</span> where <span class="math notranslate nohighlight">\(\mathbf J_{EE}\)</span> is singular): the springs of the contact,
+which the diagonal of <span class="math notranslate nohighlight">\(\mathbf B\)</span> does not see, are inverted exactly.</p>
+</section>
+<section id="th-la-limits">
+<span id="limits"></span><h2>Limits<a class="headerlink" href="#th-la-limits" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>PARDISO and cuDSS factorize real matrices only; complex matrices go to SuperLU on the host.</p></li>
+<li><p>The store bounds the live factorizations: a <code class="docutils literal notranslate"><span class="pre">jax.vmap</span></code> beyond <code class="docutils literal notranslate"><span class="pre">max_count</span></code> cases over values that change the matrix
+needs larger budgets.</p></li>
+<li><p>Jacobi-preconditioned Krylov solves may not reach their tolerance on ill-conditioned models (slender, finely
+meshed); the messages say to take the factorization.</p></li>
+<li><p>The multigrid has no strength filter and takes symmetric positive definite matrices only.</p></li>
+</ul>
+</section>
+<section id="implementation-and-examples">
+<h2>Implementation and examples<a class="headerlink" href="#implementation-and-examples" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Files: <code class="docutils literal notranslate"><span class="pre">dyna_jax/linalg/sparse.py</span></code>, <code class="docutils literal notranslate"><span class="pre">dyna_jax/assembly/assembler.py</span></code>, <code class="docutils literal notranslate"><span class="pre">dyna_jax/linalg/factorization.py</span></code>,
+<code class="docutils literal notranslate"><span class="pre">dyna_jax/linalg/backends.py</span></code>, <code class="docutils literal notranslate"><span class="pre">dyna_jax/linalg/factor_cache.py</span></code>, <code class="docutils literal notranslate"><span class="pre">dyna_jax/linalg/_multigrid.py</span></code>,
+<code class="docutils literal notranslate"><span class="pre">dyna_jax/analysis/static.py</span></code> (<code class="docutils literal notranslate"><span class="pre">_PreconditionedCG</span></code>, <code class="docutils literal notranslate"><span class="pre">_PreconditionedBiCGStab</span></code>, <code class="docutils literal notranslate"><span class="pre">_FactorizedSolve</span></code>,
+<code class="docutils literal notranslate"><span class="pre">_ContactSolve</span></code>).</p></li>
+<li><p>Public entries: <a class="reference internal" href="../api/generated/dyna_jax.linalg.factorize.html#dyna_jax.linalg.factorize" title="dyna_jax.linalg.factorize"><code class="xref py py-func docutils literal notranslate"><span class="pre">factorize()</span></code></a>, <a class="reference internal" href="../api/generated/dyna_jax.linalg.SparseMatrix.html#dyna_jax.linalg.SparseMatrix" title="dyna_jax.linalg.SparseMatrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">SparseMatrix</span></code></a>,
+<a class="reference internal" href="../api/generated/dyna_jax.linalg.SuperLU.html#dyna_jax.linalg.SuperLU" title="dyna_jax.linalg.SuperLU"><code class="xref py py-class docutils literal notranslate"><span class="pre">SuperLU</span></code></a>, <a class="reference internal" href="../api/generated/dyna_jax.linalg.Pardiso.html#dyna_jax.linalg.Pardiso" title="dyna_jax.linalg.Pardiso"><code class="xref py py-class docutils literal notranslate"><span class="pre">Pardiso</span></code></a>,
+<a class="reference internal" href="../api/generated/dyna_jax.linalg.register_backend.html#dyna_jax.linalg.register_backend" title="dyna_jax.linalg.register_backend"><code class="xref py py-func docutils literal notranslate"><span class="pre">register_backend()</span></code></a>, <a class="reference internal" href="../api/generated/dyna_jax.linalg.get_backend.html#dyna_jax.linalg.get_backend" title="dyna_jax.linalg.get_backend"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_backend()</span></code></a>,
+<a class="reference internal" href="../api/linalg.html#dyna_jax.linalg.STORE" title="dyna_jax.linalg.STORE"><code class="xref py py-data docutils literal notranslate"><span class="pre">STORE</span></code></a>, <a class="reference internal" href="../api/generated/dyna_jax.linalg.SingularMatrixError.html#dyna_jax.linalg.SingularMatrixError" title="dyna_jax.linalg.SingularMatrixError"><code class="xref py py-class docutils literal notranslate"><span class="pre">SingularMatrixError</span></code></a>,
+<a class="reference internal" href="../api/analysis.html#dyna_jax.analysis.PRECONDITIONERS" title="dyna_jax.analysis.PRECONDITIONERS"><code class="xref py py-data docutils literal notranslate"><span class="pre">PRECONDITIONERS</span></code></a>.</p></li>
+<li><p>Guides: <a class="reference internal" href="../user_guide/assembly_and_solvers.html"><span class="doc">Assembly and linear solvers</span></a>, <a class="reference internal" href="../user_guide/gpu.html"><span class="doc">CPU or GPU</span></a>, <a class="reference internal" href="../learn/plot_06_assembly.html"><span class="doc">6. Assembly: the stiffness and mass matrices</span></a>,
+<a class="reference internal" href="../api/transformations.html"><span class="doc">JAX transformations of the public entries</span></a>.</p></li>
+</ul>
+<p>.. rubric:: References</p>
+<div class="docutils container" id="id20">
+</div>
+</section>
+</section>
+<hr class="footnotes docutils" />
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="footcite-li2005" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
+<p>Xiaoye S. Li. An overview of SuperLU: algorithms, implementation, and user interface. <em>ACM Transactions on Mathematical Software</em>, 31(3):302–325, 2005.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-george1973" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">2</a><span class="fn-bracket">]</span></span>
+<p>Alan George. Nested dissection of a regular finite element mesh. <em>SIAM Journal on Numerical Analysis</em>, 10(2):345–363, 1973.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-davis2006" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id3">3</a><span class="fn-bracket">]</span></span>
+<p>Timothy A. Davis. <em>Direct Methods for Sparse Linear Systems</em>. SIAM, Philadelphia, 2006.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-golub2013" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id4">1</a>,<a role="doc-backlink" href="#id19">2</a>)</span>
+<p>Gene H. Golub and Charles F. Van Loan. <em>Matrix Computations</em>. Johns Hopkins University Press, Baltimore, 4 edition, 2013.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-schenk2004" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id5">5</a><span class="fn-bracket">]</span></span>
+<p>Olaf Schenk and Klaus Gärtner. Solving unsymmetric sparse systems of linear equations with PARDISO. <em>Future Generation Computer Systems</em>, 20(3):475–487, 2004.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-bunch1977" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id6">6</a><span class="fn-bracket">]</span></span>
+<p>James R. Bunch and Linda Kaufman. Some stable methods for calculating inertia and solving symmetric linear systems. <em>Mathematics of Computation</em>, 31(137):163–179, 1977.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-hestenes1952" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id7">7</a><span class="fn-bracket">]</span></span>
+<p>Magnus R. Hestenes and Eduard Stiefel. Methods of conjugate gradients for solving linear systems. <em>Journal of Research of the National Bureau of Standards</em>, 49(6):409–436, 1952.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-saad2003" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id8">8</a><span class="fn-bracket">]</span></span>
+<p>Yousef Saad. <em>Iterative Methods for Sparse Linear Systems</em>. SIAM, Philadelphia, 2 edition, 2003.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-vandervorst1992" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id9">9</a><span class="fn-bracket">]</span></span>
+<p>H. A. van der Vorst. Bi-CGSTAB: a fast and smoothly converging variant of Bi-CG for the solution of nonsymmetric linear systems. <em>SIAM Journal on Scientific and Statistical Computing</em>, 13(2):631–644, 1992.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-wilkinson1965" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id10">10</a><span class="fn-bracket">]</span></span>
+<p>J. H. Wilkinson. <em>The Algebraic Eigenvalue Problem</em>. Clarendon Press, Oxford, 1965.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-higham2002" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id11">11</a><span class="fn-bracket">]</span></span>
+<p>Nicholas J. Higham. <em>Accuracy and Stability of Numerical Algorithms</em>. SIAM, Philadelphia, 2 edition, 2002.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-vanek1996" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id12">12</a><span class="fn-bracket">]</span></span>
+<p>P. Vaněk, J. Mandel, and M. Brezina. Algebraic multigrid by smoothed aggregation for second and fourth order elliptic problems. <em>Computing</em>, 56(3):179–196, 1996.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-briggs2000" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id13">13</a><span class="fn-bracket">]</span></span>
+<p>William L. Briggs, Van Emden Henson, and Steve F. McCormick. <em>A Multigrid Tutorial</em>. SIAM, Philadelphia, 2 edition, 2000.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-adams2003" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id14">14</a><span class="fn-bracket">]</span></span>
+<p>Mark Adams, Marian Brezina, Jonathan Hu, and Ray Tuminaro. Parallel multigrid smoothing: polynomial versus Gauss-Seidel. <em>Journal of Computational Physics</em>, 188(2):593–610, 2003.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-curtis1974" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id15">15</a><span class="fn-bracket">]</span></span>
+<p>A. R. Curtis, M. J. D. Powell, and J. K. Reid. On the estimation of sparse Jacobian matrices. <em>IMA Journal of Applied Mathematics</em>, 13(1):117–119, 1974.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-coleman1983" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id16">16</a><span class="fn-bracket">]</span></span>
+<p>Thomas F. Coleman and Jorge J. Moré. Estimation of sparse Jacobian matrices and graph coloring problems. <em>SIAM Journal on Numerical Analysis</em>, 20(1):187–209, 1983.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-sherman1950" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id17">17</a><span class="fn-bracket">]</span></span>
+<p>Jack Sherman and Winifred J. Morrison. Adjustment of an inverse matrix corresponding to a change in one element of a given matrix. <em>The Annals of Mathematical Statistics</em>, 21(1):124–127, 1950.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-woodbury1950" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id18">18</a><span class="fn-bracket">]</span></span>
+<p>Max A. Woodbury. Inverting modified matrices. Memorandum Report 42, Statistical Research Group, Princeton University, 1950.</p>
+</aside>
+</aside>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="nonlinear_solvers.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Solvers of the static equilibrium</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="eigenproblems.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Eigenproblems</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-la-sparse">Sparse matrices on a fixed pattern</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-la-solve">The differentiable linear solve</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-la-backends">Direct solvers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-la-singular">Detection of singular matrices</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-la-store">The store of factorizations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-la-krylov">The Krylov wrappers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-la-amg">Smoothed-aggregation multigrid</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-la-woodbury">Exact solves on the contact dofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-la-limits">Limits</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#implementation-and-examples">Implementation and examples</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Sacha Durain.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 19 Dec 2026.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

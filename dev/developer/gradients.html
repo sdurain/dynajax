@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Implementing gradients &#8212; DynaJAX</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/dynajax.css?v=f5b3d650" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>window.MathJax = {"tex": {"macros": {"bm": ["\\boldsymbol{#1}", 1], "K": "\\mathbf{K}", "M": "\\mathbf{M}", "C": "\\mathbf{C}", "uu": "\\mathbf{u}", "ff": "\\mathbf{f}", "dd": "\\mathrm{d}", "grad": "\\nabla", "tr": "\\operatorname{tr}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'developer/gradients';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://sdurain.github.io/dynajax/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://sdurain.github.io/dynajax/dev/developer/gradients.html" />
+    <link rel="icon" href="../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Adding an element" href="adding_an_element.html" />
+    <link rel="prev" title="Architecture" href="architecture.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="dev" />
+    <meta name="docbuild:last-update" content="19 Dec 2026"/>
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs..."
+         aria-label="Search the docs..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo-light.svg" class="logo__image only-light" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+    <img src="../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+  
+  
+    <p class="title logo__title">DynaJAX</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="architecture.html">Architecture</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Implementing gradients</a></li>
+<li class="toctree-l1"><a class="reference internal" href="adding_an_element.html">Adding an element</a></li>
+<li class="toctree-l1"><a class="reference internal" href="adding_a_law.html">Adding a constitutive law</a></li>
+<li class="toctree-l1"><a class="reference internal" href="adding_a_solver.html">Adding a solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testing.html">Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="writing_docs.html">Writing the documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="docstrings.html">Docstrings</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Developer guide</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Implementing gradients</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="implementing-gradients">
+<h1>Implementing gradients<a class="headerlink" href="#implementing-gradients" title="Link to this heading">#</a></h1>
+<p>Every public analysis of DynaJAX is differentiable with respect to its named values, to any order, in forward and
+reverse mode, under <code class="docutils literal notranslate"><span class="pre">jax.vmap</span></code> and <code class="docutils literal notranslate"><span class="pre">jax.jit</span></code>. That property is not obtained by differentiating through the solvers: it
+is designed, operation by operation, with a small number of mechanisms. A new operation uses one of them; it never
+differentiates a solver’s iterations.</p>
+<section id="the-rule-differentiate-the-equation-never-the-algorithm">
+<h2>The rule: differentiate the equation, never the algorithm<a class="headerlink" href="#the-rule-differentiate-the-equation-never-the-algorithm" title="Link to this heading">#</a></h2>
+<p>An operation of a finite element code returns the solution <span class="math notranslate nohighlight">\(x\)</span> of an equation <span class="math notranslate nohighlight">\(R(x, \theta) = 0\)</span>: a linear system, an
+equilibrium, an eigenproblem, a time step. Its derivative follows from the equation (the implicit function theorem):</p>
+<div class="math notranslate nohighlight">
+\[\frac{\partial R}{\partial x}\,\dot x = -\frac{\partial R}{\partial\theta}\,\dot\theta
+\qquad\text{(forward)},\qquad
+\left(\frac{\partial R}{\partial x}\right)^{\mathsf T}\lambda = \bar x,\quad
+\bar\theta = -\left(\frac{\partial R}{\partial\theta}\right)^{\mathsf T}\lambda
+\qquad\text{(reverse)}.\]</div>
+<p>The derivative is then exact at the converged solution, costs one linear solve with the matrix the algorithm already
+factorized, and does not depend on how many iterations the algorithm took, nor on its tolerances, restarts and line
+searches (which JAX could not differentiate anyway when they run on the host).</p>
+</section>
+<section id="the-mechanisms-and-where-they-are-used">
+<h2>The mechanisms, and where they are used<a class="headerlink" href="#the-mechanisms-and-where-they-are-used" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 37.0%" />
+<col style="width: 37.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Mechanism</p></th>
+<th class="head"><p>What it differentiates</p></th>
+<th class="head"><p>Where</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">jax.lax.custom_linear_solve</span></code></p></td>
+<td><p>a linear solve <span class="math notranslate nohighlight">\(A x = b\)</span>: tangent and adjoint by the same factors (<span class="math notranslate nohighlight">\(A^{\mathsf T}\)</span> for the adjoint), derivative
+with respect to the values of <span class="math notranslate nohighlight">\(A\)</span> by its <code class="docutils literal notranslate"><span class="pre">matvec</span></code>, which is the JAX product <code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">&#64;</span> <span class="pre">x</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">linalg/factorization.py</span></code> (sparse, host or device backends), <code class="docutils literal notranslate"><span class="pre">linalg/dense.py</span></code>, the harmonic solve of
+<span class="math notranslate nohighlight">\(Z(\omega)\)</span> (<code class="docutils literal notranslate"><span class="pre">analysis/harmonic.py</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">optx.ImplicitAdjoint</span></code> (optimistix)</p></td>
+<td><p>the root of the static equilibrium found by Newton with the conjugate gradient of lineax; the same preconditioned
+CG solves the adjoint</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">analysis/static.py</span></code> (without contact, contact by penalty and augmented Lagrangian, friction)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">jax.lax.custom_root</span></code></p></td>
+<td><p>a root whose tangent solve is a bordered system (Lagrange multipliers of contact)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">analysis/static.py</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">jax.custom_jvp</span></code> with an explicit rule</p></td>
+<td><p>eigenpairs (<span class="math notranslate nohighlight">\(\dot\lambda = \phi^{\mathsf T}(\dot K - \lambda\dot M)\phi\)</span>, a bordered system per mode for
+<span class="math notranslate nohighlight">\(\dot\phi\)</span>), complex eigenpairs, roots solved densely</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">linalg/eigen.py</span></code>, <code class="docutils literal notranslate"><span class="pre">linalg/eigen_complex.py</span></code>, <code class="docutils literal notranslate"><span class="pre">analysis/modal.py</span></code>, <code class="docutils literal notranslate"><span class="pre">analysis/_reduced.py</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Diffrax adjoints</p></td>
+<td><p>the time loop: <code class="docutils literal notranslate"><span class="pre">RecursiveCheckpointAdjoint</span></code> (reverse, memory bounded by checkpoints), <code class="docutils literal notranslate"><span class="pre">ForwardMode</span></code>,
+<code class="docutils literal notranslate"><span class="pre">DirectAdjoint</span></code> (both, for higher orders), chosen by <code class="docutils literal notranslate"><span class="pre">transient_settings(derivatives=...)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">analysis/transient.py</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>host callbacks through <code class="docutils literal notranslate"><span class="pre">linalg._devices.callback</span></code></p></td>
+<td><p>nothing by themselves: a callback (SuperLU, PARDISO, ARPACK, the contact search) is only ever called inside one of
+the mechanisms above, which gives its derivative</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">linalg/</span></code>, <code class="docutils literal notranslate"><span class="pre">model/contact.py</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>One derivative rule per mathematical object.</strong> The eigenpairs of the symmetric problem have one rule
+(<code class="docutils literal notranslate"><span class="pre">linalg/eigen.py</span></code>), shared by the Lanczos, LOBPCG and dense methods; the complex modes have one
+(<code class="docutils literal notranslate"><span class="pre">linalg/eigen_complex.py</span></code>). A second rule for the same object is a bug waiting to diverge from the first.</p>
+</section>
+<section id="a-host-callback-is-never-differentiated">
+<h2>A host callback is never differentiated<a class="headerlink" href="#a-host-callback-is-never-differentiated" title="Link to this heading">#</a></h2>
+<p>JAX has no sparse direct solver on the CPU. The factorization runs on the host (SciPy’s SuperLU, Intel’s PARDISO),
+is kept in a store (<code class="docutils literal notranslate"><span class="pre">linalg/factor_cache.py</span></code>), and JAX carries an integer handle. The solve is a
+<code class="docutils literal notranslate"><span class="pre">custom_linear_solve</span></code> whose <code class="docutils literal notranslate"><span class="pre">matvec</span></code> is the JAX product <code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">&#64;</span> <span class="pre">x</span></code> and whose <code class="docutils literal notranslate"><span class="pre">solve</span></code> is the callback:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>jax.lax.custom_linear_solve(lambda x: A @ x, b, solve=&lt;callback, trans "N"&gt;, transpose_solve=&lt;callback, trans "T"&gt;)
+</pre></div>
+</div>
+<p>JAX then derives the tangent (another solve with the same factors), the adjoint (the transposed solve), the derivative
+with respect to the matrix values (through <code class="docutils literal notranslate"><span class="pre">matvec</span></code>), <code class="docutils literal notranslate"><span class="pre">jax.vmap</span></code> (a batch of right-hand sides or of factorizations)
+and higher orders, from the linear equation alone. The matrix values never cross back to the host after the
+factorization. The same holds for a backend registered by <code class="docutils literal notranslate"><span class="pre">register_backend</span></code> (<a class="reference internal" href="adding_a_solver.html"><span class="doc">Adding a solver</span></a>): it is
+differentiated without a line of derivative code.</p>
+<p>Every host callback goes through <code class="docutils literal notranslate"><span class="pre">linalg._devices.callback</span></code>, which raises a clear error at the trace when JAX has no
+CPU platform, and which knows the device rule of <a class="reference internal" href="../user_guide/gpu.html"><span class="doc">CPU or GPU</span></a>.</p>
+</section>
+<section id="what-cannot-be-differentiated-and-what-the-library-does">
+<h2>What cannot be differentiated, and what the library does<a class="headerlink" href="#what-cannot-be-differentiated-and-what-the-library-does" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Static inputs</strong>: the mesh topology, the regions, the formulations, the laws, the contact pairs, the number of
+modes, the shapes of the values. They are Python objects of the setup; changing them builds the model again.</p></li>
+<li><p><strong>Non-smooth responses</strong>: the status of a contact pair, the stick or slip of friction.
+The derivative is that of the current branch (the active set at the solution); it is exact away from a change of
+status and one-sided at it.</p></li>
+<li><p><strong>Repeated eigenvalues</strong>: the eigenvector derivatives are undefined (any combination of the modes of a pair is a
+mode). The rule writes a <code class="docutils literal notranslate"><span class="pre">WARNING</span></code> when two computed eigenvalues are closer than <code class="docutils literal notranslate"><span class="pre">REPEATED_GAP</span></code> (relative <span class="math notranslate nohighlight">\(10^{-8}\)</span>,
+<code class="docutils literal notranslate"><span class="pre">linalg/eigen.py</span></code>); the eigenvalue derivatives are right only along perturbations that keep the symmetry, and the
+bordered system of a mode-shape derivative is singular there: with Lanczos it raises <code class="docutils literal notranslate"><span class="pre">SingularMatrixError</span></code> (whose
+message, written for a structure that is not held, misleads in this case), with the dense and LOBPCG methods it
+returns finite but meaningless values. A known limit, measured on 15 December 2026.</p></li>
+</ul>
+</section>
+<section id="adding-a-differentiable-operation-the-checklist">
+<h2>Adding a differentiable operation: the checklist<a class="headerlink" href="#adding-a-differentiable-operation-the-checklist" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p>Write the operation as the solution of an equation, and choose the mechanism above that differentiates it. If it
+needs a host computation, call it through <code class="docutils literal notranslate"><span class="pre">linalg._devices.callback</span></code> inside that mechanism.</p></li>
+<li><p>Test <code class="docutils literal notranslate"><span class="pre">jax.jvp</span></code> and <code class="docutils literal notranslate"><span class="pre">jax.grad</span></code> against central finite differences with a step study (the step at which truncation
+and round-off balance), with the tolerance and the measured figure written in the test’s docstring.</p></li>
+<li><p>Test <code class="docutils literal notranslate"><span class="pre">jax.vmap</span></code> against a loop of single cases, <code class="docutils literal notranslate"><span class="pre">jax.jit</span></code> (a second call with new values compiles nothing:
+count the compilations), and <code class="docutils literal notranslate"><span class="pre">jax.eval_shape</span></code> and <code class="docutils literal notranslate"><span class="pre">repr</span></code> of the result (the review list of the repository).</p></li>
+<li><p>If the operation has a non-smooth regime, test the derivative on each side and document the branch taken.</p></li>
+<li><p>Run the GPU test (<code class="docutils literal notranslate"><span class="pre">tools/check.sh</span> <span class="pre">--gpu</span></code>): the same derivatives within the tolerances of the CPU.</p></li>
+</ol>
+<p>The <a class="reference internal" href="../theory/differentiation.html"><span class="doc">Differentiation</span></a> page gives the mathematics of each rule; <a class="reference internal" href="../api/transformations.html"><span class="doc">JAX transformations of the public entries</span></a> lists, per
+public entry, what is supported.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="architecture.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Architecture</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="adding_an_element.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Adding an element</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-rule-differentiate-the-equation-never-the-algorithm">The rule: differentiate the equation, never the algorithm</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-mechanisms-and-where-they-are-used">The mechanisms, and where they are used</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-host-callback-is-never-differentiated">A host callback is never differentiated</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-cannot-be-differentiated-and-what-the-library-does">What cannot be differentiated, and what the library does</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#adding-a-differentiable-operation-the-checklist">Adding a differentiable operation: the checklist</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Sacha Durain.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 19 Dec 2026.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

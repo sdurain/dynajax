@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Constitutive laws &#8212; DynaJAX</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/dynajax.css?v=f5b3d650" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>window.MathJax = {"tex": {"macros": {"bm": ["\\boldsymbol{#1}", 1], "K": "\\mathbf{K}", "M": "\\mathbf{M}", "C": "\\mathbf{C}", "uu": "\\mathbf{u}", "ff": "\\mathbf{f}", "dd": "\\mathrm{d}", "grad": "\\nabla", "tr": "\\operatorname{tr}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'theory/constitutive_laws';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://sdurain.github.io/dynajax/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://sdurain.github.io/dynajax/dev/theory/constitutive_laws.html" />
+    <link rel="icon" href="../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Solvers of the static equilibrium" href="nonlinear_solvers.html" />
+    <link rel="prev" title="Structural elements" href="structural_elements.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="dev" />
+    <meta name="docbuild:last-update" content="19 Dec 2026"/>
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs..."
+         aria-label="Search the docs..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo-light.svg" class="logo__image only-light" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+    <img src="../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+  
+  
+    <p class="title logo__title">DynaJAX</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/why_differentiable.html">Why a differentiable solver?</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Theory manual</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="finite_elements.html">Finite elements of the continuum</a></li>
+<li class="toctree-l2"><a class="reference internal" href="structural_elements.html">Structural elements</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Constitutive laws</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nonlinear_solvers.html">Solvers of the static equilibrium</a></li>
+<li class="toctree-l2"><a class="reference internal" href="linear_algebra.html">Sparse linear algebra</a></li>
+<li class="toctree-l2"><a class="reference internal" href="eigenproblems.html">Eigenproblems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="time_integration.html">Time integration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frequency_response.html">Frequency response</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contact.html">Contact and friction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reduction.html">Model reduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="differentiation.html">Differentiation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="inverse_problems.html">Inverse problems and designs of experiments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bibliography.html">Bibliography</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../verification/index.html">Verification, validation and benchmarks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../verification/verification.html">Verification: does DynaJAX solve its equations right?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verification/gradients.html">Verification of the gradients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verification/validation.html">Validation: does the model describe the real structure?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verification/performance.html">Performance: measured computing times</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../verification/checks/index.html">Checks run at each build</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../verification/checks/plot_01_spatial_convergence.html">Convergence in space: Lamé’s cylinder and the patch test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../verification/checks/plot_02_temporal_convergence.html">Convergence in time: generalized-alpha and central differences</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../verification/checks/plot_03_gradient_checks.html">Gradient checks: every analysis against finite differences</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../verification/checks/plot_04_compile_and_run_times.html">Compile and run times</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../background/index.html" class="nav-link">Background</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Theory manual</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Constitutive laws</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="constitutive-laws">
+<h1>Constitutive laws<a class="headerlink" href="#constitutive-laws" title="Link to this heading">#</a></h1>
+<p>A constitutive law of DynaJAX is a <strong>scalar strain-energy density</strong> <span class="math notranslate nohighlight">\(\psi(\boldsymbol\varepsilon;\boldsymbol\theta)\)</span>,
+a function of the strain tensor and of the parameters of the law. The stress is its gradient and the tangent its
+Hessian, both obtained by automatic differentiation at the material point. This page gives each law as it is coded,
+its stresses and tangents, and the plane-stress condensation. The element matrices that use the tangent are in
+<a class="reference internal" href="finite_elements.html"><span class="doc">Finite elements of the continuum</span></a>; the notation is that of <a class="reference internal" href="index.html#th-notation"><span class="std std-ref">Notation</span></a>.</p>
+<section id="th-cl-energies">
+<span id="laws-as-energies"></span><h2>Laws as energies<a class="headerlink" href="#th-cl-energies" title="Link to this heading">#</a></h2>
+<p><strong>Physical problem.</strong> An elastic material stores the work done on it in a potential: its stress derives from an
+energy density, and its tangent is the second derivative of that energy <a class="footnote-reference brackets" href="#footcite-timoshenko1970" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>.</p>
+<p><strong>What the code does.</strong> Every law has the signature <code class="docutils literal notranslate"><span class="pre">psi(eps,</span> <span class="pre">*parameters)</span></code> (<code class="docutils literal notranslate"><span class="pre">dyna_jax/elements/materials.py</span></code>), with
+<code class="docutils literal notranslate"><span class="pre">eps</span></code> the symmetric 3 x 3 strain tensor <span class="math notranslate nohighlight">\(\boldsymbol\varepsilon\)</span>. With <span class="math notranslate nohighlight">\(\mathbf G = \nabla\boldsymbol u\)</span> the
+displacement gradient at a quadrature point,</p>
+<div class="math notranslate nohighlight" id="equation-eq-cl-tangent">
+<span class="eqno">(1)<a class="headerlink" href="#equation-eq-cl-tangent" title="Link to this equation">#</a></span>\[\boldsymbol\sigma = \frac{\partial\psi}{\partial\boldsymbol\varepsilon}\bigg|_{\boldsymbol\varepsilon =
+\operatorname{sym}\mathbf G},
+\qquad
+\mathbb C_{ijkl} = \frac{\partial^2\,\psi(\operatorname{sym}\mathbf G)}{\partial G_{ij}\,\partial G_{kl}},\]</div>
+<p>the first by <code class="docutils literal notranslate"><span class="pre">jax.grad</span></code>, the second by <code class="docutils literal notranslate"><span class="pre">jax.hessian</span></code> of <span class="math notranslate nohighlight">\(\mathbf G\mapsto\psi(\operatorname{sym}\mathbf G)\)</span>
+(<code class="docutils literal notranslate"><span class="pre">material_tangent</span></code> in <code class="docutils literal notranslate"><span class="pre">dyna_jax/elements/solid.py</span></code>). Differentiating with respect to <span class="math notranslate nohighlight">\(\mathbf G\)</span> rather than
+<span class="math notranslate nohighlight">\(\boldsymbol\varepsilon\)</span> gives the tangent with its minor symmetries already applied, ready for the contraction with
+the shape-function gradients of <a class="reference internal" href="finite_elements.html"><span class="doc">Finite elements of the continuum</span></a>. Automatic differentiation is applied <strong>at the material point
+only</strong>: the element stiffness is an explicit sum over the quadrature points, never the Hessian of a whole cell
+energy, which would cost a dense Hessian per cell.</p>
+<p>Consequences that hold for every law:</p>
+<ul class="simple">
+<li><p>the tangent is <strong>symmetric</strong> (major symmetry), being a Hessian; the stiffness of a cell equals the Hessian of its
+energy <span class="math notranslate nohighlight">\(W_e = \sum_q \psi(\boldsymbol\varepsilon_q)\,\mathrm dV_q\)</span> in its nodal displacements;</p></li>
+<li><p>adding a law means adding a function: no tangent is written by hand.</p></li>
+</ul>
+<p>A material is declared by <a class="reference internal" href="../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup.material" title="dyna_jax.model.Setup.material"><code class="xref py py-meth docutils literal notranslate"><span class="pre">material()</span></code></a> (<code class="docutils literal notranslate"><span class="pre">law=</span></code>, <code class="docutils literal notranslate"><span class="pre">rho=</span></code> and the parameters of the law as
+keywords); each parameter becomes a named value <code class="docutils literal notranslate"><span class="pre">&quot;&lt;material&gt;.&lt;parameter&gt;&quot;</span></code>, a scalar or a field per cell.</p>
+<div class="pst-scrollable-table-container"><table class="table" id="id3">
+<caption><span class="caption-text">The laws of Setup.material(law=…) and the modulus each gives to the contact penalty <span class="math notranslate nohighlight">\(\kappa = cE/h\)</span></span><a class="headerlink" href="#id3" title="Link to this table">#</a></caption>
+<colgroup>
+<col style="width: 24.0%" />
+<col style="width: 46.0%" />
+<col style="width: 30.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">law=</span></code></p></th>
+<th class="head"><p>Parameters</p></th>
+<th class="head"><p>Modulus of the contact scale</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;isotropic_elastic&quot;</span></code> (default)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">E</span></code>, <code class="docutils literal notranslate"><span class="pre">nu</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(E\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;orthotropic_elastic&quot;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Ex</span></code>, <code class="docutils literal notranslate"><span class="pre">Ey</span></code>, <code class="docutils literal notranslate"><span class="pre">Ez</span></code>, <code class="docutils literal notranslate"><span class="pre">nu_xy</span></code>, <code class="docutils literal notranslate"><span class="pre">nu_yz</span></code>, <code class="docutils literal notranslate"><span class="pre">nu_xz</span></code>, <code class="docutils literal notranslate"><span class="pre">G_xy</span></code>, <code class="docutils literal notranslate"><span class="pre">G_yz</span></code>, <code class="docutils literal notranslate"><span class="pre">G_xz</span></code></p></td>
+<td><p>mean of <span class="math notranslate nohighlight">\(E_x, E_y, E_z\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="dj-differentiable admonition">
+<p class="admonition-title">Differentiability</p>
+<p>A law is plain JAX: the stress, the tangent, and every quantity built on them are differentiable in the strain and in
+every parameter, to any order, by <code class="docutils literal notranslate"><span class="pre">jax.grad</span></code>, <code class="docutils literal notranslate"><span class="pre">jax.jvp</span></code> and their compositions; no law carries a custom rule.</p>
+</div>
+</section>
+<section id="th-cl-isotropic">
+<span id="isotropic-linear-elasticity"></span><h2>Isotropic linear elasticity<a class="headerlink" href="#th-cl-isotropic" title="Link to this heading">#</a></h2>
+<p><strong>Hypotheses.</strong> Small strains, isotropy, linear response. <strong>Energy, stress, tangent:</strong></p>
+<div class="math notranslate nohighlight" id="equation-eq-cl-isotropic">
+<span class="eqno">(2)<a class="headerlink" href="#equation-eq-cl-isotropic" title="Link to this equation">#</a></span>\[\psi = \frac\lambda2(\operatorname{tr}\boldsymbol\varepsilon)^2 + \mu\,\boldsymbol\varepsilon:\boldsymbol\varepsilon,
+\qquad
+\boldsymbol\sigma = \lambda\operatorname{tr}\boldsymbol\varepsilon\,\boldsymbol I + 2\mu\boldsymbol\varepsilon,
+\qquad
+\mathbb C_{ijkl} = \lambda\,\delta_{ij}\delta_{kl} + \mu(\delta_{ik}\delta_{jl} + \delta_{il}\delta_{jk}),\]</div>
+<p>with Lamé’s constants of <a class="reference internal" href="index.html#th-notation"><span class="std std-ref">Notation</span></a>. The tangent is positive definite when <span class="math notranslate nohighlight">\(E &gt; 0\)</span> and <span class="math notranslate nohighlight">\(-1 &lt; \nu &lt; 1/2\)</span>.
+The law is <strong>homogeneous of degree one in <span class="math notranslate nohighlight">\(E\)</span></strong>: <span class="math notranslate nohighlight">\(\psi(\boldsymbol\varepsilon; E, \nu) = E\,\psi(\boldsymbol
+\varepsilon; 1, \nu)\)</span>, so that a cell stiffness is <span class="math notranslate nohighlight">\(\mathbf K_e(E) = E\,\mathbf K_e(1)\)</span> under every hypothesis; the
+library uses it to share one unit stiffness among the cases of a <code class="docutils literal notranslate"><span class="pre">jax.vmap</span></code> over <span class="math notranslate nohighlight">\(E\)</span> (<a class="reference internal" href="finite_elements.html"><span class="doc">Finite elements of the continuum</span></a>). It is
+one of the two <strong>linear laws</strong>, whose internal force in a transient is <span class="math notranslate nohighlight">\(\mathbf K_e\mathbf u_e\)</span> from cell matrices
+computed once rather than the gradient of the energy at every step.</p>
+</section>
+<section id="th-cl-orthotropic">
+<span id="orthotropic-linear-elasticity"></span><h2>Orthotropic linear elasticity<a class="headerlink" href="#th-cl-orthotropic" title="Link to this heading">#</a></h2>
+<p><strong>Hypotheses.</strong> Small strains, three orthogonal planes of symmetry aligned with <strong>the axes of the material</strong>: the
+global axes <span class="math notranslate nohighlight">\(x, y, z\)</span>, or those of a frame named by the assignment (<code class="docutils literal notranslate"><span class="pre">Setup.assign(...,</span> <span class="pre">frame=)</span></code>). With
+<span class="math notranslate nohighlight">\(\mathbf Q\)</span> the matrix whose rows are the material axes in global components (the <code class="docutils literal notranslate"><span class="pre">axes</span></code> of
+<a class="reference internal" href="../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup.frame" title="dyna_jax.model.Setup.frame"><code class="xref py py-meth docutils literal notranslate"><span class="pre">frame()</span></code></a>; for a cylindrical frame, radial, hoop and axial at each point of the rule),
+the law below is applied to <span class="math notranslate nohighlight">\(\boldsymbol\varepsilon_m = \mathbf Q\boldsymbol\varepsilon\mathbf Q^{\mathsf T}\)</span> and
+its stress turned back, <span class="math notranslate nohighlight">\(\boldsymbol\sigma = \mathbf Q^{\mathsf T}\boldsymbol\sigma_m\mathbf Q\)</span>: the energy is
+the same in both axes. In the material axes, with <span class="math notranslate nohighlight">\(\mathbf e = (\varepsilon_{xx}, \varepsilon_{yy}, \varepsilon_{zz})\)</span> and
+the engineering shears <span class="math notranslate nohighlight">\(\gamma_{ij} = 2\varepsilon_{ij}\)</span>, the law is coded as</p>
+<div class="math notranslate nohighlight" id="equation-eq-cl-orthotropic">
+<span class="eqno">(3)<a class="headerlink" href="#equation-eq-cl-orthotropic" title="Link to this equation">#</a></span>\[\begin{split}\psi = \tfrac12\,\mathbf e^{\mathsf T}\mathbf S^{-1}\mathbf e + 2\left(G_{xy}\varepsilon_{xy}^2 + G_{yz}
+\varepsilon_{yz}^2 + G_{xz}\varepsilon_{xz}^2\right),
+\qquad
+\mathbf S = \begin{bmatrix}
+1/E_x &amp; -\nu_{xy}/E_x &amp; -\nu_{xz}/E_x\\
+-\nu_{xy}/E_x &amp; 1/E_y &amp; -\nu_{yz}/E_y\\
+-\nu_{xz}/E_x &amp; -\nu_{yz}/E_y &amp; 1/E_z
+\end{bmatrix},\end{split}\]</div>
+<p>so that <span class="math notranslate nohighlight">\(\sigma_{ij} = G_{ij}\gamma_{ij}\)</span> for <span class="math notranslate nohighlight">\(i\ne j\)</span> and no normal strain couples with a shear strain.</p>
+<p><strong>The Poisson convention is that of the strains</strong>: <span class="math notranslate nohighlight">\(\nu_{ij} = -\varepsilon_j/\varepsilon_i\)</span> under a stress
+<span class="math notranslate nohighlight">\(\sigma_i\)</span> alone, <span class="math notranslate nohighlight">\(i\)</span> the loaded axis. The other ratio of a pair follows from the symmetry of <span class="math notranslate nohighlight">\(\mathbf S\)</span>,
+<span class="math notranslate nohighlight">\(\nu_{ji} = \nu_{ij}E_j/E_i\)</span>. Data given in the other convention, <span class="math notranslate nohighlight">\(p_{ij} = -\varepsilon_i/\varepsilon_j\)</span> under
+<span class="math notranslate nohighlight">\(\sigma_j\)</span>, convert by <span class="math notranslate nohighlight">\(\nu_{ij} = p_{ij}E_i/E_j\)</span>; the docstring of <code class="docutils literal notranslate"><span class="pre">orthotropic_elastic</span></code> lists how Ansys (<code class="docutils literal notranslate"><span class="pre">PRXY</span></code>
+against <code class="docutils literal notranslate"><span class="pre">NUXY</span></code>) and Abaqus constants map on this convention.</p>
+<p><strong>Positive definiteness</strong> is checked when the material is declared (Sylvester’s criterion on <span class="math notranslate nohighlight">\(\mathbf S\)</span> scaled to a
+unit diagonal): positive moduli, <span class="math notranslate nohighlight">\(1 - \nu_{xy}\nu_{yx} &gt; 0\)</span>, <span class="math notranslate nohighlight">\(1 - \nu_{yz}\nu_{zy} &gt; 0\)</span>, <span class="math notranslate nohighlight">\(1 - \nu_{xz}\nu_{zx} &gt; 0\)</span>
+and</p>
+<div class="math notranslate nohighlight" id="equation-eq-cl-sylvester">
+<span class="eqno">(4)<a class="headerlink" href="#equation-eq-cl-sylvester" title="Link to this equation">#</a></span>\[1 - \nu_{xy}\nu_{yx} - \nu_{yz}\nu_{zy} - \nu_{xz}\nu_{zx} - 2\,\nu_{yx}\nu_{zy}\nu_{xz} &gt; 0 .\]</div>
+<p>With <span class="math notranslate nohighlight">\(E_x = E_y = E_z\)</span>, equal ratios and <span class="math notranslate nohighlight">\(G = E/(2(1+\nu))\)</span> the law is the isotropic one. It is refused in
+axisymmetry (the third axis there is the hoop direction, not <span class="math notranslate nohighlight">\(z\)</span>) and in shells.</p>
+</section>
+<section id="th-cl-plane-stress">
+<span id="plane-stress"></span><h2>Plane stress<a class="headerlink" href="#th-cl-plane-stress" title="Link to this heading">#</a></h2>
+<p>In a planar model under <code class="docutils literal notranslate"><span class="pre">formulation=&quot;plane_stress&quot;</span></code> the normal <span class="math notranslate nohighlight">\(z\)</span> carries no stress, <span class="math notranslate nohighlight">\(\sigma_{zz} = 0\)</span>
+(<a class="reference internal" href="finite_elements.html"><span class="doc">Finite elements of the continuum</span></a>). <code class="docutils literal notranslate"><span class="pre">plane_stress(density)</span></code> turns any law into its plane-stress form by eliminating
+<span class="math notranslate nohighlight">\(\varepsilon_{zz}\)</span> from</p>
+<div class="math notranslate nohighlight" id="equation-eq-cl-plane-stress">
+<span class="eqno">(5)<a class="headerlink" href="#equation-eq-cl-plane-stress" title="Link to this equation">#</a></span>\[\frac{\partial\psi}{\partial\varepsilon_{zz}}(\boldsymbol\varepsilon) = 0 .\]</div>
+<p>The energy of a linear law is quadratic in <span class="math notranslate nohighlight">\(\varepsilon_{zz}\)</span>, so <strong>one Newton step from <span class="math notranslate nohighlight">\(\varepsilon_{zz} = 0\)</span></strong> is
+exact: <span class="math notranslate nohighlight">\(\varepsilon_{zz} = -\psi'(0)/\psi''(0)\)</span>, derivatives in <span class="math notranslate nohighlight">\(\varepsilon_{zz}\)</span>. The resulting tangent is the Schur
+complement of the <span class="math notranslate nohighlight">\(zz\)</span> entry, <span class="math notranslate nohighlight">\(\mathbb C^{ps}_{ab} = \mathbb C_{ab} - \mathbb C_{a,zz}\mathbb C_{zz,b}/\mathbb
+C_{zz,zz}\)</span>, which gives the classical <span class="math notranslate nohighlight">\(E/(1-\nu^2)\)</span> of the isotropic law; the factor <span class="math notranslate nohighlight">\(E\)</span> survives the condensation,
+so homogeneity in <span class="math notranslate nohighlight">\(E\)</span> is kept.</p>
+</section>
+<section id="limits">
+<h2>Limits<a class="headerlink" href="#limits" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Two laws, both linear and elastic: the isotropic and the orthotropic one.</p></li>
+<li><p>The orthotropic law is refused in shells, and in axisymmetry without a frame of the material (a cylindrical one:
+radius, hoop, axis).</p></li>
+</ul>
+</section>
+<section id="implementation-and-examples">
+<h2>Implementation and examples<a class="headerlink" href="#implementation-and-examples" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Laws: <code class="docutils literal notranslate"><span class="pre">dyna_jax/elements/materials.py</span></code> (<code class="docutils literal notranslate"><span class="pre">isotropic_elastic</span></code>, <code class="docutils literal notranslate"><span class="pre">orthotropic_elastic</span></code>, <code class="docutils literal notranslate"><span class="pre">plane_stress</span></code>, the
+registries <code class="docutils literal notranslate"><span class="pre">_LINEAR</span></code>, <code class="docutils literal notranslate"><span class="pre">_SCALES</span></code>, <code class="docutils literal notranslate"><span class="pre">_MODULI</span></code>, <code class="docutils literal notranslate"><span class="pre">_ANISOTROPIC</span></code>, <code class="docutils literal notranslate"><span class="pre">_REFUSALS</span></code>); tangent at the point: <code class="docutils literal notranslate"><span class="pre">material_tangent</span></code> in
+<code class="docutils literal notranslate"><span class="pre">dyna_jax/elements/solid.py</span></code>; declaration and checks: <code class="docutils literal notranslate"><span class="pre">dyna_jax/model/setup.py</span></code>.</p></li>
+<li><p>Public entries: <a class="reference internal" href="../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup.material" title="dyna_jax.model.Setup.material"><code class="xref py py-meth docutils literal notranslate"><span class="pre">material()</span></code></a>, <a class="reference internal" href="../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup.assign" title="dyna_jax.model.Setup.assign"><code class="xref py py-meth docutils literal notranslate"><span class="pre">assign()</span></code></a>, the module
+page <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.materials</span></code> of the API (<a class="reference internal" href="../api/modules/dyna_jax.elements.materials.html#dyna_jax.elements.materials.isotropic_elastic" title="dyna_jax.elements.materials.isotropic_elastic"><code class="xref py py-func docutils literal notranslate"><span class="pre">isotropic_elastic()</span></code></a>,
+<a class="reference internal" href="../api/modules/dyna_jax.elements.materials.html#dyna_jax.elements.materials.orthotropic_elastic" title="dyna_jax.elements.materials.orthotropic_elastic"><code class="xref py py-func docutils literal notranslate"><span class="pre">orthotropic_elastic()</span></code></a>, <a class="reference internal" href="../api/modules/dyna_jax.elements.materials.html#dyna_jax.elements.materials.plane_stress" title="dyna_jax.elements.materials.plane_stress"><code class="xref py py-func docutils literal notranslate"><span class="pre">plane_stress()</span></code></a>).</p></li>
+<li><p>Examples: <a class="reference internal" href="../learn/plot_04_materials_as_energies.html"><span class="doc">4. Materials as energies</span></a>, <a class="reference internal" href="../user_guide/materials.html"><span class="doc">Materials and damping</span></a>,
+<a class="reference internal" href="../developer/adding_a_law.html"><span class="doc">Adding a constitutive law</span></a>, <a class="reference internal" href="../examples/02_static_beam_3d.html"><span class="doc">Statics of a beam in 3D elements</span></a>.</p></li>
+</ul>
+<p>.. rubric:: References</p>
+<div class="docutils container" id="id2">
+</div>
+</section>
+</section>
+<hr class="footnotes docutils" />
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="footcite-timoshenko1970" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
+<p>S. P. Timoshenko and J. N. Goodier. <em>Theory of Elasticity</em>. McGraw-Hill, New York, 3 edition, 1970.</p>
+</aside>
+</aside>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="structural_elements.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Structural elements</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="nonlinear_solvers.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Solvers of the static equilibrium</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-cl-energies">Laws as energies</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-cl-isotropic">Isotropic linear elasticity</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-cl-orthotropic">Orthotropic linear elasticity</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-cl-plane-stress">Plane stress</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#limits">Limits</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#implementation-and-examples">Implementation and examples</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Sacha Durain.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 19 Dec 2026.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

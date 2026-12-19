@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>dyna_jax.integrators._system &#8212; DynaJAX</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/dynajax.css?v=f5b3d650" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/dyna_jax/integrators/_system';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://sdurain.github.io/dynajax/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://sdurain.github.io/dynajax/dev/_modules/dyna_jax/integrators/_system.html" />
+    <link rel="icon" href="../../../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="dev" />
+    <meta name="docbuild:last-update" content="19 Dec 2026"/>
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs..."
+         aria-label="Search the docs..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo-light.svg" class="logo__image only-light" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+    <img src="../../../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+  
+  
+    <p class="title logo__title">DynaJAX</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">dyna_jax.integrators._system</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for dyna_jax.integrators._system</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""The protocol of second-order systems, M a + F(t, u, v; h) = 0, public (`SecondOrderSystem`, its state</span>
+<span class="sd">`SecondOrderState`, the solution of its implicit step `StepSolution`, the term `TERM`), the private protocol of</span>
+<span class="sd">first-order systems, and their implementations on matrices (private).</span>
+
+<span class="sd">    system = _MatrixSystem(K, M, C, factorize(M), load)       # M a + C v + K u = load(t)</span>
+<span class="sd">    diffrax.diffeqsolve(TERM, GeneralizedAlpha(0.5), ..., y0=SecondOrderState(...), args=system)</span>
+
+<span class="sd">A system is the ``args`` of ``diffrax.diffeqsolve``: an ``eqx.Module`` whose arrays (K, M, the values, a learned</span>
+<span class="sd">correction) are leaves, so that the gradients reach them and a new instance of the same shapes compiles nothing</span>
+<span class="sd">again. Its term is `TERM`, one ``diffrax.ODETerm`` of a function of this module that reads the system in ``args``:</span>
+
+<span class="sd">- the structural schemes of `_schemes` (`GeneralizedAlpha`, `CentralDifference`) integrate y = `SecondOrderState`</span>
+<span class="sd">  through the members of the system (`SecondOrderSystem.inertia`, `forces`, `step_solver`...) and never call the</span>
+<span class="sd">  term (Diffrax checks it on ``y0``: it gives zeros of the shape of the state);</span>
+<span class="sd">- a solver of Diffrax (``Tsit5``, ``Kvaerno5``...) integrates a first-order form through its ``vector_field``</span>
+<span class="sd">  (``analysis._explicit._FirstOrder``, the ``args`` then: y = (u, v, the energy integrals, the counts)).</span>
+
+<span class="sd">The first-order systems, C x' + G(t, x; h) = 0 (heat: C the capacity, G the fluxes minus the sources), have a</span>
+<span class="sd">protocol of their own, `_FirstOrderSystem`, its state `_FirstState` and `_MatrixFirstOrderSystem`; the theta method</span>
+<span class="sd">of `_schemes` integrates them (decision ``docs/decisions/2026-12-11-first-order-schemes.md``). They stay private</span>
+<span class="sd">until a physics of the first order comes back to the plan (heat, task T10.1, withdrawn on 14/12).</span>
+
+<span class="sd">The signature is that of the decision ``docs/decisions/2026-11-26-time-integration.md`` ("The protocol"), public</span>
+<span class="sd">since task T09.4 for the second order (decision ``docs/decisions/2026-12-16-public-protocol.md``): a user writes a</span>
+<span class="sd">system of his own and integrates it by the schemes of the library. ``integrators`` does not import ``model``: the</span>
+<span class="sd">structure is seen through this protocol only (`analysis/_transient_system.py`, step I1).</span>
+<span class="sd">"""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">abc</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">ClassVar</span><span class="p">,</span> <span class="n">NamedTuple</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">diffrax</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dfx</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">equinox</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">eqx</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">equinox.internal</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">eqxi</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">jax</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">jax.numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jnp</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">dyna_jax.linalg.factorization</span><span class="w"> </span><span class="kn">import</span> <span class="n">_factorize</span>
+
+
+<div class="viewcode-block" id="SecondOrderState">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.integrators.SecondOrderState.html#dyna_jax.integrators.SecondOrderState">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">SecondOrderState</span><span class="p">(</span><span class="n">NamedTuple</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""y of the second-order schemes (`GeneralizedAlpha`, `CentralDifference`): what a restart must keep, floats only.</span>
+
+<span class="sd">    ``u``, ``v``, ``a`` and ``forces`` are arrays of one shape, [n] or another (a structure: [n_nodes, d]), on every</span>
+<span class="sd">    unknown of the system (its free and held dofs), in its units (``forces`` in those of M a). Floats only, the</span>
+<span class="sd">    history too: Diffrax interpolates y and differentiates it, an integer there would have no tangent (the integers of</span>
+<span class="sd">    a system, the candidates of a contact search, are its cache: `SecondOrderSystem.prepare`). ``history`` is any</span>
+<span class="sd">    pytree of floats, or None; ``counts`` float [2], the Newton steps and the steps so far (``jnp.zeros(2)`` at the</span>
+<span class="sd">    start).</span>
+
+<span class="sd">    The start at t0 from u0 and v0 (a0 from the equation; the cache None, or ``system.prepare(t0, None, u0,</span>
+<span class="sd">    history0, None)`` when the forces read it)::</span>
+
+<span class="sd">        F0 = system.forces(t0, u0, v0, history0, None)</span>
+<span class="sd">        y0 = SecondOrderState(u0, v0, system.inverse_mass(-F0), F0, history0, jnp.zeros(2))</span>
+
+<span class="sd">    A state saved at an instant of `PathSteps` (``diffrax.SaveAt(ts=ts)``: the end of a step, exact) is the ``y0`` of</span>
+<span class="sd">    an exact restart from that instant. The state of an analysis, `analysis.TransientState` (displacement, velocity,</span>
+<span class="sd">    acceleration, forces, history, counts), holds the same six fields for a structure, a reduced model or a matrix</span>
+<span class="sd">    model; a `SecondOrderState` is that of a system of one's own.</span>
+<span class="sd">    """</span>
+
+    <span class="n">u</span><span class="p">:</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span>        <span class="c1">#: displacements of the unknowns of the system (its free and held dofs)</span>
+    <span class="n">v</span><span class="p">:</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span>        <span class="c1">#: velocities, du/dt</span>
+    <span class="n">a</span><span class="p">:</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span>        <span class="c1">#: accelerations, dv/dt</span>
+    <span class="n">forces</span><span class="p">:</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span>   <span class="c1">#: F_n, the forces of the end of the step (generalized-alpha interpolates them)</span>
+    <span class="c1">#: floats only (slips, multipliers, contact points, the correction of the start of the next step, the cumulated</span>
+    <span class="c1">#: energies), any pytree; None without history</span>
+    <span class="n">history</span><span class="p">:</span> <span class="n">Any</span>
+    <span class="c1">#: float [2]: the Newton steps and the steps so far (their differences between two saved instants are the</span>
+    <span class="c1">#: iterations and the steps of the interval); ``jnp.zeros(2)`` at the start</span>
+    <span class="n">counts</span><span class="p">:</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span></div>
+
+
+
+<div class="viewcode-block" id="StepSolution">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.integrators.StepSolution.html#dyna_jax.integrators.StepSolution">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">StepSolution</span><span class="p">(</span><span class="n">NamedTuple</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""What `SecondOrderSystem.step_solver` returns: the solution of an implicit step of `GeneralizedAlpha` at t (the</span>
+<span class="sd">    private theta method of the first order takes it too, ``du`` then the correction of x).</span>
+
+<span class="sd">    ``du``, ``forces`` and ``history`` are the step's (the scheme builds y of the end of the step from them), the other</span>
+<span class="sd">    fields tell the scheme and Diffrax how it went: ``iterations`` its Newton steps, ``result`` its status (a solution</span>
+<span class="sd">    that is not finite is the step's to say: `GeneralizedAlpha` does not check it). ``cache`` and ``reach`` may be left</span>
+<span class="sd">    out (None).</span>
+<span class="sd">    """</span>
+
+    <span class="c1">#: the correction of the predicted u^ (u_n+1 = advance(u^, du)); on the held dofs, imposed(t) - u^</span>
+    <span class="n">du</span><span class="p">:</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span>
+    <span class="c1">#: F(t, advance(u^, du), v^ + (c_v / c_u) du; h_n) at the solution: the forces of the end of the step (with the</span>
+    <span class="c1">#: system's own unknowns, multipliers), y.forces of the next one</span>
+    <span class="n">forces</span><span class="p">:</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span>
+    <span class="c1">#: h_n+1, the history at the end of the step (the system's `SecondOrderSystem.update` at the solution: the scheme</span>
+    <span class="c1">#: does not call it), floats only</span>
+    <span class="n">history</span><span class="p">:</span> <span class="n">Any</span>
+    <span class="c1">#: an integer: the Newton steps (a linear system: 1, its one solve), counted in `SecondOrderState.counts`</span>
+    <span class="n">iterations</span><span class="p">:</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span>
+    <span class="c1">#: ``diffrax.RESULTS.successful``, or the failure of the Newton (``RESULTS.nonlinear_divergence``...): Diffrax</span>
+    <span class="c1">#: stops that case with that status (``throw=False``: the other cases of a ``jax.vmap`` go on). `GeneralizedAlpha`</span>
+    <span class="c1">#: does not check that the state stays finite (`CentralDifference` does): the step says it, ``RESULTS.nonfinite``</span>
+    <span class="c1">#: (as the systems of the library do)</span>
+    <span class="n">result</span><span class="p">:</span> <span class="n">Any</span>
+    <span class="c1">#: the cache that the step leaves to the next one (a tangent factorized in its Newton, kept while it holds: the</span>
+    <span class="c1">#: reduced model), of the structure of that of `SecondOrderSystem.prepare`; None: that of ``prepare``, unchanged</span>
+    <span class="n">cache</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="c1">#: float or None: a bound that the scheme carries to the end, the largest of the live steps (the contact forces of</span>
+    <span class="c1">#: method "augmented" out of the reach of contact_tol: a WARNING after the steps, `analysis.static._out_of_reach`)</span>
+    <span class="n">reach</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span></div>
+
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_FirstState</span><span class="p">(</span><span class="n">NamedTuple</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""y of the first-order schemes: what a restart must keep, floats only."""</span>
+
+    <span class="n">x</span><span class="p">:</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span>        <span class="c1"># [n] the unknowns (temperatures), free and held</span>
+    <span class="n">rate</span><span class="p">:</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span>     <span class="c1"># [n] x' of the scheme at the end of the step</span>
+    <span class="n">forces</span><span class="p">:</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span>   <span class="c1"># [n] G_n, the fluxes of the end of the step (the theta method interpolates them)</span>
+    <span class="n">history</span><span class="p">:</span> <span class="n">Any</span>        <span class="c1"># floats only, None without history</span>
+    <span class="n">counts</span><span class="p">:</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span>   <span class="c1"># float [2]: the Newton steps and the steps so far</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_FirstOrderSystem</span><span class="p">(</span><span class="n">eqx</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""C x' + G(t, x; h) = 0: n unknowns, G the fluxes without capacity (conduction, convection, minus the sources),</span>
+<span class="sd">    h the history (floats) of the start of the step.</span>
+
+<span class="sd">    ``held`` is a static bool mask [n] of the unknowns that are imposed (an imposed temperature), or None; a system</span>
+<span class="sd">    with held unknowns implements `imposed`, its `inverse_capacity` is zero there and its `step_solver` puts</span>
+<span class="sd">    ``imposed(t) - x^`` in ``dx`` there. A separate protocol from `SecondOrderSystem` (decision of 11/12): at first</span>
+<span class="sd">    order there is no velocity, no mass to invert and one coefficient pair, not a triple.</span>
+<span class="sd">    """</span>
+
+    <span class="n">held</span><span class="p">:</span> <span class="n">eqx</span><span class="o">.</span><span class="n">AbstractVar</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__check_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">held</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">imposed</span> <span class="ow">is</span> <span class="n">_FirstOrderSystem</span><span class="o">.</span><span class="n">imposed</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> holds unknowns (held is not None): it must implement imposed(t)"</span><span class="p">)</span>
+
+    <span class="nd">@abc</span><span class="o">.</span><span class="n">abstractmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">capacity</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">r</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""C r [n] (coupled to the held unknowns)."""</span>
+
+    <span class="nd">@abc</span><span class="o">.</span><span class="n">abstractmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">inverse_capacity</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">r</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""C^-1 r [n] on the free unknowns, 0 on the held ones."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">imposed</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""[n] x at t on the held unknowns (the other entries unused). Called only when ``held`` is not None."""</span>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> holds no unknown: imposed(t) has no meaning"</span><span class="p">)</span>
+
+    <span class="nd">@abc</span><span class="o">.</span><span class="n">abstractmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">forces</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">history</span><span class="p">,</span> <span class="n">cache</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""G(t, x; h) [n], given the history of the start of the step."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">,</span> <span class="n">history</span><span class="p">,</span> <span class="n">cache</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The history at the acceptance of a step from start = (t, x) to end = (t, x): unchanged by default."""</span>
+        <span class="k">return</span> <span class="n">history</span>
+
+    <span class="nd">@abc</span><span class="o">.</span><span class="n">abstractmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">step_solver</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">coefficients</span><span class="p">,</span> <span class="n">predicted</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">history</span><span class="p">,</span> <span class="n">cache</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">StepSolution</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The implicit step at t: c_x C dx + c_g G(t, advance(x^, dx); h) + b = 0 on the free rows, coefficients =</span>
+<span class="sd">        (c_x, c_g), predicted = x^, from dx = 0; on the held rows dx = imposed(t) - x^; start = (t_n, x_n)."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">advance</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">dx</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""A retraction, x + dx."""</span>
+        <span class="k">return</span> <span class="n">x</span> <span class="o">+</span> <span class="n">dx</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">vector_field</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""x' = C^-1 (-G(t, x)) [n], for the solvers of Diffrax (the history and the cache None). Refused when</span>
+<span class="sd">        ``held`` is not None: the imposed unknowns have no rate here, a held system defines its own."""</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">held</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> holds unknowns: it must define vector_field (the rate of "</span>
+                                      <span class="s2">"an imposed unknown is that of imposed(t))"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">inverse_capacity</span><span class="p">(</span><span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">forces</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">prepare</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">coefficients</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">history</span><span class="p">,</span> <span class="n">cache</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The cache (``solver_state``) of the step ending at t, as `SecondOrderSystem.prepare` with the coefficients</span>
+<span class="sd">        (c_x, c_g) (NaN at ``solver.init``). None by default."""</span>
+        <span class="k">return</span> <span class="kc">None</span>
+
+
+<div class="viewcode-block" id="SecondOrderSystem">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.integrators.SecondOrderSystem.html#dyna_jax.integrators.SecondOrderSystem">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">SecondOrderSystem</span><span class="p">(</span><span class="n">eqx</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The protocol of a second-order system, M a + F(t, u, v; h) = 0, that `GeneralizedAlpha` and</span>
+<span class="sd">    `CentralDifference` integrate through ``diffrax.diffeqsolve`` (the system is its ``args``, the term `TERM`):</span>
+<span class="sd">    n unknowns, M the mass, F the forces without inertia (internal, damping, contact, a correction, minus the loads),</span>
+<span class="sd">    h the history (floats) of the start of the step. The units are the system's own, consistent (F in those of M a);</span>
+<span class="sd">    u, v, a and F are arrays of one shape (`SecondOrderState`).</span>
+
+<span class="sd">    A subclass is an ``eqx.Module``: its arrays (matrices, parameters, a learned correction) are leaves, so that</span>
+<span class="sd">    ``jax.grad`` of a solve reaches them and a new instance of the same shapes compiles nothing again. A number given</span>
+<span class="sd">    as a Python float is static for ``diffrax.diffeqsolve`` (``eqx.filter_jit``): each new value compiles again, so</span>
+<span class="sd">    give the numbers that change as arrays (``jnp.asarray(0.5)``). Its other attributes are</span>
+<span class="sd">    ``eqx.field(static=True)``, hashable (a tuple, not a NumPy array). It implements `inertia`, `inverse_mass`,</span>
+<span class="sd">    `forces` and `step_solver`; the other members have defaults.</span>
+
+<span class="sd">    **held.** An ``eqx.AbstractVar``: None, or a bool mask of the shape of u, the dofs whose motion is imposed (moving</span>
+<span class="sd">    supports); whether it is None is decided when the program is traced. A subclass realizes it as a class variable</span>
+<span class="sd">    (``held: ClassVar[None] = None``: no held dof), or as a field; a field that realizes an ``eqx.AbstractVar`` of the</span>
+<span class="sd">    parent is the *first* field of the subclass, so such a system is built by keywords (``System(held=mask, K=K)``: by</span>
+<span class="sd">    position its fields shift by one). A system with held dofs implements `imposed` (checked at its construction);</span>
+<span class="sd">    its `inverse_mass` is zero there and its `step_solver` puts imposed(t) - u^ in ``du`` there. A system whose</span>
+<span class="sd">    imposed motion is a function of time with exact derivatives (task TR4, decision</span>
+<span class="sd">    ``docs/decisions/2026-12-04-imposed-motion-function.md``) says so by `exact_motion` and gives them by `motion`:</span>
+<span class="sd">    the schemes then take its velocity and acceleration on the constrained part of the unknowns (`constrained`)</span>
+<span class="sd">    instead of deriving them from the imposed displacements.</span>
+
+<span class="sd">    **Who calls what.** `GeneralizedAlpha`, at each step: `prepare`, `advance`, `inertia`, `step_solver` (which calls</span>
+<span class="sd">    `forces` and `update` itself), `exact_motion` (then `motion` and `constrained`). `CentralDifference`: `prepare`</span>
+<span class="sd">    (coefficients None), `advance`, `imposed` or `motion` on the held dofs, `forces_and_damping` (`forces` by</span>
+<span class="sd">    default), `inverse_mass`, `update`. The start, `SecondOrderState`: `forces` and `inverse_mass`.</span>
+
+<span class="sd">    **Floats in y, integers in the solver state.** y, a `SecondOrderState`, holds what a restart keeps, its history</span>
+<span class="sd">    floats only. What a restart recomputes, the factorization of a step matrix, the candidates of a contact search</span>
+<span class="sd">    (integers), is the *cache*: made by `prepare`, held by the scheme in its solver state without gradient, passed to</span>
+<span class="sd">    `forces`, `update` and `step_solver`.</span>
+
+<span class="sd">    **The guard t1 &gt; t0.** Under ``jax.vmap`` the cases whose time is done still step, masked, with t0 = t1: the</span>
+<span class="sd">    schemes then make the step of the last live size from the state and drop it, so the members must stay finite</span>
+<span class="sd">    there (they do when they are finite at the live steps).</span>
+
+<span class="sd">    **The adjoints.** ``diffrax.RecursiveCheckpointAdjoint`` (the default), ``ForwardMode`` and ``DirectAdjoint``;</span>
+<span class="sd">    ``BacksolveAdjoint`` is refused (the schemes have no adjoint equation of their own, y holds the forces of the step</span>
+<span class="sd">    and the history). The gradient reaches the leaves through `step_solver`: a Newton of a fixed number of steps</span>
+<span class="sd">    (``lax.fori_loop``) or differentiated by the implicit function theorem (``lax.custom_root``) is exact; a</span>
+<span class="sd">    ``lax.while_loop`` has no reverse mode.</span>
+
+<span class="sd">    A Duffing oscillator m a + c v + k u + k3 u^3 = cos(t) and its scalar Newton (the example of the package,</span>
+<span class="sd">    ``dyna_jax.integrators``, run by ``tests/test_public_protocol.py``)::</span>
+
+<span class="sd">        class Duffing(SecondOrderSystem):</span>
+<span class="sd">            m: jax.Array                    # arrays: a new value compiles nothing again</span>
+<span class="sd">            c: jax.Array</span>
+<span class="sd">            k: jax.Array</span>
+<span class="sd">            k3: jax.Array</span>
+<span class="sd">            held: ClassVar[None] = None</span>
+
+<span class="sd">            def inertia(self, a):</span>
+<span class="sd">                return self.m * a</span>
+
+<span class="sd">            def inverse_mass(self, r):</span>
+<span class="sd">                return r / self.m</span>
+
+<span class="sd">            def forces(self, t, u, v, history, cache):</span>
+<span class="sd">                return self.c * v + self.k * u + self.k3 * u**3 - jnp.cos(t)</span>
+
+<span class="sd">            def step_solver(self, start, t, coefficients, predicted, b, history, cache):</span>
+<span class="sd">                ...         # c_a m du + c_u F(t, u^ + du, v^ + (c_v / c_u) du) + b = 0, by Newton</span>
+<span class="sd">    """</span>
+
+    <span class="n">held</span><span class="p">:</span> <span class="n">eqx</span><span class="o">.</span><span class="n">AbstractVar</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__check_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">held</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">imposed</span> <span class="ow">is</span> <span class="n">SecondOrderSystem</span><span class="o">.</span><span class="n">imposed</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> holds dofs (held is not None): it must implement imposed(t)"</span><span class="p">)</span>
+
+<div class="viewcode-block" id="SecondOrderSystem.inertia">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.integrators.SecondOrderSystem.html#dyna_jax.integrators.SecondOrderSystem.inertia">[docs]</a>
+    <span class="nd">@abc</span><span class="o">.</span><span class="n">abstractmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">inertia</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">a</span><span class="p">:</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return ``M a``, of the shape of ``a`` (M consistent or lumped).</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        a : array [n]</span>
+<span class="sd">            Accelerations.</span>
+<span class="sd">        """</span></div>
+
+
+<div class="viewcode-block" id="SecondOrderSystem.inverse_mass">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.integrators.SecondOrderSystem.html#dyna_jax.integrators.SecondOrderSystem.inverse_mass">[docs]</a>
+    <span class="nd">@abc</span><span class="o">.</span><span class="n">abstractmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">inverse_mass</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">r</span><span class="p">:</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return ``M^-1 r`` on the free dofs, 0 on the held ones.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        r : array [n]</span>
+<span class="sd">            A residual. Used for the accelerations of central differences and of the start.</span>
+<span class="sd">        """</span></div>
+
+
+<div class="viewcode-block" id="SecondOrderSystem.imposed">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.integrators.SecondOrderSystem.html#dyna_jax.integrators.SecondOrderSystem.imposed">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">imposed</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">t</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return ``u`` at ``t`` on the held dofs [n] (other entries unused). Called when ``held`` is not None.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        t : float</span>
+<span class="sd">            Time.</span>
+<span class="sd">        """</span>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> holds no dof: imposed(t) has no meaning"</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="SecondOrderSystem.exact_motion">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.integrators.SecondOrderSystem.html#dyna_jax.integrators.SecondOrderSystem.exact_motion">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">exact_motion</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return whether the imposed motion is a function of time with exact velocity and acceleration (`motion`).</span>
+
+<span class="sd">        A Python bool. False by default: the schemes derive them from the imposed displacements. """</span>
+        <span class="k">return</span> <span class="kc">False</span></div>
+
+
+<div class="viewcode-block" id="SecondOrderSystem.motion">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.integrators.SecondOrderSystem.html#dyna_jax.integrators.SecondOrderSystem.motion">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">motion</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">t</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return ``(u, v, a)`` [n] each: the imposed part of the unknowns at ``t`` and its two time derivatives.</span>
+
+<span class="sd">        Zero on the unknowns that the constraints leave free. Called only when `exact_motion`.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        t : float</span>
+<span class="sd">            Time.</span>
+<span class="sd">        """</span>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> has no exact imposed motion"</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="SecondOrderSystem.constrained">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.integrators.SecondOrderSystem.html#dyna_jax.integrators.SecondOrderSystem.constrained">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">constrained</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the part of ``x`` that the constraints impose, zero elsewhere. Called only when `exact_motion`.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        x : array [n]</span>
+<span class="sd">            A vector on the dofs: its held dofs, and those of the slaves of linear relations.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="n">jnp</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">held</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="SecondOrderSystem.forces">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.integrators.SecondOrderSystem.html#dyna_jax.integrators.SecondOrderSystem.forces">[docs]</a>
+    <span class="nd">@abc</span><span class="o">.</span><span class="n">abstractmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">forces</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">t</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">u</span><span class="p">:</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span><span class="p">,</span> <span class="n">v</span><span class="p">:</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span><span class="p">,</span> <span class="n">history</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">cache</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return ``F(t, u, v; h)``, of the shape of ``u``: the forces without inertia minus the loads.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        t : float</span>
+<span class="sd">            Time.</span>
+<span class="sd">        u, v : array [n]</span>
+<span class="sd">            Displacements and velocities.</span>
+<span class="sd">        history : object</span>
+<span class="sd">            The history at the start of the step (None in the first-order form).</span>
+<span class="sd">        cache : object</span>
+<span class="sd">            The cache of `prepare`.</span>
+<span class="sd">        """</span></div>
+
+
+<div class="viewcode-block" id="SecondOrderSystem.forces_and_damping">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.integrators.SecondOrderSystem.html#dyna_jax.integrators.SecondOrderSystem.forces_and_damping">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">forces_and_damping</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">t</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">u</span><span class="p">:</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span><span class="p">,</span> <span class="n">v</span><span class="p">:</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span><span class="p">,</span> <span class="n">history</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">cache</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return ``(F(t, u, v; h), D)``: `forces`, and ``D = C v`` when the system computes it apart.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        t : float</span>
+<span class="sd">            Time.</span>
+<span class="sd">        u, v : array [n]</span>
+<span class="sd">            Displacements and velocities.</span>
+<span class="sd">        history : object</span>
+<span class="sd">            The history at the start of the step.</span>
+<span class="sd">        cache : object</span>
+<span class="sd">            The cache of `prepare`.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        tuple</span>
+<span class="sd">            ``D`` is None by default. Central differences give it to the energy balance.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">forces</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">history</span><span class="p">,</span> <span class="n">cache</span><span class="p">),</span> <span class="kc">None</span></div>
+
+
+<div class="viewcode-block" id="SecondOrderSystem.update">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.integrators.SecondOrderSystem.html#dyna_jax.integrators.SecondOrderSystem.update">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">start</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">,</span> <span class="n">end</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">,</span> <span class="n">history</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">cache</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the history at the acceptance of a step (unchanged by default), floats only.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        start, end : tuple</span>
+<span class="sd">            ``(t, u, v)`` at the start and the end of the step.</span>
+<span class="sd">        history : object</span>
+<span class="sd">            The history of the start.</span>
+<span class="sd">        cache : object</span>
+<span class="sd">            The cache of `prepare`.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="n">history</span></div>
+
+
+<div class="viewcode-block" id="SecondOrderSystem.step_solver">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.integrators.SecondOrderSystem.html#dyna_jax.integrators.SecondOrderSystem.step_solver">[docs]</a>
+    <span class="nd">@abc</span><span class="o">.</span><span class="n">abstractmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">step_solver</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">start</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">,</span> <span class="n">t</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">coefficients</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">,</span> <span class="n">predicted</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span><span class="p">,</span> <span class="n">history</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span>
+                    <span class="n">cache</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">StepSolution</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Solve the implicit step at ``t`` on the free rows, with the tangent ``c_a M + c_v dF/dv + c_u dF/du``.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        start : tuple</span>
+<span class="sd">            ``(t_n, u_n, v_n)``.</span>
+<span class="sd">        t : float</span>
+<span class="sd">            End of the step.</span>
+<span class="sd">        coefficients : tuple</span>
+<span class="sd">            ``(c_a, c_v, c_u)``, floats (traced).</span>
+<span class="sd">        predicted : tuple</span>
+<span class="sd">            ``(u^, v^)``, the prediction from ``du = 0``.</span>
+<span class="sd">        b : array [n]</span>
+<span class="sd">            Constant term, of the shape of ``u``.</span>
+<span class="sd">        history : object</span>
+<span class="sd">            The history of the start.</span>
+<span class="sd">        cache : object</span>
+<span class="sd">            The cache of `prepare` for these coefficients.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        StepSolution</span>
+<span class="sd">            The forces and the history of the end of the step. On the held rows ``du = imposed(t) - u^``.</span>
+
+<span class="sd">        Notes</span>
+<span class="sd">        -----</span>
+<span class="sd">        Solves ``c_a M du + c_u F(t, u^ + du, v^ + (c_v / c_u) du; h) + b = 0``. """</span></div>
+
+
+<div class="viewcode-block" id="SecondOrderSystem.advance">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.integrators.SecondOrderSystem.html#dyna_jax.integrators.SecondOrderSystem.advance">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">advance</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">u</span><span class="p">:</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span><span class="p">,</span> <span class="n">du</span><span class="p">:</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the retraction ``u + du`` (rotations of a multibody system would make it another).</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        u : array [n]</span>
+<span class="sd">            The unknowns.</span>
+<span class="sd">        du : array [n]</span>
+<span class="sd">            The increment.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="n">u</span> <span class="o">+</span> <span class="n">du</span></div>
+
+
+<div class="viewcode-block" id="SecondOrderSystem.prepare">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.integrators.SecondOrderSystem.html#dyna_jax.integrators.SecondOrderSystem.prepare">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">prepare</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">t</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">coefficients</span><span class="p">:</span> <span class="nb">tuple</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">u</span><span class="p">:</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span><span class="p">,</span> <span class="n">history</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">cache</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the cache of the step ending at ``t`` (what a restart recomputes), or None (the default).</span>
+
+<span class="sd">        Called by the scheme at the start of every step. The cache is a pytree of a fixed structure.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        t : float</span>
+<span class="sd">            End of the step.</span>
+<span class="sd">        coefficients : tuple or None</span>
+<span class="sd">            ``(c_a, c_v, c_u)`` of an implicit step; None in explicit. NaN in the first call (``solver.init``).</span>
+<span class="sd">        u : array [n]</span>
+<span class="sd">            The unknowns at the start of the step.</span>
+<span class="sd">        history : object</span>
+<span class="sd">            The history at the start of the step.</span>
+<span class="sd">        cache : object</span>
+<span class="sd">            The previous cache; None for one from scratch.</span>
+
+<span class="sd">        Notes</span>
+<span class="sd">        -----</span>
+<span class="sd">        A system decides what to recompute by ``lax.cond`` on ``equinox.internal.unvmap_any``. """</span>
+        <span class="k">return</span> <span class="kc">None</span></div>
+</div>
+
+
+
+<span class="n">SAME_STEP</span> <span class="o">=</span> <span class="mf">1e-8</span>
+<span class="sd">"""Two implicit steps whose coefficients (c_a, c_v, c_u), or (c_x, c_g) at first order, agree to this relative</span>
+<span class="sd">tolerance share the factorization of their step matrix (`_stale`). The steps of a path are equal to round-off only</span>
+<span class="sd">(`_schemes.PathSteps` and Diffrax's arithmetic: their sizes spread by 7e-15 of them over 40 steps, 4e-14 over 300,</span>
+<span class="sd">1.1e-11 over 1e5; an exact comparison made 8 factorizations for 20 steps), a step of another size differs by far</span>
+<span class="sd">more; the factors of a matrix that close to the step's solve it to that accuracy (c_u does not depend on the step,</span>
+<span class="sd">c_a and c_v do)."""</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_stale</span><span class="p">(</span><span class="n">coefficients</span><span class="p">,</span> <span class="n">cached</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Whether a cache made for the coefficients ``cached`` [k] (NaN: none yet) must be made again for</span>
+<span class="sd">    ``coefficients`` [k]: one decision for all the cases of a ``jax.vmap`` (``equinox.internal.unvmap_any``, so that a</span>
+<span class="sd">    ``lax.cond`` on it stays a branch, not a select of both)."""</span>
+    <span class="n">same</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">coefficients</span> <span class="o">-</span> <span class="n">cached</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">SAME_STEP</span> <span class="o">*</span> <span class="n">jnp</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">coefficients</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">eqxi</span><span class="o">.</span><span class="n">unvmap_any</span><span class="p">(</span><span class="o">~</span><span class="n">jnp</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">same</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_field</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">args</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The vector field of `TERM`: zeros for the structural schemes (second order, first order), which never call it</span>
+<span class="sd">    (Diffrax checks the term on ``y0``); that of the first-order form ``args`` of the analyses</span>
+<span class="sd">    (``analysis._explicit._FirstOrder``, its ``vector_field``). Another ``y0`` with another ``args`` (a tuple</span>
+<span class="sd">    ``(u0, v0)``, a solver of Diffrax on a system of the user) is refused by a ValueError that says what to give."""</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="p">(</span><span class="n">SecondOrderState</span><span class="p">,</span> <span class="n">_FirstState</span><span class="p">)):</span>
+        <span class="k">return</span> <span class="n">jax</span><span class="o">.</span><span class="n">tree</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">args</span><span class="p">,</span> <span class="s2">"vector_field"</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"TERM is the term of the structural schemes (GeneralizedAlpha, CentralDifference), whose y0 "</span>
+                         <span class="sa">f</span><span class="s2">"is a SecondOrderState (u, v, a, forces, history, counts): got a </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">y</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> with "</span>
+                         <span class="sa">f</span><span class="s2">"args=</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">args</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">; build y0 = SecondOrderState(u0, v0, a0, F0, history0, "</span>
+                         <span class="s2">"jnp.zeros(2)), or give a solver of Diffrax (Tsit5...) a term of your own, a diffrax.ODETerm "</span>
+                         <span class="s2">"of the first-order form"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">args</span><span class="o">.</span><span class="n">vector_field</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+
+
+<span class="c1">#: The one term of ``diffrax.diffeqsolve`` with the schemes of the library (`GeneralizedAlpha`, `CentralDifference`),</span>
+<span class="c1">#: whatever the system: they read the system in ``args`` and never call the term, which Diffrax evaluates on ``y0``</span>
+<span class="c1">#: at the start (zeros of the shape of a `SecondOrderState`; another ``y0`` is refused, ValueError).</span>
+<span class="c1">#: ``diffrax.diffeqsolve(TERM, GeneralizedAlpha(0.5), ..., y0=SecondOrderState(...), args=system)``.</span>
+<span class="n">TERM</span> <span class="o">=</span> <span class="n">dfx</span><span class="o">.</span><span class="n">ODETerm</span><span class="p">(</span><span class="n">_field</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_prepared</span><span class="p">(</span><span class="n">build</span><span class="p">,</span> <span class="n">coefficients</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="n">definite</span><span class="p">,</span> <span class="n">cache</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The cache (the coefficients [k], the factorization of ``build(c)`` without gradient) of an implicit step on</span>
+<span class="sd">    matrices, made again when ``coefficients`` change (`_stale`); a placeholder of the structure of the factorization</span>
+<span class="sd">    when ``cache`` is None (``solver.init`` passes NaN coefficients); None for an explicit step (no coefficients)."""</span>
+    <span class="k">if</span> <span class="n">coefficients</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="n">c</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">jnp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">jnp</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">coefficients</span><span class="p">])</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">factor</span><span class="p">(</span><span class="n">c</span><span class="p">):</span>
+        <span class="n">S</span> <span class="o">=</span> <span class="n">jax</span><span class="o">.</span><span class="n">lax</span><span class="o">.</span><span class="n">stop_gradient</span><span class="p">(</span><span class="n">build</span><span class="p">(</span><span class="n">c</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">c</span><span class="p">,</span> <span class="n">jax</span><span class="o">.</span><span class="n">lax</span><span class="o">.</span><span class="n">stop_gradient</span><span class="p">(</span><span class="n">_factorize</span><span class="p">(</span><span class="n">S</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="n">definite</span><span class="o">=</span><span class="n">definite</span><span class="p">))</span>
+
+    <span class="k">if</span> <span class="n">cache</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">factors</span> <span class="o">=</span> <span class="n">jax</span><span class="o">.</span><span class="n">eval_shape</span><span class="p">(</span><span class="n">factor</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">jnp</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">jnp</span><span class="o">.</span><span class="n">nan</span><span class="p">),</span> <span class="n">jax</span><span class="o">.</span><span class="n">tree</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="n">jnp</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">dtype</span><span class="p">),</span> <span class="n">factors</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">jax</span><span class="o">.</span><span class="n">lax</span><span class="o">.</span><span class="n">cond</span><span class="p">(</span><span class="n">_stale</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">cache</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="n">factor</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">c</span><span class="p">:</span> <span class="n">cache</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_solve_step</span><span class="p">(</span><span class="n">cache</span><span class="p">,</span> <span class="n">matrix</span><span class="p">,</span> <span class="n">rhs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""``matrix`` ^-1 rhs by the factors of ``cache``, the matrix rebuilt from the leaves: the derivatives come from</span>
+<span class="sd">    the linear equation (the factors only solve)."""</span>
+    <span class="k">return</span> <span class="n">eqx</span><span class="o">.</span><span class="n">tree_at</span><span class="p">(</span><span class="k">lambda</span> <span class="n">f</span><span class="p">:</span> <span class="n">f</span><span class="o">.</span><span class="n">matrix</span><span class="p">,</span> <span class="n">cache</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">matrix</span><span class="p">)</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">rhs</span><span class="p">)</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_FactoredStep</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The ``prepare`` that the matrix systems share: the factorization of their ``_step_matrix`` by coefficients</span>
+<span class="sd">    (`_prepared`); a mixin without fields (the systems hold ``backend`` and ``definite``)."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">prepare</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">coefficients</span><span class="p">,</span> <span class="n">state</span><span class="p">,</span> <span class="n">history</span><span class="p">,</span> <span class="n">cache</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">_prepared</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_step_matrix</span><span class="p">,</span> <span class="n">coefficients</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">backend</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">definite</span><span class="p">,</span> <span class="n">cache</span><span class="p">)</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_MatrixSystem</span><span class="p">(</span><span class="n">_FactoredStep</span><span class="p">,</span> <span class="n">SecondOrderSystem</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""M a + C v + K u = f(t), on matrices (`SparseMatrix` or dense [n, n]): F = K u + C v - f(t), no history.</span>
+
+<span class="sd">    ``mass`` is the factorization of M (`linalg.factorize`), ``load`` a pytree callable t -&gt; [n] (an ``eqx.Module``,</span>
+<span class="sd">    its bound method, a ``jax.tree_util.Partial``: its arrays are leaves), ``backend`` the solver of the sparse</span>
+<span class="sd">    factorizations of the step matrix c_a M + c_v C + c_u K (its pattern that of M, K and C: a sparse system needs the</span>
+<span class="sd">    three on one pattern), ``definite`` the hint of `linalg.factorization._factorize` for the step matrix (True when</span>
+<span class="sd">    the caller knows it symmetric positive definite: a structure's K, M and C, `analysis.transient_analysis`; False by</span>
+<span class="sd">    default, for matrices of unknown symmetry). The cache of an</span>
+<span class="sd">    implicit step is (the coefficients [3], the factorization of the step matrix without gradient), made again when</span>
+<span class="sd">    the coefficients change (`_stale`); the step solves the step matrix built again from the leaves, so that its</span>
+<span class="sd">    derivatives come from the linear equation (the factors only solve).</span>
+<span class="sd">    """</span>
+
+    <span class="n">K</span><span class="p">:</span> <span class="n">Any</span>
+    <span class="n">M</span><span class="p">:</span> <span class="n">Any</span>
+    <span class="n">C</span><span class="p">:</span> <span class="n">Any</span>
+    <span class="n">mass</span><span class="p">:</span> <span class="n">Any</span>
+    <span class="n">load</span><span class="p">:</span> <span class="n">Callable</span>
+    <span class="n">backend</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">eqx</span><span class="o">.</span><span class="n">field</span><span class="p">(</span><span class="n">static</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+    <span class="n">definite</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">eqx</span><span class="o">.</span><span class="n">field</span><span class="p">(</span><span class="n">static</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">held</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">inertia</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">a</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">M</span> <span class="o">@</span> <span class="n">a</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">inverse_mass</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">r</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">mass</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">forces</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">history</span><span class="p">,</span> <span class="n">cache</span><span class="p">):</span>
+        <span class="n">F</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">K</span> <span class="o">@</span> <span class="n">u</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">F</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">C</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">F</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">C</span> <span class="o">@</span> <span class="n">v</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_step_matrix</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">coefficients</span><span class="p">):</span>
+        <span class="n">c_a</span><span class="p">,</span> <span class="n">c_v</span><span class="p">,</span> <span class="n">c_u</span> <span class="o">=</span> <span class="n">coefficients</span>
+        <span class="n">S</span> <span class="o">=</span> <span class="n">c_a</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">M</span> <span class="o">+</span> <span class="n">c_u</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">K</span>
+        <span class="k">return</span> <span class="n">S</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">C</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">S</span> <span class="o">+</span> <span class="n">c_v</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">C</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">step_solver</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">coefficients</span><span class="p">,</span> <span class="n">predicted</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">history</span><span class="p">,</span> <span class="n">cache</span><span class="p">):</span>
+        <span class="n">c_a</span><span class="p">,</span> <span class="n">c_v</span><span class="p">,</span> <span class="n">c_u</span> <span class="o">=</span> <span class="n">coefficients</span>
+        <span class="n">u_hat</span><span class="p">,</span> <span class="n">v_hat</span> <span class="o">=</span> <span class="n">predicted</span>
+        <span class="n">S</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_step_matrix</span><span class="p">(</span><span class="n">coefficients</span><span class="p">)</span>
+        <span class="n">du</span> <span class="o">=</span> <span class="n">_solve_step</span><span class="p">(</span><span class="n">cache</span><span class="p">,</span> <span class="n">S</span><span class="p">,</span> <span class="o">-</span><span class="p">(</span><span class="n">c_u</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">forces</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">u_hat</span><span class="p">,</span> <span class="n">v_hat</span><span class="p">,</span> <span class="n">history</span><span class="p">,</span> <span class="n">cache</span><span class="p">)</span> <span class="o">+</span> <span class="n">b</span><span class="p">))</span>
+        <span class="n">forces</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">forces</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">advance</span><span class="p">(</span><span class="n">u_hat</span><span class="p">,</span> <span class="n">du</span><span class="p">),</span> <span class="n">v_hat</span> <span class="o">+</span> <span class="p">(</span><span class="n">c_v</span> <span class="o">/</span> <span class="n">c_u</span><span class="p">)</span> <span class="o">*</span> <span class="n">du</span><span class="p">,</span> <span class="n">history</span><span class="p">,</span> <span class="n">cache</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">StepSolution</span><span class="p">(</span><span class="n">du</span><span class="p">,</span> <span class="n">forces</span><span class="p">,</span> <span class="n">history</span><span class="p">,</span> <span class="n">jnp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">dfx</span><span class="o">.</span><span class="n">RESULTS</span><span class="o">.</span><span class="n">successful</span><span class="p">)</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_MatrixFirstOrderSystem</span><span class="p">(</span><span class="n">_FactoredStep</span><span class="p">,</span> <span class="n">_FirstOrderSystem</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""C x' + K x = q(t), on matrices (`SparseMatrix` on one pattern, or dense [n, n]): G = K x - q(t), no history.</span>
+
+<span class="sd">    ``capacity_factors`` is the factorization of C (`linalg.factorize`), ``load`` a pytree callable t -&gt; [n],</span>
+<span class="sd">    ``backend`` and ``definite`` as in `_MatrixSystem` for the step matrix c_x C + c_g K (``definite``: K and C</span>
+<span class="sd">    symmetric positive definite, the usual heat case). The cache is that of `_MatrixSystem`:</span>
+<span class="sd">    the coefficients [2] and the factorization.</span>
+<span class="sd">    """</span>
+
+    <span class="n">K</span><span class="p">:</span> <span class="n">Any</span>
+    <span class="n">C</span><span class="p">:</span> <span class="n">Any</span>
+    <span class="n">capacity_factors</span><span class="p">:</span> <span class="n">Any</span>
+    <span class="n">load</span><span class="p">:</span> <span class="n">Callable</span>
+    <span class="n">backend</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">eqx</span><span class="o">.</span><span class="n">field</span><span class="p">(</span><span class="n">static</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+    <span class="n">definite</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">eqx</span><span class="o">.</span><span class="n">field</span><span class="p">(</span><span class="n">static</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">held</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">capacity</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">r</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">C</span> <span class="o">@</span> <span class="n">r</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">inverse_capacity</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">r</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">capacity_factors</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">forces</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">history</span><span class="p">,</span> <span class="n">cache</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">K</span> <span class="o">@</span> <span class="n">x</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_step_matrix</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">coefficients</span><span class="p">):</span>
+        <span class="n">c_x</span><span class="p">,</span> <span class="n">c_g</span> <span class="o">=</span> <span class="n">coefficients</span>
+        <span class="k">return</span> <span class="n">c_x</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">C</span> <span class="o">+</span> <span class="n">c_g</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">K</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">step_solver</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">coefficients</span><span class="p">,</span> <span class="n">predicted</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">history</span><span class="p">,</span> <span class="n">cache</span><span class="p">):</span>
+        <span class="n">c_g</span> <span class="o">=</span> <span class="n">coefficients</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">dx</span> <span class="o">=</span> <span class="n">_solve_step</span><span class="p">(</span><span class="n">cache</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_step_matrix</span><span class="p">(</span><span class="n">coefficients</span><span class="p">),</span> <span class="o">-</span><span class="p">(</span><span class="n">c_g</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">forces</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">predicted</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">cache</span><span class="p">)</span> <span class="o">+</span> <span class="n">b</span><span class="p">))</span>
+        <span class="n">forces</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">forces</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">advance</span><span class="p">(</span><span class="n">predicted</span><span class="p">,</span> <span class="n">dx</span><span class="p">),</span> <span class="kc">None</span><span class="p">,</span> <span class="n">cache</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">StepSolution</span><span class="p">(</span><span class="n">dx</span><span class="p">,</span> <span class="n">forces</span><span class="p">,</span> <span class="n">history</span><span class="p">,</span> <span class="n">jnp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">dfx</span><span class="o">.</span><span class="n">RESULTS</span><span class="o">.</span><span class="n">successful</span><span class="p">)</span>
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Sacha Durain.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 19 Dec 2026.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

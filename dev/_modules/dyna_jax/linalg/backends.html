@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>dyna_jax.linalg.backends &#8212; DynaJAX</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/dynajax.css?v=f5b3d650" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/dyna_jax/linalg/backends';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://sdurain.github.io/dynajax/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://sdurain.github.io/dynajax/dev/_modules/dyna_jax/linalg/backends.html" />
+    <link rel="icon" href="../../../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="dev" />
+    <meta name="docbuild:last-update" content="19 Dec 2026"/>
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs..."
+         aria-label="Search the docs..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo-light.svg" class="logo__image only-light" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+    <img src="../../../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+  
+  
+    <p class="title logo__title">DynaJAX</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">dyna_jax.linalg.backends</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for dyna_jax.linalg.backends</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Sparse direct solvers ("backends"), on the host or on the device.</span>
+
+<span class="sd">A backend has a ``name`` and says where it runs: ``where`` (read by ``getattr(backend, "where", "host")``).</span>
+
+<span class="sd">``where = "host"`` (SuperLU, and any backend without the attribute): ``factorize(csc)`` turns a SciPy CSC matrix</span>
+<span class="sd">into a factorization object, called on the host by a JAX callback (`linalg.factorize`), with</span>
+
+<span class="sd">    solve(b, trans)   b [n] or [n, k], trans "N" (A x = b) or "T" (A^T x = b, never the conjugate A^H); b may be</span>
+<span class="sd">                      read-only (on the CPU it is XLA's buffer, read again after the solve): never written</span>
+<span class="sd">    nbytes            approximate memory held by the factors</span>
+
+<span class="sd">and optionally ``dtypes``, the types of the values it factorizes (`_dtypes`; without the attribute ``("float64",)``):</span>
+<span class="sd">SuperLU takes ``("float64", "complex128")`` (the matrix Z = K - omega^2 M + i omega C of a harmonic analysis, task</span>
+<span class="sd">T02.1), its right-hand sides of the type of its factors (`linalg.factorize` solves the real and imaginary parts of a</span>
+<span class="sd">complex right-hand side on real factors apart); PARDISO and cuDSS take float64 only (a complex matrix with</span>
+<span class="sd">``backend=None`` goes to SuperLU on the host).</span>
+
+<span class="sd">SciPy's SuperLU (BSD-3) ships with the library. Intel MKL PARDISO (`Pardiso`, ``"pardiso"``) is registered when the</span>
+<span class="sd">optional MKL is installed (``pip install dyna-jax[pardiso]``: Intel Simplified Software License, proprietary), and is</span>
+<span class="sd">then the default on the CPU from `SMALL` rows on (`_host_default`; SuperLU below, and without MKL). cuDSS (NVIDIA,</span>
+<span class="sd">the wheel ``nvidia-cudss-cu12`` 1.x, optional) is registered as ``"cudss"`` when its library file is found (it is</span>
+<span class="sd">loaded at its first factorization, never at import), and is then the default of `linalg.factorize` on the GPU. Other</span>
+<span class="sd">solvers (MUMPS...) plug in through `register_backend`; the JAX side does not change.</span>
+
+<span class="sd">The library calls a backend of the host through `_factorize`: a backend that defines</span>
+<span class="sd">``_factorize_structure(csc, values)`` (`Pardiso`) receives the host CSC structure of the pattern</span>
+<span class="sd">(`linalg.sparse._CSCStructure`) and prepares its index arrays once per pattern; any other one receives</span>
+<span class="sd">``csc.matrix(values)``, by its ``factorize`` or, when it defines it, by the private method ``_factorize_definite(A)``</span>
+<span class="sd">for a matrix that the calling code of the library builds symmetric and knows positive definite</span>
+<span class="sd">(`linalg.factorization._factorize` with ``definite=True``: the stiffness of a held structure, the step matrix of</span>
+<span class="sd">generalized-alpha, K - sigma M at a shift sigma &lt;= 0). It returns the same kind of object as ``factorize`` and raises</span>
+<span class="sd">the same errors; a matrix that is not positive definite after all is still factorized right (SuperLU falls back to</span>
+<span class="sd">partial pivoting). `Pardiso` takes no hint: its matrix type is chosen by the values.</span>
+
+<span class="sd">``where = "device"`` (cuDSS on the GPU): the factors stay on the device, and the backend gives two **JAX**</span>
+<span class="sd">functions, traceable, which call the device library from a `jax.experimental.buffer_callback` (its buffers are the</span>
+<span class="sd">arrays on the device):</span>
+
+<span class="sd">    platforms                                   the platforms of JAX where it runs, ("gpu",)</span>
+<span class="sd">    factorize_device(csc, values, symmetric)    values [..., nnz] (CSC order), symmetric [...] (bool): handles [...]</span>
+<span class="sd">    solve_device(handles, b, trans)             b [..., n], trans "N" or "T": x [..., n]</span>
+
+<span class="sd">their factorization objects, in the store, add ``device_nbytes`` (their memory on the device) and ``release()``</span>
+<span class="sd">(called when the store evicts them). `linalg.factorize` takes one way or the other by ``where``; a backend of the device</span>
+<span class="sd">refuses a computation on a platform outside its ``platforms``: `linalg.factorize` on concrete values, the backend itself</span>
+<span class="sd">when a program traced for it runs elsewhere (tracers carry no device; cuDSS: in its callback). It takes no hint</span>
+<span class="sd">``definite`` either: cuDSS reads the symmetry from the values (`linalg.factorization._symmetric`) and tries Cholesky</span>
+<span class="sd">first on a symmetric one.</span>
+
+<span class="sd">At DEBUG level, each backend writes one message per factorization (size, fill, pivots, mode, time); at INFO, SuperLU</span>
+<span class="sd">writes one per fall back from its symmetric mode, with its reason.</span>
+
+<span class="sd">SciPy's SuperLU frees the memory of its factors only on the thread that made them (measured with SciPy 1.18.1:</span>
+<span class="sd">factors dropped by another thread stay allocated, their size and more lost each time). JAX calls the host callbacks</span>
+<span class="sd">from the threads of its pool, and the store drops an evicted factorization on the thread of a later `put`: so every</span>
+<span class="sd">``splu`` of `SuperLU` runs on a thread of SuperLU (`_on_superlu_thread`: an idle one, another while several threads</span>
+<span class="sd">factorize together), and a `SuperLUFactorization` gives its factors back to the thread that made them to be freed</span>
+<span class="sd">when it is dropped (a ``queue.SimpleQueue``, safe in ``__del__``; task T02.1, decision</span>
+<span class="sd">``2026-12-02-harmonic-analysis.md``).</span>
+<span class="sd">"""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">atexit</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">queue</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">threading</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">traceback</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">partial</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">jax</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">jax.numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jnp</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">scipy.sparse</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">scipy.sparse.linalg</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">spla</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">dyna_jax.linalg</span><span class="w"> </span><span class="kn">import</span> <span class="n">_cudss</span><span class="p">,</span> <span class="n">_pardiso</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dyna_jax.linalg.sparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">_CSCStructure</span>
+
+<span class="n">_log</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="SingularMatrixError">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.linalg.SingularMatrixError.html#dyna_jax.linalg.SingularMatrixError">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">SingularMatrixError</span><span class="p">(</span><span class="ne">RuntimeError</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The matrix is singular up to round-off (typically a structure that is not held)."""</span></div>
+
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">SuperLUFactorization</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""LU factors of SciPy's SuperLU, made on a thread of SuperLU and freed there (`__del__`)."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">lu</span><span class="p">:</span> <span class="n">spla</span><span class="o">.</span><span class="n">SuperLU</span><span class="p">,</span> <span class="n">U</span><span class="p">:</span> <span class="n">sp</span><span class="o">.</span><span class="n">csc_matrix</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_lu</span> <span class="o">=</span> <span class="n">lu</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_worker</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">_LOCAL</span><span class="p">,</span> <span class="s2">"worker"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>  <span class="c1"># the thread of SuperLU that made them, which frees them</span>
+        <span class="n">U</span> <span class="o">=</span> <span class="n">lu</span><span class="o">.</span><span class="n">U</span> <span class="k">if</span> <span class="n">U</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">U</span>                      <span class="c1"># each read of lu.L and lu.U is a copy: pass U once read</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_factor_nnz</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">lu</span><span class="o">.</span><span class="n">L</span><span class="o">.</span><span class="n">nnz</span> <span class="o">+</span> <span class="n">U</span><span class="o">.</span><span class="n">nnz</span><span class="p">)</span>
+        <span class="c1"># a value (8 bytes real, 16 complex) and a row index (4) per term, and the permutations and scalings</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">nbytes</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_factor_nnz</span> <span class="o">*</span> <span class="p">(</span><span class="n">U</span><span class="o">.</span><span class="n">dtype</span><span class="o">.</span><span class="n">itemsize</span> <span class="o">+</span> <span class="mi">4</span><span class="p">)</span> <span class="o">+</span> <span class="mi">4</span> <span class="o">*</span> <span class="mi">8</span> <span class="o">*</span> <span class="n">lu</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">solve</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">trans</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"N"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_lu</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ascontiguousarray</span><span class="p">(</span><span class="n">b</span><span class="p">),</span> <span class="n">trans</span><span class="o">=</span><span class="n">trans</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__del__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">_free</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"_lu"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)],</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"_worker"</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span>   <span class="c1"># the list: the only reference</span>
+
+
+<div class="viewcode-block" id="SuperLU">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.linalg.SuperLU.html#dyna_jax.linalg.SuperLU">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">SuperLU</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""SciPy SuperLU, the default backend.</span>
+
+<span class="sd">    ``permc_spec="MMD_AT_PLUS_A"`` orders on the pattern of A + A^T, the right model for finite element</span>
+<span class="sd">    matrices (symmetric pattern): on a brake tangent hytwin measured 1.75x less fill than COLAMD.</span>
+
+<span class="sd">    ``factorize`` pivots by rows (partial pivoting, SuperLU's threshold 1). The library factorizes the matrices it</span>
+<span class="sd">    builds symmetric positive definite with the private ``_factorize_definite``: SuperLU's symmetric mode (the</span>
+<span class="sd">    ordering applied to rows and columns, pivots taken on the diagonal), the same fill, 9 to 13 times faster on gmsh</span>
+<span class="sd">    tetrahedra at one BLAS thread (decision ``2026-11-28-superlu-symmetric-mode.md``). Only with a symmetric</span>
+<span class="sd">    ordering (`SYMMETRIC_ORDERINGS`); with another ``permc_spec`` (``"COLAMD"``, which orders A^T A) it is</span>
+<span class="sd">    ``factorize``.</span>
+<span class="sd">    """</span>
+
+    <span class="n">name</span> <span class="o">=</span> <span class="s2">"superlu"</span>
+    <span class="c1">#: SuperLU factorizes real and complex matrices (``splu`` in complex128: Z of a harmonic analysis), with</span>
+    <span class="c1">#: partial pivoting for a complex one (the symmetric mode is for the real positive definite ones).</span>
+    <span class="n">dtypes</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"float64"</span><span class="p">,</span> <span class="s2">"complex128"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">permc_spec</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"MMD_AT_PLUS_A"</span><span class="p">,</span> <span class="n">check_singular</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">permc_spec</span> <span class="o">=</span> <span class="n">permc_spec</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">check_singular</span> <span class="o">=</span> <span class="n">check_singular</span>
+
+<div class="viewcode-block" id="SuperLU.factorize">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.linalg.SuperLU.html#dyna_jax.linalg.SuperLU.factorize">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">factorize</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">A</span><span class="p">:</span> <span class="n">sp</span><span class="o">.</span><span class="n">csc_matrix</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SuperLUFactorization</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Factorize the SciPy sparse matrix ``A`` on the thread of SuperLU.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        A : scipy.sparse.csc_matrix</span>
+<span class="sd">            The matrix, CSC.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="n">_on_superlu_thread</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_partial_pivoting</span><span class="p">,</span> <span class="n">A</span><span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_partial_pivoting</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">A</span><span class="p">:</span> <span class="n">sp</span><span class="o">.</span><span class="n">csc_matrix</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SuperLUFactorization</span><span class="p">:</span>
+        <span class="n">_check_finite</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+        <span class="n">began</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">lu</span> <span class="o">=</span> <span class="n">spla</span><span class="o">.</span><span class="n">splu</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">permc_spec</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">permc_spec</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">RuntimeError</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>                    <span class="c1"># SuperLU only detects exactly zero pivots</span>
+            <span class="k">raise</span> <span class="n">SingularMatrixError</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">err</span><span class="p">))</span> <span class="kn">from</span><span class="w"> </span><span class="nn">err</span>
+        <span class="n">factorized</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+        <span class="n">debug</span> <span class="o">=</span> <span class="n">_log</span><span class="o">.</span><span class="n">isEnabledFor</span><span class="p">(</span><span class="n">logging</span><span class="o">.</span><span class="n">DEBUG</span><span class="p">)</span>
+        <span class="n">U</span> <span class="o">=</span> <span class="n">lu</span><span class="o">.</span><span class="n">U</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">check_singular</span> <span class="ow">or</span> <span class="n">debug</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="n">ratio</span> <span class="o">=</span> <span class="n">_pivot_ratio</span><span class="p">(</span><span class="n">U</span><span class="o">.</span><span class="n">diagonal</span><span class="p">())</span> <span class="k">if</span> <span class="n">U</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">check_singular</span><span class="p">:</span>
+            <span class="n">_check_regular</span><span class="p">(</span><span class="n">lu</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">ratio</span><span class="p">)</span>
+        <span class="n">factorization</span> <span class="o">=</span> <span class="n">SuperLUFactorization</span><span class="p">(</span><span class="n">lu</span><span class="p">,</span> <span class="n">U</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">debug</span><span class="p">:</span>
+            <span class="n">_debug</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">factorization</span><span class="p">,</span> <span class="n">ratio</span><span class="p">,</span> <span class="s2">"partial pivoting"</span><span class="p">,</span> <span class="n">began</span><span class="p">,</span> <span class="n">factorized</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">factorization</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_factorize_definite</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">A</span><span class="p">:</span> <span class="n">sp</span><span class="o">.</span><span class="n">csc_matrix</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SuperLUFactorization</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""``factorize`` for a matrix built symmetric and known positive definite: SuperLU's symmetric mode.</span>
+
+<span class="sd">        ``SymmetricMode`` orders A + A^T and applies the ordering P to the rows and the columns; with</span>
+<span class="sd">        ``diag_pivot_thresh=0`` each pivot is the diagonal entry of P A P^T. For A symmetric positive definite,</span>
+<span class="sd">        Gaussian elimination without pivoting exists, is stable, and its pivots (those of LDL^T) are all positive</span>
+<span class="sd">        (Golub and Van Loan, Matrix Computations, 4.2): no row is exchanged (``perm_r == perm_c``). A pivot &lt;= 0, an</span>
+<span class="sd">        exchanged row or an exactly zero pivot (``splu`` raises) prove that A is not positive definite: then</span>
+<span class="sd">        (whatever ``check_singular``) one INFO message gives the reason and A is factorized again by ``factorize``,</span>
+<span class="sd">        today's factors (its `SingularMatrixError` for a singular matrix). With every pivot positive and no row</span>
+<span class="sd">        exchanged, the factors are those of a positive definite matrix (no growth without pivoting), and a pivot</span>
+<span class="sd">        ratio under `PIVOT_RATIO` gets the probes of `_check_regular` on them, as partial pivoting does</span>
+<span class="sd">        (`SingularMatrixError`, its message, when ``check_singular``). The pivots do not test the symmetry: the hint</span>
+<span class="sd">        must come from code that builds A symmetric.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="n">_on_superlu_thread</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_symmetric_mode</span><span class="p">,</span> <span class="n">A</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_symmetric_mode</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">A</span><span class="p">:</span> <span class="n">sp</span><span class="o">.</span><span class="n">csc_matrix</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SuperLUFactorization</span><span class="p">:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">permc_spec</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">SYMMETRIC_ORDERINGS</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_partial_pivoting</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+        <span class="n">_check_finite</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+        <span class="n">began</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">lu</span> <span class="o">=</span> <span class="n">spla</span><span class="o">.</span><span class="n">splu</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">permc_spec</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">permc_spec</span><span class="p">,</span> <span class="n">diag_pivot_thresh</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">SymmetricMode</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+        <span class="k">except</span> <span class="ne">RuntimeError</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>                    <span class="c1"># SuperLU's exactly zero pivot ("Factor is exactly singular")</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fall_back</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"splu: </span><span class="si">{</span><span class="n">err</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">factorized</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+        <span class="n">U</span> <span class="o">=</span> <span class="n">lu</span><span class="o">.</span><span class="n">U</span>                                       <span class="c1"># a copy: read once</span>
+        <span class="n">pivots</span> <span class="o">=</span> <span class="n">U</span><span class="o">.</span><span class="n">diagonal</span><span class="p">()</span>
+        <span class="n">reason</span> <span class="o">=</span> <span class="n">_not_definite</span><span class="p">(</span><span class="n">lu</span><span class="p">,</span> <span class="n">pivots</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">reason</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">del</span> <span class="n">lu</span><span class="p">,</span> <span class="n">U</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fall_back</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">reason</span><span class="p">)</span>
+        <span class="n">ratio</span> <span class="o">=</span> <span class="n">_pivot_ratio</span><span class="p">(</span><span class="n">pivots</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">check_singular</span><span class="p">:</span>
+            <span class="n">_check_regular</span><span class="p">(</span><span class="n">lu</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">ratio</span><span class="p">)</span>
+        <span class="n">factorization</span> <span class="o">=</span> <span class="n">SuperLUFactorization</span><span class="p">(</span><span class="n">lu</span><span class="p">,</span> <span class="n">U</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">_log</span><span class="o">.</span><span class="n">isEnabledFor</span><span class="p">(</span><span class="n">logging</span><span class="o">.</span><span class="n">DEBUG</span><span class="p">):</span>
+            <span class="n">_debug</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">factorization</span><span class="p">,</span> <span class="n">ratio</span><span class="p">,</span> <span class="s2">"symmetric mode"</span><span class="p">,</span> <span class="n">began</span><span class="p">,</span> <span class="n">factorized</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">factorization</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_fall_back</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">A</span><span class="p">:</span> <span class="n">sp</span><span class="o">.</span><span class="n">csc_matrix</span><span class="p">,</span> <span class="n">reason</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SuperLUFactorization</span><span class="p">:</span>
+        <span class="n">_log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"superlu: the matrix taken as symmetric positive definite is not (</span><span class="si">%s</span><span class="s2">; n = </span><span class="si">%d</span><span class="s2">): factorized again "</span>
+                  <span class="s2">"with partial pivoting"</span><span class="p">,</span> <span class="n">reason</span><span class="p">,</span> <span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_partial_pivoting</span><span class="p">(</span><span class="n">A</span><span class="p">)</span></div>
+
+
+
+<span class="n">_LOCAL</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">local</span><span class="p">()</span>            <span class="c1"># .worker: on a thread of SuperLU, its `_Worker`</span>
+<span class="n">_POOL</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">Condition</span><span class="p">()</span>         <span class="c1"># guards _IDLE and _STARTED</span>
+<span class="n">_IDLE</span><span class="p">:</span> <span class="nb">list</span> <span class="o">=</span> <span class="p">[]</span>                      <span class="c1"># the threads of SuperLU waiting for a factorization</span>
+<span class="n">_STARTED</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">_WORKERS</span><span class="p">:</span> <span class="nb">list</span> <span class="o">=</span> <span class="p">[]</span>                   <span class="c1"># all of them (`_stop_workers`)</span>
+<span class="n">_EXITING</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="c1">#: The most threads of SuperLU: factorizations asked together by more threads wait for one.</span>
+<span class="n">MAX_SUPERLU_THREADS</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">cpu_count</span><span class="p">()</span> <span class="ow">or</span> <span class="mi">1</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_Worker</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A thread of SuperLU: it runs the factorizations given to it (`_on_superlu_thread`) one at a time, and frees the</span>
+<span class="sd">    factors it made when they are dropped (`SuperLUFactorization.__del__` puts them in its queue)."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">number</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pid</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">getpid</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">queue</span> <span class="o">=</span> <span class="n">queue</span><span class="o">.</span><span class="n">SimpleQueue</span><span class="p">()</span>          <span class="c1"># `_Job`s, and lists that hold factors to free</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">thread</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">Thread</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_run</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">"dyna_jax-superlu-</span><span class="si">{</span><span class="n">number</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">daemon</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">thread</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_run</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">_LOCAL</span><span class="o">.</span><span class="n">worker</span> <span class="o">=</span> <span class="bp">self</span>
+        <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="n">item</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">queue</span><span class="o">.</span><span class="n">get</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">item</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>                       <span class="c1"># the interpreter exits (`_stop_workers`)</span>
+                <span class="k">return</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
+                <span class="n">item</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>                       <span class="c1"># the only reference to the factors: freed on this thread</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">item</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+                <span class="n">_give_back</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>                   <span class="c1"># idle again before its caller wakes, even one interrupted</span>
+                <span class="n">item</span><span class="o">.</span><span class="n">done</span><span class="o">.</span><span class="n">set</span><span class="p">()</span>
+            <span class="k">del</span> <span class="n">item</span>                               <span class="c1"># holds nothing while it waits</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_Job</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A factorization ``make(A)`` to run on a thread of SuperLU, and its outcome (``done`` set by whoever runs it,</span>
+<span class="sd">    after `run`)."""</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"make"</span><span class="p">,</span> <span class="s2">"A"</span><span class="p">,</span> <span class="s2">"result"</span><span class="p">,</span> <span class="s2">"error"</span><span class="p">,</span> <span class="s2">"done"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">make</span><span class="p">,</span> <span class="n">A</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">make</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">A</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">result</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">error</span> <span class="o">=</span> <span class="n">make</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">done</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">Event</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">result</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">make</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">A</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">BaseException</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+            <span class="n">traceback</span><span class="o">.</span><span class="n">clear_frames</span><span class="p">(</span><span class="n">err</span><span class="o">.</span><span class="n">__traceback__</span><span class="p">)</span>   <span class="c1"># the locals of its frames (factors) freed on this thread</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">error</span> <span class="o">=</span> <span class="n">err</span>
+        <span class="k">finally</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">make</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">A</span> <span class="o">=</span> <span class="kc">None</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_on_superlu_thread</span><span class="p">(</span><span class="n">make</span><span class="p">,</span> <span class="n">A</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""``make(A)`` run on a thread of SuperLU, so that the factors made there are freed there (the module</span>
+<span class="sd">    docstring): an idle one, or a new one while fewer than `MAX_SUPERLU_THREADS` run (factorizations asked by several</span>
+<span class="sd">    threads together run together, SciPy's ``splu`` releases the GIL); directly on a thread of SuperLU, and once the</span>
+<span class="sd">    interpreter exits (`_stop_workers`: its threads have ended). The thread puts itself back among the idle ones when</span>
+<span class="sd">    the factorization ends, not the caller: a caller interrupted while it waits (KeyboardInterrupt) leaves it busy</span>
+<span class="sd">    until then."""</span>
+    <span class="k">if</span> <span class="n">_EXITING</span> <span class="ow">or</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">_LOCAL</span><span class="p">,</span> <span class="s2">"worker"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">make</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+    <span class="n">job</span> <span class="o">=</span> <span class="n">_Job</span><span class="p">(</span><span class="n">make</span><span class="p">,</span> <span class="n">A</span><span class="p">)</span>
+    <span class="n">worker</span> <span class="o">=</span> <span class="n">_take_worker</span><span class="p">()</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">worker</span><span class="o">.</span><span class="n">queue</span><span class="o">.</span><span class="n">put</span><span class="p">(</span><span class="n">job</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">BaseException</span><span class="p">:</span>
+        <span class="n">_give_back</span><span class="p">(</span><span class="n">worker</span><span class="p">)</span>
+        <span class="k">raise</span>
+    <span class="k">while</span> <span class="ow">not</span> <span class="n">job</span><span class="o">.</span><span class="n">done</span><span class="o">.</span><span class="n">wait</span><span class="p">(</span><span class="mf">1.0</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">worker</span><span class="o">.</span><span class="n">thread</span><span class="o">.</span><span class="n">is_alive</span><span class="p">():</span>       <span class="c1"># ended at exit before it took the job: it never will</span>
+            <span class="n">job</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+            <span class="n">job</span><span class="o">.</span><span class="n">done</span><span class="o">.</span><span class="n">set</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">job</span><span class="o">.</span><span class="n">error</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">error</span><span class="p">,</span> <span class="n">job</span><span class="o">.</span><span class="n">error</span> <span class="o">=</span> <span class="n">job</span><span class="o">.</span><span class="n">error</span><span class="p">,</span> <span class="kc">None</span>
+        <span class="k">raise</span> <span class="n">error</span>
+    <span class="n">result</span><span class="p">,</span> <span class="n">job</span><span class="o">.</span><span class="n">result</span> <span class="o">=</span> <span class="n">job</span><span class="o">.</span><span class="n">result</span><span class="p">,</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="n">result</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_take_worker</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">_Worker</span><span class="p">:</span>
+    <span class="k">global</span> <span class="n">_STARTED</span>
+    <span class="k">with</span> <span class="n">_POOL</span><span class="p">:</span>
+        <span class="k">while</span> <span class="ow">not</span> <span class="n">_IDLE</span> <span class="ow">and</span> <span class="n">_STARTED</span> <span class="o">&gt;=</span> <span class="n">MAX_SUPERLU_THREADS</span><span class="p">:</span>
+            <span class="n">_POOL</span><span class="o">.</span><span class="n">wait</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">_IDLE</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">_IDLE</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+        <span class="n">_STARTED</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="n">worker</span> <span class="o">=</span> <span class="n">_Worker</span><span class="p">(</span><span class="n">_STARTED</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="n">_WORKERS</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">worker</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">worker</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_give_back</span><span class="p">(</span><span class="n">worker</span><span class="p">:</span> <span class="n">_Worker</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">_POOL</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">worker</span><span class="o">.</span><span class="n">pid</span> <span class="o">==</span> <span class="n">os</span><span class="o">.</span><span class="n">getpid</span><span class="p">()</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">_EXITING</span><span class="p">:</span>
+            <span class="n">_IDLE</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">worker</span><span class="p">)</span>
+        <span class="n">_POOL</span><span class="o">.</span><span class="n">notify</span><span class="p">()</span>
+
+
+<span class="nd">@atexit</span><span class="o">.</span><span class="n">register</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_stop_workers</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""At exit, before the interpreter is finalized: the threads of SuperLU free what they were given, end, and are</span>
+<span class="sd">    waited for (10 s at most: one may run a factorization asked by a daemon thread). The factors dropped later, at the</span>
+<span class="sd">    finalization, are dropped where they are (`_free`): SciPy then frees nothing, but leaves no error behind, their</span>
+<span class="sd">    thread having ended (an error of SciPy left pending when the thread that made them still runs: Python exits with</span>
+<span class="sd">    status 120, "Exception ignored in &lt;stdout&gt;: TypeError: an integer is required", measured)."""</span>
+    <span class="k">global</span> <span class="n">_EXITING</span>
+    <span class="n">_EXITING</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="k">with</span> <span class="n">_POOL</span><span class="p">:</span>
+        <span class="n">workers</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">_WORKERS</span><span class="p">)</span>
+        <span class="n">_IDLE</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">worker</span> <span class="ow">in</span> <span class="n">workers</span><span class="p">:</span>
+        <span class="n">worker</span><span class="o">.</span><span class="n">queue</span><span class="o">.</span><span class="n">put</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
+    <span class="n">deadline</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">monotonic</span><span class="p">()</span> <span class="o">+</span> <span class="mf">10.0</span>
+    <span class="k">for</span> <span class="n">worker</span> <span class="ow">in</span> <span class="n">workers</span><span class="p">:</span>
+        <span class="n">worker</span><span class="o">.</span><span class="n">thread</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">deadline</span> <span class="o">-</span> <span class="n">time</span><span class="o">.</span><span class="n">monotonic</span><span class="p">()))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_forget_workers</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""In a forked child: no thread of SuperLU (those of the parent are not there), the child starts its own."""</span>
+    <span class="k">global</span> <span class="n">_POOL</span><span class="p">,</span> <span class="n">_IDLE</span><span class="p">,</span> <span class="n">_STARTED</span><span class="p">,</span> <span class="n">_WORKERS</span>
+    <span class="n">_POOL</span><span class="p">,</span> <span class="n">_IDLE</span><span class="p">,</span> <span class="n">_STARTED</span><span class="p">,</span> <span class="n">_WORKERS</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">Condition</span><span class="p">(),</span> <span class="p">[],</span> <span class="mi">0</span><span class="p">,</span> <span class="p">[]</span>
+
+
+<span class="n">os</span><span class="o">.</span><span class="n">register_at_fork</span><span class="p">(</span><span class="n">after_in_child</span><span class="o">=</span><span class="n">_forget_workers</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_free</span><span class="p">(</span><span class="n">held</span><span class="p">:</span> <span class="nb">list</span><span class="p">,</span> <span class="n">worker</span><span class="p">:</span> <span class="n">_Worker</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Free the SuperLU factors that ``held`` holds (their only reference) on ``worker``, the thread that made them:</span>
+<span class="sd">    ``SimpleQueue.put`` is reentrant, safe in ``__del__`` (no lock that a collection could find taken). In place when</span>
+<span class="sd">    they were made on this thread (or by hand, ``worker`` None), or by the parent of a fork (no thread of theirs is</span>
+<span class="sd">    here: they stay, a copy of the parent's memory)."""</span>
+    <span class="k">if</span> <span class="n">_EXITING</span> <span class="ow">or</span> <span class="n">worker</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">worker</span> <span class="ow">is</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">_LOCAL</span><span class="p">,</span> <span class="s2">"worker"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">or</span> <span class="n">worker</span><span class="o">.</span><span class="n">pid</span> <span class="o">!=</span> <span class="n">os</span><span class="o">.</span><span class="n">getpid</span><span class="p">():</span>
+        <span class="n">held</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">worker</span><span class="o">.</span><span class="n">queue</span><span class="o">.</span><span class="n">put</span><span class="p">(</span><span class="n">held</span><span class="p">)</span>
+
+
+<span class="c1">#: Orderings of SuperLU that are symmetric permutations (the same for rows and columns): those under which</span>
+<span class="c1">#: `SuperLU._factorize_definite` takes the symmetric mode.</span>
+<span class="n">SYMMETRIC_ORDERINGS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"MMD_AT_PLUS_A"</span><span class="p">,</span> <span class="s2">"NATURAL"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_check_finite</span><span class="p">(</span><span class="n">A</span><span class="p">:</span> <span class="n">sp</span><span class="o">.</span><span class="n">csc_matrix</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">data</span><span class="p">)):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"the matrix has non-finite values"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_not_definite</span><span class="p">(</span><span class="n">lu</span><span class="p">:</span> <span class="n">spla</span><span class="o">.</span><span class="n">SuperLU</span><span class="p">,</span> <span class="n">pivots</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Why the factors of SuperLU's symmetric mode show that the matrix is not positive definite, or None."""</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span><span class="n">lu</span><span class="o">.</span><span class="n">perm_r</span><span class="p">,</span> <span class="n">lu</span><span class="o">.</span><span class="n">perm_c</span><span class="p">):</span>
+        <span class="k">return</span> <span class="s2">"rows exchanged"</span>
+    <span class="n">negative</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">count_nonzero</span><span class="p">(</span><span class="o">~</span><span class="p">(</span><span class="n">pivots</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">)))</span>               <span class="c1"># NaN too</span>
+    <span class="k">if</span> <span class="n">negative</span><span class="p">:</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">negative</span><span class="si">}</span><span class="s2"> pivot</span><span class="si">{</span><span class="s1">'s'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">negative</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">''</span><span class="si">}</span><span class="s2"> &lt;= 0"</span>
+    <span class="k">return</span> <span class="kc">None</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_why_not_definite</span><span class="p">(</span><span class="n">A</span><span class="p">:</span> <span class="n">sp</span><span class="o">.</span><span class="n">csc_matrix</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Why the real symmetric ``A`` is not positive definite, or None when it is: the factorization of SuperLU's</span>
+<span class="sd">    symmetric mode (`SuperLU._factorize_definite`: diagonal pivots), its pivots read by `_not_definite` (positive and</span>
+<span class="sd">    no row exchanged: then A is positive definite), an exactly zero pivot too. A check of the matrices that a user</span>
+<span class="sd">    gives (`model.MatrixModel`'s mass), on a thread of SuperLU; its factors freed there."""</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">check</span><span class="p">(</span><span class="n">A</span><span class="p">):</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">lu</span> <span class="o">=</span> <span class="n">spla</span><span class="o">.</span><span class="n">splu</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">permc_spec</span><span class="o">=</span><span class="s2">"MMD_AT_PLUS_A"</span><span class="p">,</span> <span class="n">diag_pivot_thresh</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">SymmetricMode</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+        <span class="k">except</span> <span class="ne">RuntimeError</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>                    <span class="c1"># SuperLU's exactly zero pivot</span>
+            <span class="k">return</span> <span class="sa">f</span><span class="s2">"splu: </span><span class="si">{</span><span class="n">err</span><span class="si">}</span><span class="s2">"</span>
+        <span class="k">return</span> <span class="n">_not_definite</span><span class="p">(</span><span class="n">lu</span><span class="p">,</span> <span class="n">lu</span><span class="o">.</span><span class="n">U</span><span class="o">.</span><span class="n">diagonal</span><span class="p">())</span>
+
+    <span class="k">return</span> <span class="n">_on_superlu_thread</span><span class="p">(</span><span class="n">check</span><span class="p">,</span> <span class="n">sp</span><span class="o">.</span><span class="n">csc_matrix</span><span class="p">(</span><span class="n">A</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_debug</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">factorization</span><span class="p">,</span> <span class="n">ratio</span><span class="p">,</span> <span class="n">mode</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">began</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">factorized</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">_log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"superlu: n = </span><span class="si">%d</span><span class="s2">, nnz </span><span class="si">%d</span><span class="s2">, factors </span><span class="si">%.1f</span><span class="s2"> MB (fill </span><span class="si">%.1f</span><span class="s2">), pivot ratio </span><span class="si">%.1e</span><span class="s2">, </span><span class="si">%s</span><span class="s2">, in </span><span class="si">%.3g</span><span class="s2"> s "</span>
+               <span class="s2">"(splu </span><span class="si">%.3g</span><span class="s2"> s, then the checks)"</span><span class="p">,</span> <span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">A</span><span class="o">.</span><span class="n">nnz</span><span class="p">,</span> <span class="n">factorization</span><span class="o">.</span><span class="n">nbytes</span> <span class="o">/</span> <span class="mf">1e6</span><span class="p">,</span>
+               <span class="n">factorization</span><span class="o">.</span><span class="n">_factor_nnz</span> <span class="o">/</span> <span class="nb">max</span><span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">nnz</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">ratio</span><span class="p">,</span> <span class="n">mode</span><span class="p">,</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">began</span><span class="p">,</span>
+               <span class="n">factorized</span> <span class="o">-</span> <span class="n">began</span><span class="p">)</span>
+
+
+<span class="c1">#: Below this ratio min|U_ii| / max|U_ii| the factorization is suspect and gets probed.</span>
+<span class="n">PIVOT_RATIO</span> <span class="o">=</span> <span class="mf">1e-12</span>
+<span class="c1">#: Relative error of A^-1 (A z) = z above which the matrix is declared singular.</span>
+<span class="n">PROBE_TOL</span> <span class="o">=</span> <span class="mf">1e-6</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_pivot_ratio</span><span class="p">(</span><span class="n">pivots</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""``min |U_ii| / max |U_ii|`` of the pivots ``U.diagonal()`` of SuperLU factors (exactly zero pivots were</span>
+<span class="sd">    refused by ``splu``)."""</span>
+    <span class="n">pivots</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">pivots</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">pivots</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="o">/</span> <span class="n">pivots</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_check_regular</span><span class="p">(</span><span class="n">lu</span><span class="p">:</span> <span class="n">spla</span><span class="o">.</span><span class="n">SuperLU</span><span class="p">,</span> <span class="n">A</span><span class="p">:</span> <span class="n">sp</span><span class="o">.</span><span class="n">csc_matrix</span><span class="p">,</span> <span class="n">ratio</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Detect a matrix that is singular up to round-off, which SuperLU factors silently.</span>
+
+<span class="sd">    A free-floating body leaves a pivot of round-off size instead of zero, and the solution is then</span>
+<span class="sd">    huge noise. Rule taken from hytwin (solver/CLAUDE.md): the pivot ratio (`_pivot_ratio`) alone</span>
+<span class="sd">    depends on the scaling, so a small ratio only triggers three probes ``|A^-1 (A z) - z| / |z|``.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">ratio</span> <span class="o">&gt;</span> <span class="n">PIVOT_RATIO</span><span class="p">:</span>
+        <span class="k">return</span>
+    <span class="n">_probe</span><span class="p">(</span><span class="n">lu</span><span class="o">.</span><span class="n">solve</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"pivot ratio </span><span class="si">{</span><span class="n">ratio</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_probe</span><span class="p">(</span><span class="n">solve</span><span class="p">,</span> <span class="n">A</span><span class="p">:</span> <span class="n">sp</span><span class="o">.</span><span class="n">csc_matrix</span><span class="p">,</span> <span class="n">detail</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">equilibrated</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The three probes ``|A^-1 (A z) - z| / |z|`` (one solve with three columns); `SingularMatrixError` above</span>
+<span class="sd">    `PROBE_TOL`, with ``detail`` (what made the factorization suspect) in the message. Returns the largest error.</span>
+
+<span class="sd">    ``equilibrated``: the probes of ``D A D``, ``D = diag(1 / sqrt(max_i |a_ij|))`` (a symmetric equilibration;</span>
+<span class="sd">    1 for an empty column), made with the factors of A: ``z = D z'``, error ``|D^-1 (A^-1 (A z) - z)| / |z'|``. The</span>
+<span class="sd">    error of a probe is about the condition number times the round-off: equilibrated, it no longer depends on the</span>
+<span class="sd">    scaling of the unknowns (a regular bordered system whose blocks are 1e11 and 1 gives 4e-12 instead of 6e-7)."""</span>
+    <span class="n">z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">standard_normal</span><span class="p">((</span><span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="mi">3</span><span class="p">))</span>
+    <span class="n">scale</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="k">if</span> <span class="n">equilibrated</span><span class="p">:</span>
+        <span class="n">largest</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">A</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">toarray</span><span class="p">()</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+        <span class="n">scale</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">largest</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">largest</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="n">largest</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)),</span> <span class="mf">1.0</span><span class="p">)</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">scale</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">z</span>
+    <span class="n">error</span> <span class="o">=</span> <span class="nb">float</span><span class="p">((</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">((</span><span class="n">solve</span><span class="p">(</span><span class="n">A</span> <span class="o">@</span> <span class="n">x</span><span class="p">)</span> <span class="o">-</span> <span class="n">x</span><span class="p">)</span> <span class="o">/</span> <span class="n">scale</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">error</span> <span class="o">&lt;=</span> <span class="n">PROBE_TOL</span><span class="p">:</span>                                 <span class="c1"># NaN too</span>
+        <span class="k">raise</span> <span class="n">SingularMatrixError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"matrix singular up to round-off (</span><span class="si">{</span><span class="n">detail</span><span class="si">}</span><span class="s2">, "</span>
+            <span class="sa">f</span><span class="s2">"probe error </span><span class="si">{</span><span class="n">error</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2">): is the structure held by its boundary conditions?"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">error</span>
+
+
+<span class="c1"># ------------------------------------------------------------------------------------- MKL PARDISO</span>
+<span class="c1">#: Asymmetry up to which `Pardiso` factorizes A as a symmetric matrix, measured on the equilibrated matrix</span>
+<span class="c1">#: (`_asymmetry`: ``max |a_ij - a_ji| / sqrt(c_i c_j)``, c the largest magnitude of each column), so that small entries</span>
+<span class="c1">#: next to a stiffness of 1e11 is tested at its own scale. An assembled stiffness is symmetric to round-off only:</span>
+<span class="c1">#: measured 7e-17 to 2e-16 (hex8, hex20, tet4, mixed, quad4, K - sigma M).</span>
+<span class="n">SYMMETRY</span> <span class="o">=</span> <span class="mf">1e-13</span>
+<span class="c1">#: Matrix types of PARDISO: real symmetric indefinite (Bunch-Kaufman pivoting), real unsymmetric.</span>
+<span class="n">SYMMETRIC</span><span class="p">,</span> <span class="n">UNSYMMETRIC</span> <span class="o">=</span> <span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="mi">11</span>
+<span class="n">_INT32_MAX</span> <span class="o">=</span> <span class="mi">2</span><span class="o">**</span><span class="mi">31</span> <span class="o">-</span> <span class="mi">1</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_check_int32</span><span class="p">(</span><span class="n">count</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">what</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">count</span> <span class="o">&gt;</span> <span class="n">_INT32_MAX</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"pardiso: </span><span class="si">{</span><span class="n">what</span><span class="si">}</span><span class="s2"> of </span><span class="si">{</span><span class="n">count</span><span class="si">}</span><span class="s2"> entries exceeds the 32-bit indices of MKL's LP64 interface "</span>
+                         <span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="n">_INT32_MAX</span><span class="si">}</span><span class="s2">); use backend='superlu'"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_mirror</span><span class="p">(</span><span class="n">csc</span><span class="p">:</span> <span class="n">_CSCStructure</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""For each entry (i, j) of the pattern, the position of (j, i), or nnz where the pattern has none [nnz]; the</span>
+<span class="sd">    column of each entry [nnz]; the non-empty columns. Built once per pattern.</span>
+
+<span class="sd">    The rows of each column must be sorted, without duplicates (every pattern of the library is: built by</span>
+<span class="sd">    ``np.unique`` or in that order; PARDISO needs it too): checked here."""</span>
+    <span class="n">column</span> <span class="o">=</span> <span class="n">csc</span><span class="o">.</span><span class="n">column_of_entries</span><span class="p">()</span>
+    <span class="n">key</span> <span class="o">=</span> <span class="n">column</span> <span class="o">*</span> <span class="n">csc</span><span class="o">.</span><span class="n">n</span> <span class="o">+</span> <span class="n">csc</span><span class="o">.</span><span class="n">indices</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">key</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"pardiso: the rows of each column of the pattern must be sorted, without duplicates"</span><span class="p">)</span>
+    <span class="n">mirrored</span> <span class="o">=</span> <span class="n">csc</span><span class="o">.</span><span class="n">indices</span> <span class="o">*</span> <span class="n">csc</span><span class="o">.</span><span class="n">n</span> <span class="o">+</span> <span class="n">column</span>
+    <span class="n">position</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">mirrored</span><span class="p">),</span> <span class="n">csc</span><span class="o">.</span><span class="n">nnz</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">key</span><span class="p">[</span><span class="n">position</span><span class="p">]</span> <span class="o">==</span> <span class="n">mirrored</span><span class="p">,</span> <span class="n">position</span><span class="p">,</span> <span class="n">csc</span><span class="o">.</span><span class="n">nnz</span><span class="p">),</span> <span class="n">column</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">csc</span><span class="o">.</span><span class="n">indptr</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_asymmetry</span><span class="p">(</span><span class="n">csc</span><span class="p">:</span> <span class="n">_CSCStructure</span><span class="p">,</span> <span class="n">values</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""``max |a_ij - a_ji| / sqrt(c_i c_j)`` over the entries (a_ji = 0 where the pattern has none), c the largest</span>
+<span class="sd">    magnitude of each column: the asymmetry of the equilibrated matrix D A D, D = diag(1 / sqrt(c)), as `_probe`</span>
+<span class="sd">    equilibrates it (inf for an entry whose row or column is all zero while it differs from its mirror)."""</span>
+    <span class="n">mirror</span><span class="p">,</span> <span class="n">column</span><span class="p">,</span> <span class="n">nonempty</span> <span class="o">=</span> <span class="n">csc</span><span class="o">.</span><span class="n">derived</span><span class="p">((</span><span class="s2">"pardiso"</span><span class="p">,</span> <span class="s2">"mirror"</span><span class="p">),</span> <span class="n">_mirror</span><span class="p">)</span>
+    <span class="n">magnitude</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+    <span class="n">largest</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">csc</span><span class="o">.</span><span class="n">n</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">nonempty</span><span class="o">.</span><span class="n">size</span><span class="p">:</span>
+        <span class="n">largest</span><span class="p">[</span><span class="n">nonempty</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="o">.</span><span class="n">reduceat</span><span class="p">(</span><span class="n">magnitude</span><span class="p">,</span> <span class="n">csc</span><span class="o">.</span><span class="n">indptr</span><span class="p">[</span><span class="n">nonempty</span><span class="p">])</span>
+    <span class="n">difference</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">values</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)[</span><span class="n">mirror</span><span class="p">])</span>
+    <span class="n">scale</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">largest</span><span class="p">[</span><span class="n">csc</span><span class="o">.</span><span class="n">indices</span><span class="p">]</span> <span class="o">*</span> <span class="n">largest</span><span class="p">[</span><span class="n">column</span><span class="p">])</span>
+    <span class="n">ratio</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">divide</span><span class="p">(</span><span class="n">difference</span><span class="p">,</span> <span class="n">scale</span><span class="p">,</span> <span class="n">out</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">difference</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="n">where</span><span class="o">=</span><span class="n">scale</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">ratio</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">initial</span><span class="o">=</span><span class="mf">0.0</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_upper</span><span class="p">(</span><span class="n">csc</span><span class="p">:</span> <span class="n">_CSCStructure</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""PARDISO's arrays of a symmetric matrix: the upper triangle in CSR, which is the lower triangle of the CSC</span>
+<span class="sd">    arrays (column j, rows i &gt;= j), with every diagonal entry (PARDISO needs them, zero where the pattern has none).</span>
+
+<span class="sd">    Returns ``(ia, ja, take)``: int32 CSR arrays, and the positions in ``append(values, 0)`` of their values."""</span>
+    <span class="n">column</span> <span class="o">=</span> <span class="n">csc</span><span class="o">.</span><span class="n">column_of_entries</span><span class="p">()</span>
+    <span class="n">kept</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">csc</span><span class="o">.</span><span class="n">indices</span> <span class="o">&gt;=</span> <span class="n">column</span><span class="p">)</span>
+    <span class="n">missing</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">setdiff1d</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">csc</span><span class="o">.</span><span class="n">n</span><span class="p">),</span> <span class="n">column</span><span class="p">[</span><span class="n">csc</span><span class="o">.</span><span class="n">indices</span> <span class="o">==</span> <span class="n">column</span><span class="p">])</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">column</span><span class="p">[</span><span class="n">kept</span><span class="p">],</span> <span class="n">missing</span><span class="p">])</span>                         <span class="c1"># CSR rows of the upper triangle</span>
+    <span class="n">cols</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">csc</span><span class="o">.</span><span class="n">indices</span><span class="p">[</span><span class="n">kept</span><span class="p">],</span> <span class="n">missing</span><span class="p">])</span>
+    <span class="n">take</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">kept</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">missing</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">csc</span><span class="o">.</span><span class="n">nnz</span><span class="p">)])</span>
+    <span class="n">order</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">lexsort</span><span class="p">((</span><span class="n">cols</span><span class="p">,</span> <span class="n">rows</span><span class="p">))</span>
+    <span class="n">_check_int32</span><span class="p">(</span><span class="n">order</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="s2">"the upper triangle"</span><span class="p">)</span>
+    <span class="n">ia</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">rows</span><span class="p">[</span><span class="n">order</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">csc</span><span class="o">.</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">ia</span><span class="p">,</span> <span class="n">cols</span><span class="p">[</span><span class="n">order</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">),</span> <span class="n">take</span><span class="p">[</span><span class="n">order</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_general</span><span class="p">(</span><span class="n">csc</span><span class="p">:</span> <span class="n">_CSCStructure</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""PARDISO's arrays of an unsymmetric matrix: the CSC arrays as they are, int32 (the CSR arrays of A^T)."""</span>
+    <span class="n">_check_int32</span><span class="p">(</span><span class="n">csc</span><span class="o">.</span><span class="n">nnz</span><span class="p">,</span> <span class="s2">"the pattern"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">csc</span><span class="o">.</span><span class="n">indptr</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">),</span> <span class="n">csc</span><span class="o">.</span><span class="n">indices</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">PardisoFactorization</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Factors of MKL PARDISO: one PARDISO handle, whose memory is released with this object.</span>
+
+<span class="sd">    ``mtype`` is -2 (symmetric indefinite) or 11 (unsymmetric). ``nbytes`` is PARDISO's permanent memory, read after</span>
+<span class="sd">    the factorization: ``iparm(16)`` (kept from the analysis) plus ``iparm(17)`` (the factors and the solve), both in</span>
+<span class="sd">    KiB, plus the values it keeps for the iterative refinement of the solves.</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">handle</span><span class="p">:</span> <span class="n">_pardiso</span><span class="o">.</span><span class="n">Handle</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_handle</span> <span class="o">=</span> <span class="n">handle</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">mtype</span> <span class="o">=</span> <span class="n">handle</span><span class="o">.</span><span class="n">mtype</span>
+        <span class="n">iparm</span> <span class="o">=</span> <span class="n">handle</span><span class="o">.</span><span class="n">iparm</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_factor_nnz</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">iparm</span><span class="p">[</span><span class="mi">17</span><span class="p">])</span>                                  <span class="c1"># iparm(18)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">perturbed</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">iparm</span><span class="p">[</span><span class="mi">13</span><span class="p">])</span>                                    <span class="c1"># iparm(14)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">threads</span> <span class="o">=</span> <span class="n">handle</span><span class="o">.</span><span class="n">used</span>                                         <span class="c1"># MKL threads of its calls</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pivot_ratio</span> <span class="o">=</span> <span class="n">handle</span><span class="o">.</span><span class="n">pivot_ratio</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">nbytes</span> <span class="o">=</span> <span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">iparm</span><span class="p">[</span><span class="mi">15</span><span class="p">])</span> <span class="o">+</span> <span class="nb">int</span><span class="p">(</span><span class="n">iparm</span><span class="p">[</span><span class="mi">16</span><span class="p">]))</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">+</span> <span class="n">handle</span><span class="o">.</span><span class="n">a</span><span class="o">.</span><span class="n">nbytes</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">solve</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">trans</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"N"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">trans</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"N"</span><span class="p">,</span> <span class="s2">"T"</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"trans must be 'N' or 'T', got </span><span class="si">{</span><span class="n">trans</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="c1"># unsymmetric: the arrays are the CSC ones of A, the CSR ones of A^T, so A x = b is their transposed solve</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_handle</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">transposed_arrays</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">mtype</span> <span class="o">==</span> <span class="n">UNSYMMETRIC</span> <span class="ow">and</span> <span class="n">trans</span> <span class="o">==</span> <span class="s2">"N"</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="Pardiso">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.linalg.Pardiso.html#dyna_jax.linalg.Pardiso">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Pardiso</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Intel MKL PARDISO, a parallel sparse direct solver (optional: ``pip install dyna-jax[pardiso]``).</span>
+
+<span class="sd">    Registered as ``"pardiso"`` when the library ``libmkl_rt`` is found (`_pardiso.find`: ``DYNA_JAX_MKL_RT``, the</span>
+<span class="sd">    ``lib`` folder of the environment, the system), without loading it; it is loaded, and its interface checked, at</span>
+<span class="sd">    the first `get_backend` that names it or the first factorization. Each matrix is tested for symmetry</span>
+<span class="sd">    (`SYMMETRY`, `_asymmetry`): a symmetric one is factorized as symmetric indefinite (``mtype = -2``, LDL^T with</span>
+<span class="sd">    Bunch-Kaufman pivots: stiffnesses, ``K - sigma M``, the bordered systems of the mode derivatives), any other one as</span>
+<span class="sd">    unsymmetric (``mtype = 11``: friction, the bordered systems of Lagrange multipliers). A symmetric factorization</span>
+<span class="sd">    that perturbed pivots (below 1e-8 |A|: a saddle point with zero diagonal entries, a structure that is not held)</span>
+<span class="sd">    is made again as unsymmetric, whose weighted matching and scaling perturb only below 1e-13 |A|: the solution is</span>
+<span class="sd">    then that of A, not of a matrix perturbed at 1e-8.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    threads : MKL threads during PARDISO's calls (set for the calling thread only, then restored); None: the</span>
+<span class="sd">        default, ``MKL_NUM_THREADS`` when it is set, else MKL's number of cores up to 8 (`_pardiso.THREADS`: more were</span>
+<span class="sd">        no faster in the measures of task E0). An integer &gt;= 1. Factorizations that run at the same time (host</span>
+<span class="sd">        callbacks of concurrent computations) each take that many. Two factorizations and solves of the same matrix</span>
+<span class="sd">        on the same number of threads give the same bits (the solves are sequential, `_pardiso.SUBSTITUTIONS`). MKL</span>
+<span class="sd">        starts its OpenMP with ``KMP_BLOCKTIME=0`` unless ``KMP_BLOCKTIME`` or ``OMP_WAIT_POLICY`` is set (the</span>
+<span class="sd">        variable removed after): its threads sleep after each call instead of spinning (`_pardiso.BLOCKTIME`).</span>
+<span class="sd">    check_singular : detect a matrix singular up to round-off, which PARDISO factorizes without an error (a</span>
+<span class="sd">        structure that is not held gives noise): as for SuperLU, a suspect factorization triggers three probes</span>
+<span class="sd">        ``|A^-1 (A z) - z| / |z|`` (`_probe`, one solve with three columns), `SingularMatrixError` above</span>
+<span class="sd">        `PROBE_TOL`. Suspect: PARDISO perturbed pivots (``iparm(14) &gt; 0``: those below ``eps |A|`` after its</span>
+<span class="sd">        scaling, 1e-13 for 11, replaced by that size; with -2, at 1e-8, the matrix is factorized again by 11), or</span>
+<span class="sd">        the ratio of the diagonal of its</span>
+<span class="sd">        factors is below `PIVOT_RATIO` (``pardiso_getdiag``; a structure that is not held may leave round-off</span>
+<span class="sd">        pivots in 2 x 2 blocks of Bunch-Kaufman, unperturbed: 2.2e-15 on the free beam of the tests). The probes are</span>
+<span class="sd">        those of the equilibrated matrix (``_probe(..., equilibrated=True)``): the 2 x 2 blocks of the regular</span>
+<span class="sd">        bordered systems of the mode derivatives show a ratio near 1e-19 and their unscaled probe 6e-7, near</span>
+<span class="sd">        `PROBE_TOL`; equilibrated, 4e-12. A regular matrix with a column of 1e-30 is solved exactly (to 2e-16) by</span>
+<span class="sd">        PARDISO's scaling, where SuperLU's pivot ratio (9e-31) and its unscaled probe declare it singular.</span>
+
+<span class="sd">    Example: ``dj.linalg.register_backend(dj.linalg.Pardiso(threads=4))``, then ``backend="pardiso"`` in</span>
+<span class="sd">    ``static_analysis``, ``transient_settings``, ``modal_settings`` or ``linalg.factorize`` (or ``DYNA_JAX_SOLVER=</span>
+<span class="sd">    pardiso`` for the whole process).</span>
+<span class="sd">    """</span>
+
+    <span class="n">name</span> <span class="o">=</span> <span class="s2">"pardiso"</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">threads</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">check_singular</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">threads</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">threads</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">threads</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">integer</span><span class="p">))</span>
+                                    <span class="ow">or</span> <span class="n">threads</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"threads must be None or an integer &gt;= 1, got </span><span class="si">{</span><span class="n">threads</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">threads</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">threads</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">int</span><span class="p">(</span><span class="n">threads</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">check_singular</span> <span class="o">=</span> <span class="n">check_singular</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_load</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Load MKL and check its interface (`_pardiso.library`): `get_backend` calls it, so that a library that</span>
+<span class="sd">        cannot serve raises here, with its cause, rather than in a host callback."""</span>
+        <span class="n">_pardiso</span><span class="o">.</span><span class="n">library</span><span class="p">()</span>
+
+<div class="viewcode-block" id="Pardiso.factorize">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.linalg.Pardiso.html#dyna_jax.linalg.Pardiso.factorize">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">factorize</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">A</span><span class="p">:</span> <span class="n">sp</span><span class="o">.</span><span class="n">spmatrix</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PardisoFactorization</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Factorize the SciPy sparse matrix ``A``.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        A : scipy.sparse.spmatrix</span>
+<span class="sd">            Its index arrays are prepared for this call only.</span>
+<span class="sd">        """</span>
+        <span class="n">A</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csc_matrix</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">A</span><span class="o">.</span><span class="n">has_canonical_format</span><span class="p">:</span>
+            <span class="n">A</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+            <span class="n">A</span><span class="o">.</span><span class="n">sum_duplicates</span><span class="p">()</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_factorize_structure</span><span class="p">(</span><span class="n">_CSCStructure</span><span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">A</span><span class="o">.</span><span class="n">indptr</span><span class="p">,</span> <span class="n">A</span><span class="o">.</span><span class="n">indices</span><span class="p">),</span> <span class="n">A</span><span class="o">.</span><span class="n">data</span><span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_factorize_structure</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">csc</span><span class="p">:</span> <span class="n">_CSCStructure</span><span class="p">,</span> <span class="n">values</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PardisoFactorization</span><span class="p">:</span>
+        <span class="n">values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">values</span><span class="p">)):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"the matrix has non-finite values"</span><span class="p">)</span>
+        <span class="n">began</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+        <span class="n">asymmetry</span> <span class="o">=</span> <span class="n">_asymmetry</span><span class="p">(</span><span class="n">csc</span><span class="p">,</span> <span class="n">values</span><span class="p">)</span>
+        <span class="n">prepared</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+        <span class="n">factorization</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">asymmetry</span> <span class="o">&lt;=</span> <span class="n">SYMMETRY</span><span class="p">:</span>
+            <span class="n">ia</span><span class="p">,</span> <span class="n">ja</span><span class="p">,</span> <span class="n">take</span> <span class="o">=</span> <span class="n">csc</span><span class="o">.</span><span class="n">derived</span><span class="p">((</span><span class="s2">"pardiso"</span><span class="p">,</span> <span class="s2">"upper"</span><span class="p">),</span> <span class="n">_upper</span><span class="p">)</span>
+            <span class="n">factorization</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_handle</span><span class="p">(</span><span class="n">SYMMETRIC</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)[</span><span class="n">take</span><span class="p">],</span> <span class="n">ia</span><span class="p">,</span> <span class="n">ja</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">factorization</span><span class="o">.</span><span class="n">perturbed</span><span class="p">:</span>           <span class="c1"># solved for a matrix perturbed at 1e-8: LU instead</span>
+                <span class="n">_log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"pardiso: </span><span class="si">%d</span><span class="s2"> pivots perturbed by the symmetric factorization, made again as unsymmetric"</span><span class="p">,</span>
+                           <span class="n">factorization</span><span class="o">.</span><span class="n">perturbed</span><span class="p">)</span>
+                <span class="n">factorization</span><span class="o">.</span><span class="n">_handle</span><span class="o">.</span><span class="n">release</span><span class="p">()</span>
+                <span class="n">factorization</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">factorization</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">ia</span><span class="p">,</span> <span class="n">ja</span> <span class="o">=</span> <span class="n">csc</span><span class="o">.</span><span class="n">derived</span><span class="p">((</span><span class="s2">"pardiso"</span><span class="p">,</span> <span class="s2">"general"</span><span class="p">),</span> <span class="n">_general</span><span class="p">)</span>
+            <span class="c1"># the values are kept for the solves: the callback's buffer may not outlive it</span>
+            <span class="n">factorization</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_handle</span><span class="p">(</span><span class="n">UNSYMMETRIC</span><span class="p">,</span> <span class="n">values</span><span class="o">.</span><span class="n">copy</span><span class="p">(),</span> <span class="n">ia</span><span class="p">,</span> <span class="n">ja</span><span class="p">)</span>
+        <span class="n">mtype</span> <span class="o">=</span> <span class="n">factorization</span><span class="o">.</span><span class="n">mtype</span>
+        <span class="n">factorized</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+        <span class="n">error</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">check_singular</span> <span class="ow">and</span> <span class="p">(</span><span class="n">factorization</span><span class="o">.</span><span class="n">perturbed</span> <span class="ow">or</span> <span class="n">factorization</span><span class="o">.</span><span class="n">pivot_ratio</span> <span class="o">&lt;=</span> <span class="n">PIVOT_RATIO</span><span class="p">):</span>
+            <span class="n">error</span> <span class="o">=</span> <span class="n">_probe</span><span class="p">(</span><span class="n">factorization</span><span class="o">.</span><span class="n">solve</span><span class="p">,</span> <span class="n">csc</span><span class="o">.</span><span class="n">matrix</span><span class="p">(</span><span class="n">values</span><span class="p">),</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">factorization</span><span class="o">.</span><span class="n">perturbed</span><span class="si">}</span><span class="s2"> perturbed pivots, "</span>
+                           <span class="sa">f</span><span class="s2">"pivot ratio </span><span class="si">{</span><span class="n">factorization</span><span class="o">.</span><span class="n">pivot_ratio</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">equilibrated</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">_log</span><span class="o">.</span><span class="n">isEnabledFor</span><span class="p">(</span><span class="n">logging</span><span class="o">.</span><span class="n">DEBUG</span><span class="p">):</span>
+            <span class="n">_log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"pardiso: n = </span><span class="si">%d</span><span class="s2">, nnz </span><span class="si">%d</span><span class="s2">, mtype </span><span class="si">%d</span><span class="s2"> (asymmetry </span><span class="si">%.1e</span><span class="s2">), factors </span><span class="si">%d</span><span class="s2"> entries (fill </span><span class="si">%.1f</span><span class="s2">), "</span>
+                       <span class="s2">"</span><span class="si">%d</span><span class="s2"> perturbed pivots, pivot ratio </span><span class="si">%.1e</span><span class="s2">, </span><span class="si">%.1f</span><span class="s2"> MB, in </span><span class="si">%.3g</span><span class="s2"> s (preparation </span><span class="si">%.3g</span><span class="s2"> s, "</span>
+                       <span class="s2">"factorization </span><span class="si">%.3g</span><span class="s2"> s</span><span class="si">%s</span><span class="s2">)"</span><span class="p">,</span> <span class="n">csc</span><span class="o">.</span><span class="n">n</span><span class="p">,</span> <span class="n">csc</span><span class="o">.</span><span class="n">nnz</span><span class="p">,</span> <span class="n">mtype</span><span class="p">,</span> <span class="n">asymmetry</span><span class="p">,</span>
+                       <span class="n">factorization</span><span class="o">.</span><span class="n">_factor_nnz</span><span class="p">,</span> <span class="n">factorization</span><span class="o">.</span><span class="n">_factor_nnz</span> <span class="o">/</span> <span class="nb">max</span><span class="p">(</span><span class="n">csc</span><span class="o">.</span><span class="n">nnz</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+                       <span class="n">factorization</span><span class="o">.</span><span class="n">perturbed</span><span class="p">,</span> <span class="n">factorization</span><span class="o">.</span><span class="n">pivot_ratio</span><span class="p">,</span> <span class="n">factorization</span><span class="o">.</span><span class="n">nbytes</span> <span class="o">/</span> <span class="mf">1e6</span><span class="p">,</span>
+                       <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">began</span><span class="p">,</span> <span class="n">prepared</span> <span class="o">-</span> <span class="n">began</span><span class="p">,</span> <span class="n">factorized</span> <span class="o">-</span> <span class="n">prepared</span><span class="p">,</span>
+                       <span class="s2">""</span> <span class="k">if</span> <span class="n">error</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">", then the probes: error </span><span class="si">{</span><span class="n">error</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">factorization</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_handle</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">mtype</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">a</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">ia</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">ja</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PardisoFactorization</span><span class="p">:</span>
+        <span class="n">threads</span> <span class="o">=</span> <span class="n">_pardiso</span><span class="o">.</span><span class="n">default_threads</span><span class="p">()</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">threads</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">threads</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">PardisoFactorization</span><span class="p">(</span><span class="n">_pardiso</span><span class="o">.</span><span class="n">Handle</span><span class="p">(</span><span class="n">mtype</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">ia</span><span class="p">,</span> <span class="n">ja</span><span class="p">,</span> <span class="n">threads</span><span class="p">))</span>
+        <span class="k">except</span> <span class="n">_pardiso</span><span class="o">.</span><span class="n">PardisoError</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">err</span><span class="o">.</span><span class="n">code</span> <span class="ow">in</span> <span class="p">(</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="o">-</span><span class="mi">7</span><span class="p">):</span>              <span class="c1"># zero pivot; singular diagonal</span>
+                <span class="k">raise</span> <span class="n">SingularMatrixError</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">err</span><span class="p">))</span> <span class="kn">from</span><span class="w"> </span><span class="nn">err</span>
+            <span class="k">raise</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_factorize</span><span class="p">(</span><span class="n">backend</span><span class="p">,</span> <span class="n">csc</span><span class="p">:</span> <span class="n">_CSCStructure</span><span class="p">,</span> <span class="n">values</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">definite</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""``backend``'s factorization of the matrix of structure ``csc`` and ``values`` (the call of the library): by</span>
+<span class="sd">    ``_factorize_structure`` when the backend defines it, else of ``csc.matrix(values)`` by ``_factorize_definite``</span>
+<span class="sd">    when ``definite`` and the backend defines it, by ``factorize`` otherwise."""</span>
+    <span class="n">by_structure</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">backend</span><span class="p">,</span> <span class="s2">"_factorize_structure"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">by_structure</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">by_structure</span><span class="p">(</span><span class="n">csc</span><span class="p">,</span> <span class="n">values</span><span class="p">)</span>
+    <span class="n">by_definite</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">backend</span><span class="p">,</span> <span class="s2">"_factorize_definite"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="k">if</span> <span class="n">definite</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="n">A</span> <span class="o">=</span> <span class="n">csc</span><span class="o">.</span><span class="n">matrix</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">backend</span><span class="o">.</span><span class="n">factorize</span><span class="p">(</span><span class="n">A</span><span class="p">)</span> <span class="k">if</span> <span class="n">by_definite</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">by_definite</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">CuDSS</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""NVIDIA cuDSS, the sparse direct solver of the GPU (``where = "device"``, ``platforms = ("gpu",)``): the</span>
+<span class="sd">    values, the factors, the right-hand sides and the solutions stay on the card (`_cudss`).</span>
+
+<span class="sd">    A symmetric matrix (values equal to their transpose up to round-off, decided in JAX by `linalg.factorize`) is</span>
+<span class="sd">    factorized by Cholesky (``CUDSS_MTYPE_SPD``), or by the symmetric indefinite factorization if Cholesky fails or</span>
+<span class="sd">    has pivots perturbed by cuDSS (K - sigma M, the bordered systems of the modes; the next ones of the pattern start</span>
+<span class="sd">    with it); another one by LU. ``check_singular``: the checks of a matrix</span>
+<span class="sd">    singular up to round-off, as `Pardiso`'s: a suspect factorization (pivots perturbed by cuDSS, or a ratio of its</span>
+<span class="sd">    pivots below `PIVOT_RATIO`) gets the probes of the equilibrated matrix (`_probe`). Factorizations beyond the free</span>
+<span class="sd">    memory of the GPU or the budget ``STORE.max_device_bytes`` are refused with what they need; an allocation of cuDSS</span>
+<span class="sd">    that fails evicts the least recently used factorizations of the card (until its estimate fits) and tries once</span>
+<span class="sd">    more, then is refused the same way.</span>
+<span class="sd">    """</span>
+
+    <span class="n">name</span> <span class="o">=</span> <span class="s2">"cudss"</span>
+    <span class="n">where</span> <span class="o">=</span> <span class="s2">"device"</span>
+    <span class="n">platforms</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"gpu"</span><span class="p">,)</span>
+    <span class="c1">#: Real matrices only (cuDSS takes complex ones too: not bound yet, deferred by the decision of task T02.1).</span>
+    <span class="n">dtypes</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"float64"</span><span class="p">,)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">check_singular</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">check_singular</span> <span class="o">=</span> <span class="n">check_singular</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">factorize_device</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">csc</span><span class="p">,</span> <span class="n">values</span><span class="p">,</span> <span class="n">symmetric</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""The handles [...] of the factorizations of the values [..., nnz] on ``csc`` (a JAX function); the kind of</span>
+<span class="sd">        each case decided in JAX (`_cudss.NONFINITE` where a value is not finite: refused in the callback)."""</span>
+        <span class="n">callback</span> <span class="o">=</span> <span class="n">csc</span><span class="o">.</span><span class="n">derived</span><span class="p">((</span><span class="s2">"cudss factorize"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">check_singular</span><span class="p">),</span>
+                               <span class="k">lambda</span> <span class="n">csc</span><span class="p">:</span> <span class="n">partial</span><span class="p">(</span><span class="n">_cudss</span><span class="o">.</span><span class="n">factorize_callback</span><span class="p">,</span> <span class="n">csc</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">check_singular</span><span class="p">))</span>
+        <span class="n">kinds</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">values</span><span class="p">),</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">),</span>
+                          <span class="n">jnp</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">symmetric</span><span class="p">,</span> <span class="n">_cudss</span><span class="o">.</span><span class="n">SYMMETRIC</span><span class="p">,</span> <span class="n">_cudss</span><span class="o">.</span><span class="n">GENERAL</span><span class="p">),</span> <span class="n">_cudss</span><span class="o">.</span><span class="n">NONFINITE</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">int8</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">_buffer_callback</span><span class="p">()(</span><span class="n">callback</span><span class="p">,</span> <span class="n">jax</span><span class="o">.</span><span class="n">ShapeDtypeStruct</span><span class="p">(</span><span class="n">values</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">jnp</span><span class="o">.</span><span class="n">int64</span><span class="p">),</span>
+                                  <span class="n">vmap_method</span><span class="o">=</span><span class="s2">"expand_dims"</span><span class="p">)(</span><span class="n">values</span><span class="p">,</span> <span class="n">kinds</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">solve_device</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">handles</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">trans</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""``A^-1 b`` (``trans="N"``) or ``A^-T b`` (``"T"``) for b [..., n] on the factorizations ``handles``."""</span>
+        <span class="k">return</span> <span class="n">_buffer_callback</span><span class="p">()(</span><span class="n">_SOLVES</span><span class="p">[</span><span class="n">trans</span><span class="p">],</span> <span class="n">jax</span><span class="o">.</span><span class="n">ShapeDtypeStruct</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">b</span><span class="o">.</span><span class="n">dtype</span><span class="p">),</span>
+                                  <span class="n">vmap_method</span><span class="o">=</span><span class="s2">"expand_dims"</span><span class="p">)(</span><span class="n">handles</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+
+
+<span class="n">_SOLVES</span> <span class="o">=</span> <span class="p">{</span><span class="n">trans</span><span class="p">:</span> <span class="n">partial</span><span class="p">(</span><span class="n">_cudss</span><span class="o">.</span><span class="n">solve_callback</span><span class="p">,</span> <span class="n">trans</span><span class="p">)</span> <span class="k">for</span> <span class="n">trans</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"N"</span><span class="p">,</span> <span class="s2">"T"</span><span class="p">)}</span>   <span class="c1"># one object: no new compilation</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_buffer_callback</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""`jax.experimental.buffer_callback` (experimental in JAX: `tests/test_device_backend.py` watches its</span>
+<span class="sd">    signature)."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">jax.experimental.buffer_callback</span><span class="w"> </span><span class="kn">import</span> <span class="n">buffer_callback</span>
+    <span class="k">return</span> <span class="n">buffer_callback</span>
+
+
+<span class="n">_BACKENDS</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"superlu"</span><span class="p">:</span> <span class="n">SuperLU</span><span class="p">()}</span>
+<span class="k">if</span> <span class="n">_pardiso</span><span class="o">.</span><span class="n">find</span><span class="p">()</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>                   <span class="c1"># the file only: MKL is loaded at the first factorization</span>
+    <span class="n">_BACKENDS</span><span class="p">[</span><span class="s2">"pardiso"</span><span class="p">]</span> <span class="o">=</span> <span class="n">Pardiso</span><span class="p">()</span>
+<span class="k">if</span> <span class="n">_cudss</span><span class="o">.</span><span class="n">find_library</span><span class="p">()</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>                 <span class="c1"># the file only: the library loads at its first use</span>
+    <span class="n">_BACKENDS</span><span class="p">[</span><span class="s2">"cudss"</span><span class="p">]</span> <span class="o">=</span> <span class="n">CuDSS</span><span class="p">()</span>
+
+
+<div class="viewcode-block" id="register_backend">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.linalg.register_backend.html#dyna_jax.linalg.register_backend">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">register_backend</span><span class="p">(</span><span class="n">backend</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Make ``backend`` available by name.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    backend : object</span>
+<span class="sd">        An object with ``name`` and ``factorize(csc)``, or a backend of the device.</span>
+<span class="sd">    """</span>
+    <span class="n">_BACKENDS</span><span class="p">[</span><span class="n">backend</span><span class="o">.</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">backend</span>
+    <span class="k">if</span> <span class="n">backend</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">"pardiso"</span><span class="p">:</span>
+        <span class="n">_MKL_MISSING</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span></div>
+
+
+
+<div class="viewcode-block" id="backend_names">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.linalg.backend_names.html#dyna_jax.linalg.backend_names">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">backend_names</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Return the sorted names `get_backend` accepts, registered backends included.</span>
+
+<span class="sd">    ``"superlu"`` at least; ``"cudss"`` when its library is found. """</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">_BACKENDS</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="get_backend">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.linalg.get_backend.html#dyna_jax.linalg.get_backend">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_backend</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">object</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return a backend by name.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    name : str, optional</span>
+<span class="sd">        A name of `backend_names`. Default None: the default of the host for a large matrix: ``DYNA_JAX_SOLVER`` if set,</span>
+<span class="sd">        else PARDISO when Intel MKL loads, else SuperLU.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">_host_default</span><span class="p">()</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">backend</span> <span class="o">=</span> <span class="n">_BACKENDS</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+    <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
+        <span class="n">needs</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"; pardiso needs Intel MKL (pip install mkl, Intel Simplified Software License)"</span>
+                 <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"pardiso"</span> <span class="k">else</span> <span class="s2">""</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unknown sparse solver </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">; available: </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">_BACKENDS</span><span class="p">)</span><span class="si">}{</span><span class="n">needs</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
+    <span class="n">load</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">backend</span><span class="p">,</span> <span class="s2">"_load"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>             <span class="c1"># Pardiso: MKL loaded and checked when first named</span>
+    <span class="k">if</span> <span class="n">load</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">load</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">backend</span></div>
+
+
+
+<span class="c1">#: Below this many rows the default of the host (`_host_default`) takes SuperLU, which factorizes and solves such</span>
+<span class="c1">#: small matrices faster than PARDISO (its analysis by METIS and its threads cost more than they save there): the</span>
+<span class="c1">#: crossing measured by task E0 (decision ``docs/decisions/2026-12-02-pardiso-default.md``).</span>
+<span class="n">SMALL</span> <span class="o">=</span> <span class="mi">1000</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_host_default</span><span class="p">(</span><span class="n">n</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The backend of ``backend=None`` for a factorization on the host (the CPU) of a matrix of ``n`` rows (None: a</span>
+<span class="sd">    large one).</span>
+
+<span class="sd">    1. ``DYNA_JAX_SOLVER`` when it is set: that backend, for every size (an explicit choice, honoured); a backend of</span>
+<span class="sd">       the GPU there raises ValueError (the variable chooses the solver of the host only).</span>
+<span class="sd">    2. Else SuperLU below `SMALL` rows, without a message.</span>
+<span class="sd">    3. Else the default of the CPU in `_devices.DEFAULTS` (``"linalg.backend"``): PARDISO when MKL is registered (its</span>
+<span class="sd">       file found) and loads (`_mkl_failure`); else SuperLU, with one INFO per process saying why and how to install</span>
+<span class="sd">       it."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">dyna_jax.linalg</span><span class="w"> </span><span class="kn">import</span> <span class="n">_devices</span>
+
+    <span class="n">name</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"DYNA_JAX_SOLVER"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">name</span><span class="p">:</span>
+        <span class="n">backend</span> <span class="o">=</span> <span class="n">get_backend</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">_where</span><span class="p">(</span><span class="n">backend</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"device"</span><span class="p">:</span>
+            <span class="n">hosts</span> <span class="o">=</span> <span class="p">[</span><span class="n">k</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">_BACKENDS</span><span class="o">.</span><span class="n">items</span><span class="p">())</span> <span class="k">if</span> <span class="n">_where</span><span class="p">(</span><span class="n">b</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"host"</span><span class="p">]</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"DYNA_JAX_SOLVER=</span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> names a backend of the GPU, but the variable chooses the "</span>
+                             <span class="sa">f</span><span class="s2">"sparse solver of the host (the CPU) only; unset it (on the GPU, backend=None takes "</span>
+                             <span class="sa">f</span><span class="s2">"cuDSS when it is installed), or name a backend of the host: </span><span class="si">{</span><span class="n">hosts</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">backend</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="n">SMALL</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">_BACKENDS</span><span class="p">[</span><span class="s2">"superlu"</span><span class="p">]</span>
+    <span class="n">preferred</span> <span class="o">=</span> <span class="n">_devices</span><span class="o">.</span><span class="n">DEFAULTS</span><span class="p">[</span><span class="s2">"linalg.backend"</span><span class="p">][</span><span class="s2">"cpu"</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">preferred</span> <span class="o">==</span> <span class="s2">"pardiso"</span><span class="p">:</span>
+        <span class="n">failure</span> <span class="o">=</span> <span class="n">_mkl_failure</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">failure</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">_MKL_MISSING</span><span class="p">:</span>
+                <span class="n">_MKL_MISSING</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">failure</span><span class="p">)</span>
+                <span class="n">_log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"</span><span class="si">%s</span><span class="s2">: the sparse factorizations of the CPU take SuperLU; PARDISO, the default when Intel MKL "</span>
+                          <span class="s2">"is installed, factorizes 3 to 80 times faster from a few thousand dofs on: pip install "</span>
+                          <span class="s2">"'dyna-jax[pardiso]' (Intel MKL, x86-64 only)"</span><span class="p">,</span> <span class="n">failure</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">_BACKENDS</span><span class="p">[</span><span class="s2">"superlu"</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">_BACKENDS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">preferred</span><span class="p">,</span> <span class="n">_BACKENDS</span><span class="p">[</span><span class="s2">"superlu"</span><span class="p">])</span>
+
+
+<span class="n">_MKL_MISSING</span><span class="p">:</span> <span class="nb">list</span> <span class="o">=</span> <span class="p">[]</span>                 <span class="c1"># the reason why PARDISO is not the default, once written (`_host_default`)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_mkl_failure</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Why PARDISO cannot be the default of the host, or None: ``"pardiso"`` not registered (``libmkl_rt`` not found</span>
+<span class="sd">    at import), or its library failing to load (`_pardiso.library`: a broken file, an ILP64 interface chosen before).</span>
+<span class="sd">    Loads MKL once (its OpenMP runtime starts then, at the first default factorization of the CPU, not at import); a</span>
+<span class="sd">    failure is kept for the process (`_MKL_MISSING`)."""</span>
+    <span class="k">if</span> <span class="n">_MKL_MISSING</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">_MKL_MISSING</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">if</span> <span class="s2">"pardiso"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_BACKENDS</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"Intel MKL (libmkl_rt) was not found"</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">_pardiso</span><span class="o">.</span><span class="n">library</span><span class="p">()</span>
+    <span class="k">except</span> <span class="p">(</span><span class="ne">OSError</span><span class="p">,</span> <span class="ne">RuntimeError</span><span class="p">,</span> <span class="ne">AttributeError</span><span class="p">)</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"Intel MKL was found but does not load (</span><span class="si">{</span><span class="n">err</span><span class="si">}</span><span class="s2">)"</span>
+    <span class="k">return</span> <span class="kc">None</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_default</span><span class="p">(</span><span class="n">platform</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The backend of ``backend=None`` for a matrix of ``n`` rows (None: a large one) on ``platform``</span>
+<span class="sd">    (`_devices.platform`). On the CPU, that of the host (`_host_default`: ``DYNA_JAX_SOLVER``, else PARDISO when MKL</span>
+<span class="sd">    is installed, SuperLU below `SMALL` rows or without MKL). On the GPU, the default of the GPU of</span>
+<span class="sd">    `_devices.DEFAULTS` (``"linalg.backend"``: cuDSS) when it is registered and its library loads, whatever</span>
+<span class="sd">    ``DYNA_JAX_SOLVER``; else the factorization runs on the host, by `_host_default`. cuDSS found but whose library</span>
+<span class="sd">    does not load (`_cudss.probe`): one WARNING per process (``backend="cudss"`` given still raises, at its first</span>
+<span class="sd">    factorization)."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">dyna_jax.linalg</span><span class="w"> </span><span class="kn">import</span> <span class="n">_devices</span>
+
+    <span class="k">if</span> <span class="n">platform</span> <span class="o">!=</span> <span class="s2">"gpu"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">_host_default</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+    <span class="n">backend</span> <span class="o">=</span> <span class="n">_BACKENDS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">_devices</span><span class="o">.</span><span class="n">DEFAULTS</span><span class="p">[</span><span class="s2">"linalg.backend"</span><span class="p">][</span><span class="n">platform</span><span class="p">])</span>
+    <span class="k">if</span> <span class="n">backend</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">_host_default</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">backend</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">"cudss"</span><span class="p">:</span>
+        <span class="n">failure</span> <span class="o">=</span> <span class="n">_cudss</span><span class="o">.</span><span class="n">probe</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">failure</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">_UNLOADABLE</span><span class="p">:</span>
+                <span class="n">_UNLOADABLE</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">failure</span><span class="p">)</span>
+                <span class="n">_log</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"cuDSS was found but does not load (</span><span class="si">%s</span><span class="s2">): the factorizations of the GPU with "</span>
+                             <span class="s2">"backend=None run on the host (</span><span class="si">%s</span><span class="s2">); reinstall it (pip install --no-deps "</span>
+                             <span class="s2">"'nvidia-cudss-cu12==1.*') or set DYNA_JAX_CUDSS"</span><span class="p">,</span> <span class="n">failure</span><span class="p">,</span> <span class="n">_host_default</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">_host_default</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">backend</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_host</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The backend ``name`` (`get_backend`), or for None the default of the host for a matrix of ``n`` rows</span>
+<span class="sd">    (`_host_default`)."""</span>
+    <span class="k">return</span> <span class="n">_host_default</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">get_backend</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_label</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">given</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The name of a backend in an INFO message: ``"pardiso"`` when it was given (``given``, the ``backend=`` of the</span>
+<span class="sd">    call); for ``backend=None``, ``"pardiso, DYNA_JAX_SOLVER"`` when the variable named it, else ``"pardiso,</span>
+<span class="sd">    default"``."""</span>
+    <span class="k">if</span> <span class="n">given</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">name</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">, DYNA_JAX_SOLVER"</span> <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"DYNA_JAX_SOLVER"</span><span class="p">)</span> <span class="o">==</span> <span class="n">name</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">, default"</span>
+
+
+<span class="n">_UNLOADABLE</span><span class="p">:</span> <span class="nb">list</span> <span class="o">=</span> <span class="p">[]</span>                  <span class="c1"># the failure of `_cudss.probe` once warned (`_default`)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_usable</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Whether the backend ``name`` is registered and, for cuDSS, its library loads (`_cudss.probe`): the advice of a</span>
+<span class="sd">    WARNING names it only then."""</span>
+    <span class="k">return</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">_BACKENDS</span> <span class="ow">and</span> <span class="p">(</span><span class="n">name</span> <span class="o">!=</span> <span class="s2">"cudss"</span> <span class="ow">or</span> <span class="n">_cudss</span><span class="o">.</span><span class="n">probe</span><span class="p">()</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_where</span><span class="p">(</span><span class="n">backend</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""``"host"`` or ``"device"``: where a backend runs."""</span>
+    <span class="k">return</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">backend</span><span class="p">,</span> <span class="s2">"where"</span><span class="p">,</span> <span class="s2">"host"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_dtypes</span><span class="p">(</span><span class="n">backend</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The types of the values that a backend factorizes: its ``dtypes``, else ``("float64",)``."""</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">backend</span><span class="p">,</span> <span class="s2">"dtypes"</span><span class="p">,</span> <span class="p">(</span><span class="s2">"float64"</span><span class="p">,)))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_platform_refusal</span><span class="p">(</span><span class="n">backend</span><span class="p">,</span> <span class="n">platform</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The refusal of a backend of the device on a computation of ``platform``, without its entry."""</span>
+    <span class="n">devices</span> <span class="o">=</span> <span class="s2">"the GPU"</span> <span class="k">if</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">backend</span><span class="o">.</span><span class="n">platforms</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="s2">"gpu"</span><span class="p">,)</span> <span class="k">else</span> <span class="s2">" or "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">backend</span><span class="o">.</span><span class="n">platforms</span><span class="p">)</span>
+    <span class="n">run</span> <span class="o">=</span> <span class="s2">"the GPU (jax.default_device(jax.devices('gpu')[0]))"</span> <span class="k">if</span> <span class="s2">"gpu"</span> <span class="ow">in</span> <span class="n">backend</span><span class="o">.</span><span class="n">platforms</span> <span class="k">else</span> \
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">backend</span><span class="o">.</span><span class="n">platforms</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> (jax.default_device(jax.devices(</span><span class="si">{</span><span class="n">backend</span><span class="o">.</span><span class="n">platforms</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">!r}</span><span class="s2">)[0]))"</span>
+    <span class="k">return</span> <span class="p">(</span><span class="sa">f</span><span class="s2">"backend=</span><span class="si">{</span><span class="n">backend</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> factorizes on </span><span class="si">{</span><span class="n">devices</span><span class="si">}</span><span class="s2">; this computation runs on </span><span class="si">{</span><span class="n">platform</span><span class="si">}</span><span class="s2">: take "</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_host_advice</span><span class="p">()</span><span class="si">}</span><span class="s2">, or run it on </span><span class="si">{</span><span class="n">run</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_host_advice</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""How to take a backend of the host: ``backend='superlu'`` (or None, the default of the host: ``DYNA_JAX_SOLVER``</span>
+<span class="sd">    never names a backend of the device, `_host_default`)."""</span>
+    <span class="k">return</span> <span class="s2">"backend='superlu' (or None)"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_refuse_platform</span><span class="p">(</span><span class="n">entry</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="n">platform</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A backend of the device on a computation of another platform: ValueError (``entry``: the public entry)."""</span>
+    <span class="k">if</span> <span class="n">_where</span><span class="p">(</span><span class="n">backend</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"device"</span> <span class="ow">and</span> <span class="n">platform</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">backend</span><span class="o">.</span><span class="n">platforms</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">entry</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">_platform_refusal</span><span class="p">(</span><span class="n">backend</span><span class="p">,</span><span class="w"> </span><span class="n">platform</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Sacha Durain.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 19 Dec 2026.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

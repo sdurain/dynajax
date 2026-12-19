@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Eigenproblems &#8212; DynaJAX</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/dynajax.css?v=f5b3d650" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>window.MathJax = {"tex": {"macros": {"bm": ["\\boldsymbol{#1}", 1], "K": "\\mathbf{K}", "M": "\\mathbf{M}", "C": "\\mathbf{C}", "uu": "\\mathbf{u}", "ff": "\\mathbf{f}", "dd": "\\mathrm{d}", "grad": "\\nabla", "tr": "\\operatorname{tr}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'theory/eigenproblems';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://sdurain.github.io/dynajax/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://sdurain.github.io/dynajax/dev/theory/eigenproblems.html" />
+    <link rel="icon" href="../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Time integration" href="time_integration.html" />
+    <link rel="prev" title="Sparse linear algebra" href="linear_algebra.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="dev" />
+    <meta name="docbuild:last-update" content="19 Dec 2026"/>
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs..."
+         aria-label="Search the docs..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo-light.svg" class="logo__image only-light" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+    <img src="../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+  
+  
+    <p class="title logo__title">DynaJAX</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/why_differentiable.html">Why a differentiable solver?</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Theory manual</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="finite_elements.html">Finite elements of the continuum</a></li>
+<li class="toctree-l2"><a class="reference internal" href="structural_elements.html">Structural elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="constitutive_laws.html">Constitutive laws</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nonlinear_solvers.html">Solvers of the static equilibrium</a></li>
+<li class="toctree-l2"><a class="reference internal" href="linear_algebra.html">Sparse linear algebra</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Eigenproblems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="time_integration.html">Time integration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frequency_response.html">Frequency response</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contact.html">Contact and friction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reduction.html">Model reduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="differentiation.html">Differentiation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="inverse_problems.html">Inverse problems and designs of experiments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bibliography.html">Bibliography</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../verification/index.html">Verification, validation and benchmarks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../verification/verification.html">Verification: does DynaJAX solve its equations right?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verification/gradients.html">Verification of the gradients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verification/validation.html">Validation: does the model describe the real structure?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verification/performance.html">Performance: measured computing times</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../verification/checks/index.html">Checks run at each build</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../verification/checks/plot_01_spatial_convergence.html">Convergence in space: Lamé’s cylinder and the patch test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../verification/checks/plot_02_temporal_convergence.html">Convergence in time: generalized-alpha and central differences</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../verification/checks/plot_03_gradient_checks.html">Gradient checks: every analysis against finite differences</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../verification/checks/plot_04_compile_and_run_times.html">Compile and run times</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../background/index.html" class="nav-link">Background</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Theory manual</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Eigenproblems</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="eigenproblems">
+<h1>Eigenproblems<a class="headerlink" href="#eigenproblems" title="Link to this heading">#</a></h1>
+<p>Two eigenproblems appear in DynaJAX: the <strong>free vibrations</strong> of a structure (a real symmetric generalized problem),
+and its <strong>complex modes</strong> when damping or a non-symmetric tangent couples the modes (a quadratic eigenproblem). Each
+has several forward solvers and <strong>one derivative rule</strong>, written once for all of them. This page also gives the linearized system about a static
+equilibrium with contact and the complex eigenvalue analysis (CEA) built on it. The notation is that of
+<a class="reference internal" href="index.html#th-notation"><span class="std std-ref">Notation</span></a>; to avoid the clash with the stress, the shift of the solvers is written <span class="math notranslate nohighlight">\(\sigma_s\)</span> (the keyword
+<code class="docutils literal notranslate"><span class="pre">sigma</span></code> of <a class="reference internal" href="../api/generated/dyna_jax.analysis.modal_settings.html#dyna_jax.analysis.modal_settings" title="dyna_jax.analysis.modal_settings"><code class="xref py py-func docutils literal notranslate"><span class="pre">modal_settings()</span></code></a>).</p>
+<section id="th-ep-real">
+<span id="free-vibrations-the-real-generalized-problem"></span><h2>Free vibrations: the real generalized problem<a class="headerlink" href="#th-ep-real" title="Link to this heading">#</a></h2>
+<p><strong>Physical problem and hypotheses.</strong> Small undamped vibrations <span class="math notranslate nohighlight">\(\mathbf u(t) = \boldsymbol\varphi\,e^{\mathrm i\omega
+t}\)</span> of the semi-discrete equation <span class="math notranslate nohighlight">\(\mathbf M\ddot{\mathbf u} + \mathbf K\mathbf u = \mathbf 0\)</span> on the free dofs
+(<a class="reference internal" href="finite_elements.html"><span class="doc">Finite elements of the continuum</span></a>), with <span class="math notranslate nohighlight">\(\mathbf K\)</span> symmetric positive semi-definite (rigid-body modes allowed) and
+<span class="math notranslate nohighlight">\(\mathbf M\)</span> symmetric positive definite:</p>
+<div class="math notranslate nohighlight" id="equation-eq-ep-real">
+<span class="eqno">(1)<a class="headerlink" href="#equation-eq-ep-real" title="Link to this equation">#</a></span>\[\mathbf K\boldsymbol\varphi_i = \lambda_i\mathbf M\boldsymbol\varphi_i,\qquad \lambda_i = \omega_i^2,\qquad
+\boldsymbol\varphi_i^{\mathsf T}\mathbf M\boldsymbol\varphi_j = \delta_{ij} .\]</div>
+<p><strong>Variational form.</strong> The eigenpairs are the stationary points of the Rayleigh quotient
+<span class="math notranslate nohighlight">\(R(\mathbf v) = \mathbf v^{\mathsf T}\mathbf K\mathbf v/\mathbf v^{\mathsf T}\mathbf M\mathbf v\)</span>
+<a class="footnote-reference brackets" href="#footcite-rayleigh1877" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a><a class="footnote-reference brackets" href="#footcite-geradin2015" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>, the discrete counterpart of the stationarity of <span class="math notranslate nohighlight">\(\int_\Omega
+\boldsymbol\varepsilon(\boldsymbol v):\mathbb C:\boldsymbol\varepsilon(\boldsymbol v)\,\mathrm dV - \omega^2\int_\Omega
+\rho\,\boldsymbol v\cdot\boldsymbol v\,\mathrm dV\)</span>; the eigenvalues of the consistent mass converge from above, those
+of a lumped mass usually from below.</p>
+<p><a class="reference internal" href="../api/generated/dyna_jax.analysis.modal_analysis.html#dyna_jax.analysis.modal_analysis" title="dyna_jax.analysis.modal_analysis"><code class="xref py py-func docutils literal notranslate"><span class="pre">modal_analysis()</span></code></a> (<code class="docutils literal notranslate"><span class="pre">K,</span> <span class="pre">M,</span> <span class="pre">n_modes,</span> <span class="pre">*,</span> <span class="pre">C=None,</span> <span class="pre">settings=...,</span> <span class="pre">cache=None</span></code>) returns the
+<code class="docutils literal notranslate"><span class="pre">n_modes</span></code> pairs and the frequencies <span class="math notranslate nohighlight">\(f_i = \sqrt{\max(\lambda_i, 0)}/2\pi\)</span> (round-off negatives of rigid modes clamped;
+differentiate the eigenvalues, not the frequencies, of a free structure: the square root has no derivative at zero).</p>
+<section id="th-ep-methods">
+<span id="three-forward-methods"></span><h3>Three forward methods<a class="headerlink" href="#th-ep-methods" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table" id="id21">
+<caption><span class="caption-text">The forward methods of modal_settings(method=…)</span><a class="headerlink" href="#id21" title="Link to this table">#</a></caption>
+<colgroup>
+<col style="width: 14.0%" />
+<col style="width: 52.0%" />
+<col style="width: 14.0%" />
+<col style="width: 20.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Method</p></th>
+<th class="head"><p>Algorithm</p></th>
+<th class="head"><p>Where</p></th>
+<th class="head"><p>Default when</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;lanczos&quot;</span></code></p></td>
+<td><p>implicitly restarted Lanczos of ARPACK <a class="footnote-reference brackets" href="#footcite-lehoucq1998" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a><a class="footnote-reference brackets" href="#footcite-sorensen1992" id="id4" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a> in <strong>shift-invert</strong> mode
+<a class="footnote-reference brackets" href="#footcite-ericsson1980" id="id5" role="doc-noteref"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></a>, <code class="docutils literal notranslate"><span class="pre">which=&quot;LM&quot;</span></code> on <span class="math notranslate nohighlight">\((\mathbf K - \sigma_s\mathbf M)^{-1}\mathbf M\)</span>, the operator one sparse
+factorization of <span class="math notranslate nohighlight">\(\mathbf K - \sigma_s\mathbf M\)</span> by the backend of every other solve (<a class="reference internal" href="linear_algebra.html"><span class="doc">Sparse linear algebra</span></a>),
+a fixed start vector</p></td>
+<td><p>host callback</p></td>
+<td><p>sparse matrices on the CPU</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;dense&quot;</span></code></p></td>
+<td><p>Cholesky <span class="math notranslate nohighlight">\(\mathbf M = \mathbf L\mathbf L^{\mathsf T}\)</span>, <code class="docutils literal notranslate"><span class="pre">eigh</span></code> of the symmetrized <span class="math notranslate nohighlight">\(\mathbf L^{-1}\mathbf K
+\mathbf L^{-\mathsf T}\)</span>, <span class="math notranslate nohighlight">\(\boldsymbol\varphi = \mathbf L^{-\mathsf T}\mathbf y\)</span>; the <span class="math notranslate nohighlight">\(k\)</span> closest to <span class="math notranslate nohighlight">\(\sigma_s\)</span></p></td>
+<td><p>JAX, any device</p></td>
+<td><p>dense matrices (a reduced model); sparse ones up to <code class="docutils literal notranslate"><span class="pre">DENSE_LIMIT</span></code> = 6000 free dofs</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;lobpcg&quot;</span></code></p></td>
+<td><p>LOBPCG <a class="footnote-reference brackets" href="#footcite-knyazev2001" id="id6" role="doc-noteref"><span class="fn-bracket">[</span>6<span class="fn-bracket">]</span></a> in JAX, Jacobi preconditioner of <span class="math notranslate nohighlight">\(\mathbf K - \sigma_s\mathbf M\)</span>, the <span class="math notranslate nohighlight">\(k\)</span> lowest</p></td>
+<td><p>JAX, device of the arrays</p></td>
+<td><p>sparse matrices on the GPU</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The names are those of <a class="reference internal" href="../api/analysis.html#dyna_jax.analysis.METHODS" title="dyna_jax.analysis.METHODS"><code class="xref py py-data docutils literal notranslate"><span class="pre">METHODS</span></code></a>. Lanczos and the dense method return the <span class="math notranslate nohighlight">\(k\)</span> pairs
+closest to the shift, LOBPCG the <span class="math notranslate nohighlight">\(k\)</span> lowest: they coincide when
+<span class="math notranslate nohighlight">\(\mathbf K\)</span> is semi-definite (the default shift lies below the spectrum); on an indefinite <span class="math notranslate nohighlight">\(\mathbf K\)</span> they differ.</p>
+<p><strong>Default shift scaled to the problem.</strong></p>
+<div class="math notranslate nohighlight" id="equation-eq-ep-shift">
+<span class="eqno">(2)<a class="headerlink" href="#equation-eq-ep-shift" title="Link to this equation">#</a></span>\[s = \max_{i:\,M_{ii} &gt; 0}\frac{K_{ii}}{M_{ii}}\quad(\texttt{spectrum\_scale}),\qquad
+\sigma_s = -\texttt{SHIFT\_FRACTION}\cdot s,\qquad \texttt{SHIFT\_FRACTION} = 10^{-8} .\]</div>
+<p><span class="math notranslate nohighlight">\(s\)</span> is a Rayleigh quotient of one dof, hence at most <span class="math notranslate nohighlight">\(\lambda_{\max}\)</span> and of its order; <span class="math notranslate nohighlight">\(\mathbf K - \sigma_s\mathbf M\)</span>
+is then positive definite for a free structure with a condition number about <span class="math notranslate nohighlight">\(1/\texttt{SHIFT\_FRACTION}\)</span>, and its
+factorization takes the symmetric-definite path of the backends. A fixed shift (<span class="math notranslate nohighlight">\(\sigma_s = -1\)</span>) leaves a condition
+number near <span class="math notranslate nohighlight">\(\lambda_{\max}\)</span> and was replaced for that reason.</p>
+<p><strong>Normalizations</strong> (<a class="reference internal" href="../api/analysis.html#dyna_jax.analysis.NORMALIZATIONS" title="dyna_jax.analysis.NORMALIZATIONS"><code class="xref py py-data docutils literal notranslate"><span class="pre">NORMALIZATIONS</span></code></a>): <code class="docutils literal notranslate"><span class="pre">&quot;mass&quot;</span></code>, <span class="math notranslate nohighlight">\(\boldsymbol\varphi^{\mathsf T}\mathbf M
+\boldsymbol\varphi = 1\)</span> (default); <code class="docutils literal notranslate"><span class="pre">&quot;max&quot;</span></code>, the largest <span class="math notranslate nohighlight">\(|\varphi_j| = 1\)</span>. <strong>Sign rule:</strong> the first component larger
+than <span class="math notranslate nohighlight">\(10^{-6}\)</span> times the largest is positive.</p>
+</section>
+<section id="th-ep-lobpcg">
+<span id="lobpcg-in-jax"></span><h3>LOBPCG in JAX<a class="headerlink" href="#th-ep-lobpcg" title="Link to this heading">#</a></h3>
+<p>The block <span class="math notranslate nohighlight">\(\mathbf X\)</span> holds <span class="math notranslate nohighlight">\(m = k + \max(4, \lceil 0.2k\rceil)\)</span> columns (<code class="docutils literal notranslate"><span class="pre">GUARD_MIN</span></code>, <code class="docutils literal notranslate"><span class="pre">GUARD_FRACTION</span></code>; the guard
+vectors need not converge), started from a seeded Gaussian block made <span class="math notranslate nohighlight">\(\mathbf M\)</span>-orthonormal. Each iteration of a
+<code class="docutils literal notranslate"><span class="pre">lax.while_loop</span></code> of fixed shapes (so that <code class="docutils literal notranslate"><span class="pre">jit</span></code> and <code class="docutils literal notranslate"><span class="pre">vmap</span></code> apply):</p>
+<ol class="arabic simple">
+<li><p>residuals <span class="math notranslate nohighlight">\(\mathbf R = \mathbf K\mathbf X - \mathbf M\mathbf X\operatorname{diag}(\boldsymbol\theta)\)</span> and the
+convergence tests;</p></li>
+<li><p>preconditioned residuals <span class="math notranslate nohighlight">\(\mathbf W = \mathbf T\mathbf R\)</span>, <span class="math notranslate nohighlight">\(\mathbf T = \operatorname{diag}(\mathbf K -
+\sigma_s\mathbf M)^{-1}\)</span>; converged columns of <span class="math notranslate nohighlight">\(\mathbf W\)</span> and of the search directions <span class="math notranslate nohighlight">\(\mathbf P\)</span> are masked
+(soft locking);</p></li>
+<li><p><span class="math notranslate nohighlight">\(\mathbf Y = [\mathbf W, \mathbf P]\)</span> made <span class="math notranslate nohighlight">\(\mathbf M\)</span>-orthogonal to <span class="math notranslate nohighlight">\(\mathbf X\)</span> <a class="footnote-reference brackets" href="#footcite-hetmaniuk2006" id="id7" role="doc-noteref"><span class="fn-bracket">[</span>7<span class="fn-bracket">]</span></a>, then
+<span class="math notranslate nohighlight">\(\mathbf M\)</span>-orthonormal by <strong>SVQB applied twice</strong> <a class="footnote-reference brackets" href="#footcite-stathopoulos2002" id="id8" role="doc-noteref"><span class="fn-bracket">[</span>8<span class="fn-bracket">]</span></a><a class="footnote-reference brackets" href="#footcite-duersch2018" id="id9" role="doc-noteref"><span class="fn-bracket">[</span>9<span class="fn-bracket">]</span></a>: <span class="math notranslate nohighlight">\(\mathbf G =
+\mathbf Y^{\mathsf T}\mathbf M\mathbf Y\)</span>, <span class="math notranslate nohighlight">\(\mathbf D = \operatorname{diag}(\mathbf G)^{-1/2}\)</span>, <span class="math notranslate nohighlight">\(\mathbf D\mathbf G
+\mathbf D = \mathbf U\boldsymbol\Lambda\mathbf U^{\mathsf T}\)</span>, columns with <span class="math notranslate nohighlight">\(\Lambda &lt; \texttt{DROP}\max\Lambda\)</span>
+masked (<span class="math notranslate nohighlight">\(\texttt{DROP} = 10^3\epsilon\)</span>), <span class="math notranslate nohighlight">\(\mathbf Y\leftarrow\mathbf Y\mathbf D\mathbf U\boldsymbol\Lambda^{-1/2}\)</span>;</p></li>
+<li><p>Rayleigh-Ritz on <span class="math notranslate nohighlight">\(\mathbf S = [\mathbf X, \mathbf Y]\)</span>: the <span class="math notranslate nohighlight">\(m\)</span> lowest pairs of <span class="math notranslate nohighlight">\(\mathbf S^{\mathsf T}\mathbf K
+\mathbf S\)</span> (<code class="docutils literal notranslate"><span class="pre">eigh</span></code>), masked columns pushed above every Ritz value;</p></li>
+<li><p>new directions <span class="math notranslate nohighlight">\(\mathbf P\)</span> from the coefficients of <span class="math notranslate nohighlight">\(\mathbf Y\)</span> made orthogonal to those of <span class="math notranslate nohighlight">\(\mathbf X\)</span>
+<a class="footnote-reference brackets" href="#footcite-hetmaniuk2006" id="id10" role="doc-noteref"><span class="fn-bracket">[</span>7<span class="fn-bracket">]</span></a>.</p></li>
+</ol>
+<p><strong>Convergence</strong> of pair <span class="math notranslate nohighlight">\(i\)</span>: relative residual <span class="math notranslate nohighlight">\(\|\mathbf r_i\|/(|\theta_i|\,\|\mathbf M\mathbf x_i\|) \le\)</span> <code class="docutils literal notranslate"><span class="pre">tol</span></code>
+(default <code class="docutils literal notranslate"><span class="pre">LOBPCG_TOL</span></code> = <span class="math notranslate nohighlight">\(10^{-10}\)</span>), or backward error <span class="math notranslate nohighlight">\(\|\mathbf r_i\|/((\|\mathbf K\|_1 + |\theta_i|\|\mathbf M\|_1)
+\|\mathbf x_i\|) \le 10^3\epsilon\)</span> (which passes the rigid modes, <span class="math notranslate nohighlight">\(\theta = 0\)</span>); re-checked after the loop; at most
+<code class="docutils literal notranslate"><span class="pre">LOBPCG_ITERATIONS</span></code> = 2000 iterations; a block not converged raises when its results are read (a host callback), and
+the matrices it cannot take are reported as faults (<code class="docutils literal notranslate"><span class="pre">FAULTS</span></code>: not finite, massless, preconditioner, broken). The Jacobi
+preconditioner does not remove the growth of the condition number with the mesh: the iterations grow with it.</p>
+</section>
+<section id="th-ep-derivative">
+<span id="the-derivative-rule-of-real-eigenpairs"></span><h3>The derivative rule of real eigenpairs<a class="headerlink" href="#th-ep-derivative" title="Link to this heading">#</a></h3>
+<p>For a <strong>simple</strong> eigenvalue and <span class="math notranslate nohighlight">\(\mathbf M\)</span>-normalized modes, differentiating <a class="reference internal" href="#equation-eq-ep-real">(1)</a> and the normalization
+gives <a class="footnote-reference brackets" href="#footcite-fox1968" id="id11" role="doc-noteref"><span class="fn-bracket">[</span>10<span class="fn-bracket">]</span></a><a class="footnote-reference brackets" href="#footcite-nelson1976" id="id12" role="doc-noteref"><span class="fn-bracket">[</span>11<span class="fn-bracket">]</span></a></p>
+<div class="math notranslate nohighlight" id="equation-eq-ep-dlambda">
+<span class="eqno">(3)<a class="headerlink" href="#equation-eq-ep-dlambda" title="Link to this equation">#</a></span>\[\mathrm d\lambda_i = \boldsymbol\varphi_i^{\mathsf T}(\mathrm d\mathbf K - \lambda_i\,\mathrm d\mathbf M)
+\boldsymbol\varphi_i ,\]</div>
+<div class="math notranslate nohighlight" id="equation-eq-ep-bordered">
+<span class="eqno">(4)<a class="headerlink" href="#equation-eq-ep-bordered" title="Link to this equation">#</a></span>\[\begin{split}\begin{bmatrix}\mathbf K - \lambda_i\mathbf M &amp; \mathbf M\boldsymbol\varphi_i\\ \boldsymbol\varphi_i^{\mathsf T}
+\mathbf M &amp; 0\end{bmatrix}
+\begin{bmatrix}\mathrm d\boldsymbol\varphi_i\\ \mu\end{bmatrix}
+=
+\begin{bmatrix}-(\mathrm d\mathbf K - \lambda_i\,\mathrm d\mathbf M - \mathrm d\lambda_i\,\mathbf M)
+\boldsymbol\varphi_i\\ -\tfrac12\,\boldsymbol\varphi_i^{\mathsf T}\mathrm d\mathbf M\,\boldsymbol\varphi_i
+\end{bmatrix},\qquad \mu = 0 .\end{split}\]</div>
+<p>The first row is the derivative of <a class="reference internal" href="#equation-eq-ep-real">(1)</a>, the second the derivative of the mass normalization. The
+bordered matrix is regular when <span class="math notranslate nohighlight">\(\lambda_i\)</span> is simple: <span class="math notranslate nohighlight">\(\mathbf K - \lambda_i\mathbf M\)</span> is singular exactly along
+<span class="math notranslate nohighlight">\(\boldsymbol\varphi_i\)</span>, which the border removes. This is the direct (algebraic) form of Nelson’s method; both give
+the same derivative.</p>
+<p><strong>Algorithm.</strong> <code class="docutils literal notranslate"><span class="pre">_eigenpairs</span></code> is a <code class="docutils literal notranslate"><span class="pre">jax.custom_jvp</span></code> whose forward pass is any of the three methods and whose JVP is
+<a class="reference internal" href="#equation-eq-ep-dlambda">(3)</a>-<a class="reference internal" href="#equation-eq-ep-bordered">(4)</a>, transposed by JAX for the reverse mode and differentiated again for second
+derivatives. The bordered systems are solved by</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;lanczos&quot;</span></code>: a sparse factorization of size <span class="math notranslate nohighlight">\(n + 1\)</span> per mode on the host (a bordered pattern of <span class="math notranslate nohighlight">\(\mathbf K\)</span>);</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;dense&quot;</span></code>: a dense LU of size <span class="math notranslate nohighlight">\(n + 1\)</span> per mode in JAX, one mode at a time;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;lobpcg&quot;</span></code>: no factorization. The derivative is split on the <span class="math notranslate nohighlight">\(k\)</span> computed modes <span class="math notranslate nohighlight">\(\boldsymbol\Phi\)</span>,
+<span class="math notranslate nohighlight">\(\mathrm d\boldsymbol\varphi_i = \sum_j a_j\boldsymbol\varphi_j + \mathbf w_i\)</span>,
+<span class="math notranslate nohighlight">\(a_j = \boldsymbol\varphi_j^{\mathsf T}\mathbf b_i/(\lambda_j - \lambda_i)\)</span> for <span class="math notranslate nohighlight">\(j\ne i\)</span> (<span class="math notranslate nohighlight">\(\mathbf b_i\)</span> the
+right-hand side of <a class="reference internal" href="#equation-eq-ep-bordered">(4)</a>, <span class="math notranslate nohighlight">\(a_i\)</span> from the normalization row), and with
+<span class="math notranslate nohighlight">\(\mathbf P = \mathbf I - \boldsymbol\Phi\boldsymbol\Phi^{\mathsf T}\mathbf M\)</span>
+$$
+\left(\mathbf P^{\mathsf T}(\mathbf K - \lambda_i\mathbf M)\mathbf P</p>
+<ul>
+<li><p>\mathbf M\boldsymbol\Phi\boldsymbol\Phi^{\mathsf T}\mathbf M\right)\mathbf w_i = \mathbf P^{\mathsf T}\mathbf b_i ,
+$<span class="math notranslate nohighlight">\( (eq-ep-deflated)
+symmetric positive definite on the \)</span>\mathbf M<span class="math notranslate nohighlight">\(-complement of \)</span>\boldsymbol\Phi<span class="math notranslate nohighlight">\(, solved by a deflated conjugate
+gradient to `TANGENT_TOL` = \)</span>10^{-12}<span class="math notranslate nohighlight">\( with its true residual checked. Its convergence depends on the gap
+\)</span>\lambda_{k+1} - \lambda_i$ to the first mode not computed: when it does not converge the solve raises and says to
+ask for more modes or to take <code class="docutils literal notranslate"><span class="pre">&quot;lanczos&quot;</span></code> on the CPU.</p></li>
+</ul>
+</li>
+</ul>
+<p>The factorization of a bordered system is made <strong>inside</strong> the solve of a <code class="docutils literal notranslate"><span class="pre">jax.lax.custom_linear_solve</span></code>, so that JAX
+removes it when only eigenvalues or frequencies reach the output: <strong>a frequency gradient factorizes nothing beyond the
+forward pass</strong>.</p>
+<div class="dj-differentiable admonition">
+<p class="admonition-title">Differentiability</p>
+<p>Eigenvalues, frequencies and mass-normalized modes are differentiable in every value that enters <span class="math notranslate nohighlight">\(\mathbf K\)</span> and
+<span class="math notranslate nohighlight">\(\mathbf M\)</span> (moduli, densities, thicknesses, fields per cell, coordinates through
+<a class="reference internal" href="../api/generated/dyna_jax.model.Structure.html#dyna_jax.model.Structure.with_nodes" title="dyna_jax.model.Structure.with_nodes"><code class="xref py py-meth docutils literal notranslate"><span class="pre">with_nodes()</span></code></a>), in forward and reverse mode and to second order, by the one rule
+<a class="reference internal" href="#equation-eq-ep-dlambda">(3)</a>-<a class="reference internal" href="#equation-eq-ep-bordered">(4)</a>; ARPACK, LAPACK and LOBPCG are never differentiated. <code class="docutils literal notranslate"><span class="pre">normalization=&quot;max&quot;</span></code>
+has its own rule, undefined where two components tie for the largest (it warns). <strong>Repeated eigenvalues</strong>: when two
+computed eigenvalues are closer than <code class="docutils literal notranslate"><span class="pre">REPEATED_GAP</span></code> = <span class="math notranslate nohighlight">\(10^{-8}\)</span> (relative), a differentiated call warns that the
+eigenvector derivatives are undefined (a plain call is silent). The eigenvalue derivatives stay right along
+perturbations that keep the symmetry that makes them repeated, and their sum over the cluster always. The mode
+derivatives do not: in the documentation audit of 2026-12-15 (the square cantilever of the getting-started guide),
+<code class="docutils literal notranslate"><span class="pre">&quot;lanczos&quot;</span></code> raised <code class="docutils literal notranslate"><span class="pre">SingularMatrixError</span></code> for a mode derivative as soon as the computed modes held the pair, even for
+a simple mode beside it (its bordered systems are solved together, and its message blames the boundary conditions),
+while <code class="docutils literal notranslate"><span class="pre">&quot;dense&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;lobpcg&quot;</span></code> returned finite but meaningless numbers with the warning. Differentiate modes only on
+models whose computed eigenvalues are simple (a rectangular section rather than a square one).</p>
+</div>
+</section>
+</section>
+<section id="th-ep-complex">
+<span id="complex-modes-the-quadratic-eigenproblem"></span><h2>Complex modes: the quadratic eigenproblem<a class="headerlink" href="#th-ep-complex" title="Link to this heading">#</a></h2>
+<p><strong>Physical problem.</strong> Damping that is not proportional, or a non-symmetric tangent (a sliding contact with friction),
+couples the real modes: the free motions <span class="math notranslate nohighlight">\(\mathbf u = \boldsymbol\varphi\,e^{\lambda t}\)</span> of $\mathbf M\ddot{\mathbf u}</p>
+<ul class="simple">
+<li><p>\mathbf C\dot{\mathbf u} + \mathbf K\mathbf u = \mathbf 0$ solve <a class="footnote-reference brackets" href="#footcite-tisseur2001" id="id13" role="doc-noteref"><span class="fn-bracket">[</span>12<span class="fn-bracket">]</span></a></p></li>
+</ul>
+<div class="math notranslate nohighlight" id="equation-eq-ep-quadratic">
+<span class="eqno">(5)<a class="headerlink" href="#equation-eq-ep-quadratic" title="Link to this equation">#</a></span>\[\mathbf T(\lambda)\boldsymbol\varphi = (\lambda^2\mathbf M + \lambda\mathbf C + \mathbf K)\boldsymbol\varphi =
+\mathbf 0,\qquad \boldsymbol\psi^{\mathsf T}\mathbf T(\lambda) = \mathbf 0,\]</div>
+<p>with right modes <span class="math notranslate nohighlight">\(\boldsymbol\varphi\)</span> and left modes <span class="math notranslate nohighlight">\(\boldsymbol\psi\)</span>; <span class="math notranslate nohighlight">\(\operatorname{Re}\lambda\)</span> is a growth rate
+(1/s, the motion is unstable when it is positive) and <span class="math notranslate nohighlight">\(\operatorname{Im}\lambda\)</span> a circular frequency. Called by
+<a class="reference internal" href="../api/generated/dyna_jax.analysis.modal_analysis.html#dyna_jax.analysis.modal_analysis" title="dyna_jax.analysis.modal_analysis"><code class="xref py py-func docutils literal notranslate"><span class="pre">modal_analysis()</span></code></a> with <code class="docutils literal notranslate"><span class="pre">C=</span></code> or <code class="docutils literal notranslate"><span class="pre">modal_settings(symmetric=False)</span></code>, for any real
+<span class="math notranslate nohighlight">\(\mathbf K\)</span>, <span class="math notranslate nohighlight">\(\mathbf C\)</span>, <span class="math notranslate nohighlight">\(\mathbf M\)</span> with <span class="math notranslate nohighlight">\(\mathbf M\)</span> invertible (<a class="reference internal" href="../api/analysis.html#dyna_jax.analysis.COMPLEX_METHODS" title="dyna_jax.analysis.COMPLEX_METHODS"><code class="xref py py-data docutils literal notranslate"><span class="pre">COMPLEX_METHODS</span></code></a>).</p>
+<p><strong>Arnoldi in shift-invert on the state form</strong> (<code class="docutils literal notranslate"><span class="pre">&quot;arnoldi&quot;</span></code>, the default of sparse matrices on the CPU). With
+<span class="math notranslate nohighlight">\(w_0 = \sqrt{\max|K_{ii}|/\max|M_{ii}|}\)</span> to balance the two blocks, <span class="math notranslate nohighlight">\(\mathbf z = (\mathbf x, \mu\mathbf x)\)</span> and
+<span class="math notranslate nohighlight">\(\mu = \lambda/w_0\)</span>,</p>
+<div class="math notranslate nohighlight" id="equation-eq-ep-state">
+<span class="eqno">(6)<a class="headerlink" href="#equation-eq-ep-state" title="Link to this equation">#</a></span>\[\begin{split}\mathbf A\mathbf z = \mu\mathbf B\mathbf z,\qquad
+\mathbf A = \begin{bmatrix}\mathbf 0 &amp; \mathbf I\\ -\mathbf K &amp; -w_0\mathbf C\end{bmatrix},\qquad
+\mathbf B = \begin{bmatrix}\mathbf I &amp; \mathbf 0\\ \mathbf 0 &amp; w_0^2\mathbf M\end{bmatrix} .\end{split}\]</div>
+<p>The shift-invert operator <span class="math notranslate nohighlight">\((\mathbf A - \tau\mathbf B)^{-1}\mathbf B\)</span>, <span class="math notranslate nohighlight">\(\tau = \sigma_s/w_0\)</span>, needs <strong>one</strong> solve by
+<span class="math notranslate nohighlight">\(\mathbf P(\sigma_s) = \mathbf K + \sigma_s\mathbf C + \sigma_s^2\mathbf M\)</span>, of size <span class="math notranslate nohighlight">\(n\)</span> (not <span class="math notranslate nohighlight">\(2n\)</span>): for <span class="math notranslate nohighlight">\((\mathbf x,
+\mathbf y)\)</span>, <span class="math notranslate nohighlight">\(\mathbf w_1 = -\mathbf P(\sigma_s)^{-1}w_0\left(w_0\mathbf M\mathbf y + (\mathbf C + \sigma_s\mathbf M)
+\mathbf x\right)\)</span> and <span class="math notranslate nohighlight">\(\mathbf w_2 = \mathbf x + \tau\mathbf w_1\)</span>; an Arnoldi eigenvalue <span class="math notranslate nohighlight">\(\vartheta\)</span> gives
+<span class="math notranslate nohighlight">\(\lambda = \sigma_s + w_0/\vartheta\)</span>. ARPACK (<code class="docutils literal notranslate"><span class="pre">eigs</span></code>, <code class="docutils literal notranslate"><span class="pre">which=&quot;LM&quot;</span></code>) is asked <span class="math notranslate nohighlight">\(\min(2k+4, 2n-2)\)</span> values;
+<span class="math notranslate nohighlight">\(\mathbf P(\sigma_s)\)</span> is factorized once (complex SuperLU when the shift is complex). For <code class="docutils literal notranslate"><span class="pre">symmetric=False</span></code> a second
+Arnoldi run on <span class="math notranslate nohighlight">\((\mathbf K^{\mathsf T}, \mathbf C^{\mathsf T}, \mathbf M^{\mathsf T})\)</span>, by the <strong>transposed solves of
+the same factors</strong>, gives the left modes, and the two spectra are paired by an assignment, refused beyond a mismatch
+of <code class="docutils literal notranslate"><span class="pre">MATCH_GAP</span></code> = <span class="math notranslate nohighlight">\(10^{-6}\)</span>. The default shift is <span class="math notranslate nohighlight">\(\sigma_s = -\sqrt{\texttt{SHIFT\_FRACTION}\cdot s}\)</span> (the lowest
+<span class="math notranslate nohighlight">\(|\lambda|\)</span>); a complex shift <span class="math notranslate nohighlight">\(2\pi\mathrm i f\)</span> targets a frequency band.</p>
+<p><strong>Dense method</strong> (<code class="docutils literal notranslate"><span class="pre">&quot;dense&quot;</span></code>, the default of dense matrices and on the GPU up to 3000 free dofs): the standard state
+matrix <span class="math notranslate nohighlight">\(\begin{bmatrix}\mathbf 0 &amp; \mathbf I\\ -\tilde{\mathbf K} &amp; -\tilde{\mathbf C}\end{bmatrix}\)</span> with
+<span class="math notranslate nohighlight">\(\tilde{\mathbf K} = \mathbf L^{-1}\mathbf K\mathbf L^{-\mathsf T}/w_0^2\)</span>, <span class="math notranslate nohighlight">\(\tilde{\mathbf C} = \mathbf L^{-1}\mathbf C
+\mathbf L^{-\mathsf T}/w_0\)</span> (Cholesky of <span class="math notranslate nohighlight">\(\mathbf M\)</span>) when symmetric, <span class="math notranslate nohighlight">\(\mathbf M^{-1}\mathbf K/w_0^2\)</span> and
+<span class="math notranslate nohighlight">\(\mathbf M^{-1}\mathbf C/w_0\)</span> (LU of <span class="math notranslate nohighlight">\(\mathbf M\)</span>) otherwise; <code class="docutils literal notranslate"><span class="pre">jax.lax.linalg.eig</span></code> gives the right vectors, the left
+ones come from the rows of <span class="math notranslate nohighlight">\(\mathbf V^{-1}\)</span>.</p>
+<p><strong>Selection and normalization.</strong> The <span class="math notranslate nohighlight">\(k\)</span> eigenvalues with <span class="math notranslate nohighlight">\(\operatorname{Im}\lambda \ge 0\)</span> (one per conjugate pair;
+real roots once, when <span class="math notranslate nohighlight">\(|\operatorname{Im}\lambda|\le 10^{-8}\)</span> of the scale) closest to the shift, sorted by
+imaginary then real part. <span class="math notranslate nohighlight">\(\boldsymbol\varphi\)</span> is normalized by its pivot (the first component within <span class="math notranslate nohighlight">\(10^{-12}\)</span> of
+the largest modulus set to 1), <span class="math notranslate nohighlight">\(\boldsymbol\psi\)</span> by <span class="math notranslate nohighlight">\(\boldsymbol\psi^{\mathsf T}\mathbf T'(\lambda)\boldsymbol\varphi =
+1\)</span>, <span class="math notranslate nohighlight">\(\mathbf T' = 2\lambda\mathbf M + \mathbf C\)</span>; then <code class="docutils literal notranslate"><span class="pre">&quot;mass&quot;</span></code> scales <span class="math notranslate nohighlight">\(\boldsymbol\varphi\)</span> to
+<span class="math notranslate nohighlight">\(\boldsymbol\varphi^{\mathsf H}\mathbf M_s\boldsymbol\varphi = 1\)</span>, <span class="math notranslate nohighlight">\(\mathbf M_s = (\mathbf M +
+\mathbf M^{\mathsf T})/2\)</span>, pivot real positive (in JAX, so that its derivative is JAX’s).</p>
+<p><strong>Derivative rule</strong> <a class="footnote-reference brackets" href="#footcite-andrew1993" id="id14" role="doc-noteref"><span class="fn-bracket">[</span>13<span class="fn-bracket">]</span></a> (<code class="docutils literal notranslate"><span class="pre">_complex_eigen_jvp</span></code>, the same for the three methods, simple eigenvalue),
+<span class="math notranslate nohighlight">\(\mathrm d\mathbf T = \mathrm d\mathbf K + \lambda\,\mathrm d\mathbf C + \lambda^2\,\mathrm d\mathbf M\)</span>,
+<span class="math notranslate nohighlight">\(\mathbf e_p\)</span> the pivot:</p>
+<div class="math notranslate nohighlight" id="equation-eq-ep-complex-derivative">
+<span class="eqno">(7)<a class="headerlink" href="#equation-eq-ep-complex-derivative" title="Link to this equation">#</a></span>\[\begin{split}\mathrm d\lambda = -\boldsymbol\psi^{\mathsf T}\mathrm d\mathbf T\,\boldsymbol\varphi,\qquad
+\mathbf R\begin{bmatrix}\mathrm d\boldsymbol\varphi\\ \mathrm d\lambda\end{bmatrix} =
+\begin{bmatrix}-\mathrm d\mathbf T\,\boldsymbol\varphi\\ 0\end{bmatrix},\qquad
+\mathbf R = \begin{bmatrix}\mathbf T(\lambda) &amp; \mathbf T'\boldsymbol\varphi\\ \mathbf e_p^{\mathsf T} &amp; 0\end{bmatrix},\end{split}\]</div>
+<p>and the left mode from the transposed system <span class="math notranslate nohighlight">\(\mathbf R^{\mathsf T}[\mathrm d\boldsymbol\psi;\, m] =
+[-\mathrm d\mathbf T^{\mathsf T}\boldsymbol\psi - \mathrm d\lambda\,\mathbf T'^{\mathsf T}\boldsymbol\psi;\
+-\boldsymbol\psi^{\mathsf T}(\mathrm d\mathbf T'\boldsymbol\varphi + \mathbf T'\mathrm d\boldsymbol\varphi)]\)</span>,
+<span class="math notranslate nohighlight">\(\mathrm d\mathbf T' = \mathrm d\mathbf C + 2\,\mathrm d\lambda\,\mathbf M + 2\lambda\,\mathrm d\mathbf M\)</span>, <span class="math notranslate nohighlight">\(m = 0\)</span>.
+One factorization of <span class="math notranslate nohighlight">\(\mathbf R\)</span> (complex, size <span class="math notranslate nohighlight">\(n + 1\)</span>) per mode serves both sides; none is made when only
+eigenvalues are used.</p>
+<p><strong>Homotopy perturbation</strong> (<code class="docutils literal notranslate"><span class="pre">&quot;homotopy&quot;</span></code>, only when asked: an approximation; <code class="docutils literal notranslate"><span class="pre">linalg/_homotopy.py</span></code>)
+<a class="footnote-reference brackets" href="#footcite-sadet2021" id="id15" role="doc-noteref"><span class="fn-bracket">[</span>14<span class="fn-bracket">]</span></a><a class="footnote-reference brackets" href="#footcite-he1999" id="id16" role="doc-noteref"><span class="fn-bracket">[</span>15<span class="fn-bracket">]</span></a>. The problem is split about a symmetric <strong>nominal</strong> problem <span class="math notranslate nohighlight">\((\mathbf K_0, \mathbf M_0)\)</span>,
+given by <code class="docutils literal notranslate"><span class="pre">modal_analysis(...,</span> <span class="pre">nominal=(K0,</span> <span class="pre">M0))</span></code> (the tangent without friction, <code class="docutils literal notranslate"><span class="pre">linearize(...,</span> <span class="pre">friction=False)</span></code>;
+without it the symmetric parts): <span class="math notranslate nohighlight">\(\mathbf K = \mathbf K_0 + \varepsilon\mathbf K_A\)</span>, <span class="math notranslate nohighlight">\(\mathbf M = \mathbf M_0 +
+\varepsilon\mathbf M_A\)</span>, <span class="math notranslate nohighlight">\(\mathbf C = \varepsilon\mathbf C_A\)</span>, and each eigenpair is a series about a real mode,
+<span class="math notranslate nohighlight">\(s = \sum_n \varepsilon^n s_n\)</span>, <span class="math notranslate nohighlight">\(\boldsymbol\psi = \sum_n \varepsilon^n\boldsymbol\psi_n\)</span>, <span class="math notranslate nohighlight">\(s_0 = \mathrm i\omega\)</span>,
+<span class="math notranslate nohighlight">\(\boldsymbol\psi_0 = \boldsymbol\phi\)</span> (<span class="math notranslate nohighlight">\(\mathbf K_0\boldsymbol\phi = \omega^2\mathbf M_0\boldsymbol\phi\)</span>). With
+<span class="math notranslate nohighlight">\(q_j = \sum_a s_a s_{j-a}\)</span>, the order <span class="math notranslate nohighlight">\(n\)</span> of <a class="reference internal" href="#equation-eq-ep-quadratic">(5)</a> reads</p>
+<div class="math notranslate nohighlight" id="equation-eq-ep-homotopy">
+<span class="eqno">(8)<a class="headerlink" href="#equation-eq-ep-homotopy" title="Link to this equation">#</a></span>\[(\mathbf K_0 + s_0^2\mathbf M_0)\boldsymbol\psi_n = -2 s_0 s_n\mathbf M_0\boldsymbol\psi_0 - \mathbf G_n,\qquad
+s_n = -\frac{\boldsymbol\psi_0^{\mathsf T}\mathbf G_n}{2 s_0},\]</div>
+<p><span class="math notranslate nohighlight">\(\mathbf G_n = \mathbf K_A\boldsymbol\psi_{n-1} + \mathbf C_A\sum_j s_j\boldsymbol\psi_{n-1-j} + \mathbf M_A
+\sum_c q_{n-1-c}\boldsymbol\psi_c + \mathbf M_0\big(\sum_{c\ge1} q_{n-c}\boldsymbol\psi_c + (q_n - 2 s_0 s_n)
+\boldsymbol\psi_0\big)\)</span>. The singular system is solved by Wang’s modal method with a static correction
+<a class="footnote-reference brackets" href="#footcite-wang1991" id="id17" role="doc-noteref"><span class="fn-bracket">[</span>16<span class="fn-bracket">]</span></a>, <span class="math notranslate nohighlight">\(\mathbf P = \mathbf K_0 - \tau\mathbf M_0\)</span> factorized once (<span class="math notranslate nohighlight">\(\tau\)</span> = <span class="math notranslate nohighlight">\(-10^{-2}\)</span> times the
+lowest elastic <span class="math notranslate nohighlight">\(\omega^2\)</span>). The basis holds the <code class="docutils literal notranslate"><span class="pre">real_modes</span></code> lowest real modes and, for each of the <span class="math notranslate nohighlight">\(k\)</span> modes asked and
+each order up to <code class="docutils literal notranslate"><span class="pre">homotopy_order</span></code>, the real and imaginary parts of its perturbed vector, of the problem and of its
+transpose (the left modes); it is made <span class="math notranslate nohighlight">\(\mathbf M_0\)</span>-orthonormal by blocks, a dependent column set aside. The
+projected problem <span class="math notranslate nohighlight">\(\mathbf T^{\mathsf T}(\mathbf K, \mathbf M, \mathbf C)\mathbf T\)</span> is solved by the dense method, and
+its modes lifted. The INFO lines give the change of the growth rates from the order <span class="math notranslate nohighlight">\(d-1\)</span> to <span class="math notranslate nohighlight">\(d\)</span> (a WARNING above
+5 %, the criterion of the paper) and the backward errors of both sides; a nominal with a negative eigenvalue (the
+symmetric part of a tangent with friction) is refused. Measured on the small brake of <code class="docutils literal notranslate"><span class="pre">meshes/brake.py</span></code> (744 dofs,
+20 modes, 40 real modes): <span class="math notranslate nohighlight">\(|\Delta\lambda|/|\lambda|\)</span> <span class="math notranslate nohighlight">\(4.9\times10^{-4}\)</span>, <span class="math notranslate nohighlight">\(2.2\times10^{-5}\)</span>, <span class="math notranslate nohighlight">\(1.3\times10^{-8}\)</span> at the orders 0, 1, 3
+(<code class="docutils literal notranslate"><span class="pre">tests/test_homotopy.py</span></code>, measured on 16 December 2026).</p>
+<p><strong>Refusals and limits.</strong> A non-simple eigenvalue is refused when <span class="math notranslate nohighlight">\(|\boldsymbol\psi^{\mathsf T}\mathbf T'
+\boldsymbol\varphi| &lt; 10^{-12}\|\boldsymbol\psi\|\|\mathbf T'\boldsymbol\varphi\|\)</span> (<code class="docutils literal notranslate"><span class="pre">SIMPLE_RATIO</span></code>), and the defective
+double root <span class="math notranslate nohighlight">\(\lambda = 0\)</span> of an undamped free body (split by round-off into <span class="math notranslate nohighlight">\(\pm\delta\)</span>) by <code class="docutils literal notranslate"><span class="pre">SPLIT_RATIO</span></code>. At a
+coalescence of two modes (an exceptional point, the onset of flutter) <span class="math notranslate nohighlight">\(\mathrm d\lambda\to\infty\)</span>. With stiffness
+damping <span class="math notranslate nohighlight">\(\beta\mathbf K\)</span>, every mode above <span class="math notranslate nohighlight">\(\omega = 2/\beta\)</span> has a real root near <span class="math notranslate nohighlight">\(-1/\beta\)</span>: Arnoldi converges
+slowly when <span class="math notranslate nohighlight">\(-1/\beta\)</span> lies in the searched band, and a complex shift is the remedy.</p>
+</section>
+<section id="th-ep-linearize">
+<span id="linearization-about-an-equilibrium-and-complex-eigenvalue-analysis"></span><h2>Linearization about an equilibrium and complex eigenvalue analysis<a class="headerlink" href="#th-ep-linearize" title="Link to this heading">#</a></h2>
+<p><strong>Physical problem.</strong> A structure in frictional contact, pressed and sliding steadily (a brake pad on a turning
+disc), can lose stability by mode coupling: the friction makes the tangent non-symmetric, and a pair of modes may
+merge into one growing and one decaying mode (squeal) <a class="footnote-reference brackets" href="#footcite-kinkaid2003" id="id18" role="doc-noteref"><span class="fn-bracket">[</span>17<span class="fn-bracket">]</span></a><a class="footnote-reference brackets" href="#footcite-ouyang2005" id="id19" role="doc-noteref"><span class="fn-bracket">[</span>18<span class="fn-bracket">]</span></a>.</p>
+<p><strong>Linearized system.</strong> <a class="reference internal" href="../api/generated/dyna_jax.analysis.linearize.html#dyna_jax.analysis.linearize" title="dyna_jax.analysis.linearize"><code class="xref py py-func docutils literal notranslate"><span class="pre">linearize()</span></code></a> (<code class="docutils literal notranslate"><span class="pre">structure,</span> <span class="pre">start,</span> <span class="pre">values=None,</span> <span class="pre">*,</span> <span class="pre">lumped=False,</span> <span class="pre">slip_damping=False,</span> <span class="pre">friction=True</span></code>) writes the motion <span class="math notranslate nohighlight">\(\mathbf u = \mathbf u_0 + \delta\mathbf u\)</span> about the static
+result <code class="docutils literal notranslate"><span class="pre">start</span></code> as <span class="math notranslate nohighlight">\(\mathbf M_T\delta\ddot{\mathbf u} + \mathbf C_T\delta\dot{\mathbf u} + \mathbf K_T\delta\mathbf u =
+\mathbf 0\)</span> on the free dofs. Without contact <span class="math notranslate nohighlight">\(\mathbf K_T = \mathbf K\)</span>, <span class="math notranslate nohighlight">\(\mathbf M_T =
+\mathbf M\)</span>, <span class="math notranslate nohighlight">\(\mathbf C_T = \mathbf C\)</span>. With penalty contact (small sliding, linear facets),</p>
+<div class="math notranslate nohighlight" id="equation-eq-ep-linearized">
+<span class="eqno">(9)<a class="headerlink" href="#equation-eq-ep-linearized" title="Link to this equation">#</a></span>\[\mathbf K_T = \mathbf K - \mathbf G^{\mathsf T}\operatorname{blockdiag}(\mathbf D_i)\,\mathbf G,\qquad
+\mathbf D_i = \frac{\partial\mathbf F_i}{\partial\mathbf r_i},\]</div>
+<p><span class="math notranslate nohighlight">\(\mathbf G\)</span> the rows of the relative motions <span class="math notranslate nohighlight">\(\mathbf r_i\)</span> of the pairs and <span class="math notranslate nohighlight">\(\mathbf D_i\)</span> read from the pair law of
+<a class="reference internal" href="contact.html"><span class="doc">Contact and friction</span></a> by automatic differentiation (no hand-written tangent), at the statuses of <code class="docutils literal notranslate"><span class="pre">start</span></code>. The pair stiffness
+<span class="math notranslate nohighlight">\(-\mathbf D_i\)</span> is zero for an open pair, <span class="math notranslate nohighlight">\(k\boldsymbol n\boldsymbol n^{\mathsf T}\)</span> for a closed frictionless one,
+<span class="math notranslate nohighlight">\(k\mathbf I\)</span> for a stuck one, and, in steady sliding under a drive of velocity <span class="math notranslate nohighlight">\(\boldsymbol V\)</span>,
+<span class="math notranslate nohighlight">\(k\boldsymbol n\boldsymbol n^{\mathsf T} + \mu k\,\boldsymbol s\boldsymbol n^{\mathsf T}\)</span> with <span class="math notranslate nohighlight">\(\boldsymbol s =
+\mathbf P\boldsymbol V/|\mathbf P\boldsymbol V|\)</span>, <span class="math notranslate nohighlight">\(\mathbf P = \mathbf I - \boldsymbol n\boldsymbol n^{\mathsf T}\)</span>:
+<strong>non-symmetric</strong>, the source of the coupling. A pair that slides without drive at the end of a quasi-static
+increment is linearized stuck.</p>
+<p><strong>Bonded contacts.</strong> For methods <code class="docutils literal notranslate"><span class="pre">&quot;lagrange&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;augmented&quot;</span></code> the closed pairs are bonded (normal only when
+frictionless or sliding, all directions when stuck): the constraint rows <span class="math notranslate nohighlight">\(\mathbf c\)</span> and the force directions
+<span class="math notranslate nohighlight">\(\mathbf b\)</span> come from the same pair tangent (<span class="math notranslate nohighlight">\(-\mathbf D/k = \mathbf b\mathbf c^{\mathsf T}\)</span>, $\mathbf b = \boldsymbol n</p>
+<ul class="simple">
+<li><p>\mu\boldsymbol s<span class="math notranslate nohighlight">\( in steady sliding), and they are eliminated by fixed-size projectors on the kernels, \)</span>\mathbf P_T<span class="math notranslate nohighlight">\(
+on the right (\)</span>\mathbf C\mathbf u = \mathbf 0<span class="math notranslate nohighlight">\() and \)</span>\mathbf P_W<span class="math notranslate nohighlight">\( on the left
+(\)</span>\mathbf P_W^{\mathsf T}\mathbf B^{\mathsf T} = \mathbf 0$), a Petrov-Galerkin projection:</p></li>
+</ul>
+<div class="math notranslate nohighlight" id="equation-eq-ep-bonded">
+<span class="eqno">(10)<a class="headerlink" href="#equation-eq-ep-bonded" title="Link to this equation">#</a></span>\[\mathbf K_T = \mathbf P_W^{\mathsf T}(\mathbf K + \mathbf K_{\text{pen}})\mathbf P_T + s\,m_0\,\mathbf E_W\mathbf
+E_T^{\mathsf T},\qquad \mathbf M_T = \mathbf P_W^{\mathsf T}\mathbf M\mathbf P_T + m_0\,\mathbf E_W\mathbf E_T^{\mathsf
+T},\qquad \mathbf C_T = \mathbf P_W^{\mathsf T}\mathbf C\mathbf P_T ,\]</div>
+<p><span class="math notranslate nohighlight">\(\mathbf E_T\)</span>, <span class="math notranslate nohighlight">\(\mathbf E_W\)</span> the unit columns of the eliminated dofs (one slave dof per bonded row, chosen at run time
+in a fixed pattern). The pencil is then block diagonal: the physical problem projected by Petrov-Galerkin on the
+kernels of the constraint and force rows and, apart, <strong>spurious modes</strong> of eigenvalue <span class="math notranslate nohighlight">\(s\)</span> = <code class="docutils literal notranslate"><span class="pre">SPURIOUS</span></code> (<span class="math notranslate nohighlight">\(10^3\)</span>) times
+the largest <span class="math notranslate nohighlight">\(K_{ii}/M_{ii}\)</span> (a smooth 16-norm over the dofs rather than a max, which is not differentiable
+where two dofs tie), at least 30 times the highest physical frequency, of mass <span class="math notranslate nohighlight">\(m_0\)</span> (the largest <span class="math notranslate nohighlight">\(M_{ii}\)</span>). The
+physical eigenvalues are exactly those of the bonded problem, the limit of the penalty as <span class="math notranslate nohighlight">\(k\to\infty\)</span> (tested).
+Without a drive <span class="math notranslate nohighlight">\(\mathbf P_W = \mathbf P_T\)</span> and the pencil is symmetric; in steady sliding <span class="math notranslate nohighlight">\(\mathbf K_T\)</span> <strong>and</strong>
+<span class="math notranslate nohighlight">\(\mathbf M_T\)</span> are not.</p>
+<p><strong>CEA.</strong> The complex modes of <span class="math notranslate nohighlight">\((\mathbf K_T, \mathbf C_T, \mathbf M_T)\)</span> by <a class="reference internal" href="#equation-eq-ep-quadratic">(5)</a> with
+<code class="docutils literal notranslate"><span class="pre">symmetric=False</span></code>; a mode is unstable when <span class="math notranslate nohighlight">\(\operatorname{Re}\lambda &gt; 0\)</span>. The friction force on a slave node is
+<span class="math notranslate nohighlight">\(+\mu N\,\mathbf P\boldsymbol V/|\mathbf P\boldsymbol V|\)</span>, <span class="math notranslate nohighlight">\(\boldsymbol V\)</span> the material velocity of the master.</p>
+<p><strong>Slip damping</strong> (<code class="docutils literal notranslate"><span class="pre">slip_damping=True</span></code>; the default <code class="docutils literal notranslate"><span class="pre">False</span></code> keeps the classical CEA). A pair sliding under a drive
+also resists a change of its slip direction, with the damping matrix read from the pair law as <span class="math notranslate nohighlight">\(\partial\mathbf F/
+\partial\boldsymbol V\)</span>,</p>
+<div class="math notranslate nohighlight" id="equation-eq-ep-slip-damping">
+<span class="eqno">(11)<a class="headerlink" href="#equation-eq-ep-slip-damping" title="Link to this equation">#</a></span>\[\mathbf C_i = \frac{\mu N_i}{|\mathbf P\boldsymbol V_i|}\left(\mathbf P_i - \boldsymbol s_i\boldsymbol s_i^{\mathsf
+T}\right),\qquad \mathbf C_T = \mathbf C + \mathbf G^{\mathsf T}\operatorname{blockdiag}(\mathbf C_i)\,\mathbf G ,\]</div>
+<p>symmetric, of rank <span class="math notranslate nohighlight">\(d - 2\)</span> (zero in plane); valid while <span class="math notranslate nohighlight">\(\omega\tau\ll 1\)</span>, <span class="math notranslate nohighlight">\(\tau = \mu N/(k|\mathbf P\boldsymbol V|)\)</span>
+(the tangential penalty in series with this dashpot, a Maxwell element).</p>
+<div class="dj-differentiable admonition">
+<p class="admonition-title">Differentiability</p>
+<p><span class="math notranslate nohighlight">\(\mathbf K_T\)</span>, <span class="math notranslate nohighlight">\(\mathbf M_T\)</span>, <span class="math notranslate nohighlight">\(\mathbf C_T\)</span> are built in JAX from the static result, with its <strong>statuses as data</strong>:
+they are differentiable in the moduli, densities, penalty, friction coefficient, drive, rigid values, dampings and
+coordinates, and the complex modes then take the rule <a class="reference internal" href="#equation-eq-ep-complex-derivative">(7)</a> (a CEA growth rate
+<span class="math notranslate nohighlight">\(\operatorname{Re}\lambda\)</span> differentiated in <span class="math notranslate nohighlight">\(\mu\)</span> by <code class="docutils literal notranslate"><span class="pre">jax.grad</span></code>). A pair that opens or starts to stick changes the
+statuses: the linearization jumps there, and its derivative is that of the statuses of <code class="docutils literal notranslate"><span class="pre">start</span></code>.</p>
+</div>
+</section>
+<section id="limits">
+<h2>Limits<a class="headerlink" href="#limits" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Eigenvector derivatives need simple eigenvalues (above); ARPACK may miss copies of exactly repeated eigenvalues.
+No frequency band and no Sturm count of the modes are offered for the free vibrations.</p></li>
+<li><p>LOBPCG: no shift (the lowest modes), <span class="math notranslate nohighlight">\(3m &lt; n\)</span>; its iterations grow with the mesh under the Jacobi preconditioner.</p></li>
+<li><p>Complex modes: simple eigenvalues only; the dense state form up to 3000 free dofs on the GPU, Arnoldi on the host
+beyond. The homotopy is an approximation in one pass: no adaptive loop adds real modes or orders, its INFO lines
+say when to raise them.</p></li>
+<li><p><a class="reference internal" href="../api/generated/dyna_jax.analysis.linearize.html#dyna_jax.analysis.linearize" title="dyna_jax.analysis.linearize"><code class="xref py py-func docutils literal notranslate"><span class="pre">linearize()</span></code></a> refuses large sliding, contacts against a rigid body or on quadratic facets
+(it takes pairs of linear facets in small sliding), rotational dofs, and a <code class="docutils literal notranslate"><span class="pre">MatrixModel</span></code> (already linear). A
+reduced model is linearized on its coordinates. The steady sliding is of fixed direction, as in the classical CEA:
+without <code class="docutils literal notranslate"><span class="pre">slip_damping</span></code> the damping across the sliding is omitted.</p></li>
+</ul>
+</section>
+<section id="implementation-and-examples">
+<h2>Implementation and examples<a class="headerlink" href="#implementation-and-examples" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Files: <code class="docutils literal notranslate"><span class="pre">dyna_jax/linalg/eigen.py</span></code> (<code class="docutils literal notranslate"><span class="pre">_eigenpairs</span></code>, <code class="docutils literal notranslate"><span class="pre">_eigenpairs_jvp</span></code>, the three forward methods),
+<code class="docutils literal notranslate"><span class="pre">dyna_jax/linalg/_lobpcg.py</span></code>, <code class="docutils literal notranslate"><span class="pre">dyna_jax/linalg/eigen_complex.py</span></code> (<code class="docutils literal notranslate"><span class="pre">_complex_eigen</span></code>,
+<code class="docutils literal notranslate"><span class="pre">_complex_eigen_jvp</span></code>), <code class="docutils literal notranslate"><span class="pre">dyna_jax/linalg/_homotopy.py</span></code>, <code class="docutils literal notranslate"><span class="pre">dyna_jax/analysis/modal.py</span></code>,
+<code class="docutils literal notranslate"><span class="pre">dyna_jax/analysis/linearized.py</span></code>, <code class="docutils literal notranslate"><span class="pre">dyna_jax/model/contact.py</span></code> (<code class="docutils literal notranslate"><span class="pre">_pair_tangent</span></code>, <code class="docutils literal notranslate"><span class="pre">_pair_damping</span></code>).</p></li>
+<li><p>Public entries: <a class="reference internal" href="../api/generated/dyna_jax.analysis.modal_analysis.html#dyna_jax.analysis.modal_analysis" title="dyna_jax.analysis.modal_analysis"><code class="xref py py-func docutils literal notranslate"><span class="pre">modal_analysis()</span></code></a>, <a class="reference internal" href="../api/generated/dyna_jax.analysis.modal_settings.html#dyna_jax.analysis.modal_settings" title="dyna_jax.analysis.modal_settings"><code class="xref py py-func docutils literal notranslate"><span class="pre">modal_settings()</span></code></a>,
+<a class="reference internal" href="../api/generated/dyna_jax.analysis.ModalResult.html#dyna_jax.analysis.ModalResult" title="dyna_jax.analysis.ModalResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">ModalResult</span></code></a>, <a class="reference internal" href="../api/generated/dyna_jax.analysis.linearize.html#dyna_jax.analysis.linearize" title="dyna_jax.analysis.linearize"><code class="xref py py-func docutils literal notranslate"><span class="pre">linearize()</span></code></a>,
+<a class="reference internal" href="../api/generated/dyna_jax.analysis.LinearizedSystem.html#dyna_jax.analysis.LinearizedSystem" title="dyna_jax.analysis.LinearizedSystem"><code class="xref py py-class docutils literal notranslate"><span class="pre">LinearizedSystem</span></code></a>.</p></li>
+<li><p>Examples: <a class="reference internal" href="../learn/plot_08_modal_analysis.html"><span class="doc">Modal analysis: the free vibrations of a cantilever</span></a>, <a class="reference internal" href="../learn/plot_11_sensitivity_analysis.html"><span class="doc">Sensitivity analysis: where a cantilever is sensitive</span></a>,
+<a class="reference internal" href="../user_guide/dynamics.html"><span class="doc">Dynamics: modes, transient and harmonic analyses</span></a>, <a class="reference internal" href="../examples/01_modal_plate.html"><span class="doc">Modal analysis of a plate</span></a>, <a class="reference internal" href="../verification/gradients.html"><span class="doc">Verification of the gradients</span></a>,
+<a class="reference internal" href="../examples/CEA_homotopique.html"><span class="doc">Complex eigenvalue analysis of the brake of Sadet et al.: FOM, ROM and ROM + homotopy</span></a> (the homotopy on the coarse brake of section 4 of Sadet et al., 2021).</p></li>
+</ul>
+<p>.. rubric:: References</p>
+<div class="docutils container" id="id20">
+</div>
+</section>
+</section>
+<hr class="footnotes docutils" />
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="footcite-rayleigh1877" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
+<p>John William (Lord Rayleigh) Strutt. <em>The Theory of Sound</em>. Macmillan, London, 1877.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-geradin2015" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">2</a><span class="fn-bracket">]</span></span>
+<p>Michel Géradin and Daniel J. Rixen. <em>Mechanical Vibrations: Theory and Application to Structural Dynamics</em>. Wiley, Chichester, 3 edition, 2015.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-lehoucq1998" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id3">3</a><span class="fn-bracket">]</span></span>
+<p>R. B. Lehoucq, D. C. Sorensen, and C. Yang. <em>ARPACK Users’ Guide: Solution of Large-Scale Eigenvalue Problems with Implicitly Restarted Arnoldi Methods</em>. SIAM, Philadelphia, 1998.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-sorensen1992" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id4">4</a><span class="fn-bracket">]</span></span>
+<p>D. C. Sorensen. Implicit application of polynomial filters in a k-step Arnoldi method. <em>SIAM Journal on Matrix Analysis and Applications</em>, 13(1):357–385, 1992.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-ericsson1980" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id5">5</a><span class="fn-bracket">]</span></span>
+<p>Thomas Ericsson and Axel Ruhe. The spectral transformation Lanczos method for the numerical solution of large sparse generalized symmetric eigenvalue problems. <em>Mathematics of Computation</em>, 35(152):1251–1268, 1980.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-knyazev2001" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id6">6</a><span class="fn-bracket">]</span></span>
+<p>Andrew V. Knyazev. Toward the optimal preconditioned eigensolver: locally optimal block preconditioned conjugate gradient method. <em>SIAM Journal on Scientific Computing</em>, 23(2):517–541, 2001.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-hetmaniuk2006" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>7<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id7">1</a>,<a role="doc-backlink" href="#id10">2</a>)</span>
+<p>U. Hetmaniuk and R. Lehoucq. Basis selection in LOBPCG. <em>Journal of Computational Physics</em>, 218(1):324–332, 2006.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-stathopoulos2002" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id8">8</a><span class="fn-bracket">]</span></span>
+<p>Andreas Stathopoulos and Kesheng Wu. A block orthogonalization procedure with constant synchronization requirements. <em>SIAM Journal on Scientific Computing</em>, 23(6):2165–2182, 2002.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-duersch2018" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id9">9</a><span class="fn-bracket">]</span></span>
+<p>Jed A. Duersch, Meiyue Shao, Chao Yang, and Ming Gu. A robust and efficient implementation of LOBPCG. <em>SIAM Journal on Scientific Computing</em>, 40(5):C655–C676, 2018.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-fox1968" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id11">10</a><span class="fn-bracket">]</span></span>
+<p>R. L. Fox and M. P. Kapoor. Rates of change of eigenvalues and eigenvectors. <em>AIAA Journal</em>, 6(12):2426–2429, 1968.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-nelson1976" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id12">11</a><span class="fn-bracket">]</span></span>
+<p>Richard B. Nelson. Simplified calculation of eigenvector derivatives. <em>AIAA Journal</em>, 14(9):1201–1205, 1976.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-tisseur2001" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id13">12</a><span class="fn-bracket">]</span></span>
+<p>Françoise Tisseur and Karl Meerbergen. The quadratic eigenvalue problem. <em>SIAM Review</em>, 43(2):235–286, 2001.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-andrew1993" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id14">13</a><span class="fn-bracket">]</span></span>
+<p>Alan L. Andrew, King-Wah Eric Chu, and Peter Lancaster. Derivatives of eigenvalues and eigenvectors of matrix functions. <em>SIAM Journal on Matrix Analysis and Applications</em>, 1993.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-sadet2021" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id15">14</a><span class="fn-bracket">]</span></span>
+<p>Jérémy Sadet, Franck Massa, Thierry Tison, Isabelle Turpin, Bertrand Lallemand, and El-Ghazali Talbi. Homotopy perturbation technique for improving solutions of large quadratic eigenvalue problems: application to friction-induced vibration. <em>Mechanical Systems and Signal Processing</em>, 153:107492, 2021.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-he1999" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id16">15</a><span class="fn-bracket">]</span></span>
+<p>J.-H. He. Homotopy perturbation technique. <em>Computer Methods in Applied Mechanics and Engineering</em>, 178(3):257–262, 1999.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-wang1991" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id17">16</a><span class="fn-bracket">]</span></span>
+<p>B. P. Wang. Improved approximate methods for computing eigenvector derivatives in structural dynamics. <em>AIAA Journal</em>, 29(6):1018–1020, 1991.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-kinkaid2003" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id18">17</a><span class="fn-bracket">]</span></span>
+<p>N. M. Kinkaid, O. M. O’Reilly, and P. Papadopoulos. Automotive disc brake squeal. <em>Journal of Sound and Vibration</em>, 267(1):105–166, 2003.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-ouyang2005" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id19">18</a><span class="fn-bracket">]</span></span>
+<p>Huajiang Ouyang, Wayne Nack, Yongbin Yuan, and Frank Chen. Numerical analysis of automotive disc brake squeal: a review. <em>International Journal of Vehicle Noise and Vibration</em>, 2005.</p>
+</aside>
+</aside>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="linear_algebra.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Sparse linear algebra</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="time_integration.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Time integration</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-ep-real">Free vibrations: the real generalized problem</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#th-ep-methods">Three forward methods</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#th-ep-lobpcg">LOBPCG in JAX</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#th-ep-derivative">The derivative rule of real eigenpairs</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-ep-complex">Complex modes: the quadratic eigenproblem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-ep-linearize">Linearization about an equilibrium and complex eigenvalue analysis</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#limits">Limits</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#implementation-and-examples">Implementation and examples</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Sacha Durain.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 19 Dec 2026.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

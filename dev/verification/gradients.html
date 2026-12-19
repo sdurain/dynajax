@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Verification of the gradients &#8212; DynaJAX</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/dynajax.css?v=f5b3d650" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>window.MathJax = {"tex": {"macros": {"bm": ["\\boldsymbol{#1}", 1], "K": "\\mathbf{K}", "M": "\\mathbf{M}", "C": "\\mathbf{C}", "uu": "\\mathbf{u}", "ff": "\\mathbf{f}", "dd": "\\mathrm{d}", "grad": "\\nabla", "tr": "\\operatorname{tr}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'verification/gradients';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://sdurain.github.io/dynajax/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://sdurain.github.io/dynajax/dev/verification/gradients.html" />
+    <link rel="icon" href="../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Validation: does the model describe the real structure?" href="validation.html" />
+    <link rel="prev" title="Verification: does DynaJAX solve its equations right?" href="verification.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="dev" />
+    <meta name="docbuild:last-update" content="19 Dec 2026"/>
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs..."
+         aria-label="Search the docs..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo-light.svg" class="logo__image only-light" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+    <img src="../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+  
+  
+    <p class="title logo__title">DynaJAX</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/why_differentiable.html">Why a differentiable solver?</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../theory/index.html">Theory manual</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../theory/finite_elements.html">Finite elements of the continuum</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/structural_elements.html">Structural elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/constitutive_laws.html">Constitutive laws</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/nonlinear_solvers.html">Solvers of the static equilibrium</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/linear_algebra.html">Sparse linear algebra</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/eigenproblems.html">Eigenproblems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/time_integration.html">Time integration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/frequency_response.html">Frequency response</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/contact.html">Contact and friction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/reduction.html">Model reduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/differentiation.html">Differentiation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/inverse_problems.html">Inverse problems and designs of experiments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/bibliography.html">Bibliography</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Verification, validation and benchmarks</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="verification.html">Verification: does DynaJAX solve its equations right?</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Verification of the gradients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="validation.html">Validation: does the model describe the real structure?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="performance.html">Performance: measured computing times</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="checks/index.html">Checks run at each build</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="checks/plot_01_spatial_convergence.html">Convergence in space: Lamé’s cylinder and the patch test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="checks/plot_02_temporal_convergence.html">Convergence in time: generalized-alpha and central differences</a></li>
+<li class="toctree-l3"><a class="reference internal" href="checks/plot_03_gradient_checks.html">Gradient checks: every analysis against finite differences</a></li>
+<li class="toctree-l3"><a class="reference internal" href="checks/plot_04_compile_and_run_times.html">Compile and run times</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../background/index.html" class="nav-link">Background</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Verification, validation and benchmarks</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Verification of the gradients</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="verification-of-the-gradients">
+<h1>Verification of the gradients<a class="headerlink" href="#verification-of-the-gradients" title="Link to this heading">#</a></h1>
+<p>A derivative computed by automatic differentiation is exact for the program that JAX differentiates
+<a class="footnote-reference brackets" href="#footcite-griewank2008" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>. Whether that program differentiates the right thing is a question of verification: DynaJAX
+never differentiates its solvers through their iterations (the linear solves, the Newton loops, the eigensolvers and the
+contact search carry derivative rules of their own: <a class="reference internal" href="../theory/differentiation.html"><span class="doc">Differentiation</span></a>), and each rule must give the
+derivative of the solution it returns. Three kinds of evidence check them.</p>
+<section id="three-checks">
+<h2>Three checks<a class="headerlink" href="#three-checks" title="Link to this heading">#</a></h2>
+<p><strong>Finite differences, with their step.</strong> The central difference
+<span class="math notranslate nohighlight">\(D_s J = [J(\theta + s|\theta|) - J(\theta - s|\theta|)] / (2s|\theta|)\)</span> has a truncation error of order <span class="math notranslate nohighlight">\(s^2\)</span> and
+a round-off error of order <span class="math notranslate nohighlight">\(\epsilon/s\)</span>, <span class="math notranslate nohighlight">\(\epsilon\)</span> the relative accuracy with which <span class="math notranslate nohighlight">\(J\)</span> is computed (the
+tolerance of a Newton loop, of an eigensolver, of the multipliers of a contact). The two cross at
+<span class="math notranslate nohighlight">\(s \approx \epsilon^{1/3}\)</span>: a finite difference checks a gradient to <span class="math notranslate nohighlight">\(\epsilon^{2/3}\)</span> at best (the
+finite-difference gaps measured by the tests of the table below lie between about <span class="math notranslate nohighlight">\(10^{-11}\)</span> and <span class="math notranslate nohighlight">\(10^{-6}\)</span>). The
+tests therefore tighten the tolerance of the analysis (<code class="docutils literal notranslate"><span class="pre">tol=1e-12</span></code>, <code class="docutils literal notranslate"><span class="pre">contact_tol=1e-10</span></code>) and state the step they
+use; <a class="reference internal" href="checks/plot_03_gradient_checks.html"><span class="doc">Gradient checks: every analysis against finite differences</span></a> draws the error against the step for one derivative.</p>
+<p><strong>Exact identities, without a step.</strong> A response that is homogeneous in a parameter gives its derivative in closed
+form: a static deflection under a load <span class="math notranslate nohighlight">\(P\)</span> scales as <span class="math notranslate nohighlight">\(P/E\)</span>, so <span class="math notranslate nohighlight">\(E\,\partial w/\partial E = -w\)</span> and
+<span class="math notranslate nohighlight">\(P\,\partial w/\partial P = w\)</span>; a frequency scales as <span class="math notranslate nohighlight">\(\sqrt{E/\rho}\)</span>; a field of moduli <span class="math notranslate nohighlight">\(E_c\)</span> per cell obeys
+Euler’s identity <span class="math notranslate nohighlight">\(\sum_c E_c\,\partial w/\partial E_c = -w\)</span>. With a penalty proportional to <span class="math notranslate nohighlight">\(E\)</span>, the normal force
+of a contact at an imposed displacement <span class="math notranslate nohighlight">\(\delta\)</span> obeys <span class="math notranslate nohighlight">\(E\,\partial P/\partial E = P\)</span>, and a homothety of the
+model by <span class="math notranslate nohighlight">\(s\)</span>, <span class="math notranslate nohighlight">\(\delta\)</span> with it, gives <span class="math notranslate nohighlight">\(s\,\partial P/\partial s + \delta\,\partial P/\partial \delta = P\)</span> per
+unit thickness, <span class="math notranslate nohighlight">\(2P\)</span> in axisymmetry (<code class="docutils literal notranslate"><span class="pre">tests/test_contact.py::test_exact_identities</span></code>, to 1e-8). These identities
+hold to round-off (the gradient script of this site prints its gaps) and check a gradient far better than a finite
+difference can.</p>
+<p><strong>Consistency between the modes of differentiation.</strong> Forward and reverse mode (<code class="docutils literal notranslate"><span class="pre">jax.jvp</span></code> against <code class="docutils literal notranslate"><span class="pre">jax.grad</span></code>,
+<code class="docutils literal notranslate"><span class="pre">jax.jacfwd</span></code> against <code class="docutils literal notranslate"><span class="pre">jax.jacrev</span></code>), the two second derivatives (forward over reverse against reverse over reverse),
+<code class="docutils literal notranslate"><span class="pre">jax.vmap</span></code> against a loop, the GPU against the CPU: each pair goes through different code, and must agree to
+round-off.</p>
+</section>
+<section id="per-analysis">
+<h2>Per analysis<a class="headerlink" href="#per-analysis" title="Link to this heading">#</a></h2>
+<p>The tests named below state their tolerance and their measured figure in their docstrings; “tolerance / measured”
+quotes them. “(slow)” marks a test that only <code class="docutils literal notranslate"><span class="pre">tools/check.sh</span> <span class="pre">--full</span></code> runs. The figures were measured on the CPU of
+the reference workstation when each test was written, between 14/11 and 15/12/2026 (the inventory of 15/12/2026 counted 291 test
+functions that call a derivative transformation; 236 of them remain since the nonlinear mechanics was archived, on
+16/12/2026).</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Analysis</p></th>
+<th class="head"><p>Derivative rule</p></th>
+<th class="head"><p>Tests</p></th>
+<th class="head"><p>Tolerance / measured</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Assembly: K, M, C, loads</p></td>
+<td><p>plain JAX: K is the Hessian of the strain energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/test_assembly.py::test_stiffness_is_the_hessian_of_the_strain_energy_on_the_free_dofs</span></code>; <code class="docutils literal notranslate"><span class="pre">tests/test_cell_matrices.py::test_the_force_of_the_cell_matrices_is_the_gradient_of_the_energy</span></code>; <code class="docutils literal notranslate"><span class="pre">tests/test_pressure_gravity.py::test_grad_over_the_loads_equals_central_differences</span></code></p></td>
+<td><p>the force of the cell matrices against the gradient of the energy 1e-12 / 1.6e-16 to 4.3e-16; the loads: jacrev = jacfwd = central differences</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sparse solve <code class="docutils literal notranslate"><span class="pre">factorize(A).solve(b)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">jax.lax.custom_linear_solve</span></code>, the factors reused, a transposed solve in reverse mode</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/test_sparse_solve.py::test_gradient_with_respect_to_values_and_rhs_matches_finite_differences</span></code>, <code class="docutils literal notranslate"><span class="pre">::test_second_order_hessian_vector_product</span></code>, <code class="docutils literal notranslate"><span class="pre">::test_the_derivatives_of_a_complex_solve</span></code></p></td>
+<td><p>1e-7 (directional); 1e-6; 1e-6 / 3.8e-10, jvp = grad 1e-12 / 0</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">static_analysis</span></code>, linear</p></td>
+<td><p>implicit function theorem on the Newton solution (<code class="docutils literal notranslate"><span class="pre">optx.ImplicitAdjoint</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/test_setup_values.py::test_grad_equals_central_differences_and_jacfwd_equals_jacrev</span></code>; <code class="docutils literal notranslate"><span class="pre">tests/test_static_analysis.py::test_the_reaction_derivatives_are_exact</span></code>; <code class="docutils literal notranslate"><span class="pre">tests/test_load_path.py::test_derivatives_through_the_path_equal_finite_differences</span></code> (slow)</p></td>
+<td><p>FD 1e-5 / 4.2e-9, jacfwd = jacrev 1e-9 / 7.1e-12; exact to 1e-10; FD 1e-6, jacfwd = jacrev and the two second derivatives 1e-10</p></td>
+</tr>
+<tr class="row-odd"><td><p>Contact, penalty</p></td>
+<td><p>the same implicit adjoint, within the set of closed pairs</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/test_contact.py::test_exact_identities</span></code>; <code class="docutils literal notranslate"><span class="pre">tests/test_contact_3d.py::test_derivatives_with_a_rigid_sphere_match_finite_differences</span></code> (slow)</p></td>
+<td><p>identities 1e-8; 2e-8, jacfwd = jacrev 1e-9 / 4.5e-11</p></td>
+</tr>
+<tr class="row-even"><td><p>Contact, augmented Lagrangian</p></td>
+<td><p>implicit adjoint of the fixed point of the multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/test_contact_augmented.py::test_the_derivatives_against_finite_differences</span></code> (slow)</p></td>
+<td><p>1e-6 / 1.5e-9 to 5.7e-9, rev-over-rev 1e-5 / 1.3e-9, <span class="math notranslate nohighlight">\(E\,\partial N/\partial E = N\)</span> 1e-8 / 7.5e-15</p></td>
+</tr>
+<tr class="row-odd"><td><p>Contact, Lagrange multipliers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">jax.lax.custom_root</span></code> on the bordered system</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/test_contact_lagrange.py::test_the_derivatives_against_finite_differences</span></code> (slow)</p></td>
+<td><p>1e-7 / 1.7e-9 to 4.0e-9, jacfwd = jacrev 1e-12 / 5e-16</p></td>
+</tr>
+<tr class="row-even"><td><p>Contact with friction</p></td>
+<td><p>damped Newton, the transposed tangent in reverse</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/test_contact_friction.py::test_the_derivatives_in_mu_against_finite_differences</span></code> (slow)</p></td>
+<td><p>1e-6 / 1.8e-9, <span class="math notranslate nohighlight">\(\partial(Q/P)/\partial\mu = 1\)</span> in full sliding 1e-9</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">modal_analysis</span></code>, frequencies</p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathrm d\lambda = \phi^{\mathsf T}(\mathrm d\mathbf K - \lambda\,\mathrm d\mathbf M)\phi\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/test_modal.py::test_eigenvalue_derivatives_are_exact_for_homogeneous_scaling</span></code>, <code class="docutils literal notranslate"><span class="pre">::test_second_derivative_of_an_eigenvalue</span></code>; <code class="docutils literal notranslate"><span class="pre">tests/test_modal_lobpcg.py::test_the_eigenvalue_derivatives_are_exact_for_homogeneous_scaling</span></code></p></td>
+<td><p>1e-10; 1e-6 of the largest; 1e-9 / 3.4e-11</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">modal_analysis</span></code>, modes</p></td>
+<td><p>a bordered system per mode</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/test_modal.py::test_eigenvector_derivatives_match_finite_differences_in_both_modes</span></code>; <code class="docutils literal notranslate"><span class="pre">tests/test_modal_lobpcg.py::test_the_eigenvector_derivatives_match_finite_differences_in_both_modes</span></code></p></td>
+<td><p>FD 1e-6, reverse = forward 1e-10; 1e-6 / 2.5e-7</p></td>
+</tr>
+<tr class="row-odd"><td><p>Complex modes</p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathrm d\lambda = -\psi^{\mathsf T}\,\mathrm d\mathbf T\,\phi\)</span>, one bordered factorization per mode</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/test_complex_modes.py::test_eigenvalue_derivatives_against_finite_differences</span></code>, <code class="docutils literal notranslate"><span class="pre">::test_mode_derivatives_against_finite_differences</span></code></p></td>
+<td><p>1e-6 / 7.8e-8, grad = jvp 1e-12 / 2.8e-14; 1e-5 / 7.0e-7</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">harmonic_analysis</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">custom_linear_solve</span></code> of the complex <span class="math notranslate nohighlight">\(\mathbf Z(\omega)\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/test_harmonic.py::test_the_gradient_in_a_value_equals_central_differences</span></code>, <code class="docutils literal notranslate"><span class="pre">::test_the_gradient_in_the_frequency_and_a_path_value_and_the_second_derivative</span></code>, <code class="docutils literal notranslate"><span class="pre">::test_the_gradient_in_the_damping_off_resonance</span></code></p></td>
+<td><p>1e-6 / 5.3e-8 to 1.0e-7, jvp 1e-12 / 1.4e-13; second 1e-5 / 1.7e-8; damping against NumPy’s derivative of the solve 1e-9 / 1.1e-12</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transient_analysis</span></code>, generalized-alpha</p></td>
+<td><p>Diffrax’s adjoints (<code class="docutils literal notranslate"><span class="pre">derivatives=&quot;reverse&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;forward&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;both&quot;</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/test_schemes.py::test_gradients_and_forward_mode</span></code>; <code class="docutils literal notranslate"><span class="pre">tests/test_transient_analysis.py::test_the_derivatives_forward_and_both</span></code> (slow)</p></td>
+<td><p>1e-7 / 5.3e-11, jvp 1e-12 / 1.2e-16; 1e-6 / 3e-11, second 1e-6 / 5e-8</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transient_analysis</span></code>, central differences</p></td>
+<td><p>the same; the stable step without derivative</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/test_cell_matrices.py::test_the_gradients_through_central_differences</span></code>; <code class="docutils literal notranslate"><span class="pre">tests/test_transient_explicit.py::test_the_derivatives_and_a_batch_of_stable_steps</span></code> (slow)</p></td>
+<td><p>1e-6 / 3.8e-10; 1e-6 / 1e-10</p></td>
+</tr>
+<tr class="row-odd"><td><p>Transient with contact</p></td>
+<td><p>the implicit adjoint of each step inside Diffrax’s</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/test_transient_contact.py::test_the_derivatives_through_the_friction</span></code> (slow); <code class="docutils literal notranslate"><span class="pre">tests/test_transient_batches.py::test_the_gradients_through_impacts_and_friction_in_explicit</span></code> (slow)</p></td>
+<td><p>1e-6 / 4e-11; <span class="math notranslate nohighlight">\(\mu\)</span> 1e-8 / 1.7e-10, <span class="math notranslate nohighlight">\(E\)</span> 1e-4 / 4.4e-6 through impacts</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">linearize</span></code> (complex eigenvalue analysis)</p></td>
+<td><p>pure JAX at fixed contact statuses</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/test_linearized.py::test_the_derivatives_against_finite_differences</span></code></p></td>
+<td><p>1e-8 / 8e-11 (penalty), 6e-10 (Lagrange)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Reduced models</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">custom_jvp</span></code> with Woodbury inverses</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/test_reduced_model.py::test_the_derivatives_and_batches_in_the_friction_and_the_gap</span></code></p></td>
+<td><p>against the full model 1e-8 / 1.0e-11, second derivative 1e-6 / 2.1e-12</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">doe.run(gradients=True)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">jax.jacfwd</span></code> of the model</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/test_doe.py::test_gradients_follow_the_exact_scaling</span></code></p></td>
+<td><p>1e-7 (<span class="math notranslate nohighlight">\(f\)</span> in <span class="math notranslate nohighlight">\(\sqrt{E/\rho}\)</span>, <span class="math notranslate nohighlight">\(u\)</span> in <span class="math notranslate nohighlight">\(1/E\)</span>)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Shape (<code class="docutils literal notranslate"><span class="pre">Structure.with_nodes</span></code>)</p></td>
+<td><p>the geometry recomputed in JAX</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/test_assembly.py::test_shape_derivative_through_with_nodes</span></code>; <code class="docutils literal notranslate"><span class="pre">tests/test_frames.py::test_the_derivative_with_respect_to_the_shape</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathrm du/\mathrm ds = u\)</span> for a stretched bar; 1e-6 / 5.2e-11</p></td>
+</tr>
+<tr class="row-even"><td><p>Shells, beams</p></td>
+<td><p>plain JAX through the energies</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/test_shells.py::test_the_batches_and_the_derivatives</span></code>; <code class="docutils literal notranslate"><span class="pre">tests/test_beams_trusses.py::test_the_derivatives_of_the_deflection_in_the_section_the_modulus_and_the_length</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathrm dw/\mathrm dt = -3w/t\)</span> 1e-4 / 3.3e-5; 1e-10 / 6.7e-16</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="what-the-checks-do-not-cover-and-the-limits-they-found">
+<h2>What the checks do not cover, and the limits they found<a class="headerlink" href="#what-the-checks-do-not-cover-and-the-limits-they-found" title="Link to this heading">#</a></h2>
+<div class="dj-differentiable admonition">
+<p class="admonition-title">Differentiability</p>
+<ul class="simple">
+<li><p><strong>Repeated eigenvalues.</strong> The eigenvalues of a pair are differentiable along perturbations that keep the
+symmetry, their sum always; the modes of a pair are not. DynaJAX warns when it differentiates them; with the
+default Lanczos method a mode derivative then fails (the bordered system is singular). A square section has
+pairs of bending modes: the gradient script of this site uses a rectangular one.</p></li>
+<li><p><strong>Contact.</strong> The derivative is that of the final set of closed (and stuck) pairs: one-sided where a pair opens or
+starts to slide. A finite difference that changes the set checks nothing; the tests keep both ends of the
+difference in one set.</p></li>
+<li><p><strong>Tolerances of the analysis.</strong> The augmented Lagrangian converges its multipliers to <code class="docutils literal notranslate"><span class="pre">contact_tol</span></code> (1e-4 by
+default): its derivatives are those of that converged state, so that a derivative study tightens it (the tests
+take 1e-9 or 1e-10) or takes <code class="docutils literal notranslate"><span class="pre">method=&quot;lagrange&quot;</span></code>.</p></li>
+<li><p><strong>Second derivatives.</strong> Forward over reverse (<code class="docutils literal notranslate"><span class="pre">jax.jacfwd(jax.grad(f))</span></code>, <code class="docutils literal notranslate"><span class="pre">jax.hessian</span></code>) is the safe recipe;
+reverse over reverse fails along a load path with friction (penalty, augmented).
+A transient needs <code class="docutils literal notranslate"><span class="pre">derivatives=&quot;both&quot;</span></code> for any second derivative and <code class="docutils literal notranslate"><span class="pre">derivatives=&quot;forward&quot;</span></code> for <code class="docutils literal notranslate"><span class="pre">jax.jvp</span></code>.</p></li>
+<li><p><strong>Step counts.</strong> The number of steps of central differences and the steps of the adaptive solvers of Diffrax
+carry no derivative: a finite difference across a change of that number is not a derivative of the analysis.</p></li>
+</ul>
+</div>
+</section>
+<section id="run-at-each-build">
+<h2>Run at each build<a class="headerlink" href="#run-at-each-build" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="checks/plot_03_gradient_checks.html"><span class="doc">Gradient checks: every analysis against finite differences</span></a> differentiates the static, modal (frequencies and a mode),
+transient, harmonic and contact analyses of small models in their material, load, damping, frequency and penalty
+values, compares every gradient with its central difference and with the exact identities, prints the table of
+the gaps and asserts each below its tolerance, and draws the error of a finite difference against its step.</p>
+<p>.. rubric:: References</p>
+<div class="docutils container" id="id2">
+</div>
+</section>
+</section>
+<hr class="footnotes docutils" />
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="footcite-griewank2008" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
+<p>Andreas Griewank and Andrea Walther. <em>Evaluating Derivatives: Principles and Techniques of Algorithmic Differentiation</em>. SIAM, Philadelphia, 2 edition, 2008.</p>
+</aside>
+</aside>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="verification.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Verification: does DynaJAX solve its equations right?</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="validation.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Validation: does the model describe the real structure?</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#three-checks">Three checks</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#per-analysis">Per analysis</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-the-checks-do-not-cover-and-the-limits-they-found">What the checks do not cover, and the limits they found</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#run-at-each-build">Run at each build</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Sacha Durain.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 19 Dec 2026.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

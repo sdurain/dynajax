@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Contact and friction &#8212; DynaJAX</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/dynajax.css?v=f5b3d650" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>window.MathJax = {"tex": {"macros": {"bm": ["\\boldsymbol{#1}", 1], "K": "\\mathbf{K}", "M": "\\mathbf{M}", "C": "\\mathbf{C}", "uu": "\\mathbf{u}", "ff": "\\mathbf{f}", "dd": "\\mathrm{d}", "grad": "\\nabla", "tr": "\\operatorname{tr}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'theory/contact';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://sdurain.github.io/dynajax/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://sdurain.github.io/dynajax/dev/theory/contact.html" />
+    <link rel="icon" href="../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Model reduction" href="reduction.html" />
+    <link rel="prev" title="Frequency response" href="frequency_response.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="dev" />
+    <meta name="docbuild:last-update" content="19 Dec 2026"/>
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs..."
+         aria-label="Search the docs..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo-light.svg" class="logo__image only-light" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+    <img src="../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+  
+  
+    <p class="title logo__title">DynaJAX</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/why_differentiable.html">Why a differentiable solver?</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Theory manual</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="finite_elements.html">Finite elements of the continuum</a></li>
+<li class="toctree-l2"><a class="reference internal" href="structural_elements.html">Structural elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="constitutive_laws.html">Constitutive laws</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nonlinear_solvers.html">Solvers of the static equilibrium</a></li>
+<li class="toctree-l2"><a class="reference internal" href="linear_algebra.html">Sparse linear algebra</a></li>
+<li class="toctree-l2"><a class="reference internal" href="eigenproblems.html">Eigenproblems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="time_integration.html">Time integration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frequency_response.html">Frequency response</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Contact and friction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reduction.html">Model reduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="differentiation.html">Differentiation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="inverse_problems.html">Inverse problems and designs of experiments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bibliography.html">Bibliography</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../verification/index.html">Verification, validation and benchmarks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../verification/verification.html">Verification: does DynaJAX solve its equations right?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verification/gradients.html">Verification of the gradients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verification/validation.html">Validation: does the model describe the real structure?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verification/performance.html">Performance: measured computing times</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../verification/checks/index.html">Checks run at each build</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../verification/checks/plot_01_spatial_convergence.html">Convergence in space: Lamé’s cylinder and the patch test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../verification/checks/plot_02_temporal_convergence.html">Convergence in time: generalized-alpha and central differences</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../verification/checks/plot_03_gradient_checks.html">Gradient checks: every analysis against finite differences</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../verification/checks/plot_04_compile_and_run_times.html">Compile and run times</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../background/index.html" class="nav-link">Background</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Theory manual</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Contact and friction</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="contact-and-friction">
+<h1>Contact and friction<a class="headerlink" href="#contact-and-friction" title="Link to this heading">#</a></h1>
+<p>DynaJAX treats unilateral contact with Coulomb friction between a deformable body and a rigid obstacle (a plane, a
+sphere, a cylinder) or between two meshed bodies, in statics, in implicit and explicit time integration, and in the
+linearized system of <a class="reference internal" href="eigenproblems.html"><span class="doc">Eigenproblems</span></a>. Three ways to enforce the contact condition are offered: a <strong>penalty</strong>,
+an <strong>augmented Lagrangian</strong> and <strong>Lagrange multipliers</strong>, all sharing one pairing, one gap and one pair law. The
+notation is that of <a class="reference internal" href="index.html#th-notation"><span class="std std-ref">Notation</span></a>; <span class="math notranslate nohighlight">\(g\)</span> is the gap (positive open), <span class="math notranslate nohighlight">\(N\)</span> the normal force of a pair (positive in
+compression), <span class="math notranslate nohighlight">\(\boldsymbol t\)</span> its tangential force.</p>
+<section id="th-ct-problem">
+<span id="physical-problem-and-hypotheses"></span><h2>Physical problem and hypotheses<a class="headerlink" href="#th-ct-problem" title="Link to this heading">#</a></h2>
+<p>Two bodies, a <strong>slave</strong> surface <span class="math notranslate nohighlight">\(\Gamma_s\)</span> and a <strong>master</strong> surface <span class="math notranslate nohighlight">\(\Gamma_m\)</span>, must not interpenetrate. With
+<span class="math notranslate nohighlight">\(\boldsymbol n\)</span> the outward normal of the master and <span class="math notranslate nohighlight">\(p_N\)</span> the contact pressure, the Signorini conditions and
+Coulomb’s law with coefficient <span class="math notranslate nohighlight">\(\mu\)</span> read on <span class="math notranslate nohighlight">\(\Gamma_s\)</span> <a class="footnote-reference brackets" href="#footcite-wriggers2006" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a><a class="footnote-reference brackets" href="#footcite-laursen2002" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a><a class="footnote-reference brackets" href="#footcite-johnson1985" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a></p>
+<div class="math notranslate nohighlight" id="equation-eq-ct-signorini">
+<span class="eqno">(1)<a class="headerlink" href="#equation-eq-ct-signorini" title="Link to this equation">#</a></span>\[g \ge 0,\qquad p_N \ge 0,\qquad p_N\,g = 0;\qquad
+|\boldsymbol t_T| \le \mu\,p_N,\qquad
+|\boldsymbol t_T| &lt; \mu p_N \Rightarrow \dot{\boldsymbol s} = \boldsymbol 0,\qquad
+|\boldsymbol t_T| = \mu p_N \Rightarrow \dot{\boldsymbol s} = -\dot\gamma\,\frac{\boldsymbol t_T}{|\boldsymbol t_T|},
+\ \dot\gamma\ge 0,\]</div>
+<p><span class="math notranslate nohighlight">\(\boldsymbol s\)</span> the slip. The weak form of equilibrium becomes a variational inequality; DynaJAX regularizes it
+(penalty), or enforces it exactly by multipliers (augmented Lagrangian, Lagrange).</p>
+<p><strong>Hypotheses as implemented.</strong></p>
+<ul class="simple">
+<li><p>Small strains and small rotations of the bodies; <strong>small sliding</strong> (default: the pairs and the contact points are
+fixed at the build) or <strong>large sliding</strong> (<code class="docutils literal notranslate"><span class="pre">sliding=&quot;large&quot;</span></code>: the contact points follow the current configuration;
+between two meshed surfaces only).</p></li>
+<li><p><strong>Node-to-facet, one pass</strong>: each slave node (each integration point on quadratic solid faces) is paired with a
+point of the master surface; no mortar, no two-pass symmetrization, no self-contact. A one-pass node-to-facet
+method does not pass the contact patch test on non-matching meshes: the slave surface should be the finer one.</p></li>
+<li><p>Facets: line2, line3 (planar), tri3, quad4, tri6, quad8 (faces of tet4, hex8, tet10, hex20); plane strain, plane
+stress, axisymmetry and 3D solids. Contact is refused in a model with rotational dofs (shells, beams).</p></li>
+</ul>
+<p><a class="reference internal" href="../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup.contact" title="dyna_jax.model.Setup.contact"><code class="xref py py-meth docutils literal notranslate"><span class="pre">contact()</span></code></a> (<code class="docutils literal notranslate"><span class="pre">name,</span> <span class="pre">slave,</span> <span class="pre">master,</span> <span class="pre">*,</span> <span class="pre">penalty=None,</span> <span class="pre">method=&quot;penalty&quot;,</span> <span class="pre">friction=None,</span> <span class="pre">sliding=&quot;small&quot;,</span> <span class="pre">gap=None,</span> <span class="pre">drive=None,</span> <span class="pre">omega=None,</span> <span class="pre">axis=None,</span> <span class="pre">centre=None</span></code>) declares a contact,
+<a class="reference internal" href="../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup.rigid" title="dyna_jax.model.Setup.rigid"><code class="xref py py-meth docutils literal notranslate"><span class="pre">rigid()</span></code></a> (<code class="docutils literal notranslate"><span class="pre">name,</span> <span class="pre">*,</span> <span class="pre">point,</span> <span class="pre">normal=None,</span> <span class="pre">radius=None,</span> <span class="pre">axis=None,</span> <span class="pre">shape=&quot;plane&quot;,</span> <span class="pre">angle=None,</span> <span class="pre">rotation_axis=None</span></code>) a rigid master. Their numbers are named values (<code class="docutils literal notranslate"><span class="pre">&quot;&lt;contact&gt;.penalty&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;.friction&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;.gap&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;.drive&quot;</span></code>; <code class="docutils literal notranslate"><span class="pre">&quot;&lt;rigid&gt;.point&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;.normal&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;.radius&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;.angle&quot;</span></code>…), differentiable and
+mappable by <code class="docutils literal notranslate"><span class="pre">jax.vmap</span></code>.</p>
+</section>
+<section id="th-ct-pairing">
+<span id="pairing-and-projection"></span><h2>Pairing and projection<a class="headerlink" href="#th-ct-pairing" title="Link to this heading">#</a></h2>
+<p><strong>Pairing</strong> (on the host, once, on the initial coordinates): each slave node is paired with its <strong>closest point</strong> on
+the master surface. The candidate facets are those whose bounding ball reaches within the distance of the nearest
+master node (a k-d tree): a search without loss. A node that projects beyond a free edge of the master gets no pair;
+at a convex corner it takes the facet it faces most. An initial penetration is refused unless <code class="docutils literal notranslate"><span class="pre">gap=</span></code> is given
+(tolerance <span class="math notranslate nohighlight">\(10^{-9}\)</span> times the mesh size). Every slave node is paired with a rigid master.</p>
+<p><strong>Projection.</strong> The closest point <span class="math notranslate nohighlight">\(\boldsymbol y(\boldsymbol\xi) = \sum_a N_a(\boldsymbol\xi)\boldsymbol y_a\)</span> of a
+facet to a point <span class="math notranslate nohighlight">\(\boldsymbol x\)</span> minimizes <span class="math notranslate nohighlight">\(f(\boldsymbol\xi) = \tfrac12|\boldsymbol y(\boldsymbol\xi) - \boldsymbol
+x|^2\)</span> over the parent domain: a Newton iteration of fixed count (20) from the centre and from each vertex, with the
+Hessian of <span class="math notranslate nohighlight">\(f\)</span> or Gauss-Newton <span class="math notranslate nohighlight">\(\mathbf T^{\mathsf T}\mathbf T\)</span> (<span class="math notranslate nohighlight">\(\mathbf T = \partial\boldsymbol y/\partial
+\boldsymbol\xi\)</span>) where the Hessian is not positive, steps capped and backtracked, the domain constraints handled as an
+active set. Its <strong>derivative</strong> never goes through these iterations: from the stationarity
+<span class="math notranslate nohighlight">\(\mathbf P\boldsymbol r(\boldsymbol\xi, \boldsymbol y, \boldsymbol x) = \mathbf 0\)</span>, <span class="math notranslate nohighlight">\(\boldsymbol r = \mathbf
+T^{\mathsf T}(\boldsymbol y(\boldsymbol\xi) - \boldsymbol x)\)</span>,</p>
+<div class="math notranslate nohighlight" id="equation-eq-ct-projection">
+<span class="eqno">(2)<a class="headerlink" href="#equation-eq-ct-projection" title="Link to this equation">#</a></span>\[\mathrm d\boldsymbol\xi = -\mathbf P\left(\mathbf P\mathbf H\mathbf P + \mathbf I - \mathbf P\right)^{-1}\mathbf P
+\left(\frac{\partial\boldsymbol r}{\partial\boldsymbol y}\mathrm d\boldsymbol y + \frac{\partial\boldsymbol r}{\partial
+\boldsymbol x}\mathrm d\boldsymbol x\right),\]</div>
+<p><span class="math notranslate nohighlight">\(\mathbf P\)</span> the projector on the free directions (identity inside the facet, along an edge on an edge, zero at a
+vertex) and <span class="math notranslate nohighlight">\(\mathbf H\)</span> the Hessian of <span class="math notranslate nohighlight">\(f\)</span>: a <code class="docutils literal notranslate"><span class="pre">jax.custom_jvp</span></code> of any order (<code class="docutils literal notranslate"><span class="pre">elements.contact._stationary</span></code>).</p>
+</section>
+<section id="th-ct-gap">
+<span id="the-gap"></span><h2>The gap<a class="headerlink" href="#th-ct-gap" title="Link to this heading">#</a></h2>
+<p><strong>Deformable master, small sliding.</strong> With <span class="math notranslate nohighlight">\(\boldsymbol\xi\)</span> and the unit outward normal <span class="math notranslate nohighlight">\(\boldsymbol n\)</span> of the master
+fixed at the build,</p>
+<div class="math notranslate nohighlight" id="equation-eq-ct-gap">
+<span class="eqno">(3)<a class="headerlink" href="#equation-eq-ct-gap" title="Link to this equation">#</a></span>\[g = \left(\boldsymbol x_s + \mathbf u_s - \boldsymbol y(\boldsymbol\xi) - \mathbf u_m(\boldsymbol\xi)\right)\cdot
+\boldsymbol n,\qquad \mathbf u_m(\boldsymbol\xi) = \sum_a N_a(\boldsymbol\xi)\,\mathbf u_a ,\]</div>
+<p>affine in <span class="math notranslate nohighlight">\(\mathbf u\)</span>: <span class="math notranslate nohighlight">\(g = g_0 + \mathbf G_N\mathbf u\)</span> with a constant row <span class="math notranslate nohighlight">\(\mathbf G_N\)</span> per pair.</p>
+<p><strong>Rigid master.</strong> <span class="math notranslate nohighlight">\(g = g_r(\boldsymbol x_s) + \mathbf u_s\cdot\boldsymbol n_r(\boldsymbol x_s)\)</span>, at the initial slave
+position with the current values of the rigid body:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 36.0%" />
+<col style="width: 40.0%" />
+<col style="width: 24.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Shape</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(g_r\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(\boldsymbol n_r\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;plane&quot;</span></code> (point <span class="math notranslate nohighlight">\(\boldsymbol p\)</span>, normal <span class="math notranslate nohighlight">\(\boldsymbol n\)</span>)</p></td>
+<td><p><span class="math notranslate nohighlight">\((\boldsymbol x_s - \boldsymbol p)\cdot\boldsymbol n\)</span> (exact)</p></td>
+<td><p><span class="math notranslate nohighlight">\(\boldsymbol n\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;sphere&quot;</span></code> (centre <span class="math notranslate nohighlight">\(\boldsymbol c\)</span>, radius <span class="math notranslate nohighlight">\(R\)</span>; a circle in plane)</p></td>
+<td><p><span class="math notranslate nohighlight">\(\lvert\boldsymbol x_s - \boldsymbol c\rvert - R\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\((\boldsymbol x_s - \boldsymbol c)/\lvert\boldsymbol x_s - \boldsymbol c\rvert\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;cylinder&quot;</span></code> (3D; axis <span class="math notranslate nohighlight">\(\boldsymbol a\)</span> through <span class="math notranslate nohighlight">\(\boldsymbol p\)</span>)</p></td>
+<td><p><span class="math notranslate nohighlight">\(\lvert\boldsymbol d_\perp\rvert - R\)</span>, <span class="math notranslate nohighlight">\(\boldsymbol d_\perp = \boldsymbol d - (\boldsymbol d\cdot\boldsymbol
+a)\boldsymbol a\)</span>, <span class="math notranslate nohighlight">\(\boldsymbol d = \boldsymbol x_s - \boldsymbol p\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\boldsymbol d_\perp/\lvert\boldsymbol d_\perp\rvert\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The gap of a curved rigid body is linearized: it lies below the exact one by about <span class="math notranslate nohighlight">\(|\mathbf u_t|^2/(2R)\)</span> (<span class="math notranslate nohighlight">\(R\)</span> the
+radius of curvature, <span class="math notranslate nohighlight">\(\mathbf u_t\)</span> the tangential motion), a second-order error. The exact form was rejected because
+the admissible set outside a ball is not convex and its tangent term makes the conjugate gradient fail. A <strong>given gap</strong>
+replaces the geometric one, <span class="math notranslate nohighlight">\(g = (g_{\text{geom}} - g_0) + \texttt{gap}\)</span>, so that its shape derivative is zero. A
+rigid body that turns (<code class="docutils literal notranslate"><span class="pre">angle=</span></code>, <code class="docutils literal notranslate"><span class="pre">rotation_axis=</span></code>) rotates its normals and axes by Rodrigues’ formula
+<span class="math notranslate nohighlight">\(\mathbf R = \mathbf I + \sin\theta\,\mathbf A + 2\sin^2(\theta/2)\,\mathbf A^2\)</span>, <span class="math notranslate nohighlight">\(\mathbf A\)</span> the cross-product matrix
+of the axis.</p>
+</section>
+<section id="th-ct-penalty">
+<span id="the-penalty-law"></span><h2>The penalty law<a class="headerlink" href="#th-ct-penalty" title="Link to this heading">#</a></h2>
+<div class="math notranslate nohighlight" id="equation-eq-ct-penalty">
+<span class="eqno">(4)<a class="headerlink" href="#equation-eq-ct-penalty" title="Link to this equation">#</a></span>\[N_i = k_i\langle -g_i\rangle,\qquad k_i = \kappa_i w_i,\qquad \kappa_i = \frac{c\,E_i}{h_i},\qquad
+E_c = \sum_i \tfrac12 k_i\langle -g_i\rangle^2 ,\]</div>
+<p><span class="math notranslate nohighlight">\(\langle x\rangle = \max(x, 0)\)</span> (a pair exactly at <span class="math notranslate nohighlight">\(g = 0\)</span> is open), and:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(c\)</span> the <strong>dimensionless</strong> penalty <code class="docutils literal notranslate"><span class="pre">&quot;&lt;contact&gt;.penalty&quot;</span></code> (default <code class="docutils literal notranslate"><span class="pre">PENALTY</span></code> = 10): the penalty is <span class="math notranslate nohighlight">\(c\)</span> times the
+stiffness <span class="math notranslate nohighlight">\(E/h\)</span> of the facet layer, so the penetration of the penalty alone is about <span class="math notranslate nohighlight">\(p\,h/(cE)\)</span>: the compression
+<span class="math notranslate nohighlight">\(p\,h/E\)</span> of a layer of thickness <span class="math notranslate nohighlight">\(h\)</span> under the contact pressure <span class="math notranslate nohighlight">\(p\)</span>, divided by <span class="math notranslate nohighlight">\(c\)</span> (a tenth at the default);</p></li>
+<li><p><span class="math notranslate nohighlight">\(E_i\)</span> Young’s modulus of the master cell of the pair (of a slave cell against a rigid body; the mean of <span class="math notranslate nohighlight">\(E_x, E_y,
+E_z\)</span> for an orthotropic material);</p></li>
+<li><p><span class="math notranslate nohighlight">\(w_i = \sum_{\text{slave facets}}\int N_i\,\mathrm dS\)</span> the consistent nodal weight (thickness in plane, <span class="math notranslate nohighlight">\(2\pi r\)</span> in
+axisymmetry): a uniform penetration gives the consistent loads of a uniform pressure;</p></li>
+<li><p><span class="math notranslate nohighlight">\(h_i\)</span> the harmonic mean, weighted by <span class="math notranslate nohighlight">\(\int N_i\,\mathrm ds\)</span>, of the sizes of the slave facets at the node (the
+length of a segment, the side of the square of a quad’s area, <span class="math notranslate nohighlight">\(\sqrt{2A}\)</span> for a triangle).</p></li>
+</ul>
+<p>Frictionless small-sliding penalty is an <strong>energy</strong>: the forces are <span class="math notranslate nohighlight">\(-\nabla E_c\)</span>, the tangent
+<span class="math notranslate nohighlight">\(\mathbf G_N^{\mathsf T}\operatorname{diag}(k_i[g_i&lt;0])\mathbf G_N\)</span> is symmetric positive semi-definite, and
+<span class="math notranslate nohighlight">\(\mathbf K + \)</span> contact is solved by the conjugate gradient. <span class="math notranslate nohighlight">\(E_c\)</span> is convex and <span class="math notranslate nohighlight">\(C^1\)</span>; its second derivative jumps at
+<span class="math notranslate nohighlight">\(g = 0\)</span>. The penalty is a regularization: its solution depends on <span class="math notranslate nohighlight">\(c\)</span>, and a stiff penalty (<span class="math notranslate nohighlight">\(c = 10^8\)</span>) cannot meet
+the Newton tolerance <span class="math notranslate nohighlight">\(10^{-10}\)</span>.</p>
+<p><strong>Quadratic facets</strong> (tri6, quad8). <span class="math notranslate nohighlight">\(\int N_a\,\mathrm dS\)</span> is zero (tri6) or negative (quad8, <span class="math notranslate nohighlight">\(-A/12\)</span>) at the corners,
+so the pairs take a <strong>positive basis</strong>: <span class="math notranslate nohighlight">\(\hat N_i = N_i + \alpha(N_m + N_{m'})\)</span> at a corner (its two neighbouring
+mid-nodes <span class="math notranslate nohighlight">\(m\)</span>, <span class="math notranslate nohighlight">\(m'\)</span>), <span class="math notranslate nohighlight">\((1 - 2\alpha)N_m\)</span> at a mid-node, with <span class="math notranslate nohighlight">\(\alpha = 1/4\)</span> for tri6 (the quadratic Bernstein basis)
+and <span class="math notranslate nohighlight">\(3/8\)</span> for quad8, so that <span class="math notranslate nohighlight">\(w_i = \int\hat N_i\,\mathrm dS &gt; 0\)</span>; the gap of a pair is the <strong>mean gap at points</strong>,
+<span class="math notranslate nohighlight">\(g_i = \sum_P \hat N_i(P)\,\mathrm dS_P\,g_P/w_i\)</span>, over 7 or 9 points against a rigid body and 28 or 36 against a
+deformable master. A uniform pressure on a plane interface is then exact.</p>
+</section>
+<section id="th-ct-friction">
+<span id="coulomb-friction-the-return-mapping"></span><h2>Coulomb friction: the return mapping<a class="headerlink" href="#th-ct-friction" title="Link to this heading">#</a></h2>
+<p>The tangential penalty equals the normal stiffness <span class="math notranslate nohighlight">\(k\)</span>. With <span class="math notranslate nohighlight">\(\boldsymbol r = \mathbf u_s - \mathbf u_m(\boldsymbol
+\xi)\)</span> the relative motion (or <span class="math notranslate nohighlight">\(\mathbf u_s\)</span> minus the motion of the rigid body), <span class="math notranslate nohighlight">\(\boldsymbol s\)</span> the plastic slip
+(zero at rest) and <span class="math notranslate nohighlight">\(\mathbf P = \mathbf I - \boldsymbol n\boldsymbol n^{\mathsf T}\)</span> (no tangent basis is needed):</p>
+<div class="math notranslate nohighlight" id="equation-eq-ct-coulomb">
+<span class="eqno">(5)<a class="headerlink" href="#equation-eq-ct-coulomb" title="Link to this equation">#</a></span>\[\begin{split}\boldsymbol e = \mathbf P(\boldsymbol r - \boldsymbol s),\qquad \boldsymbol t^* = -k\,\boldsymbol e,\qquad
+\boldsymbol t =
+\begin{cases}
+\boldsymbol t^* &amp; |\boldsymbol t^*| &lt; \mu N\quad\text{(stuck)}\\
+\mu N\,\boldsymbol t^*/|\boldsymbol t^*| &amp; \text{otherwise (sliding)}
+\end{cases},\qquad
+\boldsymbol s \leftarrow \boldsymbol s + \boldsymbol e + \boldsymbol t/k ,\end{split}\]</div>
+<p>the elastic predictor and radial return of a rigid-plastic interface law <a class="footnote-reference brackets" href="#footcite-wriggers2006" id="id4" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a><a class="footnote-reference brackets" href="#footcite-simo1998" id="id5" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a>, its update
+one formula at the end of an increment (stuck: unchanged; sliding: moved along <span class="math notranslate nohighlight">\(\boldsymbol t^*\)</span>; open: moved to the
+current position, so that a pair that closes again sticks where it lands). The pair forces are
+<span class="math notranslate nohighlight">\((\partial g/\partial\mathbf u)^{\mathsf T}N + (\partial\boldsymbol e/\partial\mathbf u)^{\mathsf T}\boldsymbol t\)</span>:
+<strong>no energy</strong>, and a non-symmetric tangent where pairs slide. Statuses (<a class="reference internal" href="../api/model.html#dyna_jax.model.STATUSES" title="dyna_jax.model.STATUSES"><code class="xref py py-data docutils literal notranslate"><span class="pre">STATUSES</span></code></a>): open
+(<span class="math notranslate nohighlight">\(g\ge 0\)</span>), stuck, sliding. Without a load path the friction sees one increment from rest.</p>
+<p><strong>Rigid body that turns.</strong> The material point of a rigid body at <span class="math notranslate nohighlight">\(\boldsymbol X\)</span> moves by <span class="math notranslate nohighlight">\(\boldsymbol c + (\mathbf Q -
+\mathbf I)(\boldsymbol X - \boldsymbol x_0)\)</span>, <span class="math notranslate nohighlight">\(\mathbf Q = \mathbf R\mathbf R_0^{\mathsf T}\)</span>; the anchor of a
+stuck pair is kept on the material point (the slip is stored at the last anchoring orientation). On a curved rigid
+body a stuck slave is carried by <span class="math notranslate nohighlight">\(R\sin a\)</span> instead of <span class="math notranslate nohighlight">\(R a\)</span>: a WARNING beyond 0.245 rad (<code class="docutils literal notranslate"><span class="pre">CARRIED</span></code>), and 0.2 rad per
+increment (<code class="docutils literal notranslate"><span class="pre">TURN</span></code>) bounds the error of the direction.</p>
+<p><strong>Drive and steady sliding.</strong> <code class="docutils literal notranslate"><span class="pre">drive=</span></code> gives the material velocity <span class="math notranslate nohighlight">\(\boldsymbol V\)</span> of the master under the slave
+(a belt, a turning disc: <code class="docutils literal notranslate"><span class="pre">drive=&quot;rotation&quot;</span></code> with <code class="docutils literal notranslate"><span class="pre">omega</span></code>, <code class="docutils literal notranslate"><span class="pre">axis</span></code>, <code class="docutils literal notranslate"><span class="pre">centre</span></code>, <span class="math notranslate nohighlight">\(\boldsymbol V = \omega\,\boldsymbol a\times
+(\boldsymbol x - \boldsymbol c)\)</span>). In a transient the anchor moves by <span class="math notranslate nohighlight">\(\Delta t(\boldsymbol V_n + \boldsymbol
+V_{n+1})/2\)</span> per step. In statics every closed pair with <span class="math notranslate nohighlight">\(|\mathbf P\boldsymbol V| &gt; 10^{-9}|\boldsymbol V|\)</span> (<code class="docutils literal notranslate"><span class="pre">STILL</span></code>)
+carries the <strong>steady sliding</strong> force</p>
+<div class="math notranslate nohighlight" id="equation-eq-ct-steady">
+<span class="eqno">(6)<a class="headerlink" href="#equation-eq-ct-steady" title="Link to this equation">#</a></span>\[\boldsymbol t = \mu N\,\frac{\mathbf P\boldsymbol V}{|\mathbf P\boldsymbol V|},\]</div>
+<p>the limit of the radial return as the drag grows; the slave is dragged along. This equilibrium is the start of the
+complex eigenvalue analysis (<a class="reference internal" href="eigenproblems.html#th-ep-linearize"><span class="std std-ref">Linearization about an equilibrium and complex eigenvalue analysis</span></a>).</p>
+</section>
+<section id="th-ct-large">
+<span id="large-sliding"></span><h2>Large sliding<a class="headerlink" href="#th-ct-large" title="Link to this heading">#</a></h2>
+<p>Small strains, contact kinematics on the current configuration <span class="math notranslate nohighlight">\(\boldsymbol x + \mathbf u\)</span>, two meshed surfaces:</p>
+<ol class="arabic simple">
+<li><p><strong>search</strong> at the start of each increment, on the host and without gradient: the facets whose centre lies within
+the distance of the nearest master node plus twice the largest circumradius, cut to 8 segments or 16 faces;</p></li>
+<li><p><strong>contact point</strong> at each evaluation of the residual: the projection on every candidate without gradient, the
+nearest kept, then projected again with the derivative <a class="reference internal" href="#equation-eq-ct-projection">(2)</a>, so that <span class="math notranslate nohighlight">\(\mathrm d\boldsymbol\xi/
+\mathrm d\mathbf u\)</span> enters the tangent and the adjoint; <span class="math notranslate nohighlight">\(g = (\boldsymbol x - \boldsymbol y(\boldsymbol\xi))\cdot
+\boldsymbol n\)</span>;</p></li>
+<li><p><strong>force direction</strong>: a smoothed nodal normal <span class="math notranslate nohighlight">\(\boldsymbol m\)</span> (the facet normals averaged at the master nodes where
+they meet below 30 degrees), the virtual work <span class="math notranslate nohighlight">\(\boldsymbol m\cdot(\delta\mathbf u_s - \delta\mathbf u_m)\)</span>: not the
+gradient of an energy, so the tangent is non-symmetric even without friction;</p></li>
+<li><p>a <strong>check</strong> at equilibrium: a pair on an edge shared with a facet that was not a candidate raises (less than one
+master facet of sliding per increment is required).</p></li>
+</ol>
+</section>
+<section id="th-ct-solvers">
+<span id="solution-algorithms"></span><h2>Solution algorithms<a class="headerlink" href="#th-ct-solvers" title="Link to this heading">#</a></h2>
+<section id="penalty-newton">
+<h3>Penalty: Newton<a class="headerlink" href="#penalty-newton" title="Link to this heading">#</a></h3>
+<p>Frictionless small-sliding penalty: the Newton of <a class="reference internal" href="nonlinear_solvers.html"><span class="doc">Solvers of the static equilibrium</span></a> with the conjugate gradient. With friction
+or large sliding: a <strong>damped Newton</strong> (5 whole steps, then Armijo backtracking <a class="footnote-reference brackets" href="#footcite-armijo1966" id="id6" role="doc-noteref"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></a> by halves with
+slope 0.1 on <span class="math notranslate nohighlight">\(\tfrac12|\mathbf R|^2\)</span>), BiCGStab <a class="footnote-reference brackets" href="#footcite-vandervorst1992" id="id7" role="doc-noteref"><span class="fn-bracket">[</span>6<span class="fn-bracket">]</span></a> for the non-symmetric tangent, and a
+predictor that is the root of the <strong>stuck trial</strong> (the closed or touching pairs taken stuck), not the tangent at rest.</p>
+</section>
+<section id="augmented-lagrangian-uzawa-with-anderson-mixing">
+<h3>Augmented Lagrangian: Uzawa with Anderson mixing<a class="headerlink" href="#augmented-lagrangian-uzawa-with-anderson-mixing" title="Link to this heading">#</a></h3>
+<p>Multipliers per pair, <span class="math notranslate nohighlight">\(L_N\)</span> and, with friction, <span class="math notranslate nohighlight">\(\boldsymbol L_T\)</span>, <strong>shift</strong> the penalty law <a class="footnote-reference brackets" href="#footcite-simo1992" id="id8" role="doc-noteref"><span class="fn-bracket">[</span>7<span class="fn-bracket">]</span></a>:</p>
+<div class="math notranslate nohighlight" id="equation-eq-ct-augmented">
+<span class="eqno">(7)<a class="headerlink" href="#equation-eq-ct-augmented" title="Link to this equation">#</a></span>\[N = \langle L_N - k\,g\rangle,\qquad \boldsymbol t^* = \mathbf P\boldsymbol L_T - k\,\boldsymbol e,\qquad
+(L_N, \boldsymbol L_T)\leftarrow(N, \boldsymbol t)\ \text{at the equilibrium of the current multipliers} .\]</div>
+<p>At the fixed point, <span class="math notranslate nohighlight">\(g = 0\)</span> on the closed pairs and <span class="math notranslate nohighlight">\(\boldsymbol e = \mathbf 0\)</span> on the stuck ones whatever <span class="math notranslate nohighlight">\(k\)</span> (each
+update divides the penetration by about <span class="math notranslate nohighlight">\(1 + c\)</span>). The outer loop is an <code class="docutils literal notranslate"><span class="pre">optx.fixed_point</span></code> on <span class="math notranslate nohighlight">\(\mathbf y = \mathbf
+L/\sqrt k\)</span>, accelerated by <strong>Anderson mixing</strong> (type II, memory 5) <a class="footnote-reference brackets" href="#footcite-anderson1965" id="id9" role="doc-noteref"><span class="fn-bracket">[</span>8<span class="fn-bracket">]</span></a><a class="footnote-reference brackets" href="#footcite-walker2011" id="id10" role="doc-noteref"><span class="fn-bracket">[</span>9<span class="fn-bracket">]</span></a>, restarted where
+the change does not decrease, and stopped when <span class="math notranslate nohighlight">\(|g|/h \le\)</span> <code class="docutils literal notranslate"><span class="pre">contact_tol</span></code> (and <span class="math notranslate nohighlight">\(|\boldsymbol e|/h\)</span> on stuck pairs;
+default <span class="math notranslate nohighlight">\(10^{-4}\)</span>, an argument of <a class="reference internal" href="../api/generated/dyna_jax.analysis.static_analysis.html#dyna_jax.analysis.static_analysis" title="dyna_jax.analysis.static_analysis"><code class="xref py py-func docutils literal notranslate"><span class="pre">static_analysis()</span></code></a>). It is differentiated by
+<code class="docutils literal notranslate"><span class="pre">optx.ImplicitAdjoint</span></code> (the adjoint solve by CG without friction, BiCGStab with). In an implicit time step a gap error
+is a force error of about <span class="math notranslate nohighlight">\(m\,g/(\beta\Delta t^2)\)</span>: the updates also stop on the forces, and the penalty is raised
+inside the step (100 times, 0.3 with friction, a Gershgorin bound of the nodal resistance) and mapped back.</p>
+</section>
+<section id="lagrange-multipliers-semi-smooth-newton">
+<h3>Lagrange multipliers: semi-smooth Newton<a class="headerlink" href="#lagrange-multipliers-semi-smooth-newton" title="Link to this heading">#</a></h3>
+<p>The unknowns are the free dofs <span class="math notranslate nohighlight">\(\mathbf u_f\)</span>, the local kinematics <span class="math notranslate nohighlight">\(\mathbf w\)</span> of the pairs (the gap and, with
+friction, the elastic slip) and the multipliers <span class="math notranslate nohighlight">\(\boldsymbol\lambda\)</span>; with the complementarity functions of
+min/max (projection) type <a class="footnote-reference brackets" href="#footcite-alart1991" id="id11" role="doc-noteref"><span class="fn-bracket">[</span>10<span class="fn-bracket">]</span></a>,</p>
+<div class="math notranslate nohighlight" id="equation-eq-ct-complementarity">
+<span class="eqno">(8)<a class="headerlink" href="#equation-eq-ct-complementarity" title="Link to this equation">#</a></span>\[C_N = \lambda_N - \langle\lambda_N - k\,g\rangle,\qquad
+\boldsymbol C_T = \boldsymbol\lambda_T - \operatorname{proj}_{|\cdot|\le\mu\langle\lambda_N - kg\rangle}
+\left(\mathbf P\boldsymbol\lambda_T - k\,\boldsymbol e\right),\]</div>
+<p>the system <span class="math notranslate nohighlight">\(\mathbf F = (\mathbf K\mathbf u_f + \mathbf b - \mathbf G^{\mathsf T}\boldsymbol\lambda,\ s(\mathbf w -
+\mathbf w_0 - \mathbf G\mathbf u_f),\ \mathbf C(\mathbf w, \boldsymbol\lambda)) = \mathbf 0\)</span> is solved by a
+<strong>semi-smooth Newton</strong> method <a class="footnote-reference brackets" href="#footcite-qi1993" id="id12" role="doc-noteref"><span class="fn-bracket">[</span>11<span class="fn-bracket">]</span></a><a class="footnote-reference brackets" href="#footcite-hintermuller2002" id="id13" role="doc-noteref"><span class="fn-bracket">[</span>12<span class="fn-bracket">]</span></a>, each step a factorization on the host of the
+bordered matrix</p>
+<div class="math notranslate nohighlight" id="equation-eq-ct-bordered">
+<span class="eqno">(9)<a class="headerlink" href="#equation-eq-ct-bordered" title="Link to this equation">#</a></span>\[\begin{split}\begin{bmatrix}\mathbf K &amp; \mathbf 0 &amp; -\mathbf G^{\mathsf T}s\\ -s\mathbf G &amp; s\mathbf I &amp; \mathbf 0\\
+\mathbf 0 &amp; \mathbf C_w &amp; \mathbf C_\lambda\end{bmatrix}\end{split}\]</div>
+<p>on a pattern fixed per structure (<span class="math notranslate nohighlight">\(\mathbf C_w\)</span>, <span class="math notranslate nohighlight">\(\mathbf C_\lambda\)</span> read by probes of the linear map). Here <span class="math notranslate nohighlight">\(k\)</span> only
+scales <span class="math notranslate nohighlight">\(\mathbf C\)</span>: the solution does not depend on it (<code class="docutils literal notranslate"><span class="pre">LAGRANGE_PENALTY</span></code> = 1). The root is differentiated by
+<code class="docutils literal notranslate"><span class="pre">jax.lax.custom_root</span></code> with the same matrix (its transpose in reverse), to any order. Small sliding only; refused
+beside an augmented or large-sliding contact.</p>
+</section>
+<section id="linear-solves-woodbury">
+<h3>Linear solves: Woodbury<a class="headerlink" href="#linear-solves-woodbury" title="Link to this heading">#</a></h3>
+<p>The contact forces depend on the contact dofs <span class="math notranslate nohighlight">\(\mathbf E\)</span> alone, so the tangent is <span class="math notranslate nohighlight">\(\mathbf J = \mathbf B + \mathbf
+E\mathbf H\mathbf E^{\mathsf T}\)</span>, <span class="math notranslate nohighlight">\(\mathbf B = \mathbf K\)</span> (or the step matrix): on the CPU the exact solve by the
+Sherman-Morrison-Woodbury identity <a class="footnote-reference brackets" href="#footcite-woodbury1950" id="id14" role="doc-noteref"><span class="fn-bracket">[</span>13<span class="fn-bracket">]</span></a><a class="footnote-reference brackets" href="#footcite-hager1989" id="id15" role="doc-noteref"><span class="fn-bracket">[</span>14<span class="fn-bracket">]</span></a> on one factorization of <span class="math notranslate nohighlight">\(\mathbf B\)</span>, up to 1024
+contact dofs; on the GPU a block Jacobi preconditioner. The details are in <a class="reference internal" href="linear_algebra.html#th-la-woodbury"><span class="std std-ref">Exact solves on the contact dofs</span></a>.</p>
+</section>
+</section>
+<section id="th-ct-time">
+<span id="contact-in-time"></span><h2>Contact in time<a class="headerlink" href="#th-ct-time" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Implicit</strong> (generalized-alpha): each step divided by its stiffness coefficient is the static equilibrium with an
+affine term, <span class="math notranslate nohighlight">\(\mathbf K\mathbf u + \mathbf A(\mathbf u - \hat{\mathbf u}) + \dots - \mathbf f_c(\mathbf u) = \mathbf
+0\)</span>, <span class="math notranslate nohighlight">\(\mathbf A = (c_a\mathbf M + c_v\mathbf C)/c_u\)</span> (<a class="reference internal" href="time_integration.html"><span class="doc">Time integration</span></a>), solved by the algorithms above for
+every method, friction and large sliding; the contact forces are interpolated as the others,
+<span class="math notranslate nohighlight">\((1 - \alpha_f)\mathbf F_{n+1} + \alpha_f\mathbf F_n\)</span>. Free bodies are allowed (the mass holds them).</p></li>
+<li><p><strong>Explicit</strong> (central differences): penalty only, lumped mass, linear cells. The stable step accounts for the
+contact springs by Weyl’s inequality and a Gershgorin bound, every pair closed and stuck:
+<div class="math notranslate nohighlight">
+\[\omega_{\max}^2(\mathbf K + \mathbf K_c, \mathbf M) \le \omega_{\text{Irons}}^2 + \max_i\sum_j\left|\mathbf
+M^{-1/2}\mathbf K_s\mathbf M^{-1/2}\right|_{ij},\qquad \mathbf K_s = \sum_{\text{pairs}} k\,\mathbf B^{\mathsf T}
+\mathbf B ,\]</div>
+ (eq-ct-stable)
+<span class="math notranslate nohighlight">\(\mathbf B = (\mathbf I, -N_a\mathbf I)\)</span> the relative motion of a pair, at the largest penalty of the path
+(<a class="reference internal" href="time_integration.html#th-ti-central"><span class="std std-ref">Central differences (explicit)</span></a>).</p></li>
+</ul>
+</section>
+<section id="th-ct-outputs">
+<span id="outputs"></span><h2>Outputs<a class="headerlink" href="#th-ct-outputs" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../api/generated/dyna_jax.model.ContactState.html#dyna_jax.model.ContactState" title="dyna_jax.model.ContactState"><code class="xref py py-class docutils literal notranslate"><span class="pre">ContactState</span></code></a> holds per pair the gap, the pressure <span class="math notranslate nohighlight">\(N/w\)</span>, the traction <span class="math notranslate nohighlight">\(\boldsymbol t/w\)</span>,
+the slip, the status, the normal force <span class="math notranslate nohighlight">\(N\)</span> and the tangential force <span class="math notranslate nohighlight">\(\boldsymbol t\)</span>, and the nodal contact forces and
+energy; <code class="docutils literal notranslate"><span class="pre">state[name]</span></code> slices one contact. With friction the reported energy is <span class="math notranslate nohighlight">\(\sum(N^2 + |\boldsymbol
+t|^2)/(2k)\)</span>; with Lagrange multipliers the pressure is <span class="math notranslate nohighlight">\(\lambda_N/w\)</span> and the energy zero.</p>
+<div class="pst-scrollable-table-container"><table class="table" id="id20">
+<caption><span class="caption-text">Constants of the contact (in dyna_jax/model/contact.py and dyna_jax/analysis/static.py)</span><a class="headerlink" href="#id20" title="Link to this table">#</a></caption>
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 52.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>Role</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PENALTY</span></code></p></td>
+<td><p>10</p></td>
+<td><p>default dimensionless penalty <span class="math notranslate nohighlight">\(c\)</span> of <code class="docutils literal notranslate"><span class="pre">&quot;penalty&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;augmented&quot;</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">LAGRANGE_PENALTY</span></code></p></td>
+<td><p>1</p></td>
+<td><p>scale of the complementarity functions of <code class="docutils literal notranslate"><span class="pre">&quot;lagrange&quot;</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">CONTACT_TOL</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(10^{-4}\)</span></p></td>
+<td><p>default <code class="docutils literal notranslate"><span class="pre">contact_tol</span></code>: <span class="math notranslate nohighlight">\(|g|/h\)</span> of the augmented Lagrangian</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ANDERSON</span></code></p></td>
+<td><p>5</p></td>
+<td><p>memory of Anderson’s mixing</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">WHOLE_STEPS</span></code>, <code class="docutils literal notranslate"><span class="pre">SLOPE</span></code></p></td>
+<td><p>5, 0.1</p></td>
+<td><p>whole Newton steps before Armijo, slope of Armijo</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">STEP_PENALTY</span></code>, <code class="docutils literal notranslate"><span class="pre">STEP_PENALTY_FRICTION</span></code></p></td>
+<td><p>100, 0.3</p></td>
+<td><p>penalty of an augmented step relative to the nodal resistance</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">STEP_LAGRANGE</span></code></p></td>
+<td><p>0.01</p></td>
+<td><p>penalty of a Lagrange step relative to the nodal resistance</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GAP_TOLERANCE</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(10^{-9}\)</span></p></td>
+<td><p>initial penetration tolerated, relative to the mesh size</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">STILL</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(10^{-9}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(|\mathbf P\boldsymbol V|/|\boldsymbol V|\)</span> below which a driven pair is not sliding</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TURN</span></code>, <code class="docutils literal notranslate"><span class="pre">CARRIED</span></code></p></td>
+<td><p>0.2, 0.245 rad</p></td>
+<td><p>rotation of a rigid body per increment; WARNING for a stuck slave carried on a curved rigid body</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">WOODBURY_DOFS</span></code></p></td>
+<td><p>1024</p></td>
+<td><p>largest number of contact dofs of the Woodbury solve</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="dj-differentiable admonition">
+<p class="admonition-title">Differentiability</p>
+<p>The equilibrium with contact is differentiated by the implicit function theorem (<a class="reference internal" href="differentiation.html#th-ad-implicit"><span class="std std-ref">Static equilibria: the implicit function theorem</span></a>): in the
+moduli, the penalty, the friction coefficient, the gap, the drive, the values of the rigid body and the coordinates. The
+derivative is that of the <strong>final statuses</strong> (<a class="reference internal" href="differentiation.html#equation-eq-ad-active-set">(4)</a>): one-sided where a pair opens, closes, sticks
+or starts to slide. The penalty solution depends on <span class="math notranslate nohighlight">\(c\)</span>; the augmented (converged) and Lagrange solutions do not, so
+their derivative in the penalty is zero; the augmented derivative is limited by <code class="docutils literal notranslate"><span class="pre">contact_tol</span></code> (give <span class="math notranslate nohighlight">\(10^{-9}\)</span> to
+<span class="math notranslate nohighlight">\(10^{-10}\)</span> for derivative studies, or take <code class="docutils literal notranslate"><span class="pre">&quot;lagrange&quot;</span></code>). Second derivatives: forward over reverse always; reverse
+over reverse fails along a load path with friction for the penalty and the augmented Lagrangian, and works with
+Lagrange multipliers. The candidate search of large sliding carries no derivative; the contact point does
+(<a class="reference internal" href="#equation-eq-ct-projection">(2)</a>).</p>
+</div>
+</section>
+<section id="limits">
+<h2>Limits<a class="headerlink" href="#limits" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Small strains only. No contact with rotational dofs.</p></li>
+<li><p>One-pass node-to-facet: no patch test on non-matching meshes (make the slave surface the finer one); no mortar
+method <a class="footnote-reference brackets" href="#footcite-puso2004" id="id16" role="doc-noteref"><span class="fn-bracket">[</span>15<span class="fn-bracket">]</span></a>.</p></li>
+<li><p>Statics: every body held by its prescribed dofs (contact alone does not hold a free body).</p></li>
+<li><p>Curved rigid bodies: linearized gap, stuck slaves carried along the tangent plane.</p></li>
+<li><p>Augmented Lagrangian on quadratic faces: <code class="docutils literal notranslate"><span class="pre">contact_tol=1e-8</span></code> is advised (its test is met before the forces
+converge).</p></li>
+<li><p>Lagrange multipliers: small sliding only, a host factorization; singular with dependent kinematics.</p></li>
+<li><p>Explicit: penalty only, lumped mass, linear cells; stiffness damping recommended.</p></li>
+<li><p>Hertz problems are the validation cases of the verification pages <a class="footnote-reference brackets" href="#footcite-johnson1985" id="id17" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a><a class="footnote-reference brackets" href="#footcite-konter2006" id="id18" role="doc-noteref"><span class="fn-bracket">[</span>16<span class="fn-bracket">]</span></a>.</p></li>
+</ul>
+</section>
+<section id="implementation-and-examples">
+<h2>Implementation and examples<a class="headerlink" href="#implementation-and-examples" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Files: <code class="docutils literal notranslate"><span class="pre">dyna_jax/elements/contact.py</span></code> (<code class="docutils literal notranslate"><span class="pre">penalty</span></code>, <code class="docutils literal notranslate"><span class="pre">coulomb</span></code>, <code class="docutils literal notranslate"><span class="pre">projection</span></code>, <code class="docutils literal notranslate"><span class="pre">_stationary</span></code>),
+<code class="docutils literal notranslate"><span class="pre">dyna_jax/model/contact.py</span></code> (pairing, gaps, weights, hooks, <code class="docutils literal notranslate"><span class="pre">_uzawa</span></code>, <code class="docutils literal notranslate"><span class="pre">_closure</span></code>, <code class="docutils literal notranslate"><span class="pre">_springs_term</span></code>),
+<code class="docutils literal notranslate"><span class="pre">dyna_jax/analysis/static.py</span></code> (<code class="docutils literal notranslate"><span class="pre">_ContactSolve</span></code>, <code class="docutils literal notranslate"><span class="pre">_Uzawa</span></code>, <code class="docutils literal notranslate"><span class="pre">_WholeThenArmijo</span></code>, <code class="docutils literal notranslate"><span class="pre">_semismooth</span></code>),
+<code class="docutils literal notranslate"><span class="pre">dyna_jax/analysis/_transient_system.py</span></code>, <code class="docutils literal notranslate"><span class="pre">dyna_jax/analysis/_explicit.py</span></code>.</p></li>
+<li><p>Public entries: <a class="reference internal" href="../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup.contact" title="dyna_jax.model.Setup.contact"><code class="xref py py-meth docutils literal notranslate"><span class="pre">contact()</span></code></a>, <a class="reference internal" href="../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup.rigid" title="dyna_jax.model.Setup.rigid"><code class="xref py py-meth docutils literal notranslate"><span class="pre">rigid()</span></code></a>,
+<a class="reference internal" href="../api/generated/dyna_jax.model.ContactState.html#dyna_jax.model.ContactState" title="dyna_jax.model.ContactState"><code class="xref py py-class docutils literal notranslate"><span class="pre">ContactState</span></code></a>, <a class="reference internal" href="../api/generated/dyna_jax.model.Structure.html#dyna_jax.model.Structure.contact_state" title="dyna_jax.model.Structure.contact_state"><code class="xref py py-meth docutils literal notranslate"><span class="pre">contact_state()</span></code></a>,
+<a class="reference internal" href="../api/generated/dyna_jax.analysis.static_analysis.html#dyna_jax.analysis.static_analysis" title="dyna_jax.analysis.static_analysis"><code class="xref py py-func docutils literal notranslate"><span class="pre">static_analysis()</span></code></a> (<code class="docutils literal notranslate"><span class="pre">contact_tol</span></code>), <a class="reference internal" href="../api/generated/dyna_jax.analysis.linearize.html#dyna_jax.analysis.linearize" title="dyna_jax.analysis.linearize"><code class="xref py py-func docutils literal notranslate"><span class="pre">linearize()</span></code></a>.</p></li>
+<li><p>Examples: <a class="reference internal" href="../user_guide/contact.html"><span class="doc">Contact and friction</span></a>, <a class="reference internal" href="../examples/04_contact_hertz.html"><span class="doc">Contact: penalty, Lagrange and augmented Lagrangian against Hertz</span></a>, <a class="reference internal" href="../verification/validation.html"><span class="doc">Validation: does the model describe the real structure?</span></a>.</p></li>
+</ul>
+<p>.. rubric:: References</p>
+<div class="docutils container" id="id19">
+</div>
+</section>
+</section>
+<hr class="footnotes docutils" />
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="footcite-wriggers2006" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id1">1</a>,<a role="doc-backlink" href="#id4">2</a>)</span>
+<p>Peter Wriggers. <em>Computational Contact Mechanics</em>. Springer, Berlin, 2 edition, 2006.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-laursen2002" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">2</a><span class="fn-bracket">]</span></span>
+<p>Tod A. Laursen. <em>Computational Contact and Impact Mechanics</em>. Springer, Berlin, 2002.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-johnson1985" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id3">1</a>,<a role="doc-backlink" href="#id17">2</a>)</span>
+<p>K. L. Johnson. <em>Contact Mechanics</em>. Cambridge University Press, Cambridge, 1985.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-simo1998" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id5">4</a><span class="fn-bracket">]</span></span>
+<p>J. C. Simo and T. J. R. Hughes. <em>Computational Inelasticity</em>. Volume 7 of Interdisciplinary Applied Mathematics. Springer, New York, 1998.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-armijo1966" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id6">5</a><span class="fn-bracket">]</span></span>
+<p>Larry Armijo. Minimization of functions having Lipschitz continuous first partial derivatives. <em>Pacific Journal of Mathematics</em>, 16(1):1–3, 1966.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-vandervorst1992" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id7">6</a><span class="fn-bracket">]</span></span>
+<p>H. A. van der Vorst. Bi-CGSTAB: a fast and smoothly converging variant of Bi-CG for the solution of nonsymmetric linear systems. <em>SIAM Journal on Scientific and Statistical Computing</em>, 13(2):631–644, 1992.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-simo1992" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id8">7</a><span class="fn-bracket">]</span></span>
+<p>J. C. Simo and T. A. Laursen. An augmented Lagrangian treatment of contact problems involving friction. <em>Computers &amp; Structures</em>, 42(1):97–116, 1992.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-anderson1965" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id9">8</a><span class="fn-bracket">]</span></span>
+<p>Donald G. Anderson. Iterative procedures for nonlinear integral equations. <em>Journal of the ACM</em>, 12(4):547–560, 1965.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-walker2011" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id10">9</a><span class="fn-bracket">]</span></span>
+<p>Homer F. Walker and Peng Ni. Anderson acceleration for fixed-point iterations. <em>SIAM Journal on Numerical Analysis</em>, 49(4):1715–1735, 2011.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-alart1991" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id11">10</a><span class="fn-bracket">]</span></span>
+<p>P. Alart and A. Curnier. A mixed formulation for frictional contact problems prone to Newton like solution methods. <em>Computer Methods in Applied Mechanics and Engineering</em>, 92(3):353–375, 1991.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-qi1993" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id12">11</a><span class="fn-bracket">]</span></span>
+<p>Liqun Qi and Jie Sun. A nonsmooth version of Newton’s method. <em>Mathematical Programming</em>, 58(1–3):353–367, 1993.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-hintermuller2002" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id13">12</a><span class="fn-bracket">]</span></span>
+<p>M. Hintermüller, K. Ito, and K. Kunisch. The primal-dual active set strategy as a semismooth Newton method. <em>SIAM Journal on Optimization</em>, 13(3):865–888, 2002.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-woodbury1950" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id14">13</a><span class="fn-bracket">]</span></span>
+<p>Max A. Woodbury. Inverting modified matrices. Memorandum Report 42, Statistical Research Group, Princeton University, 1950.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-hager1989" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id15">14</a><span class="fn-bracket">]</span></span>
+<p>William W. Hager. Updating the inverse of a matrix. <em>SIAM Review</em>, 31(2):221–239, 1989.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-puso2004" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id16">15</a><span class="fn-bracket">]</span></span>
+<p>Michael A. Puso. A 3D mortar method for solid mechanics. <em>International Journal for Numerical Methods in Engineering</em>, 59(3):315–336, 2004.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-konter2006" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id18">16</a><span class="fn-bracket">]</span></span>
+<p>A. W. A. Konter. Advanced finite element contact benchmarks. Technical Report R0094, NAFEMS, 2006.</p>
+</aside>
+</aside>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="frequency_response.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Frequency response</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="reduction.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Model reduction</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-ct-problem">Physical problem and hypotheses</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-ct-pairing">Pairing and projection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-ct-gap">The gap</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-ct-penalty">The penalty law</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-ct-friction">Coulomb friction: the return mapping</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-ct-large">Large sliding</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-ct-solvers">Solution algorithms</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#penalty-newton">Penalty: Newton</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#augmented-lagrangian-uzawa-with-anderson-mixing">Augmented Lagrangian: Uzawa with Anderson mixing</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lagrange-multipliers-semi-smooth-newton">Lagrange multipliers: semi-smooth Newton</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#linear-solves-woodbury">Linear solves: Woodbury</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-ct-time">Contact in time</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-ct-outputs">Outputs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#limits">Limits</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#implementation-and-examples">Implementation and examples</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Sacha Durain.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 19 Dec 2026.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

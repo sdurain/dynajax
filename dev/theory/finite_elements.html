@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Finite elements of the continuum &#8212; DynaJAX</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/dynajax.css?v=f5b3d650" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>window.MathJax = {"tex": {"macros": {"bm": ["\\boldsymbol{#1}", 1], "K": "\\mathbf{K}", "M": "\\mathbf{M}", "C": "\\mathbf{C}", "uu": "\\mathbf{u}", "ff": "\\mathbf{f}", "dd": "\\mathrm{d}", "grad": "\\nabla", "tr": "\\operatorname{tr}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'theory/finite_elements';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://sdurain.github.io/dynajax/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://sdurain.github.io/dynajax/dev/theory/finite_elements.html" />
+    <link rel="icon" href="../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Structural elements" href="structural_elements.html" />
+    <link rel="prev" title="Theory manual" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="dev" />
+    <meta name="docbuild:last-update" content="19 Dec 2026"/>
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs..."
+         aria-label="Search the docs..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo-light.svg" class="logo__image only-light" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+    <img src="../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+  
+  
+    <p class="title logo__title">DynaJAX</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/why_differentiable.html">Why a differentiable solver?</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Theory manual</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Finite elements of the continuum</a></li>
+<li class="toctree-l2"><a class="reference internal" href="structural_elements.html">Structural elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="constitutive_laws.html">Constitutive laws</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nonlinear_solvers.html">Solvers of the static equilibrium</a></li>
+<li class="toctree-l2"><a class="reference internal" href="linear_algebra.html">Sparse linear algebra</a></li>
+<li class="toctree-l2"><a class="reference internal" href="eigenproblems.html">Eigenproblems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="time_integration.html">Time integration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frequency_response.html">Frequency response</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contact.html">Contact and friction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reduction.html">Model reduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="differentiation.html">Differentiation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="inverse_problems.html">Inverse problems and designs of experiments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bibliography.html">Bibliography</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../verification/index.html">Verification, validation and benchmarks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../verification/verification.html">Verification: does DynaJAX solve its equations right?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verification/gradients.html">Verification of the gradients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verification/validation.html">Validation: does the model describe the real structure?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verification/performance.html">Performance: measured computing times</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../verification/checks/index.html">Checks run at each build</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../verification/checks/plot_01_spatial_convergence.html">Convergence in space: Lamé’s cylinder and the patch test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../verification/checks/plot_02_temporal_convergence.html">Convergence in time: generalized-alpha and central differences</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../verification/checks/plot_03_gradient_checks.html">Gradient checks: every analysis against finite differences</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../verification/checks/plot_04_compile_and_run_times.html">Compile and run times</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../background/index.html" class="nav-link">Background</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Theory manual</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Finite elements of the continuum</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="finite-elements-of-the-continuum">
+<h1>Finite elements of the continuum<a class="headerlink" href="#finite-elements-of-the-continuum" title="Link to this heading">#</a></h1>
+<p>This page states the discretization of a continuous body in DynaJAX: the weak form, the isoparametric cells and
+their quadrature rules, the element matrices computed from the energy of a law, their assembly, the mass and the
+loads, the planar hypotheses, the two modified rules (B-bar and reduced integration), the recovery of the stresses,
+and the conditions on the dofs (prescribed displacements, linear relations, connections, bonds, local frames). The
+beams, shells, springs and point masses are in <a class="reference internal" href="structural_elements.html"><span class="doc">Structural elements</span></a>, the laws in <a class="reference internal" href="constitutive_laws.html"><span class="doc">Constitutive laws</span></a>.
+The notation is that of <a class="reference internal" href="index.html#th-notation"><span class="std std-ref">Notation</span></a>.</p>
+<section id="th-fe-weak-form">
+<span id="elastostatics-and-elastodynamics"></span><h2>Elastostatics and elastodynamics<a class="headerlink" href="#th-fe-weak-form" title="Link to this heading">#</a></h2>
+<p><strong>Physical problem.</strong> A body <span class="math notranslate nohighlight">\(\Omega\)</span> loaded by body forces <span class="math notranslate nohighlight">\(\boldsymbol b\)</span> and tractions <span class="math notranslate nohighlight">\(\bar{\boldsymbol t}\)</span> on
+<span class="math notranslate nohighlight">\(\Gamma_t\)</span>, its displacement prescribed on <span class="math notranslate nohighlight">\(\Gamma_u\)</span>, at rest or in motion from an initial displacement and velocity.</p>
+<p><strong>Hypotheses.</strong> Small displacements and strains (<span class="math notranslate nohighlight">\(\boldsymbol\varepsilon = \operatorname{sym}\nabla\boldsymbol u\)</span>,
+the equilibrium written on the initial geometry); a law given by an energy density
+<span class="math notranslate nohighlight">\(\psi(\boldsymbol\varepsilon;\boldsymbol\theta)\)</span> (<a class="reference internal" href="constitutive_laws.html"><span class="doc">Constitutive laws</span></a>).</p>
+<p><strong>Governing equations.</strong> Balance of momentum, boundary and initial conditions:</p>
+<div class="math notranslate nohighlight" id="equation-eq-fe-strong">
+<span class="eqno">(1)<a class="headerlink" href="#equation-eq-fe-strong" title="Link to this equation">#</a></span>\[\nabla\cdot\boldsymbol\sigma + \boldsymbol b = \rho\,\ddot{\boldsymbol u}\ \text{in }\Omega,\qquad
+\boldsymbol u = \bar{\boldsymbol u}\ \text{on }\Gamma_u,\qquad
+\boldsymbol\sigma\boldsymbol n = \bar{\boldsymbol t}\ \text{on }\Gamma_t,\qquad
+\boldsymbol\sigma = \frac{\partial\psi}{\partial\boldsymbol\varepsilon}.\]</div>
+<p><strong>Weak form.</strong> For every virtual displacement <span class="math notranslate nohighlight">\(\delta\boldsymbol u\)</span> that vanishes on <span class="math notranslate nohighlight">\(\Gamma_u\)</span>,</p>
+<div class="math notranslate nohighlight" id="equation-eq-fe-weak">
+<span class="eqno">(2)<a class="headerlink" href="#equation-eq-fe-weak" title="Link to this equation">#</a></span>\[\int_\Omega \rho\,\ddot{\boldsymbol u}\cdot\delta\boldsymbol u\,\mathrm d\Omega
++ \int_\Omega \boldsymbol\sigma : \delta\boldsymbol\varepsilon\,\mathrm d\Omega
+= \int_\Omega \boldsymbol b\cdot\delta\boldsymbol u\,\mathrm d\Omega
++ \int_{\Gamma_t}\bar{\boldsymbol t}\cdot\delta\boldsymbol u\,\mathrm d\Gamma .\]</div>
+<p>It is the stationarity of the action <span class="math notranslate nohighlight">\(\int_{t_0}^{t_1}(T - \Pi)\,\mathrm dt\)</span> (Hamilton’s principle), with the kinetic
+energy <span class="math notranslate nohighlight">\(T = \tfrac12\int_\Omega\rho|\dot{\boldsymbol u}|^2\)</span> and the potential <span class="math notranslate nohighlight">\(\Pi = \int_\Omega\psi\,\mathrm d\Omega -
+W_{\text{ext}}\)</span>; at rest, the stationarity of <span class="math notranslate nohighlight">\(\Pi\)</span> <a class="footnote-reference brackets" href="#footcite-hughes2000" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a><a class="footnote-reference brackets" href="#footcite-zienkiewicz2013" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>. DynaJAX computes the
+internal forces as the gradient of the discrete <span class="math notranslate nohighlight">\(\int_\Omega\psi\)</span>, never from a stress written by hand.</p>
+<p><strong>Discretization.</strong> With <span class="math notranslate nohighlight">\(\boldsymbol u^h = \sum_a N_a\mathbf u_a\)</span> the weak form becomes</p>
+<div class="math notranslate nohighlight" id="equation-eq-fe-semidiscrete">
+<span class="eqno">(3)<a class="headerlink" href="#equation-eq-fe-semidiscrete" title="Link to this equation">#</a></span>\[\mathbf M\ddot{\mathbf u} + \mathbf C\dot{\mathbf u} + \mathbf f_{\text{int}}(\mathbf u) = \mathbf f(t),\qquad
+\mathbf f_{\text{int}} = \frac{\partial}{\partial\mathbf u}\sum_e\sum_q \psi(\boldsymbol\varepsilon_q)\,\mathrm dV_q ,\]</div>
+<p><span class="math notranslate nohighlight">\(\mathbf C\)</span> the damping of <a class="reference internal" href="#th-fe-damping"><span class="std std-ref">Rayleigh damping per component</span></a>; <span class="math notranslate nohighlight">\(\mathbf f_{\text{int}} = \mathbf K\mathbf u\)</span> for a linear law. Its
+time integration is in <a class="reference internal" href="time_integration.html"><span class="doc">Time integration</span></a>, its static and nonlinear solution in <a class="reference internal" href="nonlinear_solvers.html"><span class="doc">Solvers of the static equilibrium</span></a>.</p>
+</section>
+<section id="th-fe-interpolation">
+<span id="isoparametric-interpolation"></span><h2>Isoparametric interpolation<a class="headerlink" href="#th-fe-interpolation" title="Link to this heading">#</a></h2>
+<p>Every cell maps a reference element of parent coordinates <span class="math notranslate nohighlight">\(\boldsymbol\xi\)</span> with the same shape functions as the
+displacement:</p>
+<div class="math notranslate nohighlight" id="equation-eq-fe-isoparametric">
+<span class="eqno">(4)<a class="headerlink" href="#equation-eq-fe-isoparametric" title="Link to this equation">#</a></span>\[\boldsymbol x(\boldsymbol\xi) = \sum_a N_a(\boldsymbol\xi)\,\boldsymbol x_a,\qquad
+\mathbf J = \frac{\partial\boldsymbol x}{\partial\boldsymbol\xi},\qquad
+\frac{\partial N_a}{\partial\boldsymbol x} = \frac{\partial N_a}{\partial\boldsymbol\xi}\,\mathbf J^{-1},\qquad
+\mathrm dV_q = w_q\det\mathbf J(\boldsymbol\xi_q).\]</div>
+<p>The node order of each cell is that of VTK (the readers of <code class="docutils literal notranslate"><span class="pre">dyna_jax.exchange</span></code> convert to it). Four families of shape
+functions serve every cell:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 24.0%" />
+<col style="width: 22.0%" />
+<col style="width: 54.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Family</p></th>
+<th class="head"><p>Cells</p></th>
+<th class="head"><p>Shape functions</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>multilinear on <span class="math notranslate nohighlight">\([-1,1]^d\)</span></p></td>
+<td><p>line2, quad4, hex8</p></td>
+<td><p><span class="math notranslate nohighlight">\(N_a = \prod_i(1 + \xi_i\xi_{a,i})/2^d\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>serendipity on <span class="math notranslate nohighlight">\([-1,1]^d\)</span></p></td>
+<td><p>line3, quad8, hex20</p></td>
+<td><p>corner <span class="math notranslate nohighlight">\(a\)</span>: <span class="math notranslate nohighlight">\(\prod_i(1+\xi_i\xi_{a,i})\,(\sum_i\xi_i\xi_{a,i} - d + 1)/2^d\)</span>; mid-edge node of direction <span class="math notranslate nohighlight">\(j\)</span>:
+<span class="math notranslate nohighlight">\((1-\xi_j^2)\prod_{i\ne j}(1+\xi_i\xi_{a,i})/2^{d-1}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>linear on the unit simplex</p></td>
+<td><p>tri3, tet4</p></td>
+<td><p>the barycentric coordinates <span class="math notranslate nohighlight">\(\lambda_i\)</span>, <span class="math notranslate nohighlight">\((1-\sum\xi, \xi_1,\dots,\xi_d)\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>quadratic on the unit simplex</p></td>
+<td><p>tri6, tet10</p></td>
+<td><p>corner <span class="math notranslate nohighlight">\(\lambda_i(2\lambda_i - 1)\)</span>, mid-edge node <span class="math notranslate nohighlight">\(4\lambda_i\lambda_j\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The reference element of a cell type, its points, weights, shape functions and extrapolation matrix, is
+<a class="reference internal" href="../api/generated/dyna_jax.elements.reference_element.html#dyna_jax.elements.reference_element" title="dyna_jax.elements.reference_element"><code class="xref py py-func docutils literal notranslate"><span class="pre">reference_element()</span></code></a>. Implementation: <code class="docutils literal notranslate"><span class="pre">dyna_jax/elements/reference.py</span></code> and one module per
+cell (<code class="docutils literal notranslate"><span class="pre">hex8.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tet10.py</span></code>, …).</p>
+</section>
+<section id="th-fe-quadrature">
+<span id="quadrature"></span><h2>Quadrature<a class="headerlink" href="#th-fe-quadrature" title="Link to this heading">#</a></h2>
+<p>Each cell has one default rule, used for the stiffness, the mass and the loads; the rules are exact for the
+consistent mass of an affine cell, which needs twice the degree of the stiffness.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 14.0%" />
+<col style="width: 26.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Cell</p></th>
+<th class="head"><p>Rule (degree)</p></th>
+<th class="head"><p>Points (parent coordinates) and weights</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>tet4</p></td>
+<td><p>4 points (2)</p></td>
+<td><p><span class="math notranslate nohighlight">\((b,b,b)\)</span>, <span class="math notranslate nohighlight">\((a,b,b)\)</span>, <span class="math notranslate nohighlight">\((b,a,b)\)</span>, <span class="math notranslate nohighlight">\((b,b,a)\)</span>, <span class="math notranslate nohighlight">\(a = 0.5854101966249685\)</span>, <span class="math notranslate nohighlight">\(b = 0.1381966011250105\)</span>, <span class="math notranslate nohighlight">\(w = 1/24\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>tet10</p></td>
+<td><p>Walkington’s 14 points (5)</p></td>
+<td><p>two orbits <span class="math notranslate nohighlight">\((a,a,a,1-3a)\)</span>: <span class="math notranslate nohighlight">\(a_1 = 0.09273525031089085\)</span>, <span class="math notranslate nohighlight">\(w_1 = 0.012248840519393544\)</span>; <span class="math notranslate nohighlight">\(a_2 =
+0.31088591926330034\)</span>, <span class="math notranslate nohighlight">\(w_2 = 0.018781320953002337\)</span>; one orbit <span class="math notranslate nohighlight">\((b,b,\tfrac12-b,\tfrac12-b)\)</span>: <span class="math notranslate nohighlight">\(b =
+0.4544962958743485\)</span>, <span class="math notranslate nohighlight">\(w_3 = 0.007091003462847189\)</span> (barycentric)</p></td>
+</tr>
+<tr class="row-even"><td><p>tri3</p></td>
+<td><p>3 points (2)</p></td>
+<td><p><span class="math notranslate nohighlight">\((\tfrac16,\tfrac16)\)</span>, <span class="math notranslate nohighlight">\((\tfrac23,\tfrac16)\)</span>, <span class="math notranslate nohighlight">\((\tfrac16,\tfrac23)\)</span>, <span class="math notranslate nohighlight">\(w = 1/6\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>tri6</p></td>
+<td><p>Radon’s 7 points (5)</p></td>
+<td><p>the centroid, <span class="math notranslate nohighlight">\(w = 9/80\)</span> (times the area <span class="math notranslate nohighlight">\(1/2\)</span>); orbits <span class="math notranslate nohighlight">\((a,a,1-2a)\)</span>, <span class="math notranslate nohighlight">\(a = (6\mp\sqrt{15})/21\)</span>, <span class="math notranslate nohighlight">\(w =
+(155\mp\sqrt{15})/2400\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>hex8, quad4, line2</p></td>
+<td><p>Gauss-Legendre <span class="math notranslate nohighlight">\(2^d\)</span> (3)</p></td>
+<td><p><span class="math notranslate nohighlight">\(\pm1/\sqrt3\)</span> per direction</p></td>
+</tr>
+<tr class="row-odd"><td><p>hex20, quad8, line3</p></td>
+<td><p>Gauss <span class="math notranslate nohighlight">\(3^d\)</span> (5); reduced <span class="math notranslate nohighlight">\(2^d\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span>, <span class="math notranslate nohighlight">\(\pm\sqrt{3/5}\)</span> per direction</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>All points lie inside their cell and all weights are positive. On a tri3 in axisymmetry the mass <span class="math notranslate nohighlight">\(\rho N_aN_b r\)</span> is of
+degree 3: its total is exact, its entries are not. On curved cells no rule is exact: the rules are those of the
+straight-edged cell.</p>
+</section>
+<section id="th-fe-element-matrices">
+<span id="element-matrices-from-the-energy"></span><h2>Element matrices from the energy<a class="headerlink" href="#th-fe-element-matrices" title="Link to this heading">#</a></h2>
+<p><strong>Algorithm.</strong> For one cell <span class="math notranslate nohighlight">\(e\)</span> of nodes <span class="math notranslate nohighlight">\(\mathbf x_e\)</span> and displacements <span class="math notranslate nohighlight">\(\mathbf u_e\)</span>:</p>
+<ol class="arabic simple">
+<li><p>at each point <span class="math notranslate nohighlight">\(q\)</span>, the geometry <a class="reference internal" href="#equation-eq-fe-isoparametric">(4)</a> and the displacement gradient <span class="math notranslate nohighlight">\(\nabla\boldsymbol u_q =
+\sum_a\mathbf u_a\otimes\partial N_a/\partial\boldsymbol x\)</span>, completed to 3 x 3 for a planar cell
+(<a class="reference internal" href="#th-fe-planar"><span class="std std-ref">Planar hypotheses</span></a>);</p></li>
+<li><p>the material tangent at the point, <span class="math notranslate nohighlight">\(\mathbb C_q = \partial^2\psi(\operatorname{sym}\boldsymbol G)/\partial\boldsymbol
+G^2\)</span> at <span class="math notranslate nohighlight">\(\boldsymbol G = \nabla\boldsymbol u_q\)</span>, by <code class="docutils literal notranslate"><span class="pre">jax.hessian</span></code> on the 3 x 3 x 3 x 3 entries;</p></li>
+<li><p>the contraction</p></li>
+</ol>
+<div class="math notranslate nohighlight" id="equation-eq-fe-element-matrices">
+<span class="eqno">(5)<a class="headerlink" href="#equation-eq-fe-element-matrices" title="Link to this equation">#</a></span>\[K_{e,\,ai\,bk} = \sum_q \mathrm dV_q\,\frac{\partial N_a}{\partial x_j}(\boldsymbol\xi_q)\,
+\mathbb C_{q,\,ijkl}\,\frac{\partial N_b}{\partial x_l}(\boldsymbol\xi_q),\qquad
+M_{e,\,ai\,bk} = \sum_q \mathrm dV_q\,\rho\,N_a(\boldsymbol\xi_q)N_b(\boldsymbol\xi_q)\,\delta_{ik} .\]</div>
+<p>Automatic differentiation is applied at the material point only, on 9 entries, never to the cell or the assembled
+energy: the contraction is an explicit <code class="docutils literal notranslate"><span class="pre">einsum</span></code>. For a law whose energy is quadratic at fixed parameters (the linear
+laws, <code class="docutils literal notranslate"><span class="pre">_LINEAR</span></code> in <code class="docutils literal notranslate"><span class="pre">dyna_jax/elements/materials.py</span></code>) the energy of the cell is exactly <span class="math notranslate nohighlight">\(\tfrac12\mathbf u_e^{\mathsf T}
+\mathbf K_e\mathbf u_e\)</span>, so its internal force is <span class="math notranslate nohighlight">\(\mathbf K_e\mathbf u_e\)</span>, computed with the cell matrices once per
+analysis. The isotropic law is homogeneous of degree one in <span class="math notranslate nohighlight">\(E\)</span>,</p>
+<div class="math notranslate nohighlight" id="equation-eq-fe-scale">
+<span class="eqno">(6)<a class="headerlink" href="#equation-eq-fe-scale" title="Link to this equation">#</a></span>\[\mathbf K_e(E,\nu) = E\,\mathbf K_e(1,\nu),\]</div>
+<p>so that a batch over <span class="math notranslate nohighlight">\(E\)</span> (<code class="docutils literal notranslate"><span class="pre">jax.vmap</span></code>) shares one <span class="math notranslate nohighlight">\(\mathbf K_e(1,\nu)\)</span> per cell; the orthotropic law has no such scale. A
+law added to the library without being declared linear keeps the gradient of its energy.</p>
+<div class="dj-differentiable admonition">
+<p class="admonition-title">Differentiability</p>
+<p><span class="math notranslate nohighlight">\(\mathbf K_e\)</span>, <span class="math notranslate nohighlight">\(\mathbf M_e\)</span> and the internal forces are JAX functions of the coordinates <span class="math notranslate nohighlight">\(\mathbf x_e\)</span> (through
+<span class="math notranslate nohighlight">\(\mathbf J\)</span> and <span class="math notranslate nohighlight">\(\det\mathbf J\)</span>), of every parameter of the law, of <span class="math notranslate nohighlight">\(\rho\)</span> and of the thickness: <code class="docutils literal notranslate"><span class="pre">jax.jvp</span></code> and
+<code class="docutils literal notranslate"><span class="pre">jax.vjp</span></code> pass through them with no rule written by hand. The derivative with respect to the nodes is that of the
+shape optimization; it is not defined where <span class="math notranslate nohighlight">\(\det\mathbf J = 0\)</span>.</p>
+</div>
+<p>Implementation: <code class="docutils literal notranslate"><span class="pre">dyna_jax/elements/solid.py</span></code> (<a class="reference internal" href="../api/modules/dyna_jax.elements.solid.html#dyna_jax.elements.solid.stiffness_matrix" title="dyna_jax.elements.solid.stiffness_matrix"><code class="xref py py-func docutils literal notranslate"><span class="pre">stiffness_matrix()</span></code></a>,
+<a class="reference internal" href="../api/modules/dyna_jax.elements.solid.html#dyna_jax.elements.solid.mass_matrix" title="dyna_jax.elements.solid.mass_matrix"><code class="xref py py-func docutils literal notranslate"><span class="pre">mass_matrix()</span></code></a>, <a class="reference internal" href="../api/modules/dyna_jax.elements.solid.html#dyna_jax.elements.solid.material_tangent" title="dyna_jax.elements.solid.material_tangent"><code class="xref py py-func docutils literal notranslate"><span class="pre">material_tangent()</span></code></a>). Examples:
+<a class="reference internal" href="../learn/plot_03_shape_functions_and_quadrature.html"><span class="doc">3. Shape functions and quadrature</span></a>, <a class="reference internal" href="../learn/plot_04_materials_as_energies.html"><span class="doc">4. Materials as energies</span></a>.</p>
+</section>
+<section id="th-fe-assembly">
+<span id="assembly"></span><h2>Assembly<a class="headerlink" href="#th-fe-assembly" title="Link to this heading">#</a></h2>
+<p><strong>Pattern.</strong> The sparsity of <span class="math notranslate nohighlight">\(\mathbf K\)</span> is that of the node pairs of the cells: the unique (row node, column node)
+pairs, each a <span class="math notranslate nohighlight">\(d\times d\)</span> block (64 pairs for a hex8 instead of 576 dof pairs). The matrix is stored in compressed
+columns; the entry (row dof <span class="math notranslate nohighlight">\(di+a\)</span>, column dof <span class="math notranslate nohighlight">\(dj+b\)</span>) of the pair <span class="math notranslate nohighlight">\(k\)</span> of column node <span class="math notranslate nohighlight">\(j\)</span> sits at the closed position
+<span class="math notranslate nohighlight">\(d^2p_j + d\,n_jb + d(k - p_j) + a\)</span>, <span class="math notranslate nohighlight">\(p_j\)</span> the first pair of column node <span class="math notranslate nohighlight">\(j\)</span> and <span class="math notranslate nohighlight">\(n_j\)</span> its number of row nodes.</p>
+<p><strong>Values.</strong> The cell blocks are gathered by the index of their pair and summed by <code class="docutils literal notranslate"><span class="pre">jax.ops.segment_sum</span></code>; the free dofs
+are then selected (prescribed dofs removed, <a class="reference internal" href="#th-fe-dirichlet"><span class="std std-ref">Prescribed displacements</span></a>). The pattern is built once on the host; the values
+are a JAX function of the cell matrices, differentiable and batched by <code class="docutils literal notranslate"><span class="pre">jax.vmap</span></code>. With linear relations the assembly
+gives <span class="math notranslate nohighlight">\(\mathbf T^{\mathsf T}\mathbf K\mathbf T\)</span> by weights on the same principle (<a class="reference internal" href="#th-fe-relations"><span class="std std-ref">Linear relations</span></a>).
+Implementation: <code class="docutils literal notranslate"><span class="pre">dyna_jax/assembly/assembler.py</span></code>, <code class="docutils literal notranslate"><span class="pre">dyna_jax/linalg/sparse.py</span></code>; public entries
+<a class="reference internal" href="../api/generated/dyna_jax.assembly.Assembler.html#dyna_jax.assembly.Assembler" title="dyna_jax.assembly.Assembler"><code class="xref py py-class docutils literal notranslate"><span class="pre">Assembler</span></code></a>, <a class="reference internal" href="../api/generated/dyna_jax.model.Structure.html#dyna_jax.model.Structure.stiffness" title="dyna_jax.model.Structure.stiffness"><code class="xref py py-meth docutils literal notranslate"><span class="pre">stiffness()</span></code></a>. Example:
+<a class="reference internal" href="../learn/plot_06_assembly.html"><span class="doc">6. Assembly: the stiffness and mass matrices</span></a>.</p>
+</section>
+<section id="th-fe-mass">
+<span id="consistent-and-lumped-mass"></span><h2>Consistent and lumped mass<a class="headerlink" href="#th-fe-mass" title="Link to this heading">#</a></h2>
+<p>The consistent mass is <a class="reference internal" href="#equation-eq-fe-element-matrices">(5)</a>. The lumped mass is diagonal, its entry at node <span class="math notranslate nohighlight">\(a\)</span>:</p>
+<div class="math notranslate nohighlight" id="equation-eq-fe-lumped">
+<span class="eqno">(7)<a class="headerlink" href="#equation-eq-fe-lumped" title="Link to this equation">#</a></span>\[m_a = \rho\int_{\Omega_e} N_a\,\mathrm dV\ \ \text{(linear cells)},\qquad
+m_a = \rho\int_{\Omega_e} N_a^2\,\mathrm dV\;
+\frac{\int_{\Omega_e}\mathrm dV}{\sum_b\int_{\Omega_e} N_b^2\,\mathrm dV}\ \ \text{(hex20, tet10, quad8, tri6)} .\]</div>
+<p>The row sums of the linear cells are positive; those of the quadratic cells are not (a corner of a hex20 has a
+negative row sum), so these take the diagonal scaling of Hinton, Rock and Zienkiewicz <a class="footnote-reference brackets" href="#footcite-hinton1976" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a>, positive
+at every node and of the exact total mass. The thickness multiplies both in plane, <span class="math notranslate nohighlight">\(2\pi r\)</span> in axisymmetry. The
+lumped mass is the default of the explicit integration (<a class="reference internal" href="time_integration.html"><span class="doc">Time integration</span></a>). Implementation:
+<code class="docutils literal notranslate"><span class="pre">dyna_jax/model/structure.py</span></code> (<code class="docutils literal notranslate"><span class="pre">_cell_masses</span></code>), <a class="reference internal" href="../api/generated/dyna_jax.model.Structure.html#dyna_jax.model.Structure.mass" title="dyna_jax.model.Structure.mass"><code class="xref py py-meth docutils literal notranslate"><span class="pre">mass()</span></code></a>.</p>
+</section>
+<section id="th-fe-loads">
+<span id="loads"></span><h2>Loads<a class="headerlink" href="#th-fe-loads" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Nodal forces and moments</strong>, on the dofs of a region (<a class="reference internal" href="../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup.force" title="dyna_jax.model.Setup.force"><code class="xref py py-meth docutils literal notranslate"><span class="pre">force()</span></code></a>).</p></li>
+<li><p><strong>Gravity</strong> (<a class="reference internal" href="../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup.gravity" title="dyna_jax.model.Setup.gravity"><code class="xref py py-meth docutils literal notranslate"><span class="pre">gravity()</span></code></a>): node <span class="math notranslate nohighlight">\(a\)</span> of a cell takes <span class="math notranslate nohighlight">\(\rho\,\boldsymbol g\,V_a\)</span>, <span class="math notranslate nohighlight">\(V_a =
+\int_{\Omega_e}N_a\,\mathrm dV\)</span>, the row sums of the consistent mass of unit density. Their sum is the volume of the
+cell, exact for the default rule of every cell; on an affine cell a corner takes <span class="math notranslate nohighlight">\(-V/8\)</span> (hex20), <span class="math notranslate nohighlight">\(-V/12\)</span> (quad8),
+<span class="math notranslate nohighlight">\(-V/20\)</span> (tet10) or <span class="math notranslate nohighlight">\(0\)</span> (tri6).</p></li>
+<li><p><strong>Pressure</strong> (<a class="reference internal" href="../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup.pressure" title="dyna_jax.model.Setup.pressure"><code class="xref py py-meth docutils literal notranslate"><span class="pre">pressure()</span></code></a>), positive into the material: node <span class="math notranslate nohighlight">\(a\)</span> of a facet takes</p></li>
+</ul>
+<div class="math notranslate nohighlight" id="equation-eq-fe-pressure">
+<span class="eqno">(8)<a class="headerlink" href="#equation-eq-fe-pressure" title="Link to this equation">#</a></span>\[\mathbf f_a = -p\,\mathbf A_a,\qquad \mathbf A_a = \int_{\Gamma_e} N_a\,\boldsymbol n\,\mathrm dS
+= \int N_a\,(\boldsymbol t_\xi\times\boldsymbol t_\eta)\,\mathrm d\xi\,\mathrm d\eta ,\]</div>
+<p>the area vectors of the facet, integrated exactly by the facet’s own rule on curved and warped facets too (an integrand
+of degree 1 on a tri3 facet, 4 on a tri6, 2 and 5 per direction on a quad4 and a quad8). The facets are those of
+the initial geometry: the pressure does not follow their motion.</p>
+<p>Implementation: <code class="docutils literal notranslate"><span class="pre">dyna_jax/elements/surface.py</span></code> (<a class="reference internal" href="../api/modules/dyna_jax.elements.surface.html#dyna_jax.elements.surface.area_vectors" title="dyna_jax.elements.surface.area_vectors"><code class="xref py py-func docutils literal notranslate"><span class="pre">area_vectors()</span></code></a>),
+<code class="docutils literal notranslate"><span class="pre">dyna_jax/elements/solid.py</span></code> (<a class="reference internal" href="../api/modules/dyna_jax.elements.solid.html#dyna_jax.elements.solid.nodal_volumes" title="dyna_jax.elements.solid.nodal_volumes"><code class="xref py py-func docutils literal notranslate"><span class="pre">nodal_volumes()</span></code></a>),
+<a class="reference internal" href="../api/generated/dyna_jax.model.Structure.html#dyna_jax.model.Structure.load" title="dyna_jax.model.Structure.load"><code class="xref py py-meth docutils literal notranslate"><span class="pre">load()</span></code></a>. Example: <a class="reference internal" href="../learn/plot_05_boundary_conditions_and_loads.html"><span class="doc">5. Boundary conditions and loads</span></a>.</p>
+</section>
+<section id="th-fe-planar">
+<span id="planar-hypotheses"></span><h2>Planar hypotheses<a class="headerlink" href="#th-fe-planar" title="Link to this heading">#</a></h2>
+<p>A planar cell (tri3, tri6, quad4, quad8) completes its 2 x 2 gradient to 3 x 3, so that the 3D law serves:</p>
+<ul class="simple">
+<li><p><strong>Plane strain</strong>: <span class="math notranslate nohighlight">\(\varepsilon_{zz} = \varepsilon_{xz} = \varepsilon_{yz} = 0\)</span>; every integral times the
+thickness <span class="math notranslate nohighlight">\(t\)</span> (keyword <code class="docutils literal notranslate"><span class="pre">thickness</span></code>, 1.0 by default).</p></li>
+<li><p><strong>Plane stress</strong>: <span class="math notranslate nohighlight">\(\sigma_{zz} = \partial\psi/\partial\varepsilon_{zz} = 0\)</span>, <span class="math notranslate nohighlight">\(\varepsilon_{zz}\)</span> eliminated at each
+point by one Newton step from <span class="math notranslate nohighlight">\(\varepsilon_{zz} = 0\)</span>,</p></li>
+</ul>
+<div class="math notranslate nohighlight" id="equation-eq-fe-plane-stress">
+<span class="eqno">(9)<a class="headerlink" href="#equation-eq-fe-plane-stress" title="Link to this equation">#</a></span>\[\varepsilon_{zz} = -\frac{\partial_{zz}\psi(\boldsymbol\varepsilon)|_{\varepsilon_{zz}=0}}
+{\partial^2_{zz}\psi(\boldsymbol\varepsilon)|_{\varepsilon_{zz}=0}} ,\]</div>
+<p>exact for a quadratic energy, whose tangent is the Schur complement of <span class="math notranslate nohighlight">\(\mathbb C\)</span> on <span class="math notranslate nohighlight">\(zz\)</span> (<span class="math notranslate nohighlight">\(E/(1-\nu^2)\)</span> for the
+isotropic law); the laws that are not quadratic are in <a class="reference internal" href="constitutive_laws.html"><span class="doc">Constitutive laws</span></a>.</p>
+<ul class="simple">
+<li><p><strong>Axisymmetric</strong>: <span class="math notranslate nohighlight">\(x\)</span> is the radius <span class="math notranslate nohighlight">\(r\ge0\)</span>; the hoop strain <span class="math notranslate nohighlight">\(\varepsilon_{\theta\theta} = u_r/r = \sum_a (N_a/r)\,
+u_{a,r}\)</span> fills the entry <span class="math notranslate nohighlight">\([2,2]\)</span>; every integral is over the whole revolution, <span class="math notranslate nohighlight">\(\mathrm dV_q = 2\pi r_q\,w_q\det
+\mathbf J_q\)</span>. The stiffness takes the cross terms of the hoop strain with the in-plane gradient and
+<span class="math notranslate nohighlight">\(\mathbb C_{2222}(N_a/r)(N_b/r)\)</span>.</p></li>
+</ul>
+<p>With the operator <span class="math notranslate nohighlight">\(\mathsf G_{a,ijk}\)</span>, <span class="math notranslate nohighlight">\((\nabla\boldsymbol u)_{ij} = \sum_a\mathsf G_{a,ijk}u_{ak}\)</span> (<span class="math notranslate nohighlight">\(\delta_{ik}
+\partial N_a/\partial x_j\)</span>, plus <span class="math notranslate nohighlight">\(N_a/r\)</span> at <span class="math notranslate nohighlight">\(ij = 22\)</span>, <span class="math notranslate nohighlight">\(k = r\)</span> in axisymmetry), the stiffness of every hypothesis is
+<span class="math notranslate nohighlight">\(K_{e,ak\,bl} = \sum_q\mathrm dV_q\,\mathsf G_{a,ijk}\mathbb C_{ijmn}\mathsf G_{b,mnl}\)</span>. Implementation:
+<code class="docutils literal notranslate"><span class="pre">dyna_jax/elements/solid.py</span></code> (<code class="docutils literal notranslate"><span class="pre">HYPOTHESES</span></code>, <a class="reference internal" href="../api/modules/dyna_jax.elements.solid.html#dyna_jax.elements.solid.measure" title="dyna_jax.elements.solid.measure"><code class="xref py py-func docutils literal notranslate"><span class="pre">measure()</span></code></a>), the hypothesis given by
+<code class="docutils literal notranslate"><span class="pre">formulation=</span></code> of <a class="reference internal" href="../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup.elements" title="dyna_jax.model.Setup.elements"><code class="xref py py-meth docutils literal notranslate"><span class="pre">elements()</span></code></a>. Guide: <a class="reference internal" href="../user_guide/elements.html"><span class="doc">Elements</span></a>.</p>
+</section>
+<section id="th-fe-bbar">
+<span id="mean-dilatation-b-bar-of-the-hex8"></span><h2>Mean dilatation (B-bar) of the hex8<a class="headerlink" href="#th-fe-bbar" title="Link to this heading">#</a></h2>
+<p><strong>Problem.</strong> The full <span class="math notranslate nohighlight">\(2\times2\times2\)</span> rule of the hex8 locks as <span class="math notranslate nohighlight">\(\nu\to\tfrac12\)</span>: the incompressibility imposed at
+8 points per cell is too many constraints <a class="footnote-reference brackets" href="#footcite-nagtegaal1974" id="id4" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a>.</p>
+<p><strong>Method</strong> <a class="footnote-reference brackets" href="#footcite-hughes1980" id="id5" role="doc-noteref"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></a>. The dilatation of each point is replaced by its mean over the cell:</p>
+<div class="math notranslate nohighlight" id="equation-eq-fe-bbar">
+<span class="eqno">(10)<a class="headerlink" href="#equation-eq-fe-bbar" title="Link to this equation">#</a></span>\[\mathbf m_a = \frac{\sum_q \mathrm dV_q\,\partial N_a/\partial\boldsymbol x(\boldsymbol\xi_q)}{\sum_q \mathrm dV_q},
+\qquad \bar\theta = \sum_a\mathbf m_a\cdot\mathbf u_a,\qquad
+\nabla\boldsymbol u_q \leftarrow \nabla\boldsymbol u_q + \tfrac13\bigl(\bar\theta - \operatorname{tr}\nabla
+\boldsymbol u_q\bigr)\boldsymbol I .\]</div>
+<p>The modified operator is <span class="math notranslate nohighlight">\(\mathsf G_{a,ijk} + \delta_{ij}P_{q,ak}\)</span> with <span class="math notranslate nohighlight">\(P_{q,ak} = (m_{ak} - \partial N_a/\partial
+x_k(\boldsymbol\xi_q))/3\)</span>, contracted with <span class="math notranslate nohighlight">\(\mathbb C\)</span> as in <a class="reference internal" href="#equation-eq-fe-element-matrices">(5)</a>. The deviatoric strain and
+the shear stay those of the point; the pressure is one per cell.</p>
+<p><strong>Properties.</strong> It passes the patch test, lifts the volumetric locking and leaves no spurious mode
+(<code class="docutils literal notranslate"><span class="pre">tests/test_bbar.py</span></code>); it does not lift the shear locking in bending. <strong>Limits.</strong> <code class="docutils literal notranslate"><span class="pre">integration=&quot;bbar&quot;</span></code> is refused on
+a declaration holding other cells than hex8. The mass, the gravity and the cell volume
+keep the full rule.</p>
+</section>
+<section id="th-fe-reduced">
+<span id="reduced-integration"></span><h2>Reduced integration<a class="headerlink" href="#th-fe-reduced" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">integration=&quot;reduced&quot;</span></code> integrates the stiffness, the energy, the internal forces, the lifting and the stresses of
+hex20 and quad8 cells with the <span class="math notranslate nohighlight">\(2^d\)</span> Gauss rule <a class="footnote-reference brackets" href="#footcite-zienkiewicz1971" id="id6" role="doc-noteref"><span class="fn-bracket">[</span>6<span class="fn-bracket">]</span></a>; the mass, the gravity and the cell volume
+keep the full rule. It is refused on hex8 and quad4 (one point: zero-energy modes, and DynaJAX has <strong>no
+stabilization</strong>). <strong>Limits</strong> (<code class="docutils literal notranslate"><span class="pre">tests/test_reduced_integration.py</span></code>): a hex20 alone, a column of hex20 one cell across,
+or a quad8 alone has spurious zero-energy modes that a support does not hold; the build logs these cells at WARNING
+level. A hex20 with curved edges integrates the internal forces of a linear field only to the square of its curvature.
+A linear cell (hex8, tet4, quad4, tri3) under full integration locks as <span class="math notranslate nohighlight">\(\nu\to\tfrac12\)</span> (but in plane stress).</p>
+</section>
+<section id="th-fe-stress-recovery">
+<span id="stress-recovery"></span><h2>Stress recovery<a class="headerlink" href="#th-fe-stress-recovery" title="Link to this heading">#</a></h2>
+<p>At each point the stress is <span class="math notranslate nohighlight">\(\boldsymbol\sigma_q = \partial\psi/\partial\boldsymbol\varepsilon\)</span> with the law, the
+hypothesis and the mean dilatation that assembled <span class="math notranslate nohighlight">\(\mathbf K\)</span>. Each cell takes
+its point values to its nodes by the extrapolation matrix</p>
+<div class="math notranslate nohighlight" id="equation-eq-fe-extrapolation">
+<span class="eqno">(11)<a class="headerlink" href="#equation-eq-fe-extrapolation" title="Link to this equation">#</a></span>\[\mathbf E = \mathbf N^{+}\ \ (n_{\text{points}}\ge n_{\text{nodes}}),\qquad
+N_{qa} = N_a(\boldsymbol\xi_q),\]</div>
+<p>the least-squares nodal field of the point values (the inverse of <span class="math notranslate nohighlight">\(\mathbf N\)</span> for as many points as nodes). Under a
+reduced rule the pseudo-inverse is that of the corner element (hex8, quad4), each mid-edge node taking the mean of its
+two corners. The value at a node is the mean over the cells that touch it, across parts and materials: a stress jump
+at an interface is smoothed. Every tensor is exactly symmetric. Implementation: <code class="docutils literal notranslate"><span class="pre">dyna_jax/model/stress.py</span></code>,
+<code class="docutils literal notranslate"><span class="pre">dyna_jax/elements/reference.py</span></code>; entry <a class="reference internal" href="../api/generated/dyna_jax.model.Structure.html#dyna_jax.model.Structure.stress_state" title="dyna_jax.model.Structure.stress_state"><code class="xref py py-meth docutils literal notranslate"><span class="pre">stress_state()</span></code></a>.</p>
+</section>
+<section id="th-fe-damping">
+<span id="rayleigh-damping-per-component"></span><h2>Rayleigh damping per component<a class="headerlink" href="#th-fe-damping" title="Link to this heading">#</a></h2>
+<div class="math notranslate nohighlight" id="equation-eq-fe-rayleigh">
+<span class="eqno">(12)<a class="headerlink" href="#equation-eq-fe-rayleigh" title="Link to this equation">#</a></span>\[\mathbf C = \sum_c\bigl(\alpha_c\mathbf M_c + \beta_c\mathbf K_c\bigr),\qquad
+\alpha_c = \alpha_{\text{structure}} + \alpha_{\text{component}},\qquad
+\zeta(\omega) = \frac{\alpha}{2\omega} + \frac{\beta\omega}{2},\]</div>
+<p>assembled on the pattern of <span class="math notranslate nohighlight">\(\mathbf K\)</span>, symmetric and positive semidefinite; <span class="math notranslate nohighlight">\(\zeta\)</span> the ratio of a mode of a region
+of uniform <span class="math notranslate nohighlight">\((\alpha,\beta)\)</span>. The values are named <code class="docutils literal notranslate"><span class="pre">&quot;damping.mass&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;damping.stiffness&quot;</span></code>
+(<a class="reference internal" href="../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup.damping" title="dyna_jax.model.Setup.damping"><code class="xref py py-meth docutils literal notranslate"><span class="pre">damping()</span></code></a>) and <code class="docutils literal notranslate"><span class="pre">&quot;&lt;component&gt;.damping_mass&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;&lt;component&gt;.damping_stiffness&quot;</span></code>
+(<a class="reference internal" href="../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup.assign" title="dyna_jax.model.Setup.assign"><code class="xref py py-meth docutils literal notranslate"><span class="pre">assign()</span></code></a>). A modal ratio <code class="docutils literal notranslate"><span class="pre">&quot;damping.ratio&quot;</span></code> is no matrix: only the analyses on the modes
+take it (<a class="reference internal" href="time_integration.html"><span class="doc">Time integration</span></a>).</p>
+</section>
+<section id="th-fe-dirichlet">
+<span id="prescribed-displacements"></span><h2>Prescribed displacements<a class="headerlink" href="#th-fe-dirichlet" title="Link to this heading">#</a></h2>
+<p>The dofs are numbered node-major (<span class="math notranslate nohighlight">\(d\,\text{node} + \text{component}\)</span>). A prescribed dof is <strong>eliminated</strong>: it is no
+unknown, and its value <span class="math notranslate nohighlight">\(\mathbf u_p\)</span> enters the free equations as a lifting,</p>
+<div class="math notranslate nohighlight" id="equation-eq-fe-lifting">
+<span class="eqno">(13)<a class="headerlink" href="#equation-eq-fe-lifting" title="Link to this equation">#</a></span>\[\mathbf K_{ff}\,\mathbf u_f = \mathbf f_f - \mathbf K_{fp}\,\mathbf u_p ,\]</div>
+<p>computed as the gradient of the strain energy at the imposed field alone. The reaction is the residual
+on the prescribed dofs. Implementation: <code class="docutils literal notranslate"><span class="pre">dyna_jax/assembly/dofs.py</span></code> (<a class="reference internal" href="../api/generated/dyna_jax.assembly.DofMap.html#dyna_jax.assembly.DofMap" title="dyna_jax.assembly.DofMap"><code class="xref py py-class docutils literal notranslate"><span class="pre">DofMap</span></code></a>); entry
+<a class="reference internal" href="../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup.displacement" title="dyna_jax.model.Setup.displacement"><code class="xref py py-meth docutils literal notranslate"><span class="pre">displacement()</span></code></a>. Guide: <a class="reference internal" href="../user_guide/boundary_conditions.html"><span class="doc">Boundary conditions, loads and relations</span></a>.</p>
+</section>
+<section id="th-fe-relations">
+<span id="linear-relations"></span><h2>Linear relations<a class="headerlink" href="#th-fe-relations" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup.constraint" title="dyna_jax.model.Setup.constraint"><code class="xref py py-meth docutils literal notranslate"><span class="pre">constraint()</span></code></a> declares <span class="math notranslate nohighlight">\(\sum_i c_iu_i = v\)</span>, the first term its slave. With the slaves
+<span class="math notranslate nohighlight">\(S\)</span>, the prescribed dofs <span class="math notranslate nohighlight">\(P\)</span> and the retained free dofs <span class="math notranslate nohighlight">\(F\)</span>, <span class="math notranslate nohighlight">\(\mathbf C = [\mathbf C_S, \mathbf C_F, \mathbf C_P]\)</span> and</p>
+<div class="math notranslate nohighlight" id="equation-eq-fe-relations">
+<span class="eqno">(14)<a class="headerlink" href="#equation-eq-fe-relations" title="Link to this equation">#</a></span>\[\mathbf u_S = \mathbf T_S\mathbf u_F + \mathbf B_S\mathbf u_P + \mathbf V_S\mathbf v,\quad
+\mathbf T_S = -\mathbf C_S^{-1}\mathbf C_F,\ \mathbf B_S = -\mathbf C_S^{-1}\mathbf C_P,\ \mathbf V_S =
+\mathbf C_S^{-1};\qquad \mathbf u = \mathbf T\mathbf q + \mathbf u_0 ,\]</div>
+<p><span class="math notranslate nohighlight">\(\mathbf T = [\mathbf I;\mathbf T_S]\)</span> and <span class="math notranslate nohighlight">\(\mathbf u_0\)</span> the lifting. The equations solved are <span class="math notranslate nohighlight">\(\mathbf T^{\mathsf T}
+\mathbf K\mathbf T\mathbf q = \mathbf T^{\mathsf T}(\mathbf f - \mathbf K\mathbf u_0)\)</span> (master-slave elimination,
+exact). <span class="math notranslate nohighlight">\(\mathbf T_S\)</span>, <span class="math notranslate nohighlight">\(\mathbf B_S\)</span>, <span class="math notranslate nohighlight">\(\mathbf V_S\)</span> are computed once on the host; <span class="math notranslate nohighlight">\(\mathbf C_S\)</span> is diagonal or
+triangular for chains of slaves, factorized for a cycle, refused when singular (condition above <span class="math notranslate nohighlight">\(10^{12}\)</span>). Every
+analysis takes them; a value <span class="math notranslate nohighlight">\(v\)</span> is a named value <code class="docutils literal notranslate"><span class="pre">&quot;&lt;name&gt;.value&quot;</span></code>.</p>
+</section>
+<section id="th-fe-connections">
+<span id="connections-bonds-and-local-frames"></span><h2>Connections, bonds and local frames<a class="headerlink" href="#th-fe-connections" title="Link to this heading">#</a></h2>
+<p>All three are linear relations of <a class="reference internal" href="#equation-eq-fe-relations">(14)</a>, written at the build from the coordinates, in small
+rotations.</p>
+<ul class="simple">
+<li><p><strong>Rigid connection</strong> (<a class="reference internal" href="../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup.connection" title="dyna_jax.model.Setup.connection"><code class="xref py py-meth docutils literal notranslate"><span class="pre">connection()</span></code></a>, <code class="docutils literal notranslate"><span class="pre">kind=&quot;rigid&quot;</span></code>): <span class="math notranslate nohighlight">\(\boldsymbol u_i =
+\boldsymbol u_r + \boldsymbol\theta_r\times(\boldsymbol x_i - \boldsymbol x_r)\)</span>, <span class="math notranslate nohighlight">\(\boldsymbol\theta_i =
+\boldsymbol\theta_r\)</span>.</p></li>
+<li><p><strong>Mean connection</strong> (<code class="docutils literal notranslate"><span class="pre">kind=&quot;mean&quot;</span></code>): the reference node follows the weighted mean motion of the nodes,</p></li>
+</ul>
+<div class="math notranslate nohighlight" id="equation-eq-fe-mean-connection">
+<span class="eqno">(15)<a class="headerlink" href="#equation-eq-fe-mean-connection" title="Link to this equation">#</a></span>\[\bar{\boldsymbol u} = \frac{\sum_i w_i\boldsymbol u_i}{W},\quad
+\boldsymbol\theta = \mathbf J^{-1}\sum_i w_i\,\boldsymbol d_i\times\boldsymbol u_i,\quad
+\boldsymbol u_r = \bar{\boldsymbol u} + \boldsymbol\theta\times(\boldsymbol x_r - \boldsymbol c),\]</div>
+<p><span class="math notranslate nohighlight">\(W = \sum w_i\)</span>, <span class="math notranslate nohighlight">\(\boldsymbol c = \sum w_i\boldsymbol x_i/W\)</span>, <span class="math notranslate nohighlight">\(\boldsymbol d_i = \boldsymbol x_i - \boldsymbol c\)</span>,
+<span class="math notranslate nohighlight">\(\mathbf J = \sum w_i(|\boldsymbol d_i|^2\mathbf I - \boldsymbol d_i\boldsymbol d_i^{\mathsf T})\)</span>; a force and a
+moment on <span class="math notranslate nohighlight">\(r\)</span> spread as <span class="math notranslate nohighlight">\(\boldsymbol f_i = (w_i/W)\boldsymbol F + w_i\,(\mathbf J^{-1}(\boldsymbol M +
+  (\boldsymbol x_r - \boldsymbol c)\times\boldsymbol F))\times\boldsymbol d_i\)</span> (the transpose of the relation).
+The weights are equal, the areas <span class="math notranslate nohighlight">\(\int N_i\,\mathrm dS\)</span> of the facets (<code class="docutils literal notranslate"><span class="pre">weights=&quot;area&quot;</span></code>), or given per node.</p>
+<ul class="simple">
+<li><p><strong>Bond</strong> of two non-matching surfaces (<a class="reference internal" href="../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup.bond" title="dyna_jax.model.Setup.bond"><code class="xref py py-meth docutils literal notranslate"><span class="pre">bond()</span></code></a>): each slave node follows the point
+<span class="math notranslate nohighlight">\(\boldsymbol\xi_s\)</span> of the master facet it projects on, <span class="math notranslate nohighlight">\(\boldsymbol u_s = \sum_aN_a(\boldsymbol\xi_s)\boldsymbol
+u_a\)</span>, plus the terms of the rotation of the master that keep an offset slave exact for rigid motions; redundant
+equations are removed.</p></li>
+<li><p><strong>Local frame</strong> (<a class="reference internal" href="../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup.frame" title="dyna_jax.model.Setup.frame"><code class="xref py py-meth docutils literal notranslate"><span class="pre">frame()</span></code></a>): a displacement prescribed along an axis
+<span class="math notranslate nohighlight">\(\boldsymbol e'_c\)</span> is the relation <span class="math notranslate nohighlight">\(\boldsymbol e'_c\cdot\boldsymbol u_n = v_{c'}\)</span>, the axes taken at the build
+coordinates.</p></li>
+</ul>
+<div class="dj-differentiable admonition">
+<p class="admonition-title">Differentiability</p>
+<p>The coefficients <span class="math notranslate nohighlight">\(\mathbf T_S\)</span>, <span class="math notranslate nohighlight">\(\mathbf B_S\)</span>, <span class="math notranslate nohighlight">\(\mathbf V_S\)</span> of relations, connections, bonds and frames are host
+constants: the values <span class="math notranslate nohighlight">\(v\)</span>, <span class="math notranslate nohighlight">\(\mathbf u_p\)</span> and the loads are differentiable, the coefficients are not.
+<a class="reference internal" href="../api/generated/dyna_jax.model.Structure.html#dyna_jax.model.Structure.with_nodes" title="dyna_jax.model.Structure.with_nodes"><code class="xref py py-meth docutils literal notranslate"><span class="pre">with_nodes()</span></code></a> keeps the arms, weights and offsets of the build and refuses
+coordinates that move the nodes of a connection from their reference node, a bonded slave from its master point, or
+the nodes of a cylindrical frame about its axis (traced coordinates are not compared: a WARNING). The elimination of
+the prescribed dofs is a selection, linear and exact in its derivative.</p>
+</div>
+<p><strong>Limits.</strong> Small rotations only in connections and bonds; a rigid connection is refused in a planar
+model, and in axisymmetry but along <span class="math notranslate nohighlight">\(y\)</span>; a slave cannot be prescribed nor be the slave of two equations.
+Implementation: <code class="docutils literal notranslate"><span class="pre">dyna_jax/assembly/dofs.py</span></code>, <code class="docutils literal notranslate"><span class="pre">dyna_jax/model/_connections.py</span></code>, <code class="docutils literal notranslate"><span class="pre">dyna_jax/model/_bond.py</span></code>,
+<code class="docutils literal notranslate"><span class="pre">dyna_jax/model/_frames.py</span></code>. Verification: <a class="reference internal" href="../verification/verification.html"><span class="doc">Verification: does DynaJAX solve its equations right?</span></a>. To add a cell type:
+<a class="reference internal" href="../developer/adding_an_element.html"><span class="doc">Adding an element</span></a>.</p>
+</section>
+<section id="limits">
+<h2>Limits<a class="headerlink" href="#limits" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Small displacements and strains only.</p></li>
+<li><p>Linear cells (hex8, tet4, quad4, tri3) under full integration lock as <span class="math notranslate nohighlight">\(\nu\to\tfrac12\)</span>; B-bar is offered on hex8
+only.</p></li>
+<li><p>Reduced integration is offered on hex20 and quad8 only, without hourglass stabilization; isolated cells keep
+spurious zero-energy modes.</p></li>
+<li><p>The quadrature rules are those of straight-edged cells: no rule is exact on curved cells.</p></li>
+<li><p>Nodal stresses are averaged across materials: a jump at an interface is smoothed.</p></li>
+<li><p>Connections and bonds are linear relations in small rotations.</p></li>
+</ul>
+</section>
+<section id="implementation-and-examples">
+<h2>Implementation and examples<a class="headerlink" href="#implementation-and-examples" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Files: <code class="docutils literal notranslate"><span class="pre">dyna_jax/elements/reference.py</span></code> and one module per cell, <code class="docutils literal notranslate"><span class="pre">dyna_jax/elements/solid.py</span></code>,
+<code class="docutils literal notranslate"><span class="pre">dyna_jax/elements/surface.py</span></code>, <code class="docutils literal notranslate"><span class="pre">dyna_jax/assembly/assembler.py</span></code>, <code class="docutils literal notranslate"><span class="pre">dyna_jax/assembly/dofs.py</span></code>,
+<code class="docutils literal notranslate"><span class="pre">dyna_jax/linalg/sparse.py</span></code>, <code class="docutils literal notranslate"><span class="pre">dyna_jax/model/structure.py</span></code>, <code class="docutils literal notranslate"><span class="pre">dyna_jax/model/stress.py</span></code>,
+<code class="docutils literal notranslate"><span class="pre">dyna_jax/model/_connections.py</span></code>, <code class="docutils literal notranslate"><span class="pre">dyna_jax/model/_bond.py</span></code>, <code class="docutils literal notranslate"><span class="pre">dyna_jax/model/_frames.py</span></code>.</p></li>
+<li><p>Public entries: <a class="reference internal" href="../api/generated/dyna_jax.elements.reference_element.html#dyna_jax.elements.reference_element" title="dyna_jax.elements.reference_element"><code class="xref py py-func docutils literal notranslate"><span class="pre">reference_element()</span></code></a>, <a class="reference internal" href="../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup.elements" title="dyna_jax.model.Setup.elements"><code class="xref py py-meth docutils literal notranslate"><span class="pre">elements()</span></code></a>,
+<a class="reference internal" href="../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup.displacement" title="dyna_jax.model.Setup.displacement"><code class="xref py py-meth docutils literal notranslate"><span class="pre">displacement()</span></code></a>, <a class="reference internal" href="../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup.constraint" title="dyna_jax.model.Setup.constraint"><code class="xref py py-meth docutils literal notranslate"><span class="pre">constraint()</span></code></a>,
+<a class="reference internal" href="../api/generated/dyna_jax.model.Structure.html#dyna_jax.model.Structure.stiffness" title="dyna_jax.model.Structure.stiffness"><code class="xref py py-meth docutils literal notranslate"><span class="pre">stiffness()</span></code></a>, <a class="reference internal" href="../api/generated/dyna_jax.model.Structure.html#dyna_jax.model.Structure.mass" title="dyna_jax.model.Structure.mass"><code class="xref py py-meth docutils literal notranslate"><span class="pre">mass()</span></code></a>,
+<a class="reference internal" href="../api/generated/dyna_jax.model.Structure.html#dyna_jax.model.Structure.load" title="dyna_jax.model.Structure.load"><code class="xref py py-meth docutils literal notranslate"><span class="pre">load()</span></code></a>, <a class="reference internal" href="../api/generated/dyna_jax.model.Structure.html#dyna_jax.model.Structure.stress_state" title="dyna_jax.model.Structure.stress_state"><code class="xref py py-meth docutils literal notranslate"><span class="pre">stress_state()</span></code></a>.</p></li>
+<li><p>Examples: <a class="reference internal" href="../learn/plot_01_fem_in_one_dimension.html"><span class="doc">1. The finite element method in one dimension</span></a>, <a class="reference internal" href="../learn/plot_02_meshes_and_elements.html"><span class="doc">2. Meshes and elements</span></a>,
+<a class="reference internal" href="../learn/plot_03_shape_functions_and_quadrature.html"><span class="doc">3. Shape functions and quadrature</span></a>, <a class="reference internal" href="../learn/plot_06_assembly.html"><span class="doc">6. Assembly: the stiffness and mass matrices</span></a>, <a class="reference internal" href="../user_guide/elements.html"><span class="doc">Elements</span></a>,
+<a class="reference internal" href="../verification/verification.html"><span class="doc">Verification: does DynaJAX solve its equations right?</span></a>.</p></li>
+</ul>
+<p>.. rubric:: References</p>
+<div class="docutils container" id="id7">
+</div>
+</section>
+</section>
+<hr class="footnotes docutils" />
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="footcite-hughes2000" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
+<p>Thomas J. R. Hughes. <em>The Finite Element Method: Linear Static and Dynamic Finite Element Analysis</em>. Dover Publications, Mineola, NY, 2000.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-zienkiewicz2013" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">2</a><span class="fn-bracket">]</span></span>
+<p>O. C. Zienkiewicz, R. L. Taylor, and J. Z. Zhu. <em>The Finite Element Method: Its Basis and Fundamentals</em>. Butterworth-Heinemann, Oxford, 7 edition, 2013.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-hinton1976" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id3">3</a><span class="fn-bracket">]</span></span>
+<p>E. Hinton, T. Rock, and O. C. Zienkiewicz. A note on mass lumping and related processes in the finite element method. <em>Earthquake Engineering &amp; Structural Dynamics</em>, 4(3):245–249, 1976. <a class="reference external" href="https://doi.org/10.1002/eqe.4290040305">doi:10.1002/eqe.4290040305</a>.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-nagtegaal1974" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id4">4</a><span class="fn-bracket">]</span></span>
+<p>J. C. Nagtegaal, D. M. Parks, and J. R. Rice. On numerically accurate finite element solutions in the fully plastic range. <em>Computer Methods in Applied Mechanics and Engineering</em>, 4(2):153–177, 1974.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-hughes1980" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id5">5</a><span class="fn-bracket">]</span></span>
+<p>Thomas J. R. Hughes. Generalization of selective integration procedures to anisotropic and nonlinear media. <em>International Journal for Numerical Methods in Engineering</em>, 15(9):1413–1418, 1980.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-zienkiewicz1971" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id6">6</a><span class="fn-bracket">]</span></span>
+<p>O. C. Zienkiewicz, R. L. Taylor, and J. M. Too. Reduced integration technique in general analysis of plates and shells. <em>International Journal for Numerical Methods in Engineering</em>, 3(2):275–290, 1971. <a class="reference external" href="https://doi.org/10.1002/nme.1620030211">doi:10.1002/nme.1620030211</a>.</p>
+</aside>
+</aside>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Theory manual</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="structural_elements.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Structural elements</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-fe-weak-form">Elastostatics and elastodynamics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-fe-interpolation">Isoparametric interpolation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-fe-quadrature">Quadrature</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-fe-element-matrices">Element matrices from the energy</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-fe-assembly">Assembly</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-fe-mass">Consistent and lumped mass</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-fe-loads">Loads</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-fe-planar">Planar hypotheses</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-fe-bbar">Mean dilatation (B-bar) of the hex8</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-fe-reduced">Reduced integration</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-fe-stress-recovery">Stress recovery</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-fe-damping">Rayleigh damping per component</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-fe-dirichlet">Prescribed displacements</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-fe-relations">Linear relations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-fe-connections">Connections, bonds and local frames</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#limits">Limits</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#implementation-and-examples">Implementation and examples</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Sacha Durain.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 19 Dec 2026.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

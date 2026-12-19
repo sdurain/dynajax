@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>The whole API on one model &#8212; DynaJAX</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/dynajax.css?v=f5b3d650" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'getting_started/guide';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://sdurain.github.io/dynajax/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://sdurain.github.io/dynajax/dev/getting_started/guide.html" />
+    <link rel="icon" href="../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="How-to guides" href="../howto/index.html" />
+    <link rel="prev" title="A first inverse problem: the modulus and the density of a cantilever" href="../learn/plot_12_first_inverse_problem.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="dev" />
+    <meta name="docbuild:last-update" content="19 Dec 2026"/>
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs..."
+         aria-label="Search the docs..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo-light.svg" class="logo__image only-light" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+    <img src="../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+  
+  
+    <p class="title logo__title">DynaJAX</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../learn/index.html">DynaJAX 101</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../learn/plot_01_fem_in_one_dimension.html">1. The finite element method in one dimension</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../learn/plot_02_meshes_and_elements.html">2. Meshes and elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../learn/plot_03_shape_functions_and_quadrature.html">3. Shape functions and quadrature</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../learn/plot_04_materials_as_energies.html">4. Materials as energies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../learn/plot_05_boundary_conditions_and_loads.html">5. Boundary conditions and loads</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../learn/plot_06_assembly.html">6. Assembly: the stiffness and mass matrices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../learn/plot_07_static_analysis.html">Static analysis: a cantilever, its convergence and its reactions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../learn/plot_08_modal_analysis.html">Modal analysis: the free vibrations of a cantilever</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../learn/plot_09_structural_dynamics.html">Structural dynamics: a step load, damping, time steps and a frequency response</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../learn/plot_10_automatic_differentiation.html">Automatic differentiation: JAX for the mechanician</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../learn/plot_11_sensitivity_analysis.html">Sensitivity analysis: where a cantilever is sensitive</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../learn/plot_12_first_inverse_problem.html">A first inverse problem: the modulus and the density of a cantilever</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">The whole API on one model</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../tutorials/index.html" class="nav-link">Tutorials</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">The whole API on one model</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="the-whole-api-on-one-model">
+<h1>The whole API on one model<a class="headerlink" href="#the-whole-api-on-one-model" title="Link to this heading">#</a></h1>
+<p>One cantilever taken through every step of the library, on one page: statics, modes, derivatives and batches, a
+transient, a model read from a file, a contact, and the choice of the device. Its blocks run one after the other;
+each <code class="docutils literal notranslate"><span class="pre">assert</span></code> is a figure the page claims, checked at every build.</p>
+<p>This guide goes from an installation to a first model, its statics, its modes, its derivatives, its transient
+response, a model read from a file, a contact, and the choice of the device. Every Python block is run by
+<code class="docutils literal notranslate"><span class="pre">tests/test_getting_started.py</span></code>, one after the other in one namespace: a block that stops working fails the test,
+and the <code class="docutils literal notranslate"><span class="pre">assert</span></code> lines are the figures this guide claims. The user guide of the documentation site describes each
+feature in detail, and its API reference lists every public name.</p>
+<section id="install">
+<h2>Install<a class="headerlink" href="#install" title="Link to this heading">#</a></h2>
+<p>Clone the repository from GitHub, then, from its root:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>~/venv-dyna-jax<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">source</span><span class="w"> </span>~/venv-dyna-jax/bin/activate
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
+</pre></div>
+</div>
+<p>The optional extras (mesh readers, viewer, notebooks, PARDISO, GPU) are listed on the Installation page of the
+documentation site.</p>
+<p>The import is <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">dyna_jax</span> <span class="pre">as</span> <span class="pre">dj</span></code>. The library has no mesher: a mesh comes from a file (see “A model read from
+a file”) or from your own code, as the first model does. Units are yours to choose; this guide uses SI.</p>
+</section>
+<section id="a-first-model-a-cantilever">
+<h2>A first model: a cantilever<a class="headerlink" href="#a-first-model-a-cantilever" title="Link to this heading">#</a></h2>
+<p>A box of hex8 cells, numbered as the library numbers them (node <code class="docutils literal notranslate"><span class="pre">i</span> <span class="pre">+</span> <span class="pre">(nx</span> <span class="pre">+</span> <span class="pre">1)</span> <span class="pre">*</span> <span class="pre">(j</span> <span class="pre">+</span> <span class="pre">(ny</span> <span class="pre">+</span> <span class="pre">1)</span> <span class="pre">*</span> <span class="pre">k)</span></code>, the
+bottom face of a cell counter-clockwise, then its top face):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">jax</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">jax.numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jnp</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">dyna_jax</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dj</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">box_mesh</span><span class="p">(</span><span class="n">nx</span><span class="p">,</span> <span class="n">ny</span><span class="p">,</span> <span class="n">nz</span><span class="p">,</span> <span class="n">lx</span><span class="p">,</span> <span class="n">ly</span><span class="p">,</span> <span class="n">lz</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""A box of hex8 cells."""</span>
+    <span class="n">axes</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">length</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">length</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">((</span><span class="n">lx</span><span class="p">,</span> <span class="n">nx</span><span class="p">),</span> <span class="p">(</span><span class="n">ly</span><span class="p">,</span> <span class="n">ny</span><span class="p">),</span> <span class="p">(</span><span class="n">lz</span><span class="p">,</span> <span class="n">nz</span><span class="p">))]</span>
+    <span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">Z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="o">*</span><span class="n">axes</span><span class="p">,</span> <span class="n">indexing</span><span class="o">=</span><span class="s2">"ij"</span><span class="p">)</span>
+    <span class="n">nodes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">Z</span><span class="p">],</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+    <span class="n">nodes</span> <span class="o">=</span> <span class="n">nodes</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">node</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">k</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">i</span> <span class="o">+</span> <span class="p">(</span><span class="n">nx</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">j</span> <span class="o">+</span> <span class="p">(</span><span class="n">ny</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">k</span><span class="p">)</span>
+
+    <span class="n">grid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">nx</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">ny</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">nz</span><span class="p">),</span>
+                       <span class="n">indexing</span><span class="o">=</span><span class="s2">"ij"</span><span class="p">)</span>
+    <span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">k</span> <span class="o">=</span> <span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">grid</span><span class="p">)</span>
+    <span class="n">corners</span> <span class="o">=</span> <span class="p">[</span><span class="n">node</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">k</span><span class="p">),</span> <span class="n">node</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">k</span><span class="p">),</span> <span class="n">node</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">k</span><span class="p">),</span>
+               <span class="n">node</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">k</span><span class="p">),</span> <span class="n">node</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span> <span class="n">node</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span>
+               <span class="n">node</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span> <span class="n">node</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)]</span>
+    <span class="k">return</span> <span class="n">dj</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">Mesh</span><span class="p">(</span><span class="n">nodes</span><span class="p">,</span> <span class="p">{</span><span class="s2">"hex8"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span><span class="n">corners</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)})</span>
+
+
+<span class="n">L</span><span class="p">,</span> <span class="n">H</span><span class="p">,</span> <span class="n">B</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.1</span>
+<span class="n">mesh</span> <span class="o">=</span> <span class="n">box_mesh</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">L</span><span class="p">,</span> <span class="n">B</span><span class="p">,</span> <span class="n">H</span><span class="p">)</span><span class="o">.</span><span class="n">with_degree</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>   <span class="c1"># quadratic hex20 cells</span>
+<span class="n">root</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">mesh</span><span class="o">.</span><span class="n">nodes</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="mf">0.0</span><span class="p">))</span>
+<span class="n">tip</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">mesh</span><span class="o">.</span><span class="n">nodes</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">L</span><span class="p">))</span>
+<span class="n">mesh</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">with_sets</span><span class="p">(</span><span class="n">node_sets</span><span class="o">=</span><span class="p">{</span><span class="s2">"root"</span><span class="p">:</span> <span class="n">root</span><span class="p">,</span> <span class="s2">"tip"</span><span class="p">:</span> <span class="n">tip</span><span class="p">})</span>
+</pre></div>
+</div>
+<p>Take quadratic cells for bending: hex8 and tet4 cells lock (they are far too stiff in a slender beam). The same
+cantilever in hex8, 4 cells long and one across, gives 0.28 of the deflection of Timoshenko’s beam; hex20 cells give
+0.98 of it with 10 x 1 x 1 cells. <code class="docutils literal notranslate"><span class="pre">mesh.with_degree(2)</span></code> makes the cells quadratic.</p>
+<p>The model is declared on the mesh, one call per line; <code class="docutils literal notranslate"><span class="pre">build()</span></code> checks it once and gives the structure that the
+analyses take. Every number is a named value (<code class="docutils literal notranslate"><span class="pre">&quot;steel.E&quot;</span></code> here): the derivatives and the batches vary them.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">setup</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">Setup</span><span class="p">(</span><span class="n">mesh</span><span class="p">)</span>
+<span class="n">setup</span><span class="o">.</span><span class="n">material</span><span class="p">(</span><span class="s2">"steel"</span><span class="p">,</span> <span class="n">E</span><span class="o">=</span><span class="mf">210e9</span><span class="p">,</span> <span class="n">nu</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">rho</span><span class="o">=</span><span class="mf">7850.0</span><span class="p">)</span>
+<span class="n">setup</span><span class="o">.</span><span class="n">displacement</span><span class="p">(</span><span class="s2">"clamp"</span><span class="p">,</span> <span class="n">nodes</span><span class="o">=</span><span class="s2">"root"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+<span class="n">setup</span><span class="o">.</span><span class="n">force</span><span class="p">(</span><span class="s2">"end"</span><span class="p">,</span> <span class="n">nodes</span><span class="o">=</span><span class="s2">"tip"</span><span class="p">,</span> <span class="n">z</span><span class="o">=-</span><span class="mf">1e3</span><span class="p">,</span> <span class="n">total</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>  <span class="c1"># 1 kN, shared</span>
+<span class="n">setup</span><span class="o">.</span><span class="n">damping</span><span class="p">(</span><span class="n">mass</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>                       <span class="c1"># zero for now</span>
+<span class="n">structure</span> <span class="o">=</span> <span class="n">setup</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+<span class="n">K</span><span class="p">,</span> <span class="n">M</span> <span class="o">=</span> <span class="n">structure</span><span class="o">.</span><span class="n">stiffness</span><span class="p">(),</span> <span class="n">structure</span><span class="o">.</span><span class="n">mass</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>A model of one material needs nothing more: it takes every cell. With several, <code class="docutils literal notranslate"><span class="pre">material</span></code> defines (one steel on
+thirty components is written once) and <code class="docutils literal notranslate"><span class="pre">assign</span></code> gives it to cells, a region (a part, an
+element set, numbers) or a list of regions:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">half</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">n_cells</span> <span class="o">//</span> <span class="mi">2</span>                             <span class="c1"># cells by number, or by name</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">Setup</span><span class="p">(</span><span class="n">mesh</span><span class="p">)</span>
+<span class="n">model</span><span class="o">.</span><span class="n">material</span><span class="p">(</span><span class="s2">"steel"</span><span class="p">,</span> <span class="n">E</span><span class="o">=</span><span class="mf">210e9</span><span class="p">,</span> <span class="n">nu</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">rho</span><span class="o">=</span><span class="mf">7850.0</span><span class="p">)</span>
+<span class="n">model</span><span class="o">.</span><span class="n">material</span><span class="p">(</span><span class="s2">"aluminium"</span><span class="p">,</span> <span class="n">E</span><span class="o">=</span><span class="mf">77e9</span><span class="p">,</span> <span class="n">nu</span><span class="o">=</span><span class="mf">0.32</span><span class="p">,</span> <span class="n">rho</span><span class="o">=</span><span class="mf">2760.0</span><span class="p">)</span>
+<span class="n">model</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="s2">"steel"</span><span class="p">,</span> <span class="n">cells</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">half</span><span class="p">))</span>         <span class="c1"># a region, or a list of them</span>
+<span class="n">model</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="s2">"aluminium"</span><span class="p">,</span> <span class="n">cells</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">half</span><span class="p">,</span> <span class="n">mesh</span><span class="o">.</span><span class="n">n_cells</span><span class="p">))</span>
+<span class="n">mixed</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>                                <span class="c1"># the build checks every cell</span>
+</pre></div>
+</div>
+</section>
+<section id="statics">
+<h2>Statics<a class="headerlink" href="#statics" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">static_analysis</span></code> gives the equilibrium with the declared values: the displacement of each node, the reactions on the
+prescribed dofs, and the stresses that follow from the displacement:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">static</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">static_analysis</span><span class="p">(</span><span class="n">structure</span><span class="p">)</span>
+<span class="n">u</span> <span class="o">=</span> <span class="n">static</span><span class="o">.</span><span class="n">displacement</span>                              <span class="c1"># [n_nodes, 3]</span>
+<span class="n">tip_deflection</span> <span class="o">=</span> <span class="o">-</span><span class="n">u</span><span class="p">[</span><span class="n">tip</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>                   <span class="c1"># the tip moves down</span>
+<span class="n">G</span> <span class="o">=</span> <span class="mf">210e9</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="mf">1.3</span><span class="p">)</span>
+<span class="n">timoshenko</span> <span class="o">=</span> <span class="p">(</span><span class="mf">1e3</span> <span class="o">*</span> <span class="n">L</span><span class="o">**</span><span class="mi">3</span> <span class="o">/</span> <span class="p">(</span><span class="mi">3</span> <span class="o">*</span> <span class="mf">210e9</span> <span class="o">*</span> <span class="n">B</span> <span class="o">*</span> <span class="n">H</span><span class="o">**</span><span class="mi">3</span> <span class="o">/</span> <span class="mi">12</span><span class="p">)</span>
+              <span class="o">+</span> <span class="mf">1e3</span> <span class="o">*</span> <span class="n">L</span> <span class="o">/</span> <span class="p">(</span><span class="mi">5</span> <span class="o">/</span> <span class="mi">6</span> <span class="o">*</span> <span class="n">G</span> <span class="o">*</span> <span class="n">B</span> <span class="o">*</span> <span class="n">H</span><span class="p">))</span>
+<span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">tip_deflection</span> <span class="o">/</span> <span class="n">timoshenko</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.03</span>   <span class="c1"># Timoshenko beam</span>
+<span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">static</span><span class="o">.</span><span class="n">reactions</span><span class="p">[</span><span class="n">root</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">-</span> <span class="mf">1e3</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-3</span>
+<span class="n">stress</span> <span class="o">=</span> <span class="n">structure</span><span class="o">.</span><span class="n">stress_state</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+<span class="n">von_mises</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">elements</span><span class="o">.</span><span class="n">materials</span><span class="o">.</span><span class="n">von_mises</span><span class="p">(</span><span class="n">stress</span><span class="o">.</span><span class="n">stress</span><span class="p">)</span>
+<span class="n">bending</span> <span class="o">=</span> <span class="mf">1e3</span> <span class="o">*</span> <span class="n">L</span> <span class="o">*</span> <span class="p">(</span><span class="n">H</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">B</span> <span class="o">*</span> <span class="n">H</span><span class="o">**</span><span class="mi">3</span> <span class="o">/</span> <span class="mi">12</span><span class="p">)</span>        <span class="c1"># P L c / I</span>
+<span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">von_mises</span><span class="o">.</span><span class="n">max</span><span class="p">())</span> <span class="o">/</span> <span class="n">bending</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.1</span>
+</pre></div>
+</div>
+<p>The deflection is that of a beam with shear, <code class="docutils literal notranslate"><span class="pre">P</span> <span class="pre">L^3</span> <span class="pre">/</span> <span class="pre">(3</span> <span class="pre">E</span> <span class="pre">I)</span> <span class="pre">+</span> <span class="pre">P</span> <span class="pre">L</span> <span class="pre">/</span> <span class="pre">(kappa</span> <span class="pre">G</span> <span class="pre">A)</span></code> with <code class="docutils literal notranslate"><span class="pre">kappa</span> <span class="pre">=</span> <span class="pre">5/6</span></code> and
+<code class="docutils literal notranslate"><span class="pre">G</span> <span class="pre">=</span> <span class="pre">E</span> <span class="pre">/</span> <span class="pre">(2</span> <span class="pre">(1</span> <span class="pre">+</span> <span class="pre">nu))</span></code>; the model gives it within 1.5 % (the test allows 3 %). The reactions sum to the load, and
+the von Mises stress at the root is the bending stress <code class="docutils literal notranslate"><span class="pre">P</span> <span class="pre">L</span> <span class="pre">c</span> <span class="pre">/</span> <span class="pre">I</span></code> to within 10 %.</p>
+</section>
+<section id="modes">
+<h2>Modes<a class="headerlink" href="#modes" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">modal</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">modal_analysis</span><span class="p">(</span><span class="n">K</span><span class="p">,</span> <span class="n">M</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>          <span class="c1"># the three lowest</span>
+<span class="n">f1</span> <span class="o">=</span> <span class="n">modal</span><span class="o">.</span><span class="n">frequencies</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">beam</span> <span class="o">=</span> <span class="mf">1.875</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span>
+    <span class="mf">210e9</span> <span class="o">*</span> <span class="n">B</span> <span class="o">*</span> <span class="n">H</span><span class="o">**</span><span class="mi">3</span> <span class="o">/</span> <span class="mi">12</span> <span class="o">/</span> <span class="p">(</span><span class="mf">7850.0</span> <span class="o">*</span> <span class="n">B</span> <span class="o">*</span> <span class="n">H</span> <span class="o">*</span> <span class="n">L</span><span class="o">**</span><span class="mi">4</span><span class="p">))</span>
+<span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">f1</span> <span class="o">/</span> <span class="n">beam</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.03</span>                     <span class="c1"># Euler-Bernoulli</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">modal.modes</span></code> are the mode shapes, <code class="docutils literal notranslate"><span class="pre">modal.eigenvalues</span></code> the squares of the angular frequencies.</p>
+<p>The section of this cantilever is square, so its bending modes come in pairs of equal frequency (modes 1 and 2 in the
+two directions): the frequencies are right, and <code class="docutils literal notranslate"><span class="pre">modal_analysis</span></code> gives no warning. Only when you differentiate it warns
+<code class="docutils literal notranslate"><span class="pre">repeated</span> <span class="pre">eigenvalues:</span> <span class="pre">their</span> <span class="pre">eigenvector</span> <span class="pre">derivatives</span> <span class="pre">are</span> <span class="pre">undefined</span></code>: the derivatives of the mode shapes of a pair do
+not exist (a mode of a pair is any combination of the two). A rectangular section (<code class="docutils literal notranslate"><span class="pre">B</span> <span class="pre">!=</span> <span class="pre">H</span></code>) has no such pair.</p>
+</section>
+<section id="derivatives-and-batches">
+<h2>Derivatives and batches<a class="headerlink" href="#derivatives-and-batches" title="Link to this heading">#</a></h2>
+<p>Named values are differentiable. The tip deflection is proportional to <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">/</span> <span class="pre">E</span></code>, so its derivative with respect to the
+Young’s modulus is <code class="docutils literal notranslate"><span class="pre">-deflection</span> <span class="pre">/</span> <span class="pre">E</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">tip_deflection_of</span><span class="p">(</span><span class="n">E</span><span class="p">):</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">static_analysis</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="p">{</span><span class="s2">"steel.E"</span><span class="p">:</span> <span class="n">E</span><span class="p">})</span>
+    <span class="k">return</span> <span class="o">-</span><span class="n">result</span><span class="o">.</span><span class="n">displacement</span><span class="p">[</span><span class="n">tip</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+
+
+<span class="n">E_nominal</span> <span class="o">=</span> <span class="mf">210e9</span>
+<span class="n">sensitivity</span> <span class="o">=</span> <span class="n">jax</span><span class="o">.</span><span class="n">grad</span><span class="p">(</span><span class="n">tip_deflection_of</span><span class="p">)(</span><span class="n">E_nominal</span><span class="p">)</span>
+<span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">sensitivity</span> <span class="o">/</span> <span class="p">(</span><span class="o">-</span><span class="n">tip_deflection</span> <span class="o">/</span> <span class="n">E_nominal</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-8</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">jax.vmap</span></code> runs a batch of cases with one compilation; here the modulus takes three values:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">moduli</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">150e9</span><span class="p">,</span> <span class="mf">210e9</span><span class="p">,</span> <span class="mf">300e9</span><span class="p">])</span>
+<span class="n">deflections</span> <span class="o">=</span> <span class="n">jax</span><span class="o">.</span><span class="n">vmap</span><span class="p">(</span><span class="n">tip_deflection_of</span><span class="p">)(</span><span class="n">moduli</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">jnp</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">deflections</span> <span class="o">*</span> <span class="n">moduli</span><span class="p">,</span> <span class="n">deflections</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">E_nominal</span><span class="p">,</span>
+                    <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-6</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="a-transient-response">
+<h2>A transient response<a class="headerlink" href="#a-transient-response" title="Link to this heading">#</a></h2>
+<p>A load applied at once, at <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">0</span></code>, makes the tip swing past its static deflection. The damping is Rayleigh’s mass
+term <code class="docutils literal notranslate"><span class="pre">alpha</span> <span class="pre">M</span></code>: the line <code class="docutils literal notranslate"><span class="pre">setup.damping(mass=0.0)</span></code> of the first model declared the named value <code class="docutils literal notranslate"><span class="pre">&quot;damping.mass&quot;</span></code>,
+so that its value can now be given through <code class="docutils literal notranslate"><span class="pre">values</span></code>; <code class="docutils literal notranslate"><span class="pre">alpha</span> <span class="pre">=</span> <span class="pre">2</span> <span class="pre">zeta</span> <span class="pre">omega_1</span></code> puts a
+damping ratio of 2 % on the first mode. The load is a function of time, evaluated at each step:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">t</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mi">501</span><span class="p">)</span>                     <span class="c1"># five periods</span>
+<span class="n">alpha</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="mf">0.02</span> <span class="o">*</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">jnp</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">f1</span>
+<span class="n">load</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"time"</span><span class="p">:</span> <span class="n">t</span><span class="p">,</span> <span class="s2">"end.z"</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="o">-</span><span class="mf">1e3</span> <span class="o">*</span> <span class="n">jnp</span><span class="o">.</span><span class="n">ones_like</span><span class="p">(</span><span class="n">s</span><span class="p">)}</span>
+<span class="n">motion</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">transient_analysis</span><span class="p">(</span>
+    <span class="n">structure</span><span class="p">,</span> <span class="p">{</span><span class="s2">"damping.mass"</span><span class="p">:</span> <span class="n">alpha</span><span class="p">},</span> <span class="n">load</span><span class="p">,</span>
+    <span class="n">observe</span><span class="o">=</span><span class="p">{</span><span class="s2">"tip"</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">r</span><span class="p">:</span> <span class="o">-</span><span class="n">r</span><span class="o">.</span><span class="n">displacement</span><span class="p">[</span><span class="n">tip</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()})</span>
+<span class="n">peak</span> <span class="o">=</span> <span class="n">motion</span><span class="o">.</span><span class="n">observed</span><span class="p">[</span><span class="s2">"tip"</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">/</span> <span class="n">tip_deflection</span>
+<span class="n">expected</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mf">0.02</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="mf">0.02</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span>
+<span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">peak</span> <span class="o">/</span> <span class="n">expected</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.03</span>
+</pre></div>
+</div>
+<p>For one mode of damping ratio <code class="docutils literal notranslate"><span class="pre">zeta</span></code>, the peak of a suddenly applied load is <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">+</span> <span class="pre">exp(-zeta</span> <span class="pre">pi</span> <span class="pre">/</span> <span class="pre">sqrt(1</span> <span class="pre">-</span> <span class="pre">zeta^2))</span></code>
+times the static deflection: 1.939 here. The transient of the cantilever, dominated by its first mode, gives that
+figure within 3 %. <code class="docutils literal notranslate"><span class="pre">transient_settings</span></code> chooses the scheme (generalized-alpha by default) and its numerical damping.</p>
+</section>
+<section id="a-model-read-from-a-file">
+<h2>A model read from a file<a class="headerlink" href="#a-model-read-from-a-file" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">read_deck</span></code> reads the mesh and the named groups of a model file; the materials, the boundary conditions and the loads
+are declared in dyna_jax, on those groups. This example writes a two-cell Abaqus deck in a temporary folder and reads
+it back. DynaJAX has no unit system: <code class="docutils literal notranslate"><span class="pre">units=&quot;mm&quot;</span></code> is recorded for a file that does not state its units, the values
+are never converted, and they must be consistent (here mm, N and MPa):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="n">DECK</span> <span class="o">=</span> <span class="s2">"""*Node</span>
+<span class="s2">1, 0., 0., 0.</span>
+<span class="s2">2, 1., 0., 0.</span>
+<span class="s2">3, 1., 1., 0.</span>
+<span class="s2">4, 0., 1., 0.</span>
+<span class="s2">5, 0., 0., 1.</span>
+<span class="s2">6, 1., 0., 1.</span>
+<span class="s2">7, 1., 1., 1.</span>
+<span class="s2">8, 0., 1., 1.</span>
+<span class="s2">9, 2., 0., 0.</span>
+<span class="s2">10, 2., 1., 0.</span>
+<span class="s2">11, 2., 1., 1.</span>
+<span class="s2">12, 2., 0., 1.</span>
+<span class="s2">*Element, type=C3D8</span>
+<span class="s2">1, 1, 2, 3, 4, 5, 6, 7, 8</span>
+<span class="s2">2, 2, 9, 10, 3, 6, 12, 11, 7</span>
+<span class="s2">*Nset, nset=ROOT</span>
+<span class="s2">1, 4, 5, 8</span>
+<span class="s2">*Elset, elset=BLOCK</span>
+<span class="s2">1, 2</span>
+<span class="s2">"""</span>
+<span class="k">with</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">TemporaryDirectory</span><span class="p">()</span> <span class="k">as</span> <span class="n">folder</span><span class="p">:</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">folder</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"two_cells.inp"</span>
+    <span class="n">path</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">DECK</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"ascii"</span><span class="p">)</span>
+    <span class="n">deck</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">exchange</span><span class="o">.</span><span class="n">read_deck</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s2">"mm"</span><span class="p">)</span>
+<span class="n">mesh_file</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">Mesh</span><span class="o">.</span><span class="n">from_deck</span><span class="p">(</span><span class="n">deck</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">mesh_file</span><span class="o">.</span><span class="n">n_nodes</span> <span class="o">==</span> <span class="mi">12</span> <span class="ow">and</span> <span class="n">mesh_file</span><span class="o">.</span><span class="n">n_cells</span> <span class="o">==</span> <span class="mi">2</span>
+
+<span class="n">block</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">Setup</span><span class="p">(</span><span class="n">mesh_file</span><span class="p">)</span>
+<span class="n">block</span><span class="o">.</span><span class="n">material</span><span class="p">(</span><span class="s2">"steel"</span><span class="p">,</span> <span class="n">E</span><span class="o">=</span><span class="mf">210e3</span><span class="p">,</span> <span class="n">nu</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>             <span class="c1"># MPa, with the mm</span>
+<span class="n">block</span><span class="o">.</span><span class="n">displacement</span><span class="p">(</span><span class="s2">"clamp"</span><span class="p">,</span> <span class="n">nodes</span><span class="o">=</span><span class="s2">"ROOT"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+<span class="n">K_file</span> <span class="o">=</span> <span class="n">block</span><span class="o">.</span><span class="n">build</span><span class="p">()</span><span class="o">.</span><span class="n">stiffness</span><span class="p">()</span>
+<span class="k">assert</span> <span class="n">K_file</span><span class="o">.</span><span class="n">shape</span> <span class="o">==</span> <span class="p">(</span><span class="mi">24</span><span class="p">,</span> <span class="mi">24</span><span class="p">)</span>                      <span class="c1"># 36 dofs less 12</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">deck.unsupported</span></code> lists every keyword (card) of the file that was read but not taken: nothing is dropped silently.</p>
+</section>
+<section id="contact">
+<h2>Contact<a class="headerlink" href="#contact" title="Link to this heading">#</a></h2>
+<p>A contact is declared between a set of nodes (the slave) and a rigid body (the master). A block of hex8 cells is pressed
+1 mm onto a rigid plane at <code class="docutils literal notranslate"><span class="pre">z</span> <span class="pre">=</span> <span class="pre">0</span></code>; the penalty method gives the contact forces, which balance the load:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">block</span> <span class="o">=</span> <span class="n">box_mesh</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+<span class="n">bottom</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">block</span><span class="o">.</span><span class="n">nodes</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">],</span> <span class="mf">0.0</span><span class="p">))</span>
+<span class="n">top</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">block</span><span class="o">.</span><span class="n">nodes</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">],</span> <span class="mf">1.0</span><span class="p">))</span>
+<span class="n">left</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">block</span><span class="o">.</span><span class="n">nodes</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="mf">0.0</span><span class="p">))</span>
+<span class="n">block</span> <span class="o">=</span> <span class="n">block</span><span class="o">.</span><span class="n">with_sets</span><span class="p">(</span>
+    <span class="n">node_sets</span><span class="o">=</span><span class="p">{</span><span class="s2">"bottom"</span><span class="p">:</span> <span class="n">bottom</span><span class="p">,</span> <span class="s2">"top"</span><span class="p">:</span> <span class="n">top</span><span class="p">,</span> <span class="s2">"left"</span><span class="p">:</span> <span class="n">left</span><span class="p">})</span>
+<span class="n">contact_setup</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">Setup</span><span class="p">(</span><span class="n">block</span><span class="p">)</span>
+<span class="n">contact_setup</span><span class="o">.</span><span class="n">material</span><span class="p">(</span><span class="s2">"rubber"</span><span class="p">,</span> <span class="n">E</span><span class="o">=</span><span class="mf">1e6</span><span class="p">,</span> <span class="n">nu</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">rho</span><span class="o">=</span><span class="mf">1100.0</span><span class="p">)</span>
+<span class="n">contact_setup</span><span class="o">.</span><span class="n">displacement</span><span class="p">(</span><span class="s2">"press"</span><span class="p">,</span> <span class="n">nodes</span><span class="o">=</span><span class="s2">"top"</span><span class="p">,</span> <span class="n">z</span><span class="o">=-</span><span class="mf">1e-3</span><span class="p">)</span>
+<span class="n">contact_setup</span><span class="o">.</span><span class="n">displacement</span><span class="p">(</span><span class="s2">"side"</span><span class="p">,</span> <span class="n">nodes</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+<span class="n">contact_setup</span><span class="o">.</span><span class="n">rigid</span><span class="p">(</span><span class="s2">"floor"</span><span class="p">,</span> <span class="n">point</span><span class="o">=</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
+                    <span class="n">normal</span><span class="o">=</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))</span>
+<span class="n">contact_setup</span><span class="o">.</span><span class="n">contact</span><span class="p">(</span><span class="s2">"touch"</span><span class="p">,</span> <span class="n">slave</span><span class="o">=</span><span class="s2">"bottom"</span><span class="p">,</span> <span class="n">master</span><span class="o">=</span><span class="s2">"floor"</span><span class="p">,</span>
+                      <span class="n">penalty</span><span class="o">=</span><span class="mf">1e6</span><span class="p">)</span>             <span class="c1"># dimensionless (see below)</span>
+<span class="n">pressed</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">static_analysis</span><span class="p">(</span><span class="n">contact_setup</span><span class="o">.</span><span class="n">build</span><span class="p">())</span>
+<span class="n">forces</span> <span class="o">=</span> <span class="n">pressed</span><span class="o">.</span><span class="n">contact</span><span class="p">[</span><span class="s2">"touch"</span><span class="p">]</span>
+<span class="k">assert</span> <span class="n">forces</span><span class="o">.</span><span class="n">status</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">bottom</span><span class="o">.</span><span class="n">size</span>
+<span class="k">assert</span> <span class="nb">float</span><span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">forces</span><span class="o">.</span><span class="n">gap</span><span class="p">))</span> <span class="o">&gt;</span> <span class="o">-</span><span class="mf">1e-8</span>            <span class="c1"># no sinking</span>
+<span class="n">balance</span> <span class="o">=</span> <span class="n">forces</span><span class="o">.</span><span class="n">normal</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">+</span> <span class="n">pressed</span><span class="o">.</span><span class="n">reactions</span><span class="p">[</span><span class="n">top</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+<span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">balance</span><span class="p">))</span> <span class="o">&lt;</span> <span class="mf">1e-6</span> <span class="o">*</span> <span class="mf">1e3</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">penalty</span></code> is dimensionless (the stiffness of a pair is <code class="docutils literal notranslate"><span class="pre">penalty</span> <span class="pre">*</span> <span class="pre">E</span> <span class="pre">/</span> <span class="pre">h</span></code>, <code class="docutils literal notranslate"><span class="pre">E</span></code> the modulus of the master, or that of
+the slave against a rigid body, <code class="docutils literal notranslate"><span class="pre">h</span></code> the size of the slave facets; the default is 10): 1e6 is chosen here so that the
+sinking is negligible, and a penalty far too stiff can make the Newton iteration of a harder case (a transient with
+friction) fail to converge. <code class="docutils literal notranslate"><span class="pre">Setup.contact</span></code> says more.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">left</span></code> face is held in <code class="docutils literal notranslate"><span class="pre">x</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code>, so that the block cannot slide as a whole (a static analysis needs every body
+held). <code class="docutils literal notranslate"><span class="pre">contact[&quot;touch&quot;]</span></code> is the state of its pairs: their gaps, their normal forces (<code class="docutils literal notranslate"><span class="pre">normal</span></code>), their pressures and
+their statuses (open, stuck or sliding). The friction and the method are declared with the same call (<code class="docutils literal notranslate"><span class="pre">friction=</span></code>,
+<code class="docutils literal notranslate"><span class="pre">method=</span></code>).</p>
+</section>
+<section id="cpu-or-gpu">
+<h2>CPU or GPU<a class="headerlink" href="#cpu-or-gpu" title="Link to this heading">#</a></h2>
+<p>dyna_jax runs on the device JAX chooses: the CPU, or the GPU when JAX sees one. <code class="docutils literal notranslate"><span class="pre">preconditioner=&quot;auto&quot;</span></code> (the default
+of <code class="docutils literal notranslate"><span class="pre">static_analysis</span></code>) takes a factorization of the matrix on the CPU and a diagonal (Jacobi) preconditioner on the
+GPU. On a shared card, keep JAX from taking all its memory and name the devices:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">XLA_PYTHON_CLIENT_PREALLOCATE</span><span class="o">=</span><span class="nb">false</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">JAX_PLATFORMS</span><span class="o">=</span>cuda,cpu<span class="w">                        </span><span class="c1"># the GPU, then the CPU</span>
+</pre></div>
+</div>
+<p>The results agree on both devices within the tolerances of this guide: the test that runs it on the GPU checks the
+same <code class="docutils literal notranslate"><span class="pre">assert</span></code> lines.</p>
+</section>
+<section id="messages">
+<h2>Messages<a class="headerlink" href="#messages" title="Link to this heading">#</a></h2>
+<p>One command shows them, as short blocks, and touches no other logger (not JAX’s, not the root one):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">dj</span><span class="o">.</span><span class="n">log</span><span class="p">()</span>          <span class="c1"># the steps of each operation</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">dj.log(&quot;detailed&quot;)</span></code> adds the details (factorizations, backward errors, the keywords of a file that are not read),
+<code class="docutils literal notranslate"><span class="pre">dj.log(&quot;quiet&quot;)</span></code> keeps the warnings and the errors alone, <code class="docutils literal notranslate"><span class="pre">dj.log(&quot;detailed&quot;,</span> <span class="pre">file=&quot;run.log&quot;)</span></code> also writes the lines
+to a file, <code class="docutils literal notranslate"><span class="pre">dj.log(&quot;off&quot;)</span></code> gives the library back its silence. Without a call, the library writes nothing: each
+module writes its steps and details to the standard <code class="docutils literal notranslate"><span class="pre">logging</span></code> logger of its own name under <code class="docutils literal notranslate"><span class="pre">dyna_jax</span></code>, which an
+application may also handle itself.</p>
+</section>
+<section id="where-next">
+<h2>Where next<a class="headerlink" href="#where-next" title="Link to this heading">#</a></h2>
+<p>The user guide of the documentation site has a page per subject (elements, contact, reduced models, design of
+experiments, post-processing and the viewer), and its API reference lists every public name with its signature. The
+notebooks in <code class="docutils literal notranslate"><span class="pre">examples/</span></code> run the same features on meshes read from gmsh files (<code class="docutils literal notranslate"><span class="pre">basic_examples/</span></code>, small models;
+<code class="docutils literal notranslate"><span class="pre">usecase/</span></code>, the squeal of brakes).</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../learn/plot_12_first_inverse_problem.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">A first inverse problem: the modulus and the density of a cantilever</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../howto/index.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">How-to guides</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#install">Install</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-first-model-a-cantilever">A first model: a cantilever</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#statics">Statics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modes">Modes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#derivatives-and-batches">Derivatives and batches</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-transient-response">A transient response</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-model-read-from-a-file">A model read from a file</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#contact">Contact</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cpu-or-gpu">CPU or GPU</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#messages">Messages</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#where-next">Where next</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Sacha Durain.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 19 Dec 2026.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

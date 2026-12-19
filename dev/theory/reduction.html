@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Model reduction &#8212; DynaJAX</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/dynajax.css?v=f5b3d650" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>window.MathJax = {"tex": {"macros": {"bm": ["\\boldsymbol{#1}", 1], "K": "\\mathbf{K}", "M": "\\mathbf{M}", "C": "\\mathbf{C}", "uu": "\\mathbf{u}", "ff": "\\mathbf{f}", "dd": "\\mathrm{d}", "grad": "\\nabla", "tr": "\\operatorname{tr}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'theory/reduction';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://sdurain.github.io/dynajax/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://sdurain.github.io/dynajax/dev/theory/reduction.html" />
+    <link rel="icon" href="../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Differentiation" href="differentiation.html" />
+    <link rel="prev" title="Contact and friction" href="contact.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="dev" />
+    <meta name="docbuild:last-update" content="19 Dec 2026"/>
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs..."
+         aria-label="Search the docs..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo-light.svg" class="logo__image only-light" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+    <img src="../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+  
+  
+    <p class="title logo__title">DynaJAX</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/why_differentiable.html">Why a differentiable solver?</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Theory manual</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="finite_elements.html">Finite elements of the continuum</a></li>
+<li class="toctree-l2"><a class="reference internal" href="structural_elements.html">Structural elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="constitutive_laws.html">Constitutive laws</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nonlinear_solvers.html">Solvers of the static equilibrium</a></li>
+<li class="toctree-l2"><a class="reference internal" href="linear_algebra.html">Sparse linear algebra</a></li>
+<li class="toctree-l2"><a class="reference internal" href="eigenproblems.html">Eigenproblems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="time_integration.html">Time integration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frequency_response.html">Frequency response</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contact.html">Contact and friction</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Model reduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="differentiation.html">Differentiation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="inverse_problems.html">Inverse problems and designs of experiments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bibliography.html">Bibliography</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../verification/index.html">Verification, validation and benchmarks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../verification/verification.html">Verification: does DynaJAX solve its equations right?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verification/gradients.html">Verification of the gradients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verification/validation.html">Validation: does the model describe the real structure?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verification/performance.html">Performance: measured computing times</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../verification/checks/index.html">Checks run at each build</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../verification/checks/plot_01_spatial_convergence.html">Convergence in space: Lamé’s cylinder and the patch test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../verification/checks/plot_02_temporal_convergence.html">Convergence in time: generalized-alpha and central differences</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../verification/checks/plot_03_gradient_checks.html">Gradient checks: every analysis against finite differences</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../verification/checks/plot_04_compile_and_run_times.html">Compile and run times</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../background/index.html" class="nav-link">Background</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Theory manual</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Model reduction</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="model-reduction">
+<h1>Model reduction<a class="headerlink" href="#model-reduction" title="Link to this heading">#</a></h1>
+<p>A reduced model replaces the <span class="math notranslate nohighlight">\(n\)</span> free dofs of a structure by <span class="math notranslate nohighlight">\(m\ll n\)</span> generalized coordinates on a basis
+<span class="math notranslate nohighlight">\(\mathbf B\in\mathbb R^{n\times m}\)</span>, the Ritz-Galerkin projection of the equations of motion. DynaJAX builds the basis
+from <strong>free modes</strong>, <strong>static modes of the contact</strong> and <strong>static modes of the loads</strong> (plus constraint modes when
+needed), makes it orthonormal, and projects the structure into a <a class="reference internal" href="../api/generated/dyna_jax.reduction.ReducedModel.html#dyna_jax.reduction.ReducedModel" title="dyna_jax.reduction.ReducedModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">ReducedModel</span></code></a> whose
+contact stays <strong>nonlinear</strong> on the rows of its pairs. The chain is</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>modal   = dj.analysis.modal_analysis(K, M, 50, cache=...)                       # Phi, the free modes
+static  = dj.reduction.static_basis(structure, ["rub", "loads"], cache=...)     # K^-1 G^T, K^-1 F
+basis   = dj.reduction.concatenate_basis([modal.modes, static], orthonormal=K)  # B^T K B = I
+reduced = dj.reduction.reduce(basis, structure, keep="TOP")                     # ReducedModel
+</pre></div>
+</div>
+<p>The notation is that of <a class="reference internal" href="index.html#th-notation"><span class="std std-ref">Notation</span></a>.</p>
+<section id="th-rd-projection">
+<span id="ritz-galerkin-projection"></span><h2>Ritz-Galerkin projection<a class="headerlink" href="#th-rd-projection" title="Link to this heading">#</a></h2>
+<p><strong>Hypotheses.</strong> Linear elasticity in small strains (the stiffness, mass and damping are constant), contact in small
+sliding on linear facets (constant rows <span class="math notranslate nohighlight">\(\mathbf G\)</span> of the relative motions of the pairs), loads that are combinations
+of declared load patterns. The displacement is sought as</p>
+<div class="math notranslate nohighlight" id="equation-eq-rd-ansatz">
+<span class="eqno">(1)<a class="headerlink" href="#equation-eq-rd-ansatz" title="Link to this equation">#</a></span>\[\mathbf u = \sum_j v_j\,\mathbf L_j + \mathbf B\,\mathbf q ,\]</div>
+<p><span class="math notranslate nohighlight">\(\mathbf L_j\)</span> the liftings of the imposed displacements (outside the basis) with values <span class="math notranslate nohighlight">\(v_j\)</span>, and the virtual
+displacements are taken in the same space (Galerkin). The reduced operators are</p>
+<div class="math notranslate nohighlight" id="equation-eq-rd-operators">
+<span class="eqno">(2)<a class="headerlink" href="#equation-eq-rd-operators" title="Link to this equation">#</a></span>\[\mathbf K_r = \mathbf B^{\mathsf T}\mathbf K\mathbf B,\quad \mathbf M_r = \mathbf B^{\mathsf T}\mathbf M\mathbf B,\quad
+\mathbf C_r = \mathbf B^{\mathsf T}\mathbf C\mathbf B,\quad \mathbf W = \mathbf G\mathbf B,\quad
+\mathbf f_r = \mathbf B^{\mathsf T}\mathbf F ,\]</div>
+<p>plus the couplings with the liftings (<span class="math notranslate nohighlight">\(\mathbf B^{\mathsf T}\mathbf K\mathbf L\)</span>, <span class="math notranslate nohighlight">\(\mathbf B^{\mathsf T}\mathbf M\mathbf
+L\)</span>, <span class="math notranslate nohighlight">\(\mathbf B^{\mathsf T}\mathbf C\mathbf L\)</span> and the blocks <span class="math notranslate nohighlight">\(\mathbf L^{\mathsf T}\mathbf K\mathbf L\)</span>, …), the
+projections of the initial velocities, and the rows of <span class="math notranslate nohighlight">\(\mathbf B\)</span> at the kept nodes (the contact supports, the loaded
+nodes, <code class="docutils literal notranslate"><span class="pre">keep=</span></code>). The Galerkin projection keeps the symmetry and the definiteness of <span class="math notranslate nohighlight">\(\mathbf K\)</span> and <span class="math notranslate nohighlight">\(\mathbf M\)</span>; by the
+Rayleigh-Ritz principle, the eigenvalues of <span class="math notranslate nohighlight">\((\mathbf K_r, \mathbf M_r)\)</span> bound those of <span class="math notranslate nohighlight">\((\mathbf K, \mathbf M)\)</span> from
+above, rank by rank <a class="footnote-reference brackets" href="#footcite-geradin2015" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>.</p>
+</section>
+<section id="th-rd-basis">
+<span id="the-blocks-of-the-basis"></span><h2>The blocks of the basis<a class="headerlink" href="#th-rd-basis" title="Link to this heading">#</a></h2>
+<p><strong>Free modes</strong> <span class="math notranslate nohighlight">\(\boldsymbol\Phi\)</span>: the lowest eigenpairs of <span class="math notranslate nohighlight">\((\mathbf K, \mathbf M)\)</span> (<a class="reference internal" href="eigenproblems.html"><span class="doc">Eigenproblems</span></a>), which
+represent the dynamics below a cut-off frequency.</p>
+<p><strong>Static modes of the contact</strong> (<a class="reference internal" href="../api/generated/dyna_jax.reduction.static_basis.html#dyna_jax.reduction.static_basis" title="dyna_jax.reduction.static_basis"><code class="xref py py-func docutils literal notranslate"><span class="pre">static_basis()</span></code></a> with the name of a contact):</p>
+<div class="math notranslate nohighlight" id="equation-eq-rd-contact-modes">
+<span class="eqno">(3)<a class="headerlink" href="#equation-eq-rd-contact-modes" title="Link to this equation">#</a></span>\[\boldsymbol\Psi = \mathbf K^{-1}\mathbf G^{\mathsf T},\]</div>
+<p>one column per direction of each pair: the static response to a unit force at each pair, which the free modes miss
+(the local deformation under the contact). They make the reduced model exact for the static contact problem.</p>
+<p><strong>Static modes of the loads</strong> (<code class="docutils literal notranslate"><span class="pre">&quot;loads&quot;</span></code>): <span class="math notranslate nohighlight">\(\boldsymbol\Psi_f = \mathbf K^{-1}\mathbf F\)</span>, one column per named value of
+a force, a pressure, a gravity, an imposed displacement (its load <span class="math notranslate nohighlight">\(-\mathbf K_{fp}\mathbf L\)</span>) and a right-hand side
+of a linear relation (<span class="math notranslate nohighlight">\(\mathbf F\)</span> the derivative of the linear load in these values). With <span class="math notranslate nohighlight">\(\boldsymbol\Psi\)</span> and
+<span class="math notranslate nohighlight">\(\boldsymbol\Psi_f\)</span>, the static solution of the reduced model equals that of the full model whenever the contact forces
+and the loads are those of the pairs and the declarations.</p>
+<p><strong>Constraint modes.</strong> A body held only by a support driven by a force together with the contact has a singular
+<span class="math notranslate nohighlight">\(\mathbf K\)</span>: the masters of those supports are then held (<span class="math notranslate nohighlight">\(\mathbf K_h\)</span>, a fixed-interface basis in the sense of Craig
+and Bampton <a class="footnote-reference brackets" href="#footcite-craig1968" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>), every static column is zero there, and their constraint modes</p>
+<div class="math notranslate nohighlight" id="equation-eq-rd-constraint-modes">
+<span class="eqno">(4)<a class="headerlink" href="#equation-eq-rd-constraint-modes" title="Link to this equation">#</a></span>\[\begin{split}\mathbf R = \begin{bmatrix}\mathbf I\\ -\mathbf K_h^{-1}\mathbf K_{hm}\end{bmatrix}\end{split}\]</div>
+<p>are appended (the motion of each master with the rest free: a rigid motion of the body, of no stiffness).</p>
+<p><strong>Algorithm.</strong> One factorization of <span class="math notranslate nohighlight">\(\mathbf K\)</span> on the free dofs (the symmetric-definite path of
+<a class="reference internal" href="../api/generated/dyna_jax.linalg.factorize.html#dyna_jax.linalg.factorize" title="dyna_jax.linalg.factorize"><code class="xref py py-func docutils literal notranslate"><span class="pre">factorize()</span></code></a>, the default host backend) gives every column, solved in blocks of 256
+right-hand sides (<code class="docutils literal notranslate"><span class="pre">CHUNK</span></code>).</p>
+</section>
+<section id="th-rd-concatenation">
+<span id="concatenation-and-orthonormalization"></span><h2>Concatenation and orthonormalization<a class="headerlink" href="#th-rd-concatenation" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../api/generated/dyna_jax.reduction.concatenate_basis.html#dyna_jax.reduction.concatenate_basis" title="dyna_jax.reduction.concatenate_basis"><code class="xref py py-func docutils literal notranslate"><span class="pre">concatenate_basis()</span></code></a> (<code class="docutils literal notranslate"><span class="pre">blocks,</span> <span class="pre">*,</span> <span class="pre">orthonormal,</span> <span class="pre">tol=1e-12</span></code>) puts the blocks side by side,
+<span class="math notranslate nohighlight">\(\mathbf X\in\mathbb R^{n\times c}\)</span>, and with <code class="docutils literal notranslate"><span class="pre">orthonormal=A</span></code> (<span class="math notranslate nohighlight">\(\mathbf K\)</span> or <span class="math notranslate nohighlight">\(\mathbf M\)</span>; <code class="docutils literal notranslate"><span class="pre">None</span></code> keeps them side by
+side) returns <span class="math notranslate nohighlight">\(\mathbf B = \mathbf X\mathbf T\)</span> with <span class="math notranslate nohighlight">\(\mathbf B^{\mathsf T}\mathbf A\mathbf B = \mathbf I\)</span>:</p>
+<ol class="arabic simple">
+<li><p>the Gram matrix <span class="math notranslate nohighlight">\(\mathbf G_X = \mathbf X^{\mathsf T}\mathbf A\mathbf X\)</span> (block products, exactly symmetrized);</p></li>
+<li><p>scaled to a unit diagonal, <span class="math notranslate nohighlight">\(\mathbf D^{-1}\mathbf G_X\mathbf D^{-1}\)</span>, <span class="math notranslate nohighlight">\(\mathbf D = \operatorname{diag}(\mathbf
+G_X)^{1/2}\)</span> (each column of unit energy);</p></li>
+<li><p>its eigendecomposition <span class="math notranslate nohighlight">\(\mathbf V\,\mathbf s\,\mathbf V^{\mathsf T}\)</span> (<code class="docutils literal notranslate"><span class="pre">eigh</span></code>); the directions with <span class="math notranslate nohighlight">\(s_i &lt;
+\texttt{tol}\cdot\max s\)</span> (<code class="docutils literal notranslate"><span class="pre">DEPENDENT</span></code> = <span class="math notranslate nohighlight">\(10^{-12}\)</span>) and the columns of no energy are dropped;</p></li>
+<li><p><span class="math notranslate nohighlight">\(\mathbf T = \mathbf D^{-1}\mathbf V\mathbf s^{-1/2}\)</span> and <span class="math notranslate nohighlight">\(\mathbf B = \mathbf X\mathbf T\)</span>, formed in place by blocks
+of 4096 rows.</p></li>
+</ol>
+<p>This is an orthonormalization by the eigenvectors of the Gram matrix, robust to nearly dependent blocks (a complete set
+of modes leaves the static modes dependent to round-off) <a class="footnote-reference brackets" href="#footcite-golub2013" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a>. With <code class="docutils literal notranslate"><span class="pre">orthonormal=K</span></code>, <span class="math notranslate nohighlight">\(\mathbf K_r =
+\mathbf I\)</span>: the projection takes it as the identity when <span class="math notranslate nohighlight">\(\|\mathbf K_r - \mathbf I\|\)</span> is below <span class="math notranslate nohighlight">\(10^{-9}\)</span> (<code class="docutils literal notranslate"><span class="pre">IDENTITY</span></code>),
+dense otherwise (constraint modes, an <span class="math notranslate nohighlight">\(\mathbf M\)</span>-orthonormal basis).</p>
+</section>
+<section id="th-rd-static">
+<span id="the-reduced-model-with-contact"></span><h2>The reduced model with contact<a class="headerlink" href="#th-rd-static" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../api/generated/dyna_jax.reduction.reduce.html#dyna_jax.reduction.reduce" title="dyna_jax.reduction.reduce"><code class="xref py py-func docutils literal notranslate"><span class="pre">reduce()</span></code></a> of a structure returns a <a class="reference internal" href="../api/generated/dyna_jax.reduction.ReducedModel.html#dyna_jax.reduction.ReducedModel" title="dyna_jax.reduction.ReducedModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">ReducedModel</span></code></a> that the
+analyses take in place of the structure (<a class="reference internal" href="../api/generated/dyna_jax.analysis.static_analysis.html#dyna_jax.analysis.static_analysis" title="dyna_jax.analysis.static_analysis"><code class="xref py py-func docutils literal notranslate"><span class="pre">static_analysis()</span></code></a>,
+<a class="reference internal" href="../api/generated/dyna_jax.analysis.transient_analysis.html#dyna_jax.analysis.transient_analysis" title="dyna_jax.analysis.transient_analysis"><code class="xref py py-func docutils literal notranslate"><span class="pre">transient_analysis()</span></code></a>, <a class="reference internal" href="../api/generated/dyna_jax.analysis.linearize.html#dyna_jax.analysis.linearize" title="dyna_jax.analysis.linearize"><code class="xref py py-func docutils literal notranslate"><span class="pre">linearize()</span></code></a>). Its equilibrium is</p>
+<div class="math notranslate nohighlight" id="equation-eq-rd-residual">
+<span class="eqno">(5)<a class="headerlink" href="#equation-eq-rd-residual" title="Link to this equation">#</a></span>\[\mathbf R(\mathbf x) = \mathbf S(\mathbf x - \mathbf x_0) + \mathbf g - c\,\mathbf W^{\mathsf T}\mathbf F(\mathbf
+W\mathbf x + \mathbf r_0) = \mathbf 0 ,\]</div>
+<p><span class="math notranslate nohighlight">\(\mathbf F\)</span> the same pair law as the full model (<a class="reference internal" href="contact.html"><span class="doc">Contact and friction</span></a>) at the relative motions <span class="math notranslate nohighlight">\(\mathbf r = \mathbf W\mathbf
+x + \mathbf r_0\)</span> (<span class="math notranslate nohighlight">\(\mathbf r_0\)</span> from the liftings). In statics <span class="math notranslate nohighlight">\(\mathbf S = \mathbf K_r\)</span>, <span class="math notranslate nohighlight">\(\mathbf x_0 = \mathbf 0\)</span>,
+<span class="math notranslate nohighlight">\(\mathbf g = -\mathbf f_r\)</span>, <span class="math notranslate nohighlight">\(c = 1\)</span>; in an implicit generalized-alpha step $\mathbf S = c_a\mathbf M_r + c_v\mathbf C_r</p>
+<ul class="simple">
+<li><p>c_u\mathbf K_r<span class="math notranslate nohighlight">\(, \)</span>c = c_u<span class="math notranslate nohighlight">\( ({doc}`time_integration`). The Jacobian is \)</span>\mathbf J = \mathbf S - c,\mathbf
+W^{\mathsf T}\operatorname{blockdiag}(\mathbf D)\mathbf W$.</p></li>
+</ul>
+<p><strong>Newton on the rows of the pairs.</strong> The contact acts on the <span class="math notranslate nohighlight">\(p\)</span> rows of <span class="math notranslate nohighlight">\(\mathbf W\)</span> only, so the problem is solved
+there: with <span class="math notranslate nohighlight">\(\mathbf x_{\text{lin}} = \mathbf x_0 - \mathbf S^{-1}\mathbf g\)</span>, <span class="math notranslate nohighlight">\(\mathbf r_{\text{lin}} = \mathbf W\mathbf
+x_{\text{lin}} + \mathbf r_0\)</span>, <span class="math notranslate nohighlight">\(\mathbf Z = \mathbf S^{-1}\mathbf W^{\mathsf T}\)</span> and <span class="math notranslate nohighlight">\(\mathbf Y = \mathbf W\mathbf Z\)</span>,</p>
+<div class="math notranslate nohighlight" id="equation-eq-rd-rows">
+<span class="eqno">(6)<a class="headerlink" href="#equation-eq-rd-rows" title="Link to this equation">#</a></span>\[\mathbf x = \mathbf x_{\text{lin}} + c\,\mathbf Z\,\mathbf F(\mathbf r),\qquad
+\boldsymbol\Phi(\mathbf r) = \mathbf r - \mathbf r_{\text{lin}} - c\,\mathbf Y\mathbf F(\mathbf r) = \mathbf 0,
+\qquad \frac{\partial\boldsymbol\Phi}{\partial\mathbf r} = \mathbf I - c\,\mathbf Y\mathbf D .\]</div>
+<p><span class="math notranslate nohighlight">\(\mathbf S^{-1}\)</span> is an explicit dense inverse (computed once per analysis: one step size per analysis), so that every
+operation is a product, in pure JAX, also on the GPU. The Newton starts from the stuck trial, takes whole steps and
+then Armijo halvings (as the full model), and in time keeps its tangent across steps while the statuses do not change
+(low-rank updates for a few changed pairs, a fresh inverse after a fixed number of steps). When <span class="math notranslate nohighlight">\(\mathbf K_r\)</span> is
+singular on the motions that only the contact holds, the equation is shifted by a penalty on the pairs, invertible
+while one pair holds what <span class="math notranslate nohighlight">\(\mathbf K_r\)</span> does not.</p>
+<p><strong>Explicit steps.</strong> Central differences on a reduced model take its exact critical step,
+<span class="math notranslate nohighlight">\(h = 0.9\cdot 4/(c + \sqrt{c^2 + 4\omega^2})\)</span> with <span class="math notranslate nohighlight">\(\omega^2 = \lambda_{\max}(\mathbf K_r + \mathbf W^{\mathsf
+T}k\mathbf W, \mathbf M_r)\)</span> and <span class="math notranslate nohighlight">\(c = \lambda_{\max}(\mathbf C_r, \mathbf M_r)\)</span>, instead of the bound of the full model.</p>
+<p><strong>Frozen and live values.</strong> <span class="math notranslate nohighlight">\(\mathbf K_r\)</span>, <span class="math notranslate nohighlight">\(\mathbf M_r\)</span>, <span class="math notranslate nohighlight">\(\mathbf C_r\)</span> are computed once: the values of the
+materials, the elements and the damping are <strong>frozen</strong> (<code class="docutils literal notranslate"><span class="pre">FROZEN</span></code>, refused by the analyses of a reduced model; reduce
+again for new ones). The <strong>live</strong> values stay named values of the reduced model: loads, imposed displacements,
+friction, gap, penalty, drive, rigid values, initial velocities.</p>
+<p><strong>Cache.</strong> <code class="docutils literal notranslate"><span class="pre">cache=</span></code> of <code class="docutils literal notranslate"><span class="pre">modal_analysis</span></code> and <code class="docutils literal notranslate"><span class="pre">static_basis</span></code> stores the results as <code class="docutils literal notranslate"><span class="pre">.npz</span></code> files keyed by a
+SHA-256 of the inputs, the settings and the source code of the solvers: another key computes again (the files are
+caches, not a format).</p>
+<p><strong>Validation.</strong> On the model of the pin-disc friction bench of the author’s PhD thesis (337 074 free dofs, 1379
+reduced dofs: 50 modes, 1323 static modes of the contact and 6 of the loads), the 50 frequencies of the reduced model
+match those of the thesis code to <span class="math notranslate nohighlight">\(5.6\times10^{-10}\)</span>, and the basis matches a global basis written with SciPy to
+principal angles of <span class="math notranslate nohighlight">\(3.2\times10^{-13}\)</span>.</p>
+<div class="dj-differentiable admonition">
+<p class="admonition-title">Differentiability</p>
+<p>The basis is built on the host (NumPy, SciPy) <strong>without derivative</strong>: <a class="reference internal" href="../api/generated/dyna_jax.reduction.static_basis.html#dyna_jax.reduction.static_basis" title="dyna_jax.reduction.static_basis"><code class="xref py py-func docutils literal notranslate"><span class="pre">static_basis()</span></code></a>,
+<a class="reference internal" href="../api/generated/dyna_jax.reduction.concatenate_basis.html#dyna_jax.reduction.concatenate_basis" title="dyna_jax.reduction.concatenate_basis"><code class="xref py py-func docutils literal notranslate"><span class="pre">concatenate_basis()</span></code></a> and <a class="reference internal" href="../api/generated/dyna_jax.reduction.reduce.html#dyna_jax.reduction.reduce" title="dyna_jax.reduction.reduce"><code class="xref py py-func docutils literal notranslate"><span class="pre">reduce()</span></code></a> of a structure raise under
+<code class="docutils literal notranslate"><span class="pre">jax.jit</span></code>, <code class="docutils literal notranslate"><span class="pre">jax.vmap</span></code> and <code class="docutils literal notranslate"><span class="pre">jax.grad</span></code>, and so does <code class="docutils literal notranslate"><span class="pre">modal_analysis(cache=...)</span></code>. The analyses of a reduced model are
+differentiable in its live values (friction, gap, penalty, drive, loads…): the root <a class="reference internal" href="#equation-eq-rd-rows">(6)</a> is a
+<code class="docutils literal notranslate"><span class="pre">jax.custom_jvp</span></code> whose tangent solves with the exact inverse <span class="math notranslate nohighlight">\(\mathbf J^{-1}\mathbf y = \mathbf S^{-1}\mathbf y +
+c\,\mathbf Z\mathbf D(\mathbf I - c\,\mathbf Y\mathbf D)^{-1}\mathbf Z^{\mathsf T}\mathbf y\)</span> (the push-through form of
+Woodbury’s identity), in a <code class="docutils literal notranslate"><span class="pre">custom_linear_solve</span></code> transposed in reverse mode, to second order. The projection of a
+matrix, <code class="docutils literal notranslate"><span class="pre">reduce(basis,</span> <span class="pre">K)</span></code>, is plain JAX: to differentiate in a modulus, project differentiable matrices,
+<code class="docutils literal notranslate"><span class="pre">jax.jacfwd(lambda</span> <span class="pre">E:</span> <span class="pre">reduce(basis,</span> <span class="pre">structure.stiffness({&quot;steel.E&quot;:</span> <span class="pre">E})))</span></code> (<span class="math notranslate nohighlight">\(\mathbf K_r\)</span> is affine in <span class="math notranslate nohighlight">\(E\)</span>).</p>
+</div>
+</section>
+<section id="limits">
+<h2>Limits<a class="headerlink" href="#limits" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>The basis is fixed: a value of a material, an element or a damping changed requires a new reduction; no
+derivative crosses the basis.</p></li>
+<li><p>Contacts: small sliding on linear facets, <code class="docutils literal notranslate"><span class="pre">&quot;penalty&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;augmented&quot;</span></code>; refused with large sliding, Lagrange
+multipliers and a GPU backend for the static basis; the structure must be held (or the driven supports give
+constraint modes).</p></li>
+<li><p>One step size per transient of a reduced model; the Diffrax solvers take the frictionless penalty only.</p></li>
+<li><p>No Guyan condensation and no Craig-Bampton substructuring of interfaces are offered beyond the constraint modes
+above; the quality of the basis (the number of modes) is the user’s choice.</p></li>
+</ul>
+</section>
+<section id="implementation-and-examples">
+<h2>Implementation and examples<a class="headerlink" href="#implementation-and-examples" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Files: <code class="docutils literal notranslate"><span class="pre">dyna_jax/reduction/basis.py</span></code> (<code class="docutils literal notranslate"><span class="pre">static_basis</span></code>, <code class="docutils literal notranslate"><span class="pre">concatenate_basis</span></code>), <code class="docutils literal notranslate"><span class="pre">dyna_jax/reduction/projection.py</span></code>
+(<code class="docutils literal notranslate"><span class="pre">reduce</span></code>), <code class="docutils literal notranslate"><span class="pre">dyna_jax/reduction/reduced.py</span></code> (<code class="docutils literal notranslate"><span class="pre">ReducedModel</span></code>, <code class="docutils literal notranslate"><span class="pre">FROZEN</span></code>, <code class="docutils literal notranslate"><span class="pre">IDENTITY</span></code>), <code class="docutils literal notranslate"><span class="pre">dyna_jax/reduction/_cache.py</span></code>,
+<code class="docutils literal notranslate"><span class="pre">dyna_jax/analysis/_reduced.py</span></code> (Newton on the pair rows, the implicit derivative, the step).</p></li>
+<li><p>Public entries: <a class="reference internal" href="../api/generated/dyna_jax.reduction.static_basis.html#dyna_jax.reduction.static_basis" title="dyna_jax.reduction.static_basis"><code class="xref py py-func docutils literal notranslate"><span class="pre">static_basis()</span></code></a>, <a class="reference internal" href="../api/generated/dyna_jax.reduction.StaticBasis.html#dyna_jax.reduction.StaticBasis" title="dyna_jax.reduction.StaticBasis"><code class="xref py py-class docutils literal notranslate"><span class="pre">StaticBasis</span></code></a>,
+<a class="reference internal" href="../api/generated/dyna_jax.reduction.concatenate_basis.html#dyna_jax.reduction.concatenate_basis" title="dyna_jax.reduction.concatenate_basis"><code class="xref py py-func docutils literal notranslate"><span class="pre">concatenate_basis()</span></code></a>, <a class="reference internal" href="../api/reduction.html#dyna_jax.reduction.DEPENDENT" title="dyna_jax.reduction.DEPENDENT"><code class="xref py py-data docutils literal notranslate"><span class="pre">DEPENDENT</span></code></a>,
+<a class="reference internal" href="../api/generated/dyna_jax.reduction.reduce.html#dyna_jax.reduction.reduce" title="dyna_jax.reduction.reduce"><code class="xref py py-func docutils literal notranslate"><span class="pre">reduce()</span></code></a>, <a class="reference internal" href="../api/generated/dyna_jax.reduction.ReducedModel.html#dyna_jax.reduction.ReducedModel" title="dyna_jax.reduction.ReducedModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">ReducedModel</span></code></a>.</p></li>
+<li><p>Examples: <a class="reference internal" href="../user_guide/reduction.html"><span class="doc">Reduced models</span></a>, <a class="reference internal" href="../howto/reduced_model.html"><span class="doc">How to build and use a reduced model</span></a>, <a class="reference internal" href="../examples/CEA_homotopique.html"><span class="doc">Complex eigenvalue analysis of the brake of Sadet et al.: FOM, ROM and ROM + homotopy</span></a>,
+<a class="reference internal" href="../examples/CEA_temporal_comparaison.html"><span class="doc">Squeal of a pin-on-disc: complex eigenvalues against a reduced transient analysis</span></a>.</p></li>
+</ul>
+<p>.. rubric:: References</p>
+<div class="docutils container" id="id4">
+</div>
+</section>
+</section>
+<hr class="footnotes docutils" />
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="footcite-geradin2015" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
+<p>Michel Géradin and Daniel J. Rixen. <em>Mechanical Vibrations: Theory and Application to Structural Dynamics</em>. Wiley, Chichester, 3 edition, 2015.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-craig1968" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">2</a><span class="fn-bracket">]</span></span>
+<p>Roy R. Craig and Mervyn C. C. Bampton. Coupling of substructures for dynamic analyses. <em>AIAA Journal</em>, 6(7):1313–1319, 1968.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-golub2013" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id3">3</a><span class="fn-bracket">]</span></span>
+<p>Gene H. Golub and Charles F. Van Loan. <em>Matrix Computations</em>. Johns Hopkins University Press, Baltimore, 4 edition, 2013.</p>
+</aside>
+</aside>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="contact.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Contact and friction</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="differentiation.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Differentiation</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-rd-projection">Ritz-Galerkin projection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-rd-basis">The blocks of the basis</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-rd-concatenation">Concatenation and orthonormalization</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-rd-static">The reduced model with contact</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#limits">Limits</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#implementation-and-examples">Implementation and examples</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Sacha Durain.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 19 Dec 2026.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

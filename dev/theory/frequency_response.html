@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Frequency response &#8212; DynaJAX</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/dynajax.css?v=f5b3d650" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>window.MathJax = {"tex": {"macros": {"bm": ["\\boldsymbol{#1}", 1], "K": "\\mathbf{K}", "M": "\\mathbf{M}", "C": "\\mathbf{C}", "uu": "\\mathbf{u}", "ff": "\\mathbf{f}", "dd": "\\mathrm{d}", "grad": "\\nabla", "tr": "\\operatorname{tr}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'theory/frequency_response';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://sdurain.github.io/dynajax/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://sdurain.github.io/dynajax/dev/theory/frequency_response.html" />
+    <link rel="icon" href="../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Contact and friction" href="contact.html" />
+    <link rel="prev" title="Time integration" href="time_integration.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="dev" />
+    <meta name="docbuild:last-update" content="19 Dec 2026"/>
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs..."
+         aria-label="Search the docs..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo-light.svg" class="logo__image only-light" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+    <img src="../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+  
+  
+    <p class="title logo__title">DynaJAX</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/why_differentiable.html">Why a differentiable solver?</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Theory manual</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="finite_elements.html">Finite elements of the continuum</a></li>
+<li class="toctree-l2"><a class="reference internal" href="structural_elements.html">Structural elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="constitutive_laws.html">Constitutive laws</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nonlinear_solvers.html">Solvers of the static equilibrium</a></li>
+<li class="toctree-l2"><a class="reference internal" href="linear_algebra.html">Sparse linear algebra</a></li>
+<li class="toctree-l2"><a class="reference internal" href="eigenproblems.html">Eigenproblems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="time_integration.html">Time integration</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Frequency response</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contact.html">Contact and friction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reduction.html">Model reduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="differentiation.html">Differentiation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="inverse_problems.html">Inverse problems and designs of experiments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bibliography.html">Bibliography</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../verification/index.html">Verification, validation and benchmarks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../verification/verification.html">Verification: does DynaJAX solve its equations right?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verification/gradients.html">Verification of the gradients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verification/validation.html">Validation: does the model describe the real structure?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verification/performance.html">Performance: measured computing times</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../verification/checks/index.html">Checks run at each build</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../verification/checks/plot_01_spatial_convergence.html">Convergence in space: Lamé’s cylinder and the patch test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../verification/checks/plot_02_temporal_convergence.html">Convergence in time: generalized-alpha and central differences</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../verification/checks/plot_03_gradient_checks.html">Gradient checks: every analysis against finite differences</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../verification/checks/plot_04_compile_and_run_times.html">Compile and run times</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../background/index.html" class="nav-link">Background</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Theory manual</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Frequency response</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="frequency-response">
+<h1>Frequency response<a class="headerlink" href="#frequency-response" title="Link to this heading">#</a></h1>
+<p>The steady response of a linear structure to harmonic loads, frequency by frequency, by a direct solve of the dynamic
+stiffness (<code class="docutils literal notranslate"><span class="pre">method=&quot;direct&quot;</span></code>) or by modal superposition with a static correction (<code class="docutils literal notranslate"><span class="pre">method=&quot;modal&quot;</span></code>). The entry is
+<a class="reference internal" href="../api/generated/dyna_jax.analysis.harmonic_analysis.html#dyna_jax.analysis.harmonic_analysis" title="dyna_jax.analysis.harmonic_analysis"><code class="xref py py-func docutils literal notranslate"><span class="pre">harmonic_analysis()</span></code></a> (<code class="docutils literal notranslate"><span class="pre">structure,</span> <span class="pre">values,</span> <span class="pre">path,</span> <span class="pre">*,</span> <span class="pre">inputs=None,</span> <span class="pre">settings=None,</span> <span class="pre">observe=None</span></code>), its settings <a class="reference internal" href="../api/generated/dyna_jax.analysis.harmonic_settings.html#dyna_jax.analysis.harmonic_settings" title="dyna_jax.analysis.harmonic_settings"><code class="xref py py-func docutils literal notranslate"><span class="pre">harmonic_settings()</span></code></a>. The notation is that of
+<a class="reference internal" href="index.html#th-notation"><span class="std std-ref">Notation</span></a>.</p>
+<section id="th-fr-problem">
+<span id="physical-problem-and-hypotheses"></span><h2>Physical problem and hypotheses<a class="headerlink" href="#th-fr-problem" title="Link to this heading">#</a></h2>
+<p>A linear structure (small strains, no contact, linear laws), damped by Rayleigh’s damping by region, is loaded by
+forces, pressures, accelerations and imposed displacements that vary as <span class="math notranslate nohighlight">\(A\cos(\omega t + \phi)\)</span>, <span class="math notranslate nohighlight">\(\omega = 2\pi f\)</span>.
+In the convention <span class="math notranslate nohighlight">\(e^{+\mathrm i\omega t}\)</span> <a class="footnote-reference brackets" href="#footcite-geradin2015" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>, each load is the complex amplitude
+<span class="math notranslate nohighlight">\(A\,e^{\mathrm i\phi}\)</span> (the phase <code class="docutils literal notranslate"><span class="pre">&quot;&lt;declaration&gt;.phase&quot;</span></code>, radians, a named value) and the steady response
+<span class="math notranslate nohighlight">\(\mathbf u(t) = \operatorname{Re}(\hat{\mathbf u}\,e^{\mathrm i\omega t})\)</span> solves, from the semi-discrete equation
+<span class="math notranslate nohighlight">\(\mathbf M\ddot{\mathbf u} + \mathbf C\dot{\mathbf u} + \mathbf K\mathbf u = \mathbf f(t)\)</span> of <a class="reference internal" href="finite_elements.html"><span class="doc">Finite elements of the continuum</span></a>,</p>
+<div class="math notranslate nohighlight" id="equation-eq-fr-dynamic-stiffness">
+<span class="eqno">(1)<a class="headerlink" href="#equation-eq-fr-dynamic-stiffness" title="Link to this equation">#</a></span>\[\mathbf Z(\omega)\,\hat{\mathbf u} = \hat{\mathbf f}(\omega),\qquad
+\mathbf Z(\omega) = \mathbf K - \omega^2\mathbf M + \mathrm i\omega\,\mathbf C .\]</div>
+<p><span class="math notranslate nohighlight">\(\mathbf Z\)</span> is <strong>complex symmetric</strong> (<span class="math notranslate nohighlight">\(\mathbf Z^{\mathsf T} = \mathbf Z\)</span>), not Hermitian. The transient that starts
+from rest converges to this steady state as the damping erases the free motion.</p>
+</section>
+<section id="th-fr-direct">
+<span id="the-direct-method"></span><h2>The direct method<a class="headerlink" href="#th-fr-direct" title="Link to this heading">#</a></h2>
+<p><strong>Base excitation.</strong> Split into free (f) and prescribed (p) dofs, with <span class="math notranslate nohighlight">\(\hat{\mathbf u}_p(\omega)\)</span> the complex
+amplitudes of the imposed displacements,</p>
+<div class="math notranslate nohighlight" id="equation-eq-fr-base">
+<span class="eqno">(2)<a class="headerlink" href="#equation-eq-fr-base" title="Link to this equation">#</a></span>\[\mathbf Z_{ff}\,\hat{\mathbf u}_f = \hat{\mathbf f}_f(\omega) - \mathbf Z_{fp}\,\hat{\mathbf u}_p(\omega),\qquad
+\hat{\mathbf R}_p = \mathbf Z_{pf}\hat{\mathbf u}_f + \mathbf Z_{pp}\hat{\mathbf u}_p - \hat{\mathbf f}_p(\omega),\]</div>
+<p>the <strong>dynamic lifting</strong> <span class="math notranslate nohighlight">\(\mathbf Z_{fp}\hat{\mathbf u}_p\)</span> applied without assembling <span class="math notranslate nohighlight">\(\mathbf Z_{fp}\)</span> (the inertia
+<span class="math notranslate nohighlight">\(-\omega^2\mathbf M\)</span>, the internal force and the damping force <span class="math notranslate nohighlight">\(\mathrm i\omega\mathbf C\)</span> of the imposed motion, on its
+real and imaginary parts), and <span class="math notranslate nohighlight">\(\hat{\mathbf R}_p\)</span> the reactions. With linear relations <span class="math notranslate nohighlight">\(\mathbf u = \mathbf T\mathbf
+q + \mathbf u_0\)</span>, the system is <span class="math notranslate nohighlight">\(\mathbf T^{\mathsf T}\mathbf Z\mathbf T\)</span> with right-hand side <span class="math notranslate nohighlight">\(\mathbf T^{\mathsf T}
+(\hat{\mathbf f} - \mathbf Z\mathbf u_0)\)</span> (<a class="reference internal" href="finite_elements.html#th-fe-relations"><span class="std std-ref">Linear relations</span></a>).</p>
+<p><strong>Outputs</strong> (<a class="reference internal" href="../api/generated/dyna_jax.analysis.HarmonicResult.html#dyna_jax.analysis.HarmonicResult" title="dyna_jax.analysis.HarmonicResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">HarmonicResult</span></code></a>): the complex displacement <span class="math notranslate nohighlight">\(\hat{\mathbf u}\)</span>, the velocity
+<span class="math notranslate nohighlight">\(\mathrm i\omega\hat{\mathbf u}\)</span> and the acceleration <span class="math notranslate nohighlight">\(-\omega^2\hat{\mathbf u}\)</span>, the reactions. A unit load gives the
+<strong>receptance</strong>, the <strong>mobility</strong> and the <strong>accelerance</strong> of every dof <a class="footnote-reference brackets" href="#footcite-ewins2000" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>. With <code class="docutils literal notranslate"><span class="pre">inputs=</span></code> (a tuple of
+load declarations), each is applied alone and the result gains an axis of the inputs: the <strong>transfer matrix</strong>, one
+factorization per frequency for all its right-hand sides.</p>
+<p><strong>Algorithm.</strong></p>
+<ol class="arabic simple">
+<li><p>Assemble <span class="math notranslate nohighlight">\(\mathbf K\)</span>, <span class="math notranslate nohighlight">\(\mathbf M\)</span> (consistent or <code class="docutils literal notranslate"><span class="pre">mass=&quot;lumped&quot;</span></code>), <span class="math notranslate nohighlight">\(\mathbf C\)</span> once, on the pattern of the
+structure; read the frequencies of <code class="docutils literal notranslate"><span class="pre">path[&quot;frequency&quot;]</span></code> (Hz, any order) and the loads that change with them
+(other keys of <code class="docutils literal notranslate"><span class="pre">path</span></code>, with a leading axis of frequencies).</p></li>
+<li><p>For each batch of <code class="docutils literal notranslate"><span class="pre">chunk</span></code> frequencies, by <code class="docutils literal notranslate"><span class="pre">jax.lax.map</span></code>: form <span class="math notranslate nohighlight">\(\mathbf Z(\omega)\)</span> on the same sparse pattern, its
+right-hand sides <a class="reference internal" href="#equation-eq-fr-base">(2)</a>, factorize and solve
+(<a class="reference internal" href="../api/analysis.html#dyna_jax.analysis.HARMONIC_SOLVERS" title="dyna_jax.analysis.HARMONIC_SOLVERS"><code class="xref py py-data docutils literal notranslate"><span class="pre">HARMONIC_SOLVERS</span></code></a>):</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;factorization&quot;</span></code>: a sparse complex LU (SuperLU in complex128, partial pivoting) on the host, one per frequency;
+PARDISO and cuDSS factorize real matrices only and are refused;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;dense&quot;</span></code>: the dense complex LU of JAX (<code class="docutils literal notranslate"><span class="pre">jax.scipy.linalg.lu_factor</span></code>) on the device, up to
+<a class="reference internal" href="../api/analysis.html#dyna_jax.analysis.DENSE_LIMIT" title="dyna_jax.analysis.DENSE_LIMIT"><code class="xref py py-data docutils literal notranslate"><span class="pre">DENSE_LIMIT</span></code></a> = 6000 free dofs;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code>: the factorization on the CPU; on the GPU the dense LU up to the limit, the host factorization beyond
+(a WARNING: <span class="math notranslate nohighlight">\(\mathbf Z\)</span> crosses to the host at every frequency).</p></li>
+</ul>
+</li>
+<li><p>Keep the fields, or only the outputs chosen by <code class="docutils literal notranslate"><span class="pre">observe</span></code> (the fields of a frequency then never leave the loop).</p></li>
+</ol>
+<p>The default <code class="docutils literal notranslate"><span class="pre">chunk</span></code> is 1 with the factorization (one factorization alive at a time) and, with the dense LU, the
+largest batch whose matrices hold in <span class="math notranslate nohighlight">\(2^{30}\)</span> bytes (<span class="math notranslate nohighlight">\(16\,\mathrm{chunk}\,n^2\le 2^{30}\)</span>).</p>
+</section>
+<section id="th-fr-modal">
+<span id="the-modal-method-with-static-correction"></span><h2>The modal method with static correction<a class="headerlink" href="#th-fr-modal" title="Link to this heading">#</a></h2>
+<p>With <span class="math notranslate nohighlight">\(\boldsymbol\Phi\)</span> the <span class="math notranslate nohighlight">\(m\)</span> lowest modes on the free dofs (<span class="math notranslate nohighlight">\(\boldsymbol\Phi^{\mathsf T}\mathbf M\boldsymbol\Phi =
+\mathbf I\)</span>, <span class="math notranslate nohighlight">\(\boldsymbol\Lambda = \operatorname{diag}(\omega_j^2)\)</span>, computed inside the analysis by
+<a class="reference internal" href="../api/generated/dyna_jax.analysis.modal_analysis.html#dyna_jax.analysis.modal_analysis" title="dyna_jax.analysis.modal_analysis"><code class="xref py py-func docutils literal notranslate"><span class="pre">modal_analysis()</span></code></a>) and <span class="math notranslate nohighlight">\(\hat{\mathbf u}_f = \boldsymbol\Phi\hat{\mathbf q} + \)</span> a correction
+<a class="footnote-reference brackets" href="#footcite-geradin2015" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a><a class="footnote-reference brackets" href="#footcite-craig2006" id="id4" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a>:</p>
+<div class="math notranslate nohighlight" id="equation-eq-fr-modal">
+<span class="eqno">(3)<a class="headerlink" href="#equation-eq-fr-modal" title="Link to this equation">#</a></span>\[\left(\boldsymbol\Lambda - \omega^2\mathbf I + \mathrm i\omega\,\mathbf C_r\right)\hat{\mathbf q} =
+\boldsymbol\Phi^{\mathsf T}\hat{\mathbf g},\qquad
+\mathbf C_r = \boldsymbol\Phi^{\mathsf T}\mathbf C\boldsymbol\Phi + \operatorname{diag}(2\zeta\omega_j),\qquad
+\hat{\mathbf u}_f = \boldsymbol\Phi\hat{\mathbf q} + \left[\mathbf K^{-1} - \boldsymbol\Phi\boldsymbol\Lambda^{-1}
+\boldsymbol\Phi^{\mathsf T}\right]\hat{\mathbf g} .\]</div>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\zeta\)</span> is a <strong>modal damping ratio</strong> (<code class="docutils literal notranslate"><span class="pre">Setup.damping(...,</span> <span class="pre">ratio=)</span></code>), which damps the modes only; it is refused by
+the direct method.</p></li>
+<li><p>The bracket is the <strong>static correction</strong> of the modes left out (the mode-acceleration method, <code class="docutils literal notranslate"><span class="pre">residual=True</span></code> by
+default): exact below the first mode left out where the truncation misses its quasi-static contribution. It needs
+<span class="math notranslate nohighlight">\(\mathbf K\)</span> invertible (a held structure) and factorizes <span class="math notranslate nohighlight">\(\mathbf K\)</span> once per analysis; <code class="docutils literal notranslate"><span class="pre">residual=False</span></code>
+factorizes nothing.</p></li>
+<li><p>When <span class="math notranslate nohighlight">\(\mathbf C_r\)</span> is diagonal (one Rayleigh damping on every cell: <span class="math notranslate nohighlight">\(\alpha\mathbf I + \beta\boldsymbol\Lambda\)</span>, plus
+<span class="math notranslate nohighlight">\(\zeta\)</span>) each frequency is a division per mode; with damping by region, a dense complex <span class="math notranslate nohighlight">\(m\times m\)</span> solve per
+frequency. The frequency loop is dense JAX, without host callback: the way of the GPU.</p></li>
+<li><p><strong>Base excitation in relative motion</strong>: <span class="math notranslate nohighlight">\(\hat{\mathbf u}_f = \mathbf u_{qs} + \hat{\mathbf w}\)</span>, <span class="math notranslate nohighlight">\(\mathbf u_{qs} =
+-\mathbf K_{ff}^{-1}\mathbf K_{fp}\hat{\mathbf u}_p\)</span> the quasi-static motion and <span class="math notranslate nohighlight">\(\hat{\mathbf w}\)</span> the modal response
+to <span class="math notranslate nohighlight">\(\hat{\mathbf g} = \hat{\mathbf f}_f + \omega^2[\mathbf M(\mathbf u_{qs} + \hat{\mathbf u}_p)]_f - \mathrm i\omega
+[\mathbf C(\mathbf u_{qs} + \hat{\mathbf u}_p)]_f\)</span>, exact with all the modes since <span class="math notranslate nohighlight">\([\mathbf K(\mathbf u_{qs} +
+\hat{\mathbf u}_p)]_f = \mathbf 0\)</span>.</p></li>
+<li><p><strong>Truncation</strong>: the modes should reach 1.5 to 2 times the highest frequency of the path; above the last mode the
+modal response is wrong (an INFO message gives the last mode).</p></li>
+</ul>
+<p>The same modal basis and static residual serve the transient on the modes (<a class="reference internal" href="time_integration.html#th-ti-modes"><span class="std std-ref">Transient on the modes</span></a>).</p>
+</section>
+<section id="th-fr-properties">
+<span id="mathematical-properties"></span><h2>Mathematical properties<a class="headerlink" href="#th-fr-properties" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\mathbf Z(\omega)\)</span> is singular at an undamped resonance (<span class="math notranslate nohighlight">\(\omega^2\)</span> an eigenvalue of <span class="math notranslate nohighlight">\((\mathbf K, \mathbf M)\)</span> and
+<span class="math notranslate nohighlight">\(\mathbf C\boldsymbol\varphi = \mathbf 0\)</span>) and, for a free body, at <span class="math notranslate nohighlight">\(f = 0\)</span>: the factorization then raises
+<a class="reference internal" href="../api/generated/dyna_jax.linalg.SingularMatrixError.html#dyna_jax.linalg.SingularMatrixError" title="dyna_jax.linalg.SingularMatrixError"><code class="xref py py-class docutils literal notranslate"><span class="pre">SingularMatrixError</span></code></a>. With damping it is regular for <span class="math notranslate nohighlight">\(\omega &gt; 0\)</span>, but nearly singular
+close to a lightly damped resonance.</p></li>
+<li><p>Each frequency is independent: the cost is linear in their number, and frequencies can be mapped with <code class="docutils literal notranslate"><span class="pre">jax.vmap</span></code>
+of the values over a shared path (<code class="docutils literal notranslate"><span class="pre">in_axes=(None,</span> <span class="pre">0,</span> <span class="pre">None)</span></code>).</p></li>
+<li><p>The modal response <a class="reference internal" href="#equation-eq-fr-modal">(3)</a> with all the modes equals the direct one: with 215 of 216 modes and a load
+orthogonal to the last mode, within <span class="math notranslate nohighlight">\(1.1\times10^{-11}\)</span> of <code class="docutils literal notranslate"><span class="pre">method=&quot;direct&quot;</span></code> at a tolerance <span class="math notranslate nohighlight">\(5\times10^{-11}\)</span>.</p></li>
+</ul>
+<div class="dj-differentiable admonition">
+<p class="admonition-title">Differentiability</p>
+<p>The response is differentiable in every value (moduli, densities, dampings, amplitudes, phases, path values), in the
+frequencies and in the coordinates, forward and reverse, to any order. Each solve is a <code class="docutils literal notranslate"><span class="pre">custom_linear_solve</span></code> whose
+reverse mode solves with <span class="math notranslate nohighlight">\(\mathbf Z^{\mathsf T}\)</span> on the same factors (never <span class="math notranslate nohighlight">\(\mathbf Z^{\mathsf H}\)</span>, since JAX
+transposes without conjugating: <a class="reference internal" href="differentiation.html#th-ad-linear"><span class="std std-ref">Linear solves</span></a>). Each frequency runs under <code class="docutils literal notranslate"><span class="pre">jax.checkpoint</span></code>, so that the reverse
+pass factorizes it again rather than keep every factorization: two factorizations and two solves per frequency in
+reverse, one and two in forward. On the modes, the moduli enter through the eigenvalue rule (one bordered
+factorization per mode), the ratios <span class="math notranslate nohighlight">\(\zeta\)</span> and the Rayleigh coefficients directly; an output of the modal
+coordinates alone factorizes no bordered system.</p>
+</div>
+</section>
+<section id="limits">
+<h2>Limits<a class="headerlink" href="#limits" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Linear analysis only: contact is refused (the forced response about a prestressed contact state is not offered), as
+are a reduced model and a material without density.</p></li>
+<li><p>No hysteretic (structural) damping <span class="math notranslate nohighlight">\(\mathbf K(1 + \mathrm i\eta)\)</span>, no viscoelastic law, no random vibration.</p></li>
+<li><p>Complex factorizations go to SuperLU on the host (the real-only PARDISO and cuDSS do not take them); the dense LU of
+the GPU is limited to 6000 free dofs.</p></li>
+<li><p>With a factorization, a <code class="docutils literal notranslate"><span class="pre">chunk</span></code> larger than the store of factorizations (<a class="reference internal" href="../api/linalg.html#dyna_jax.linalg.STORE" title="dyna_jax.linalg.STORE"><code class="xref py py-data docutils literal notranslate"><span class="pre">STORE</span></code></a>) is
+refused, and a store too small for a batch raises <a class="reference internal" href="../api/generated/dyna_jax.linalg.FactorizationEvictedError.html#dyna_jax.linalg.FactorizationEvictedError" title="dyna_jax.linalg.FactorizationEvictedError"><code class="xref py py-class docutils literal notranslate"><span class="pre">FactorizationEvictedError</span></code></a>.</p></li>
+</ul>
+</section>
+<section id="implementation-and-examples">
+<h2>Implementation and examples<a class="headerlink" href="#implementation-and-examples" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Files: <code class="docutils literal notranslate"><span class="pre">dyna_jax/analysis/harmonic.py</span></code> (the analysis, <code class="docutils literal notranslate"><span class="pre">_dynamic</span></code> lifting, the frequency loop),
+<code class="docutils literal notranslate"><span class="pre">dyna_jax/analysis/_modal_basis.py</span></code> (modal basis and static residual, shared with the modal transient),
+<code class="docutils literal notranslate"><span class="pre">dyna_jax/linalg/factorization.py</span></code>, <code class="docutils literal notranslate"><span class="pre">dyna_jax/linalg/dense.py</span></code>.</p></li>
+<li><p>Public entries: <a class="reference internal" href="../api/generated/dyna_jax.analysis.harmonic_analysis.html#dyna_jax.analysis.harmonic_analysis" title="dyna_jax.analysis.harmonic_analysis"><code class="xref py py-func docutils literal notranslate"><span class="pre">harmonic_analysis()</span></code></a>, <a class="reference internal" href="../api/generated/dyna_jax.analysis.harmonic_settings.html#dyna_jax.analysis.harmonic_settings" title="dyna_jax.analysis.harmonic_settings"><code class="xref py py-func docutils literal notranslate"><span class="pre">harmonic_settings()</span></code></a>,
+<a class="reference internal" href="../api/generated/dyna_jax.analysis.HarmonicResult.html#dyna_jax.analysis.HarmonicResult" title="dyna_jax.analysis.HarmonicResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">HarmonicResult</span></code></a>, <a class="reference internal" href="../api/analysis.html#dyna_jax.analysis.HARMONIC_METHODS" title="dyna_jax.analysis.HARMONIC_METHODS"><code class="xref py py-data docutils literal notranslate"><span class="pre">HARMONIC_METHODS</span></code></a>,
+<a class="reference internal" href="../api/analysis.html#dyna_jax.analysis.HARMONIC_SOLVERS" title="dyna_jax.analysis.HARMONIC_SOLVERS"><code class="xref py py-data docutils literal notranslate"><span class="pre">HARMONIC_SOLVERS</span></code></a>, <a class="reference internal" href="../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup.damping" title="dyna_jax.model.Setup.damping"><code class="xref py py-meth docutils literal notranslate"><span class="pre">damping()</span></code></a>.</p></li>
+<li><p>Examples: <a class="reference internal" href="../user_guide/dynamics.html"><span class="doc">Dynamics: modes, transient and harmonic analyses</span></a>, <a class="reference internal" href="../learn/plot_09_structural_dynamics.html"><span class="doc">Structural dynamics: a step load, damping, time steps and a frequency response</span></a>,
+<a class="reference internal" href="../examples/03_harmonic_beam_1d.html"><span class="doc">Harmonic response of a beam in 1D elements</span></a>.</p></li>
+</ul>
+<p>.. rubric:: References</p>
+<div class="docutils container" id="id5">
+</div>
+</section>
+</section>
+<hr class="footnotes docutils" />
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="footcite-geradin2015" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id1">1</a>,<a role="doc-backlink" href="#id3">2</a>)</span>
+<p>Michel Géradin and Daniel J. Rixen. <em>Mechanical Vibrations: Theory and Application to Structural Dynamics</em>. Wiley, Chichester, 3 edition, 2015.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-ewins2000" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">2</a><span class="fn-bracket">]</span></span>
+<p>D. J. Ewins. <em>Modal Testing: Theory, Practice and Application</em>. Research Studies Press, Baldock, 2 edition, 2000.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-craig2006" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id4">3</a><span class="fn-bracket">]</span></span>
+<p>Roy R. Craig and Andrew J. Kurdila. <em>Fundamentals of Structural Dynamics</em>. Wiley, Hoboken, NJ, 2 edition, 2006.</p>
+</aside>
+</aside>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="time_integration.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Time integration</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="contact.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Contact and friction</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-fr-problem">Physical problem and hypotheses</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-fr-direct">The direct method</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-fr-modal">The modal method with static correction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-fr-properties">Mathematical properties</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#limits">Limits</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#implementation-and-examples">Implementation and examples</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Sacha Durain.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 19 Dec 2026.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

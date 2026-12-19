@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Architecture &#8212; DynaJAX</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/dynajax.css?v=f5b3d650" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'developer/architecture';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://sdurain.github.io/dynajax/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://sdurain.github.io/dynajax/dev/developer/architecture.html" />
+    <link rel="icon" href="../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Implementing gradients" href="gradients.html" />
+    <link rel="prev" title="Developer guide" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="dev" />
+    <meta name="docbuild:last-update" content="19 Dec 2026"/>
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs..."
+         aria-label="Search the docs..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo-light.svg" class="logo__image only-light" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+    <img src="../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+  
+  
+    <p class="title logo__title">DynaJAX</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gradients.html">Implementing gradients</a></li>
+<li class="toctree-l1"><a class="reference internal" href="adding_an_element.html">Adding an element</a></li>
+<li class="toctree-l1"><a class="reference internal" href="adding_a_law.html">Adding a constitutive law</a></li>
+<li class="toctree-l1"><a class="reference internal" href="adding_a_solver.html">Adding a solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testing.html">Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="writing_docs.html">Writing the documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="docstrings.html">Docstrings</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Developer guide</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Architecture</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="architecture">
+<h1>Architecture<a class="headerlink" href="#architecture" title="Link to this heading">#</a></h1>
+<p>The map of the library is kept in one file of the repository, <code class="docutils literal notranslate"><span class="pre">docs/architecture.md</span></code>, read by the developers and
+checked against the import contracts of <code class="docutils literal notranslate"><span class="pre">.importlinter</span></code> by <code class="docutils literal notranslate"><span class="pre">tools/check.sh</span></code>; it is included here as it is.</p>
+<p>The one map of the library: what each package does, what it may import, and where its rules live.
+The README keeps the user’s view (install, examples, validation). In the development repository only: the history of
+the public API (<code class="docutils literal notranslate"><span class="pre">docs/api-audit/</span></code>), the reasons of each choice (<code class="docutils literal notranslate"><span class="pre">docs/decisions/</span></code>) and the map of the agents
+(<code class="docutils literal notranslate"><span class="pre">.claude/skills/dyna-jax-development/carte.md</span></code>: for each package, its central files, its public entries and its
+tests), which this file does not repeat. The dependency rules below are enforced by <code class="docutils literal notranslate"><span class="pre">.importlinter</span></code> (run by
+<code class="docutils literal notranslate"><span class="pre">tools/check.sh</span></code>): change the two together.</p>
+<section id="packages-and-layers">
+<h2>Packages and layers<a class="headerlink" href="#packages-and-layers" title="Link to this heading">#</a></h2>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>dyna_jax.doe            design of experiments: laws, Latin hypercube, run (jit(vmap); in time a    ┐ one layer,
+                        model of transient_analysis with observe, the statuses of Diffrax kept),   │ independent
+                        Select (on the regions of model._regions, solid and planar; a reduced      │
+                        model's fields at the rows of its kept nodes), export/load                 │
+dyna_jax.view           the viewer (pyvista, in the notebooks): scene, the scene of a model or     │
+   │                    of its results (_scene.py); show, shot (PNG; PDF, SVG, EPS, PGF), film     │
+   │                    (GIF), figure (_render.py); Style and the options (_look.py);              │
+   │                    the staging, independent of the engine (_staging.py); the automatic        │
+   │                    layout (_layout.py); the actors of pyvista (_pyvista.py); the vector       │
+   │                    figure of matplotlib (_matplotlib.py)                                      ┘
+   │  compose the layers below; nothing imports doe or view
+   ▼
+dyna_jax.analysis       modal_analysis(K, M, n, C=None, settings=modal_settings(...)) on sparse or dense (reduced)
+   │                    matrices (eigenpairs, frequencies, spectrum_scale; with C or symmetric=False the complex
+   │                    modes and the left ones); static_analysis(structure, values,
+   │                    path), which composes the model (Structure: energies, loads, imposed displacements,
+   │                    contact and its hook) with optimistix and lineax, in one increment or along a load path
+   │                    (a lax.scan, K and its factorization outside it); Lagrange multipliers by a semi-smooth
+   │                    Newton on a bordered system of fixed pattern (factorize, jax.lax.custom_root);
+   │                    transient_analysis(structure, values, path, start), generalized-alpha of the
+   │                    integrators on the second-order system of a Structure (_transient_system:
+   │                    _StructureSystem, the energy balance of the steps _Balanced) through diffeqsolve;
+   │                    central differences and the solvers of Diffrax on its first-order form (_explicit:
+   │                    the stable step by Irons' bound and Weyl's term of the contact springs, _FirstOrder,
+   │                    _Counted, the refusals of the scheme, the WARNING of a contact without damping);
+   │                    with contact each implicit step the equilibrium of the statics (static._balanced,
+   │                    its affine term, the hook of the contact), Woodbury on the contact dofs; each
+   │                    explicit step the forces of the hook, the margin search of large sliding;
+   │                    harmonic_analysis(structure, values, path) (harmonic.py): Z(w) = K - w^2 M + i w C
+   │                    at each frequency, its complex factorization (linalg) or dense LU, a jax.lax.map
+   │                    of the frequencies under jax.checkpoint, the phases of the loads (_phased), the
+   │                    dynamic lifting of the imposed displacements by the products without a matrix;
+   │                    the analyses of a reduction.ReducedModel, dense in JAX (_reduced.py: the law of the
+   │                    pairs at G B q, Woodbury on the rows of the pairs, the equation shifted where K_r is not
+   │                    I, the implicit derivative; _ReducedSystem of the protocol, the tangent kept from a step
+   │                    to the next); modal_analysis(..., cache=) keeps its modes in a file; the one time
+   │                    command is transient_analysis (TR1): a load of its path a function of time
+   │                    (_transient_system._Path, hoisted by _hoisted), the functions of observe= read the
+   │                    result of the instant (a TransientResult of one instant; a HarmonicResult of one
+   │                    frequency in harmonic_analysis), as they read a static result
+   ▼
+dyna_jax.reduction      static_basis(structure, what, cache=) -&gt; StaticBasis (K^-1 G^T of the
+   │                    contacts named, K^-1 F of the loads, the constraint modes of a support
+   │                    driven by a force: one factorization of K on the host); concatenate_basis
+   │                    (blocks, orthonormal=K | M | None), the Gram matrix by blocks of columns,
+   │                    eigh, the dependent directions dropped; reduce(basis, K or f) the
+   │                    projections, reduce(basis, structure, keep=) -&gt; ReducedModel (reduced.py:
+   │                    K_r, M_r, C_r, G B, B^T F, the couplings of the liftings, the rows of B at
+   │                    the kept nodes); _cache.py: the files of cache= (the key of the bytes of
+   │                    the inputs and of the code, an npz written by renaming)
+   ▼
+dyna_jax.integrators    the protocol of second-order systems (_system: SecondOrderSystem,         ┐ one layer,
+                        SecondOrderState, StepSolution, TERM; _MatrixSystem private) and the       │
+                        structural schemes as Diffrax solvers (_schemes: GeneralizedAlpha,         │
+                        CentralDifference, PathSteps), public since T09.4 for a system of the      │
+                        user; a structure is seen only through the protocol (no import of model)   │
+dyna_jax.model          Mesh (host container: node, element and facet sets; with_degree), the      │
+   │                    ProductTree (assembly ▸ parts, part_index), Setup (the declarations of a   │
+   │                    model, one call per line, on the regions of _regions.py: one rule for the  │
+   │                    library; elements says what cells compute, solids by default in 3D,        │
+   │                    assign gives a material where the tree does not), Structure                │
+   │                    (setup.build(): blocks by elements declaration, law and cell type, the     │
+   │                    named values "&lt;declaration&gt;.&lt;keyword&gt;" as leaves, _values.py) -&gt; K, M,     │
+   │                    load (forces, pressures, gravities), strain energy as functions of the     │
+   │                    values; contacts (declared by Setup.rigid and Setup.contact: pairing on    │
+   │                    the host, energy or forces, Coulomb's friction and its slips, large        │
+   │                    sliding and its search on the host, the multipliers of the augmented       │
+   │                    Lagrangian and of Lagrange, ContactState, the hooks of the analysis);      │
+   │                    the stresses at the points and the nodes (stress_state -&gt;                  │
+   │                    StressState)                                                               ┘
+   ▼
+dyna_jax.assembly       dof numbering, Dirichlet elimination and linear constraints                ┐ one layer,
+                        (u = T q + u_0: Setup.constraint, Setup.bond), pattern, scatter (by T)     │
+dyna_jax.elements       reference_element(cell_type, order=None), the one entry (hex8, tet4,       │ independent
+                        hex20, tet10; planar quad4, quad8, tri3, tri6; segments line2, line3),     │
+                        laws as energy densities, hypotheses, the penalty law of contact and       │
+                        Coulomb's friction (coulomb), the projection of a point on a facet (in     │
+                        JAX, as the shape functions), the stress of a cell (strain_and_stress),    │
+                        extrapolation to the nodes, von Mises and principal values; the facets of  │
+                        the solid cells (surface) and the integrals of the distributed loads       │
+                        (surface.area_vectors, solid.nodal_volumes)                                │
+dyna_jax.exchange       mesh readers: read_deck(path) -&gt; DeckData (Nastran, Abaqus, Ansys, UNV,    ┘
+   │                    meshio: private readers; EXTENSIONS; the formulation of the hexahedra of
+   │                    each code, _formulations); write_deck(deck, path, nodes=, values=):
+   │                    a deck patched, Abaqus and Ansys; the scene of the viewer (Scene: plain
+   │                    arrays) and its VTKHDF file
+   │                    (write_scene, read_scene); imports no other package of dyna_jax
+   ▼
+dyna_jax.linalg         SparseMatrix, factorize (backends of the host, PARDISO or SuperLU, by JAX callbacks; or of the
+                        device, cuDSS on the GPU through ctypes in jax.experimental.buffer_callback: _cudss, the
+                        factors kept on the card), eigenvalues; custom JVP rules; the device of a computation and
+                        where each choice runs (_devices: the rule of CPU or GPU); the multigrid by smoothed
+                        aggregation (_multigrid: its patterns and values on the host, its V-cycle in JAX), the
+                        preconditioner "multigrid" of the analyses
+</pre></div>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Contract (<code class="docutils literal notranslate"><span class="pre">.importlinter</span></code>)</p></th>
+<th class="head"><p>Rule</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>layers</p></td>
+<td><p>a package imports only packages of lower layers; packages of one layer (joined by <code class="docutils literal notranslate"><span class="pre">|</span></code>) never import one another</p></td>
+</tr>
+<tr class="row-odd"><td><p>readers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">exchange</span></code> does not import <code class="docutils literal notranslate"><span class="pre">linalg</span></code> either: a reader knows no solver</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">analysis</span></code> sits on its own layer, above <code class="docutils literal notranslate"><span class="pre">reduction</span></code> and <code class="docutils literal notranslate"><span class="pre">model</span></code>:
+an analysis may take a <code class="docutils literal notranslate"><span class="pre">Structure</span></code> and use its energies, its dof numbering
+and its contact pairs; the model, the integrators and the reduction never import an analysis. <code class="docutils literal notranslate"><span class="pre">reduction</span></code> sits between
+them: its basis and its reduced model read a <code class="docutils literal notranslate"><span class="pre">Structure</span></code> (its matrices, its
+loads, the rows of its pairs), and the analyses take its <code class="docutils literal notranslate"><span class="pre">ReducedModel</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">model</span></code> keeps the geometry apart from what is computed on it: the
+<code class="docutils literal notranslate"><span class="pre">Mesh</span></code> holds the nodes, the cells and their degree (<code class="docutils literal notranslate"><span class="pre">Mesh.with_degree</span></code>); the <code class="docutils literal notranslate"><span class="pre">Setup</span></code> says what the cells compute
+(<code class="docutils literal notranslate"><span class="pre">elements(name,</span> <span class="pre">cells,</span> <span class="pre">formulation=)</span></code>, the solid cells solids by default) and with which material (that of the part
+in the tree, with <code class="docutils literal notranslate"><span class="pre">assign(material,</span> <span class="pre">cells)</span></code> winning over it; a model of one material and no <code class="docutils literal notranslate"><span class="pre">assign</span></code> gives it
+to every cell). Every cell of the mesh
+enters the model, so <code class="docutils literal notranslate"><span class="pre">Setup(mesh)</span></code> checks the mesh (an element for every cell type, no linear cell beside a quadratic
+one). The setup also gives the model its dimension: planar cells alone in z = 0 are a planar model, until
+<code class="docutils literal notranslate"><span class="pre">formulation=&quot;shell&quot;</span></code> makes it 3D; the planar cells of a 3D mesh are shells. A
+mesh read from a file keeps, in a private field, the formulation
+that the file gives its hexahedra (<code class="docutils literal notranslate"><span class="pre">Mesh.from_deck</span></code> asks the table <code class="docutils literal notranslate"><span class="pre">exchange._formulations</span></code>); <code class="docutils literal notranslate"><span class="pre">Setup.build</span></code> says at
+INFO level the cells whose <code class="docutils literal notranslate"><span class="pre">integration=</span></code> is not that one, and nothing of a computation reads it.</p>
+<p><code class="docutils literal notranslate"><span class="pre">view</span></code> sits at the top, beside <code class="docutils literal notranslate"><span class="pre">doe</span></code>: it reads meshes, structures and
+results of every layer below and turns them into an <code class="docutils literal notranslate"><span class="pre">exchange.Scene</span></code> (plain arrays, so that <code class="docutils literal notranslate"><span class="pre">exchange</span></code> keeps
+no dependency on <code class="docutils literal notranslate"><span class="pre">model</span></code>), which it draws. The libraries of the viewer and of the scene files (pyvista, vtk,
+h5py, matplotlib, trame, ipywidgets) are optional (extras <code class="docutils literal notranslate"><span class="pre">view</span></code> and <code class="docutils literal notranslate"><span class="pre">notebooks</span></code>) and are imported inside the
+functions that use them: <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">dyna_jax</span></code> loads none of them (<code class="docutils literal notranslate"><span class="pre">tests/test_view.py</span></code> checks it in a subprocess;
+<code class="docutils literal notranslate"><span class="pre">_render.py</span></code> imports <code class="docutils literal notranslate"><span class="pre">_matplotlib.py</span></code>, which imports matplotlib, inside <code class="docutils literal notranslate"><span class="pre">figure</span></code> and <code class="docutils literal notranslate"><span class="pre">shot</span></code>). Inside <code class="docutils literal notranslate"><span class="pre">view</span></code>, the files
+are split by role: the options and <code class="docutils literal notranslate"><span class="pre">Style</span></code> (<code class="docutils literal notranslate"><span class="pre">_look.py</span></code>), the staging that
+every engine draws (<code class="docutils literal notranslate"><span class="pre">_staging.py</span></code>), the layout that every engine applies (<code class="docutils literal notranslate"><span class="pre">_layout.py</span></code>, numpy only: the side of the
+colour bar, the corner of the legend, the zoom, in one pass without a render),
+the engines (<code class="docutils literal notranslate"><span class="pre">_pyvista.py</span></code>; <code class="docutils literal notranslate"><span class="pre">_matplotlib.py</span></code>, the vector figure, which takes the
+image of pyvista for a 3D scene), the public functions
+(<code class="docutils literal notranslate"><span class="pre">_render.py</span></code>); an engine reads the staging and the layout, never the reverse. The schema of
+the scene is <code class="docutils literal notranslate"><span class="pre">dyna_jax-scene/2</span></code>: its <code class="docutils literal notranslate"><span class="pre">meta</span></code>, its field names, its file.</p>
+<p>Outside the package: <code class="docutils literal notranslate"><span class="pre">tests/</span></code> (pytest, oracles in <code class="docutils literal notranslate"><span class="pre">tests/data/</span></code>; the tests marked <code class="docutils literal notranslate"><span class="pre">render</span></code> run after a
+render probe in a subprocess, <code class="docutils literal notranslate"><span class="pre">tests/conftest.py</span></code>), <code class="docutils literal notranslate"><span class="pre">examples/</span></code> (the notebooks of <code class="docutils literal notranslate"><span class="pre">basic_examples/</span></code> and
+<code class="docutils literal notranslate"><span class="pre">usecase/</span></code>, each reading a gmsh mesh of <code class="docutils literal notranslate"><span class="pre">geom_basic/</span></code> or <code class="docutils literal notranslate"><span class="pre">geom_usecase/</span></code>; their files in <code class="docutils literal notranslate"><span class="pre">&lt;folder&gt;/results/</span></code>, ignored
+by git; their lines of code in 88 characters, <code class="docutils literal notranslate"><span class="pre">tests/test_examples.py</span></code>),
+<code class="docutils literal notranslate"><span class="pre">bench/</span></code>, <code class="docutils literal notranslate"><span class="pre">tools/api_reference.py</span></code> (the reference of the public API, generated from the docstrings into
+<code class="docutils literal notranslate"><span class="pre">docs/reference/</span></code>, ignored by git; no dependency), <code class="docutils literal notranslate"><span class="pre">docs/getting-started.md</span></code> (its code run by
+<code class="docutils literal notranslate"><span class="pre">tests/test_getting_started.py</span></code>), <code class="docutils literal notranslate"><span class="pre">docs/site/</span></code> (the documentation site in Sphinx: its pages, its example scripts
+<code class="docutils literal notranslate"><span class="pre">sources/</span></code>, its extension <code class="docutils literal notranslate"><span class="pre">_ext/dyna_jax_docs.py</span></code> that writes the API pages with <code class="docutils literal notranslate"><span class="pre">tools/api_reference.py</span></code>; built by
+<code class="docutils literal notranslate"><span class="pre">tools/docs.sh</span></code>, its scripts and blocks run by <code class="docutils literal notranslate"><span class="pre">tests/test_docs_site.py</span></code>), <code class="docutils literal notranslate"><span class="pre">meshes/</span></code> (test meshers <code class="docutils literal notranslate"><span class="pre">box</span></code>, <code class="docutils literal notranslate"><span class="pre">rectangle</span></code>, made quadratic by <code class="docutils literal notranslate"><span class="pre">Mesh.with_degree</span></code>; <code class="docutils literal notranslate"><span class="pre">disc</span></code>, <code class="docutils literal notranslate"><span class="pre">block</span></code>, <code class="docutils literal notranslate"><span class="pre">combine</span></code> for
+contact; <code class="docutils literal notranslate"><span class="pre">bracket</span></code>, an Abaqus deck of hex20 for the oracle; <code class="docutils literal notranslate"><span class="pre">brake</span></code>, the brake of Sadet et al., T02.11), <code class="docutils literal notranslate"><span class="pre">oracle/</span></code> (exports of hytwin_solver references, run in the PyTorch environment; <code class="docutils literal notranslate"><span class="pre">transient_contact_2d.py</span></code>, the
+schemes of a transient with frictional contact in 2D written by hand, the reference of the transient analyses;
+<code class="docutils literal notranslate"><span class="pre">hex8_numpy.py</span></code>, the hex8 stiffness written by hand in NumPy, in full integration and with the mean dilatation;
+on the path of the tests), <code class="docutils literal notranslate"><span class="pre">tools/</span></code> (the gates <code class="docutils literal notranslate"><span class="pre">check.sh</span></code>, the API audit <code class="docutils literal notranslate"><span class="pre">audit_api.py</span></code>, the code graph, the licences of
+installed distributions, the rules of the notebooks <code class="docutils literal notranslate"><span class="pre">notebook_rules.py</span></code>, the export of the public repository
+<code class="docutils literal notranslate"><span class="pre">release/</span></code>). In the development repository only: <code class="docutils literal notranslate"><span class="pre">.claude/skills/</span></code> (the skills of the agents: the task, the rules of the
+library and its map, the performance, the traps) and their tools in <code class="docutils literal notranslate"><span class="pre">tools/</span></code> (the hooks of Claude Code <code class="docutils literal notranslate"><span class="pre">hooks.py</span></code>, the
+session state, the precheck, the orchestration of the tasks <code class="docutils literal notranslate"><span class="pre">tasks.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tasks/</span></code>, <code class="docutils literal notranslate"><span class="pre">integrate.sh</span></code>). <code class="docutils literal notranslate"><span class="pre">verification/</span></code> (the
+verification suite: a registry of cases on published or exact benchmarks, <code class="docutils literal notranslate"><span class="pre">cases_&lt;subject&gt;.py</span></code> per task, and the report
+<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">verification</span></code>; <code class="docutils literal notranslate"><span class="pre">meshes/benchmarks.py</span></code> and <code class="docutils literal notranslate"><span class="pre">oracle/lamb_plate.py</span></code> serve it).</p>
+</section>
+<section id="rules-that-hold-everywhere">
+<h2>Rules that hold everywhere<a class="headerlink" href="#rules-that-hold-everywhere" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>One public entry per operation</strong>: variants are parameters of the existing entry, never a parallel function or an
+alias; checked by <code class="docutils literal notranslate"><span class="pre">tools/audit_api.py</span> <span class="pre">--strict</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/test_public_names.py</span></code> (every public name of a package is in
+its <code class="docutils literal notranslate"><span class="pre">__all__</span></code> or is one of its modules) and the review of every change.</p></li>
+<li><p><strong>Host and JAX:</strong> sparse patterns and numbering are prepared on the host; values stay differentiable
+JAX leaves; solves differentiate the linear equation (<code class="docutils literal notranslate"><span class="pre">custom_linear_solve</span></code>), never the backend.</p></li>
+<li><p><strong>One derivative rule per mathematical object</strong> (eigenpairs: <code class="docutils literal notranslate"><span class="pre">linalg/eigen.py</span></code>; those of the quadratic problem, the
+complex modes: <code class="docutils literal notranslate"><span class="pre">linalg/eigen_complex.py</span></code>).</p></li>
+<li><p><strong>CPU or GPU</strong>: the device of a computation is JAX’s, never a keyword;
+<code class="docutils literal notranslate"><span class="pre">linalg/_devices.py</span></code> (imports <code class="docutils literal notranslate"><span class="pre">jax</span></code> alone: every layer may read it) holds the platform of the inputs, the table of
+where each choice of each operation runs (device or host) and what <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code> takes on each platform; an entry that
+takes a path of the host on the GPU by default writes one WARNING on its own logger, and its INFO message ends with
+the device. A new computation adds its line to the table. Every host callback goes through <code class="docutils literal notranslate"><span class="pre">_devices.callback</span></code>,
+which raises a clear error at the trace when JAX has no CPU platform.</p></li>
+<li><p><strong>Backends of the device</strong>: a sparse direct solver declares where it
+runs (<code class="docutils literal notranslate"><span class="pre">where</span> <span class="pre">=</span> <span class="pre">&quot;host&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;device&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">linalg/backends.py</span></code>); one of the device (cuDSS) gives JAX functions that call
+its library from <code class="docutils literal notranslate"><span class="pre">jax.experimental.buffer_callback</span></code> on the arrays of the GPU, keeps its factors there (in
+<code class="docutils literal notranslate"><span class="pre">linalg.STORE</span></code>, within <code class="docutils literal notranslate"><span class="pre">max_device_bytes</span></code>) and refuses another platform. No library of the device is loaded at
+import: its file is looked for, the library loaded at its first factorization.</p></li>
+<li><p><strong>float64</strong> everywhere (set when the package is imported).</p></li>
+<li><p><strong>Readers</strong> read the mesh and the named groups; with <code class="docutils literal notranslate"><span class="pre">read_deck(...,</span> <span class="pre">setup=True)</span></code> they also read the model
+setup into plain data, <code class="docutils literal notranslate"><span class="pre">DeckData.setup</span></code> (the kinds and keywords of <code class="docutils literal notranslate"><span class="pre">Setup</span></code>, never a card name; the provenance of each
+value; no unit converted; what is not taken stays in <code class="docutils literal notranslate"><span class="pre">unsupported</span></code>), which <code class="docutils literal notranslate"><span class="pre">Setup.from_deck</span></code> declares on the side of
+<code class="docutils literal notranslate"><span class="pre">model</span></code>: <code class="docutils literal notranslate"><span class="pre">exchange</span></code> imports nothing of <code class="docutils literal notranslate"><span class="pre">model</span></code>. Without <code class="docutils literal notranslate"><span class="pre">setup=True</span></code>, the mesh
+only, as before.</p></li>
+<li><p><strong>Messages</strong> go to standard <code class="docutils literal notranslate"><span class="pre">logging</span></code>, one logger per module (<code class="docutils literal notranslate"><span class="pre">_log</span> <span class="pre">=</span> <span class="pre">logging.getLogger(__name__)</span></code>): INFO
+for the steps, DEBUG for the detail; never <code class="docutils literal notranslate"><span class="pre">print</span></code>, never a handler other than the <code class="docutils literal notranslate"><span class="pre">NullHandler</span></code> of
+<code class="docutils literal notranslate"><span class="pre">dyna_jax</span></code>.</p></li>
+</ul>
+</section>
+<section id="who-uses-the-library">
+<h2>Who uses the library<a class="headerlink" href="#who-uses-the-library" title="Link to this heading">#</a></h2>
+<p>An application imports the public API only (<code class="docutils literal notranslate"><span class="pre">dj.&lt;package&gt;.&lt;name&gt;</span></code>, names without a leading underscore). A name it needs
+becomes public here first.</p>
+</section>
+<section id="knowledge-graph">
+<h2>Knowledge graph<a class="headerlink" href="#knowledge-graph" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">tools/graph.sh</span></code> writes <code class="docutils literal notranslate"><span class="pre">docs/graph/GRAPH_REPORT.md</span></code> (hubs and communities of the code, by graphify
+without any LLM) and <code class="docutils literal notranslate"><span class="pre">docs/graph/graph.html</span></code> (the clickable map) from the current commit, in a few
+seconds. Both are generated on demand and ignored by git: the graph is always that of the code you have.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Developer guide</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="gradients.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Implementing gradients</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#packages-and-layers">Packages and layers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rules-that-hold-everywhere">Rules that hold everywhere</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#who-uses-the-library">Who uses the library</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#knowledge-graph">Knowledge graph</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Sacha Durain.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 19 Dec 2026.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

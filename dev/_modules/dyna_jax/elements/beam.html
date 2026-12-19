@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>dyna_jax.elements.beam &#8212; DynaJAX</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/dynajax.css?v=f5b3d650" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/dyna_jax/elements/beam';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://sdurain.github.io/dynajax/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://sdurain.github.io/dynajax/dev/_modules/dyna_jax/elements/beam.html" />
+    <link rel="icon" href="../../../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="dev" />
+    <meta name="docbuild:last-update" content="19 Dec 2026"/>
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs..."
+         aria-label="Search the docs..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo-light.svg" class="logo__image only-light" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+    <img src="../../../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+  
+  
+    <p class="title logo__title">DynaJAX</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Module code</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../elements.html" class="nav-link">dyna_jax.elements</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">dyna_jax.elements.beam</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for dyna_jax.elements.beam</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Two-node trusses and beams: the local frame, the local stiffness and mass, the passage to the global axes, the</span>
+<span class="sd">section forces (task T04.6, decision ``docs/decisions/2026-12-11-beams-trusses.md``).</span>
+
+<span class="sd">These cells have no isoparametric reference, as the discrete cells (`elements.discrete`): each function computes one</span>
+<span class="sd">cell, in pure JAX, differentiable in the coordinates and every value; `model.Structure` maps them over a block of</span>
+<span class="sd">cells (``jax.vmap``). Cell types (`TYPES`): ``bar2`` and ``beam2``, two nodes, which the readers give from the</span>
+<span class="sd">truss, rod, bar and beam cards of the decks; ``Setup.elements(..., formulation="truss" | "beam")`` decides what they</span>
+<span class="sd">compute, not their type (a ``bar2`` of a deck may carry a bending section: a beam). ``beam3`` (a quadratic beam, whose</span>
+<span class="sd">node order is not checked) is not computed.</span>
+
+<span class="sd">**The truss** (``formulation="truss"``): a bar in tension and compression along the line of its two nodes, n = (x_b -</span>
+<span class="sd">x_a) / L, the translations of its nodes only (d per node): K = E A / L [[1, -1], [-1, 1]] (x) n n^T, the consistent</span>
+<span class="sd">mass rho A L / 6 [[2, 1], [1, 2]] (x) I_d, the lumped one rho A L / 2 on each translation. Its section force is the</span>
+<span class="sd">normal force N = E A / L n . (u_b - u_a), positive in tension.</span>
+
+<span class="sd">**The beam** (``formulation="beam"``): the 3D Timoshenko beam of two nodes and six dofs per node (u_x, u_y, u_z, r_x,</span>
+<span class="sd">r_y, r_z, small rotations about the global axes), the beam of hytwin_solver (``preprocess/elements/beam3d.py``):</span>
+
+<span class="sd">- **The local frame** (`frame`): e1 = (x_b - x_a) / L, e2 the part of the orientation vector v orthogonal to e1,</span>
+<span class="sd">  normed, e3 = e1 x e2; R has the rows (e1, e2, e3), u_local = R u_global for the translations and the rotations of</span>
+<span class="sd">  each node. v needs neither be unit nor orthogonal to the axis; one parallel to it (|v - (v . e1) e1| &lt;= `PARALLEL`</span>
+<span class="sd">  |v|) is refused by `model.Setup`.</span>
+<span class="sd">- **The section** (principal axes, no product of inertia): ``area`` A, ``inertia_y`` I_y = int z^2 dA (the bending in</span>
+<span class="sd">  the local plane (x, z), about y), ``inertia_z`` I_z = int y^2 dA (the plane (x, y), about z), ``torsion`` J the</span>
+<span class="sd">  torsion constant of Saint-Venant (the stiffness G J; not the polar moment), ``shear_y``, ``shear_z`` the shear</span>
+<span class="sd">  factors k_y, k_z (the shear areas k A; None: rigid in shear, Euler-Bernoulli). The material gives E, G = E / (2 (1 +</span>
+<span class="sd">  nu)) and rho.</span>
+<span class="sd">- **The local stiffness** [12, 12] (`beam_stiffness`; the 12 dofs: the 6 of the first node, then the 6 of the</span>
+<span class="sd">  second): tension E A / L on (0, 6), torsion G J / L on (3, 9), and in each plane the bending of Timoshenko with the</span>
+<span class="sd">  interdependent interpolation (Friedman and Kosmatka 1993), exact in statics for a constant section and loads at the</span>
+<span class="sd">  nodes: phi = 12 E I / (k G A L^2) (0 without a shear factor), a = E I / ((1 + phi) L^3), the block</span>
+<span class="sd">  a [[12, 6L, -12, 6L], [6L, (4 + phi) L^2, -6L, (2 - phi) L^2], [-12, -6L, 12, -6L], [6L, (2 - phi) L^2, -6L, (4 +</span>
+<span class="sd">  phi) L^2]] on (v1, rz1, v2, rz2) = (1, 5, 7, 11) with I_z and phi_y = 12 E I_z / (k_y G A L^2), and on (w1, ry1, w2,</span>
+<span class="sd">  ry2) = (2, 4, 8, 10) with I_y and phi_z, its terms 6L of the opposite sign: in the plane (x, z) the rotation r_y is</span>
+<span class="sd">  -dw/dx (S = diag(1, -1, 1, -1)).</span>
+<span class="sd">- **The consistent mass** [12, 12] (`beam_mass`): rho A L / 6 [[2, 1], [1, 2]] in tension, rho (I_y + I_z) L / 6</span>
+<span class="sd">  [[2, 1], [1, 2]] in torsion (the polar moment of the section, J_0 = I_y + I_z), and in each plane int_0^L (rho A N^T</span>
+<span class="sd">  N + rho I T^T T) dx with the interdependent shape functions of the deflection N and of the rotation T (Gauss-Legendre</span>
+<span class="sd">  at 4 points, exact: N^T N is of degree 6); phi = 0 gives the matrices of Euler-Bernoulli with the rotary inertia.</span>
+<span class="sd">- **The lumped mass** (`lumped_mass`, a choice of this library): rho A L / 2 on each translation of each node, and on</span>
+<span class="sd">  its rotations the diagonal, in the global axes, of R^T diag(rho J_0 L / 2, rho I_y L / 2, rho I_z L / 2) R: each</span>
+<span class="sd">  rotation receives its share of the inertia of the section, never a share of the mass of the bending (exact for a</span>
+<span class="sd">  beam along a global axis; the trace kept for an inclined one).</span>
+<span class="sd">- **The global axes** (`to_global`): K_g = T^T K_l T, T = blockdiag(R, R, R, R).</span>
+<span class="sd">- **The section forces** (`section_forces`): f = K_l u_l at the two ends, exact for this beam without a distributed</span>
+<span class="sd">  load; (N, V2, V3, T, M2, M3) at each end are the force and the moment that the part of the beam beyond a cut (towards</span>
+<span class="sd">  the second node) exerts on the part before it, in the local axes (e1, e2, e3): -f[:6] at the first node, f[6:] at the</span>
+<span class="sd">  second. N &gt; 0 in tension; a cantilever from a (clamped) to b under a force P e2 at b has V2 = P and M3 = P L at a.</span>
+
+<span class="sd">References: J.S. Przemieniecki, *Theory of Matrix Structural Analysis*, McGraw-Hill 1968, ch. 5 and 11 (the stiffness</span>
+<span class="sd">and the mass of the beam with shear); Z. Friedman, J.B. Kosmatka, *An improved two-node Timoshenko beam finite</span>
+<span class="sd">element*, Computers &amp; Structures 47 (1993) 473-481, doi:10.1016/0045-7949(93)90243-7 (the interdependent</span>
+<span class="sd">interpolation). The code of hytwin (the author) is the oracle (``tests/data/hytwin_beam_reference.npz``).</span>
+<span class="sd">"""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">jax.numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jnp</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">dyna_jax.elements.discrete</span><span class="w"> </span><span class="kn">import</span> <span class="n">spring_matrix</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dyna_jax.elements.materials</span><span class="w"> </span><span class="kn">import</span> <span class="n">_root</span>
+
+<span class="c1">#: The cell types of the trusses and the beams.</span>
+<span class="n">TYPES</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"bar2"</span><span class="p">,</span> <span class="s2">"beam2"</span><span class="p">)</span>
+<span class="c1">#: The cell types of each formulation of ``Setup.elements``: both take both (the formulation decides, not the type).</span>
+<span class="n">CELLS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"truss"</span><span class="p">:</span> <span class="n">TYPES</span><span class="p">,</span> <span class="s2">"beam"</span><span class="p">:</span> <span class="n">TYPES</span><span class="p">}</span>
+<span class="c1">#: The keywords of each formulation (the named values ``"&lt;name&gt;.&lt;keyword&gt;"``).</span>
+<span class="n">KEYWORDS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"truss"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"area"</span><span class="p">,),</span>
+            <span class="s2">"beam"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"area"</span><span class="p">,</span> <span class="s2">"inertia_y"</span><span class="p">,</span> <span class="s2">"inertia_z"</span><span class="p">,</span> <span class="s2">"torsion"</span><span class="p">,</span> <span class="s2">"shear_y"</span><span class="p">,</span> <span class="s2">"shear_z"</span><span class="p">,</span> <span class="s2">"orientation"</span><span class="p">)}</span>
+<span class="c1">#: The keywords that each formulation needs (the shear factors are optional: without them, Euler-Bernoulli).</span>
+<span class="n">REQUIRED</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"truss"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"area"</span><span class="p">,),</span> <span class="s2">"beam"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"area"</span><span class="p">,</span> <span class="s2">"inertia_y"</span><span class="p">,</span> <span class="s2">"inertia_z"</span><span class="p">,</span> <span class="s2">"torsion"</span><span class="p">,</span> <span class="s2">"orientation"</span><span class="p">)}</span>
+<span class="c1">#: An orientation is parallel to the axis of a beam when its part orthogonal to the axis is below this fraction of it.</span>
+<span class="n">PARALLEL</span> <span class="o">=</span> <span class="mf">1e-8</span>
+
+<span class="c1">#: The local indices of the tension, the torsion and the bending in the planes (x, y) and (x, z) of a beam.</span>
+<span class="n">_AXIAL</span><span class="p">,</span> <span class="n">_TORSION</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">6</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span> <span class="mi">9</span><span class="p">])</span>
+<span class="n">_BENDING_XY</span><span class="p">,</span> <span class="n">_BENDING_XZ</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">11</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">10</span><span class="p">])</span>
+<span class="c1">#: The signs of the plane (x, z), where r_y = -dw/dx.</span>
+<span class="n">_SIGNS_XZ</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">])</span>
+<span class="c1">#: Gauss-Legendre at 4 points on [0, 1]: the points and the weights (the mass of the bending, exact).</span>
+<span class="n">_GAUSS</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">polynomial</span><span class="o">.</span><span class="n">legendre</span><span class="o">.</span><span class="n">leggauss</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.5</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.5</span><span class="p">]])</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.5</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">]]))</span>
+
+
+<div class="viewcode-block" id="frame">
+<a class="viewcode-back" href="../../../api/modules/dyna_jax.elements.beam.html#dyna_jax.elements.beam.frame">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">frame</span><span class="p">(</span><span class="n">x_e</span><span class="p">,</span> <span class="n">orientation</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""``(R, L)`` of one cell of nodes ``x_e`` [2, d]: L = |x_b - x_a|, and with ``orientation`` v [3] the rotation</span>
+<span class="sd">    R [3, 3] of rows (e1, e2, e3), e1 = (x_b - x_a) / L, e2 = (v - (v . e1) e1) / |...|, e3 = e1 x e2 (a beam); without</span>
+<span class="sd">    ``orientation`` the unit vector e1 [d] alone (a truss). Differentiable in ``x_e`` and ``orientation`` for a length</span>
+<span class="sd">    and a part of v orthogonal to the axis that are not zero (a ``where`` keeps the gradient finite at zero, where the</span>
+<span class="sd">    frame is undefined: `model.Setup` refuses such cells)."""</span>
+    <span class="n">delta</span> <span class="o">=</span> <span class="n">x_e</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">x_e</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">length</span> <span class="o">=</span> <span class="n">_root</span><span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">delta</span> <span class="o">*</span> <span class="n">delta</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">))</span>           <span class="c1"># its gradient finite at zero length</span>
+    <span class="n">e1</span> <span class="o">=</span> <span class="n">delta</span> <span class="o">/</span> <span class="n">jnp</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">length</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">length</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">orientation</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">e1</span><span class="p">,</span> <span class="n">length</span>
+    <span class="n">v</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">orientation</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">e1</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="n">v</span> <span class="o">-</span> <span class="n">jnp</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">e1</span><span class="p">)</span> <span class="o">*</span> <span class="n">e1</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="n">w</span> <span class="o">-</span> <span class="n">jnp</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">e1</span><span class="p">)</span> <span class="o">*</span> <span class="n">e1</span>               <span class="c1"># twice: orthogonal to the round-off also near `PARALLEL` (5.7e-9 once)</span>
+    <span class="n">size</span> <span class="o">=</span> <span class="n">_root</span><span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">w</span> <span class="o">*</span> <span class="n">w</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">))</span>
+    <span class="n">e2</span> <span class="o">=</span> <span class="n">w</span> <span class="o">/</span> <span class="n">jnp</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">size</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">jnp</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">e1</span><span class="p">,</span> <span class="n">e2</span><span class="p">,</span> <span class="n">jnp</span><span class="o">.</span><span class="n">cross</span><span class="p">(</span><span class="n">e1</span><span class="p">,</span> <span class="n">e2</span><span class="p">)]),</span> <span class="n">length</span></div>
+
+
+
+<div class="viewcode-block" id="truss_stiffness">
+<a class="viewcode-back" href="../../../api/modules/dyna_jax.elements.beam.html#dyna_jax.elements.beam.truss_stiffness">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">truss_stiffness</span><span class="p">(</span><span class="n">x_e</span><span class="p">,</span> <span class="n">E</span><span class="p">,</span> <span class="n">area</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The stiffness [2 d, 2 d] of a truss of nodes ``x_e`` [2, d], node-major: E A / L [[n n^T, -n n^T], [-n n^T,</span>
+<span class="sd">    n n^T]], n the unit vector of the first node to the second: the axial spring of stiffness E A / L</span>
+<span class="sd">    (`elements.discrete.spring_matrix`)."""</span>
+    <span class="k">return</span> <span class="n">spring_matrix</span><span class="p">(</span><span class="n">x_e</span><span class="p">,</span> <span class="n">E</span> <span class="o">*</span> <span class="n">area</span> <span class="o">/</span> <span class="n">frame</span><span class="p">(</span><span class="n">x_e</span><span class="p">)[</span><span class="mi">1</span><span class="p">])</span></div>
+
+
+
+<div class="viewcode-block" id="truss_mass">
+<a class="viewcode-back" href="../../../api/modules/dyna_jax.elements.beam.html#dyna_jax.elements.beam.truss_mass">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">truss_mass</span><span class="p">(</span><span class="n">x_e</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">area</span><span class="p">,</span> <span class="n">lumped</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The mass [2 d, 2 d] of a truss of nodes ``x_e`` [2, d], node-major: consistent rho A L / 6 [[2, 1], [1, 2]] (x)</span>
+<span class="sd">    I_d, or with ``lumped`` diagonal, rho A L / 2 on each translation."""</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="n">x_e</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">_</span><span class="p">,</span> <span class="n">length</span> <span class="o">=</span> <span class="n">frame</span><span class="p">(</span><span class="n">x_e</span><span class="p">)</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">rho</span> <span class="o">*</span> <span class="n">area</span> <span class="o">*</span> <span class="n">length</span>
+    <span class="n">shape</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="mf">2.0</span> <span class="k">if</span> <span class="n">lumped</span> <span class="k">else</span> <span class="n">jnp</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">]])</span> <span class="o">/</span> <span class="mf">6.0</span>
+    <span class="k">return</span> <span class="n">m</span> <span class="o">*</span> <span class="n">jnp</span><span class="o">.</span><span class="n">kron</span><span class="p">(</span><span class="n">shape</span><span class="p">,</span> <span class="n">jnp</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">d</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="axial_force">
+<a class="viewcode-back" href="../../../api/modules/dyna_jax.elements.beam.html#dyna_jax.elements.beam.axial_force">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">axial_force</span><span class="p">(</span><span class="n">x_e</span><span class="p">,</span> <span class="n">u_e</span><span class="p">,</span> <span class="n">E</span><span class="p">,</span> <span class="n">area</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The normal force N of a truss of nodes ``x_e`` [2, d] and displacements ``u_e`` [2, d]: E A / L n . (u_b -</span>
+<span class="sd">    u_a), positive in tension."""</span>
+    <span class="n">n</span><span class="p">,</span> <span class="n">length</span> <span class="o">=</span> <span class="n">frame</span><span class="p">(</span><span class="n">x_e</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">E</span> <span class="o">*</span> <span class="n">area</span> <span class="o">/</span> <span class="n">length</span> <span class="o">*</span> <span class="n">jnp</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">u_e</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">u_e</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_phi</span><span class="p">(</span><span class="n">length</span><span class="p">,</span> <span class="n">E</span><span class="p">,</span> <span class="n">G</span><span class="p">,</span> <span class="n">area</span><span class="p">,</span> <span class="n">inertia</span><span class="p">,</span> <span class="n">shear</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""phi = 12 E I / (k G A L^2) of the bending in one plane, 0 without a shear factor ``shear`` (None)."""</span>
+    <span class="k">if</span> <span class="n">shear</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">jnp</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">length</span><span class="p">)</span>
+    <span class="k">return</span> <span class="mf">12.0</span> <span class="o">*</span> <span class="n">E</span> <span class="o">*</span> <span class="n">inertia</span> <span class="o">/</span> <span class="p">(</span><span class="n">shear</span> <span class="o">*</span> <span class="n">G</span> <span class="o">*</span> <span class="n">area</span> <span class="o">*</span> <span class="n">length</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_bending</span><span class="p">(</span><span class="n">length</span><span class="p">,</span> <span class="n">EI</span><span class="p">,</span> <span class="n">phi</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The local bending block [4, 4] of one plane, on (deflection, rotation) of the two nodes, in the plane (x, y)."""</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">EI</span> <span class="o">/</span> <span class="p">((</span><span class="mf">1.0</span> <span class="o">+</span> <span class="n">phi</span><span class="p">)</span> <span class="o">*</span> <span class="n">length</span> <span class="o">**</span> <span class="mi">3</span><span class="p">)</span>
+    <span class="n">L</span><span class="p">,</span> <span class="n">L2</span> <span class="o">=</span> <span class="n">length</span><span class="p">,</span> <span class="n">length</span> <span class="o">**</span> <span class="mi">2</span>
+    <span class="k">return</span> <span class="n">a</span> <span class="o">*</span> <span class="n">jnp</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">12.0</span><span class="p">,</span> <span class="mf">6.0</span> <span class="o">*</span> <span class="n">L</span><span class="p">,</span> <span class="o">-</span><span class="mf">12.0</span><span class="p">,</span> <span class="mf">6.0</span> <span class="o">*</span> <span class="n">L</span><span class="p">],</span>
+                          <span class="p">[</span><span class="mf">6.0</span> <span class="o">*</span> <span class="n">L</span><span class="p">,</span> <span class="p">(</span><span class="mf">4.0</span> <span class="o">+</span> <span class="n">phi</span><span class="p">)</span> <span class="o">*</span> <span class="n">L2</span><span class="p">,</span> <span class="o">-</span><span class="mf">6.0</span> <span class="o">*</span> <span class="n">L</span><span class="p">,</span> <span class="p">(</span><span class="mf">2.0</span> <span class="o">-</span> <span class="n">phi</span><span class="p">)</span> <span class="o">*</span> <span class="n">L2</span><span class="p">],</span>
+                          <span class="p">[</span><span class="o">-</span><span class="mf">12.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">6.0</span> <span class="o">*</span> <span class="n">L</span><span class="p">,</span> <span class="mf">12.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">6.0</span> <span class="o">*</span> <span class="n">L</span><span class="p">],</span>
+                          <span class="p">[</span><span class="mf">6.0</span> <span class="o">*</span> <span class="n">L</span><span class="p">,</span> <span class="p">(</span><span class="mf">2.0</span> <span class="o">-</span> <span class="n">phi</span><span class="p">)</span> <span class="o">*</span> <span class="n">L2</span><span class="p">,</span> <span class="o">-</span><span class="mf">6.0</span> <span class="o">*</span> <span class="n">L</span><span class="p">,</span> <span class="p">(</span><span class="mf">4.0</span> <span class="o">+</span> <span class="n">phi</span><span class="p">)</span> <span class="o">*</span> <span class="n">L2</span><span class="p">]])</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_shape_functions</span><span class="p">(</span><span class="n">xi</span><span class="p">,</span> <span class="n">length</span><span class="p">,</span> <span class="n">phi</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The interdependent shape functions (N, T) [q, 4] of the deflection and of the rotation of the plane (x, y) at</span>
+<span class="sd">    the reduced abscissas ``xi`` [q] in [0, 1] (Friedman and Kosmatka 1993): mu = 1 / (1 + phi), the shear strain</span>
+<span class="sd">    dv/dx - theta constant over the cell; phi = 0 gives Hermite's polynomials and theta = dv/dx."""</span>
+    <span class="n">mu</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">+</span> <span class="n">phi</span><span class="p">)</span>
+    <span class="n">x</span><span class="p">,</span> <span class="n">x2</span><span class="p">,</span> <span class="n">x3</span> <span class="o">=</span> <span class="n">xi</span><span class="p">,</span> <span class="n">xi</span> <span class="o">**</span> <span class="mi">2</span><span class="p">,</span> <span class="n">xi</span> <span class="o">**</span> <span class="mi">3</span>
+    <span class="n">L</span> <span class="o">=</span> <span class="n">length</span>
+    <span class="n">N</span> <span class="o">=</span> <span class="n">mu</span> <span class="o">*</span> <span class="n">jnp</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">x3</span> <span class="o">-</span> <span class="mf">3.0</span> <span class="o">*</span> <span class="n">x2</span> <span class="o">-</span> <span class="n">phi</span> <span class="o">*</span> <span class="n">x</span> <span class="o">+</span> <span class="mf">1.0</span> <span class="o">+</span> <span class="n">phi</span><span class="p">,</span>
+                        <span class="n">L</span> <span class="o">*</span> <span class="p">(</span><span class="n">x3</span> <span class="o">-</span> <span class="p">(</span><span class="mf">2.0</span> <span class="o">+</span> <span class="n">phi</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">)</span> <span class="o">*</span> <span class="n">x2</span> <span class="o">+</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">+</span> <span class="n">phi</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">)</span> <span class="o">*</span> <span class="n">x</span><span class="p">),</span>
+                        <span class="o">-</span><span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">x3</span> <span class="o">-</span> <span class="mf">3.0</span> <span class="o">*</span> <span class="n">x2</span> <span class="o">-</span> <span class="n">phi</span> <span class="o">*</span> <span class="n">x</span><span class="p">),</span>
+                        <span class="n">L</span> <span class="o">*</span> <span class="p">(</span><span class="n">x3</span> <span class="o">-</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">phi</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">)</span> <span class="o">*</span> <span class="n">x2</span> <span class="o">-</span> <span class="p">(</span><span class="n">phi</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">)</span> <span class="o">*</span> <span class="n">x</span><span class="p">)],</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">T</span> <span class="o">=</span> <span class="n">mu</span> <span class="o">*</span> <span class="n">jnp</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="mf">6.0</span> <span class="o">/</span> <span class="n">L</span> <span class="o">*</span> <span class="p">(</span><span class="n">x2</span> <span class="o">-</span> <span class="n">x</span><span class="p">),</span> <span class="mf">3.0</span> <span class="o">*</span> <span class="n">x2</span> <span class="o">-</span> <span class="p">(</span><span class="mf">4.0</span> <span class="o">+</span> <span class="n">phi</span><span class="p">)</span> <span class="o">*</span> <span class="n">x</span> <span class="o">+</span> <span class="mf">1.0</span> <span class="o">+</span> <span class="n">phi</span><span class="p">,</span> <span class="o">-</span><span class="mf">6.0</span> <span class="o">/</span> <span class="n">L</span> <span class="o">*</span> <span class="p">(</span><span class="n">x2</span> <span class="o">-</span> <span class="n">x</span><span class="p">),</span>
+                        <span class="mf">3.0</span> <span class="o">*</span> <span class="n">x2</span> <span class="o">-</span> <span class="p">(</span><span class="mf">2.0</span> <span class="o">-</span> <span class="n">phi</span><span class="p">)</span> <span class="o">*</span> <span class="n">x</span><span class="p">],</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">N</span><span class="p">,</span> <span class="n">T</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_bending_mass</span><span class="p">(</span><span class="n">length</span><span class="p">,</span> <span class="n">rho_area</span><span class="p">,</span> <span class="n">rho_inertia</span><span class="p">,</span> <span class="n">phi</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The local bending mass [4, 4] of one plane: int_0^L (rho A N^T N + rho I T^T T) dx, Gauss-Legendre at 4 points</span>
+<span class="sd">    (exact)."""</span>
+    <span class="n">points</span><span class="p">,</span> <span class="n">weights</span> <span class="o">=</span> <span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">_GAUSS</span><span class="p">)</span>
+    <span class="n">N</span><span class="p">,</span> <span class="n">T</span> <span class="o">=</span> <span class="n">_shape_functions</span><span class="p">(</span><span class="n">points</span><span class="p">,</span> <span class="n">length</span><span class="p">,</span> <span class="n">phi</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">length</span> <span class="o">*</span> <span class="p">(</span><span class="n">rho_area</span> <span class="o">*</span> <span class="n">jnp</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">"q,qa,qb-&gt;ab"</span><span class="p">,</span> <span class="n">weights</span><span class="p">,</span> <span class="n">N</span><span class="p">,</span> <span class="n">N</span><span class="p">)</span>
+                     <span class="o">+</span> <span class="n">rho_inertia</span> <span class="o">*</span> <span class="n">jnp</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">"q,qa,qb-&gt;ab"</span><span class="p">,</span> <span class="n">weights</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">T</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_placed</span><span class="p">(</span><span class="n">blocks</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""A [12, 12] matrix of the blocks ``((indices, block), ...)``, zero elsewhere."""</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">jnp</span><span class="o">.</span><span class="n">result_type</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">b</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">blocks</span><span class="p">)))</span>
+    <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">block</span> <span class="ow">in</span> <span class="n">blocks</span><span class="p">:</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="n">out</span><span class="o">.</span><span class="n">at</span><span class="p">[</span><span class="n">index</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">],</span> <span class="n">index</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:]]</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">block</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">out</span>
+
+
+<div class="viewcode-block" id="beam_stiffness">
+<a class="viewcode-back" href="../../../api/modules/dyna_jax.elements.beam.html#dyna_jax.elements.beam.beam_stiffness">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">beam_stiffness</span><span class="p">(</span><span class="n">length</span><span class="p">,</span> <span class="n">E</span><span class="p">,</span> <span class="n">G</span><span class="p">,</span> <span class="n">area</span><span class="p">,</span> <span class="n">inertia_y</span><span class="p">,</span> <span class="n">inertia_z</span><span class="p">,</span> <span class="n">torsion</span><span class="p">,</span> <span class="n">shear_y</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">shear_z</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The local stiffness [12, 12] of a Timoshenko beam (see the module): tension, torsion and the bending of the two</span>
+<span class="sd">    planes; ``shear_y``, ``shear_z`` the shear factors k (None: rigid in shear, Euler-Bernoulli). Symmetric, of rank 6</span>
+<span class="sd">    (the rigid motions of the cell)."""</span>
+    <span class="n">phi_y</span> <span class="o">=</span> <span class="n">_phi</span><span class="p">(</span><span class="n">length</span><span class="p">,</span> <span class="n">E</span><span class="p">,</span> <span class="n">G</span><span class="p">,</span> <span class="n">area</span><span class="p">,</span> <span class="n">inertia_z</span><span class="p">,</span> <span class="n">shear_y</span><span class="p">)</span>
+    <span class="n">phi_z</span> <span class="o">=</span> <span class="n">_phi</span><span class="p">(</span><span class="n">length</span><span class="p">,</span> <span class="n">E</span><span class="p">,</span> <span class="n">G</span><span class="p">,</span> <span class="n">area</span><span class="p">,</span> <span class="n">inertia_y</span><span class="p">,</span> <span class="n">shear_z</span><span class="p">)</span>
+    <span class="n">pair</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">1.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]])</span>
+    <span class="n">signs</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">_SIGNS_XZ</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">_placed</span><span class="p">(((</span><span class="n">_AXIAL</span><span class="p">,</span> <span class="n">E</span> <span class="o">*</span> <span class="n">area</span> <span class="o">/</span> <span class="n">length</span> <span class="o">*</span> <span class="n">pair</span><span class="p">),</span> <span class="p">(</span><span class="n">_TORSION</span><span class="p">,</span> <span class="n">G</span> <span class="o">*</span> <span class="n">torsion</span> <span class="o">/</span> <span class="n">length</span> <span class="o">*</span> <span class="n">pair</span><span class="p">),</span>
+                    <span class="p">(</span><span class="n">_BENDING_XY</span><span class="p">,</span> <span class="n">_bending</span><span class="p">(</span><span class="n">length</span><span class="p">,</span> <span class="n">E</span> <span class="o">*</span> <span class="n">inertia_z</span><span class="p">,</span> <span class="n">phi_y</span><span class="p">)),</span>
+                    <span class="p">(</span><span class="n">_BENDING_XZ</span><span class="p">,</span> <span class="n">signs</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">_bending</span><span class="p">(</span><span class="n">length</span><span class="p">,</span> <span class="n">E</span> <span class="o">*</span> <span class="n">inertia_y</span><span class="p">,</span> <span class="n">phi_z</span><span class="p">)</span> <span class="o">*</span> <span class="n">signs</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:])))</span></div>
+
+
+
+<div class="viewcode-block" id="beam_mass">
+<a class="viewcode-back" href="../../../api/modules/dyna_jax.elements.beam.html#dyna_jax.elements.beam.beam_mass">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">beam_mass</span><span class="p">(</span><span class="n">length</span><span class="p">,</span> <span class="n">E</span><span class="p">,</span> <span class="n">G</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">area</span><span class="p">,</span> <span class="n">inertia_y</span><span class="p">,</span> <span class="n">inertia_z</span><span class="p">,</span> <span class="n">shear_y</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">shear_z</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The local consistent mass [12, 12] of a Timoshenko beam with its rotary inertia (see the module); phi depends on</span>
+<span class="sd">    E, G, the section and the shear factors as in `beam_stiffness`. Symmetric, positive definite when rho &gt; 0."""</span>
+    <span class="n">phi_y</span> <span class="o">=</span> <span class="n">_phi</span><span class="p">(</span><span class="n">length</span><span class="p">,</span> <span class="n">E</span><span class="p">,</span> <span class="n">G</span><span class="p">,</span> <span class="n">area</span><span class="p">,</span> <span class="n">inertia_z</span><span class="p">,</span> <span class="n">shear_y</span><span class="p">)</span>
+    <span class="n">phi_z</span> <span class="o">=</span> <span class="n">_phi</span><span class="p">(</span><span class="n">length</span><span class="p">,</span> <span class="n">E</span><span class="p">,</span> <span class="n">G</span><span class="p">,</span> <span class="n">area</span><span class="p">,</span> <span class="n">inertia_y</span><span class="p">,</span> <span class="n">shear_z</span><span class="p">)</span>
+    <span class="n">pair</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">]])</span> <span class="o">/</span> <span class="mf">6.0</span>
+    <span class="n">signs</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">_SIGNS_XZ</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">_placed</span><span class="p">(((</span><span class="n">_AXIAL</span><span class="p">,</span> <span class="n">rho</span> <span class="o">*</span> <span class="n">area</span> <span class="o">*</span> <span class="n">length</span> <span class="o">*</span> <span class="n">pair</span><span class="p">),</span> <span class="p">(</span><span class="n">_TORSION</span><span class="p">,</span> <span class="n">rho</span> <span class="o">*</span> <span class="p">(</span><span class="n">inertia_y</span> <span class="o">+</span> <span class="n">inertia_z</span><span class="p">)</span> <span class="o">*</span> <span class="n">length</span> <span class="o">*</span> <span class="n">pair</span><span class="p">),</span>
+                    <span class="p">(</span><span class="n">_BENDING_XY</span><span class="p">,</span> <span class="n">_bending_mass</span><span class="p">(</span><span class="n">length</span><span class="p">,</span> <span class="n">rho</span> <span class="o">*</span> <span class="n">area</span><span class="p">,</span> <span class="n">rho</span> <span class="o">*</span> <span class="n">inertia_z</span><span class="p">,</span> <span class="n">phi_y</span><span class="p">)),</span>
+                    <span class="p">(</span><span class="n">_BENDING_XZ</span><span class="p">,</span> <span class="n">signs</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">_bending_mass</span><span class="p">(</span><span class="n">length</span><span class="p">,</span> <span class="n">rho</span> <span class="o">*</span> <span class="n">area</span><span class="p">,</span> <span class="n">rho</span> <span class="o">*</span> <span class="n">inertia_y</span><span class="p">,</span> <span class="n">phi_z</span><span class="p">)</span>
+                     <span class="o">*</span> <span class="n">signs</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:])))</span></div>
+
+
+
+<div class="viewcode-block" id="lumped_mass">
+<a class="viewcode-back" href="../../../api/modules/dyna_jax.elements.beam.html#dyna_jax.elements.beam.lumped_mass">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">lumped_mass</span><span class="p">(</span><span class="n">rotation</span><span class="p">,</span> <span class="n">length</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">area</span><span class="p">,</span> <span class="n">inertia_y</span><span class="p">,</span> <span class="n">inertia_z</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The lumped mass of a beam [12], the diagonal of its 12 dofs in the global axes: rho A L / 2 on each translation,</span>
+<span class="sd">    and on the rotations of each node the diagonal of R^T diag(rho J_0 L / 2, rho I_y L / 2, rho I_z L / 2) R, J_0 =</span>
+<span class="sd">    I_y + I_z (``rotation`` R the frame of `frame`)."""</span>
+    <span class="n">half</span> <span class="o">=</span> <span class="n">rho</span> <span class="o">*</span> <span class="n">length</span> <span class="o">/</span> <span class="mf">2.0</span>
+    <span class="n">local</span> <span class="o">=</span> <span class="n">half</span> <span class="o">*</span> <span class="n">jnp</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">inertia_y</span> <span class="o">+</span> <span class="n">inertia_z</span><span class="p">,</span> <span class="n">inertia_y</span><span class="p">,</span> <span class="n">inertia_z</span><span class="p">])</span>
+    <span class="n">turning</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">"ki,k-&gt;i"</span><span class="p">,</span> <span class="n">rotation</span> <span class="o">**</span> <span class="mi">2</span><span class="p">,</span> <span class="n">local</span><span class="p">)</span>                  <span class="c1"># diag(R^T D R)</span>
+    <span class="n">node</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">jnp</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">half</span> <span class="o">*</span> <span class="n">area</span><span class="p">),</span> <span class="n">turning</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">jnp</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">node</span><span class="p">,</span> <span class="n">node</span><span class="p">])</span></div>
+
+
+
+<div class="viewcode-block" id="to_global">
+<a class="viewcode-back" href="../../../api/modules/dyna_jax.elements.beam.html#dyna_jax.elements.beam.to_global">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">to_global</span><span class="p">(</span><span class="n">local</span><span class="p">,</span> <span class="n">rotation</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The matrix of a beam in the global axes [12, 12]: T^T ``local`` T, T = blockdiag(R, R, R, R), R ``rotation``</span>
+<span class="sd">    (`frame`)."""</span>
+    <span class="n">T</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">kron</span><span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">rotation</span><span class="o">.</span><span class="n">dtype</span><span class="p">),</span> <span class="n">rotation</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">T</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">local</span> <span class="o">@</span> <span class="n">T</span></div>
+
+
+
+<div class="viewcode-block" id="section_forces">
+<a class="viewcode-back" href="../../../api/modules/dyna_jax.elements.beam.html#dyna_jax.elements.beam.section_forces">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">section_forces</span><span class="p">(</span><span class="n">local</span><span class="p">,</span> <span class="n">rotation</span><span class="p">,</span> <span class="n">u_e</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The section forces of a beam at its two ends [2, 6], (N, V2, V3, T, M2, M3) in its local axes (the force and</span>
+<span class="sd">    the moment of the part beyond the cut on the part before it, see the module): f = ``local`` T u_e (``local`` the</span>
+<span class="sd">    local stiffness, ``rotation`` R, ``u_e`` [12] the global displacements and rotations of the two nodes), -f[:6] at</span>
+<span class="sd">    the first node, f[6:] at the second."""</span>
+    <span class="n">f</span> <span class="o">=</span> <span class="n">local</span> <span class="o">@</span> <span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">kron</span><span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">rotation</span><span class="o">.</span><span class="n">dtype</span><span class="p">),</span> <span class="n">rotation</span><span class="p">)</span> <span class="o">@</span> <span class="n">u_e</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">jnp</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="o">-</span><span class="n">f</span><span class="p">[:</span><span class="mi">6</span><span class="p">],</span> <span class="n">f</span><span class="p">[</span><span class="mi">6</span><span class="p">:]])</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Sacha Durain.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 19 Dec 2026.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

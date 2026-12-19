@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>dyna_jax.model.stress &#8212; DynaJAX</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/dynajax.css?v=f5b3d650" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/dyna_jax/model/stress';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://sdurain.github.io/dynajax/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://sdurain.github.io/dynajax/dev/_modules/dyna_jax/model/stress.html" />
+    <link rel="icon" href="../../../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="dev" />
+    <meta name="docbuild:last-update" content="19 Dec 2026"/>
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs..."
+         aria-label="Search the docs..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo-light.svg" class="logo__image only-light" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+    <img src="../../../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+  
+  
+    <p class="title logo__title">DynaJAX</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">dyna_jax.model.stress</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for dyna_jax.model.stress</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Stresses and strains of a displacement field: at the quadrature points, then at the nodes (`StressState`).</span>
+
+<span class="sd">    state = structure.stress_state(u)                  # u [n_nodes, d], prescribed dofs included</span>
+<span class="sd">    state.stress, state.strain                         # [n_nodes, 3, 3], averaged at the nodes</span>
+<span class="sd">    state.point_stress[0]                              # [n_cells, n_points, 3, 3], first block of cells</span>
+<span class="sd">    von_mises = elements.materials.von_mises(state.stress)</span>
+
+<span class="sd">One rule for every hypothesis (decision ``docs/decisions/2026-11-20-stress-recovery.md``): at each point the</span>
+<span class="sd">strain is completed to 3x3 and sigma = d psi / d eps, with the law, the parameters, the hypothesis and the mean</span>
+<span class="sd">dilatation (``integration="bbar"``) that assemble K (`elements.solid.strain_and_stress`). Each cell takes its point</span>
+<span class="sd">values to its nodes (`elements.ReferenceElement.extrapolation`); the value of a node is the mean over the cells that</span>
+<span class="sd">touch it. Every tensor of the state is exactly symmetric (`_symmetric`).</span>
+
+<span class="sd">The cells of an assignment with a frame (``Setup.assign(material, cells, frame=)``, task T03.4) read their law in its</span>
+<span class="sd">axes, R per cell or per point (`Structure._frames`): sigma = R sigma_m(R^T eps R) R^T, in the global axes as every</span>
+<span class="sd">other block. ``Structure.stress_state(u, frame="material")`` gives every tensor in the axes of the material of its</span>
+<span class="sd">cell instead, R^T eps R and R^T sigma R at the points (the identity for a cell without a frame), then their mean at</span>
+<span class="sd">the nodes::</span>
+
+<span class="sd">    fibres = structure.stress_state(u, frame="material").point_stress[0][..., 0, 0]   # sigma_11 along the fibres</span>
+
+<span class="sd">A block of shells (``formulation="shell"``, tasks T04.4 and T04.5) has three layers at each point, bottom, middle and</span>
+<span class="sd">top along the normal of the cell (`elements.shell.strain_and_stress`): its bending is in the bottom and the top, and the</span>
+<span class="sd">nodes take the middle one::</span>
+
+<span class="sd">    top = elements.materials.von_mises(state.point_stress[b][:, :, 2])        # [n_cells, n_points], block b of shells</span>
+<span class="sd">"""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">partial</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">NamedTuple</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">jax</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">jax.numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jnp</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">dyna_jax.elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">beam</span><span class="p">,</span> <span class="n">shell</span><span class="p">,</span> <span class="n">solid</span>
+
+
+<div class="viewcode-block" id="StressState">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.model.StressState.html#dyna_jax.model.StressState">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">StressState</span><span class="p">(</span><span class="n">NamedTuple</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The stresses and strains of a displacement field: `Structure.stress_state`.</span>
+
+<span class="sd">    stress : [n_nodes, 3, 3], the Cauchy stress (small strains) at the nodes: the extrapolation of the point values of</span>
+<span class="sd">        each cell to its nodes, averaged over the cells that touch the node, across parts and materials (no average per</span>
+<span class="sd">        part in this version: the jump of stress at an interface of two materials is smoothed); zero at a node of no</span>
+<span class="sd">        cell. A shell gives its **middle layer** (the membrane stress and the transverse shear: no bending, which is in</span>
+<span class="sd">        the layers of ``point_stress``), averaged with the solid cells that share the node</span>
+<span class="sd">    strain : [n_nodes, 3, 3], the tensor strain (eps_xy = gamma_xy / 2) at the nodes, by the same average</span>
+<span class="sd">    point_stress : one [n_cells, n_points, 3, 3] per block of cells (the cells of one elements declaration, one law</span>
+<span class="sd">        and one type, in the order of `Structure.topology.cells`), at the quadrature points of</span>
+<span class="sd">        `Structure.topology.references`; then one [n_cells, n_points, 3, 3, 3] per block of shells (the first blocks of</span>
+<span class="sd">        `Structure.topology.discrete`), the axis 2 the layers bottom (z = -t/2), middle and top (+t/2) along the normal</span>
+<span class="sd">        of the cell, in global axes, at the points of `elements.shell.REFERENCES` (4 for a quad4, 1 for a tri3, 9 for</span>
+<span class="sd">        a quad8, 7 for a tri6; the normal of a curved cell is that of each point)</span>
+<span class="sd">    point_strain : the same for the strain</span>
+<span class="sd">    resultants : one entry per block, the continuous blocks (`Structure.topology.cells`) then the discrete ones</span>
+<span class="sd">        (`Structure.topology.discrete`); None for a continuous block and a point mass; for a block of springs</span>
+<span class="sd">        [n_cells, d] the force that the spring exerts on its first node, in global axes: K_s (u_b - u_a) for two</span>
+<span class="sd">        nodes (towards the second node when it is stretched), -K_s u_a for a spring to the ground; for a block of</span>
+<span class="sd">        trusses [n_cells, 1] the normal force N, positive in tension (`elements.beam.axial_force`); for a block of</span>
+<span class="sd">        beams [n_cells, 2, 6] the section forces (N, V2, V3, T, M2, M3) at their two ends, in the local axes of each</span>
+<span class="sd">        cell: the force and the moment that the part beyond the cut (towards the second node) exerts on the part</span>
+<span class="sd">        before it (`elements.beam.section_forces`; N &gt; 0 in tension; a cantilever clamped at its first node under a</span>
+<span class="sd">        tip force P e2 has V2 = P and M3 = P L there), exact without a distributed load on the beam; for a block of</span>
+<span class="sd">        shells [n_cells, n_points, 8] (N11, N22, N12, M11, M22, M12, Q1, Q2) per unit length, in the frame of each cell</span>
+<span class="sd">        (`elements.shell.frame`: axis 1 the global x projected on the cell, or its first edge where x is its normal,</span>
+<span class="sd">        axis 3 the normal; those of each point on a curved cell, `elements.shell.frames`, ``jax.vmap`` over the</span>
+<span class="sd">        coordinates of the cells; M11 &gt; 0 stretches the top along axis 1), at the index that the block has in</span>
+<span class="sd">        ``point_stress``. The springs, masses, trusses and beams are left out of the stress and strain at the nodes</span>
+<span class="sd">        (their average counts the continuous cells and the shells), and have no entry in ``point_stress`` and</span>
+<span class="sd">        ``point_strain``.</span>
+
+<span class="sd">    Planar models: index 2 is z (plane strain: eps_zz = 0, sigma_zz = nu (sigma_xx + sigma_yy) for the isotropic</span>
+<span class="sd">    law; plane stress: sigma_zz = 0, eps_zz from the law) or the hoop direction theta (axisymmetric: eps_tt =</span>
+<span class="sd">    u_r / r, sigma_tt); x, y are r, z in axisymmetry.</span>
+
+<span class="sd">    The axes are the global ones, but with ``Structure.stress_state(u, frame="material")`` (task T03.4): then the</span>
+<span class="sd">    continuous cells give R^T sigma R and R^T eps R, R the axes of the material of each cell (those of</span>
+<span class="sd">    ``Setup.assign(..., frame=)``; the identity, the global axes, for a cell without a frame), at the points and at</span>
+<span class="sd">    the nodes (the mean of these tensors over the cells of the node: across two frames, a mean of tensors in different</span>
+<span class="sd">    axes); the shells and the resultants stay as above. In axisymmetry the axes of a cylindrical frame are (r, hoop,</span>
+<span class="sd">    axis): index 1 is then the hoop direction.</span>
+<span class="sd">    """</span>
+
+    <span class="n">stress</span><span class="p">:</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span>
+    <span class="n">strain</span><span class="p">:</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span>
+    <span class="n">point_stress</span><span class="p">:</span> <span class="nb">tuple</span>
+    <span class="n">point_strain</span><span class="p">:</span> <span class="nb">tuple</span>
+    <span class="n">resultants</span><span class="p">:</span> <span class="nb">tuple</span> <span class="o">=</span> <span class="p">()</span></div>
+
+
+
+<span class="c1">#: The normal forces of a block of trusses and the section forces of a block of beams, compiled once per shape (as</span>
+<span class="c1">#: `_points`; task T04.6).</span>
+<span class="n">_axial_forces</span> <span class="o">=</span> <span class="n">jax</span><span class="o">.</span><span class="n">jit</span><span class="p">(</span><span class="n">jax</span><span class="o">.</span><span class="n">vmap</span><span class="p">(</span><span class="n">beam</span><span class="o">.</span><span class="n">axial_force</span><span class="p">))</span>
+<span class="n">_section_forces</span> <span class="o">=</span> <span class="n">jax</span><span class="o">.</span><span class="n">jit</span><span class="p">(</span><span class="n">jax</span><span class="o">.</span><span class="n">vmap</span><span class="p">(</span><span class="n">beam</span><span class="o">.</span><span class="n">section_forces</span><span class="p">))</span>
+
+
+<span class="nd">@jax</span><span class="o">.</span><span class="n">jit</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_shell_resultants</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">u_e</span><span class="p">,</span> <span class="n">E</span><span class="p">,</span> <span class="n">nu</span><span class="p">,</span> <span class="n">thickness</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The stress resultants of a block of shells, [n_cells, n_points, 8] (`elements.shell.resultants`)."""</span>
+    <span class="k">return</span> <span class="n">jax</span><span class="o">.</span><span class="n">vmap</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">,</span> <span class="n">u_e</span><span class="p">,</span> <span class="n">E</span><span class="p">,</span> <span class="n">nu</span><span class="p">,</span> <span class="n">t</span><span class="p">:</span> <span class="n">shell</span><span class="o">.</span><span class="n">resultants</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">u_e</span><span class="p">,</span> <span class="o">*</span><span class="n">shell</span><span class="o">.</span><span class="n">tangents</span><span class="p">(</span><span class="n">E</span><span class="p">,</span> <span class="n">nu</span><span class="p">),</span> <span class="n">t</span><span class="p">))(</span>
+        <span class="n">x</span><span class="p">,</span> <span class="n">u_e</span><span class="p">,</span> <span class="n">E</span><span class="p">,</span> <span class="n">nu</span><span class="p">,</span> <span class="n">thickness</span><span class="p">)</span>
+
+
+<span class="nd">@jax</span><span class="o">.</span><span class="n">jit</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_shell_layers</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">u_e</span><span class="p">,</span> <span class="n">E</span><span class="p">,</span> <span class="n">nu</span><span class="p">,</span> <span class="n">thickness</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Strain and stress of the layers of a block of shells, [n_cells, n_points, 3, 3, 3] each</span>
+<span class="sd">    (`elements.shell.strain_and_stress`)."""</span>
+    <span class="n">eps</span><span class="p">,</span> <span class="n">sigma</span> <span class="o">=</span> <span class="n">jax</span><span class="o">.</span><span class="n">vmap</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">,</span> <span class="n">u_e</span><span class="p">,</span> <span class="n">E</span><span class="p">,</span> <span class="n">nu</span><span class="p">,</span> <span class="n">t</span><span class="p">:</span> <span class="n">shell</span><span class="o">.</span><span class="n">strain_and_stress</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">u_e</span><span class="p">,</span> <span class="n">E</span><span class="p">,</span> <span class="n">nu</span><span class="p">,</span> <span class="n">thickness</span><span class="o">=</span><span class="n">t</span><span class="p">))(</span>
+        <span class="n">x</span><span class="p">,</span> <span class="n">u_e</span><span class="p">,</span> <span class="n">E</span><span class="p">,</span> <span class="n">nu</span><span class="p">,</span> <span class="n">thickness</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">_symmetric</span><span class="p">(</span><span class="n">eps</span><span class="p">),</span> <span class="n">_symmetric</span><span class="p">(</span><span class="n">sigma</span><span class="p">)</span>
+
+
+<span class="c1">#: The upper triangle of a 3x3 tensor, its diagonal included (`_symmetric`).</span>
+<span class="n">_UPPER</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">triu</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">((</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_symmetric</span><span class="p">(</span><span class="n">tensors</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""``tensors`` [..., 3, 3] made exactly symmetric: the lower triangle a copy of the upper one. A strain and a</span>
+<span class="sd">    stress are symmetric by their formulas, but on the GPU XLA does not compute t_ij and t_ji by the same operations:</span>
+<span class="sd">    the multiply-adds of the gradient of psi(sym(G)) put sigma_xy and sigma_yx 1 ulp apart, the extrapolation to the</span>
+<span class="sd">    nodes up to 1.3e-14 relative (task T01.8), and a scene written then read back (`view.write_scene` writes the</span>
+<span class="sd">    symmetric part) differed from its result."""</span>
+    <span class="k">return</span> <span class="n">jnp</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">_UPPER</span><span class="p">,</span> <span class="n">tensors</span><span class="p">,</span> <span class="n">jnp</span><span class="o">.</span><span class="n">swapaxes</span><span class="p">(</span><span class="n">tensors</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_state</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span> <span class="n">u</span><span class="p">,</span> <span class="n">material</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">StressState</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""`StressState` of the nodal displacements ``u`` [n_nodes, d] (checked by the caller), with the parameters</span>
+<span class="sd">    ``params`` (the merged named values: `Structure._params`); ``material`` True: the tensors of the continuous cells in</span>
+<span class="sd">    the axes of their material (R^T t R, `Structure._frames`).</span>
+
+<span class="sd">    The work of each block is compiled (`_points`, `_to_nodes`), keyed by the shapes, the law and the hypothesis</span>
+<span class="sd">    only: called directly, the kernel under ``vmap`` would otherwise compile each of its operations at every new</span>
+<span class="sd">    block size (seconds for a small model). A new structure of the same shapes reuses the programs, and the</span>
+<span class="sd">    caches hold neither a structure nor its values. Inside a caller's ``jit``, ``vmap`` or ``grad``, they are traced</span>
+<span class="sd">    inline as any function."""</span>
+    <span class="n">topology</span> <span class="o">=</span> <span class="n">structure</span><span class="o">.</span><span class="n">topology</span>
+    <span class="n">frames</span> <span class="o">=</span> <span class="n">structure</span><span class="o">.</span><span class="n">_frames</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+    <span class="n">blocks</span> <span class="o">=</span> <span class="nb">zip</span><span class="p">(</span><span class="n">topology</span><span class="o">.</span><span class="n">connectivities</span><span class="p">,</span> <span class="n">structure</span><span class="o">.</span><span class="n">geometry</span><span class="p">,</span> <span class="n">structure</span><span class="o">.</span><span class="n">_law_values</span><span class="p">(</span><span class="n">params</span><span class="p">),</span> <span class="n">structure</span><span class="o">.</span><span class="n">_hoops</span><span class="p">(),</span>
+                 <span class="n">structure</span><span class="o">.</span><span class="n">_means</span><span class="p">(),</span> <span class="n">topology</span><span class="o">.</span><span class="n">laws</span><span class="p">,</span> <span class="n">topology</span><span class="o">.</span><span class="n">hypotheses</span><span class="p">,</span> <span class="n">frames</span><span class="p">)</span>
+    <span class="n">moved</span> <span class="o">=</span> <span class="n">u</span><span class="p">[:,</span> <span class="p">:</span><span class="n">topology</span><span class="o">.</span><span class="n">dofmap</span><span class="o">.</span><span class="n">dimension</span><span class="p">]</span>            <span class="c1"># the continuous cells: the translations (not the rotations)</span>
+    <span class="n">points</span> <span class="o">=</span> <span class="p">[</span><span class="n">_points</span><span class="p">(</span><span class="n">dN_dx</span><span class="p">,</span> <span class="n">moved</span><span class="p">[</span><span class="n">conn</span><span class="p">],</span> <span class="n">parameters</span><span class="p">,</span> <span class="n">hoop</span><span class="p">,</span> <span class="n">mean</span><span class="p">,</span> <span class="n">law</span><span class="p">,</span> <span class="n">hypothesis</span><span class="p">,</span> <span class="n">frame</span><span class="p">)</span>
+              <span class="k">for</span> <span class="n">conn</span><span class="p">,</span> <span class="p">(</span><span class="n">dN_dx</span><span class="p">,</span> <span class="n">_</span><span class="p">),</span> <span class="n">parameters</span><span class="p">,</span> <span class="n">hoop</span><span class="p">,</span> <span class="n">mean</span><span class="p">,</span> <span class="n">law</span><span class="p">,</span> <span class="n">hypothesis</span><span class="p">,</span> <span class="n">frame</span> <span class="ow">in</span> <span class="n">blocks</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">material</span><span class="p">:</span>
+        <span class="n">frames</span> <span class="o">=</span> <span class="p">[</span><span class="n">frame</span> <span class="k">if</span> <span class="n">frame</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">frame</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">4</span> <span class="k">else</span> <span class="n">frame</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="k">for</span> <span class="n">frame</span> <span class="ow">in</span> <span class="n">frames</span><span class="p">]</span>   <span class="c1"># per point</span>
+        <span class="n">points</span> <span class="o">=</span> <span class="p">[(</span><span class="n">eps</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span> <span class="k">if</span> <span class="n">frame</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">(</span><span class="n">_symmetric</span><span class="p">(</span><span class="n">solid</span><span class="o">.</span><span class="n">_turned</span><span class="p">(</span><span class="n">eps</span><span class="p">,</span> <span class="n">frame</span><span class="p">)),</span>
+                                                      <span class="n">_symmetric</span><span class="p">(</span><span class="n">solid</span><span class="o">.</span><span class="n">_turned</span><span class="p">(</span><span class="n">sigma</span><span class="p">,</span> <span class="n">frame</span><span class="p">)))</span>
+                  <span class="k">for</span> <span class="p">(</span><span class="n">eps</span><span class="p">,</span> <span class="n">sigma</span><span class="p">),</span> <span class="n">frame</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">points</span><span class="p">,</span> <span class="n">frames</span><span class="p">)]</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">points</span><span class="p">)</span>
+    <span class="n">points</span> <span class="o">+=</span> <span class="p">[</span><span class="n">_shell_layers</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">u</span><span class="p">[</span><span class="n">b</span><span class="o">.</span><span class="n">connectivity</span><span class="p">]</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">cells</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="o">-</span><span class="mi">1</span><span class="p">),</span>
+                             <span class="o">*</span><span class="n">structure</span><span class="o">.</span><span class="n">_line_values</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="s2">"E"</span><span class="p">,</span> <span class="s2">"nu"</span><span class="p">,</span> <span class="s2">"thickness"</span><span class="p">))</span>
+               <span class="k">for</span> <span class="n">b</span><span class="p">,</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">topology</span><span class="o">.</span><span class="n">discrete</span><span class="p">,</span> <span class="n">structure</span><span class="o">.</span><span class="n">discrete_nodes</span><span class="p">)</span> <span class="k">if</span> <span class="n">b</span><span class="o">.</span><span class="n">formulation</span> <span class="o">==</span> <span class="s2">"shell"</span><span class="p">]</span>
+    <span class="n">strain</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">eps</span> <span class="k">for</span> <span class="n">eps</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">points</span><span class="p">)</span>
+    <span class="n">stress</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">sigma</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">sigma</span> <span class="ow">in</span> <span class="n">points</span><span class="p">)</span>
+    <span class="n">nodal</span> <span class="o">=</span> <span class="n">_nodal</span><span class="p">(</span><span class="n">topology</span><span class="p">)</span>
+    <span class="n">middle</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">values</span><span class="p">:</span> <span class="n">values</span><span class="p">[:</span><span class="n">n</span><span class="p">]</span> <span class="o">+</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">v</span><span class="p">[:,</span> <span class="p">:,</span> <span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">values</span><span class="p">[</span><span class="n">n</span><span class="p">:])</span>           <span class="c1"># the shells: the middle layer</span>
+    <span class="k">return</span> <span class="n">StressState</span><span class="p">(</span><span class="n">nodal</span><span class="p">(</span><span class="n">middle</span><span class="p">(</span><span class="n">stress</span><span class="p">)),</span> <span class="n">nodal</span><span class="p">(</span><span class="n">middle</span><span class="p">(</span><span class="n">strain</span><span class="p">)),</span> <span class="n">stress</span><span class="p">,</span> <span class="n">strain</span><span class="p">,</span> <span class="n">_resultants</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span> <span class="n">u</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_resultants</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span> <span class="n">u</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""`StressState.resultants` of the displacements ``u``: None for each continuous block, then for each discrete block</span>
+<span class="sd">    None (a point mass), the force of its springs on their first node [n_cells, d], minus the first d rows of K_e u_e</span>
+<span class="sd">    (the internal force, the force of the node on the spring), the normal force of its trusses [n_cells, 1] or the</span>
+<span class="sd">    section forces of its beams [n_cells, 2, 6] (`elements.beam`), the resultants of its shells [n_cells, n_points, 8]</span>
+<span class="sd">    (`elements.shell`)."""</span>
+    <span class="n">topology</span> <span class="o">=</span> <span class="n">structure</span><span class="o">.</span><span class="n">topology</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">topology</span><span class="o">.</span><span class="n">discrete</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">()</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="p">[</span><span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">structure</span><span class="o">.</span><span class="n">geometry</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">b</span><span class="p">,</span> <span class="n">K_e</span><span class="p">,</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">topology</span><span class="o">.</span><span class="n">discrete</span><span class="p">,</span> <span class="n">structure</span><span class="o">.</span><span class="n">_discrete_stiffness</span><span class="p">(</span><span class="n">params</span><span class="p">),</span> <span class="n">structure</span><span class="o">.</span><span class="n">discrete_nodes</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">b</span><span class="o">.</span><span class="n">formulation</span> <span class="o">==</span> <span class="s2">"truss"</span><span class="p">:</span>
+            <span class="n">E</span><span class="p">,</span> <span class="n">A</span> <span class="o">=</span> <span class="n">structure</span><span class="o">.</span><span class="n">_line_values</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="s2">"E"</span><span class="p">,</span> <span class="s2">"area"</span><span class="p">)</span>
+            <span class="n">d</span> <span class="o">=</span> <span class="n">topology</span><span class="o">.</span><span class="n">dofmap</span><span class="o">.</span><span class="n">dimension</span>
+            <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_axial_forces</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">u</span><span class="p">[</span><span class="n">b</span><span class="o">.</span><span class="n">connectivity</span><span class="p">][</span><span class="o">...</span><span class="p">,</span> <span class="p">:</span><span class="n">d</span><span class="p">],</span> <span class="n">E</span><span class="p">,</span> <span class="n">A</span><span class="p">)[:,</span> <span class="kc">None</span><span class="p">])</span>
+            <span class="k">continue</span>
+        <span class="k">if</span> <span class="n">b</span><span class="o">.</span><span class="n">formulation</span> <span class="o">==</span> <span class="s2">"beam"</span><span class="p">:</span>
+            <span class="n">local</span><span class="p">,</span> <span class="n">R</span> <span class="o">=</span> <span class="n">structure</span><span class="o">.</span><span class="n">_beam_local</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+            <span class="n">u_e</span> <span class="o">=</span> <span class="n">u</span><span class="p">[</span><span class="n">b</span><span class="o">.</span><span class="n">connectivity</span><span class="p">]</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">cells</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+            <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_section_forces</span><span class="p">(</span><span class="n">local</span><span class="p">,</span> <span class="n">R</span><span class="p">,</span> <span class="n">u_e</span><span class="p">))</span>
+            <span class="k">continue</span>
+        <span class="k">if</span> <span class="n">b</span><span class="o">.</span><span class="n">formulation</span> <span class="o">==</span> <span class="s2">"shell"</span><span class="p">:</span>
+            <span class="n">values</span> <span class="o">=</span> <span class="n">structure</span><span class="o">.</span><span class="n">_line_values</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="s2">"E"</span><span class="p">,</span> <span class="s2">"nu"</span><span class="p">,</span> <span class="s2">"thickness"</span><span class="p">)</span>
+            <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_shell_resultants</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">u</span><span class="p">[</span><span class="n">b</span><span class="o">.</span><span class="n">connectivity</span><span class="p">]</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">cells</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="o">*</span><span class="n">values</span><span class="p">))</span>
+            <span class="k">continue</span>
+        <span class="k">if</span> <span class="n">b</span><span class="o">.</span><span class="n">formulation</span> <span class="o">!=</span> <span class="s2">"spring"</span><span class="p">:</span>
+            <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
+            <span class="k">continue</span>
+        <span class="n">w</span> <span class="o">=</span> <span class="n">structure</span><span class="o">.</span><span class="n">_width</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
+        <span class="n">u_e</span> <span class="o">=</span> <span class="n">u</span><span class="p">[</span><span class="n">b</span><span class="o">.</span><span class="n">connectivity</span><span class="p">][</span><span class="o">...</span><span class="p">,</span> <span class="p">:</span><span class="n">w</span><span class="p">]</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">cells</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="o">-</span><span class="n">jnp</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">"cij,cj-&gt;ci"</span><span class="p">,</span> <span class="n">K_e</span><span class="p">,</span> <span class="n">u_e</span><span class="p">)[:,</span> <span class="p">:</span><span class="n">w</span><span class="p">])</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">out</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_nodal</span><span class="p">(</span><span class="n">topology</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The function of the point values of the blocks, then of the shells (one [n_cells, n_points, ...] each), to their</span>
+<span class="sd">    mean at the nodes (`_to_nodes`): the extrapolation of each, the weight of each node (1 / its number of cells)."""</span>
+    <span class="n">n_nodes</span> <span class="o">=</span> <span class="n">topology</span><span class="o">.</span><span class="n">dofmap</span><span class="o">.</span><span class="n">n_nodes</span>
+    <span class="n">shells</span> <span class="o">=</span> <span class="p">[</span><span class="n">b</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">topology</span><span class="o">.</span><span class="n">discrete</span> <span class="k">if</span> <span class="n">b</span><span class="o">.</span><span class="n">formulation</span> <span class="o">==</span> <span class="s2">"shell"</span><span class="p">]</span>
+    <span class="n">connectivities</span> <span class="o">=</span> <span class="p">(</span><span class="o">*</span><span class="n">topology</span><span class="o">.</span><span class="n">connectivities</span><span class="p">,</span> <span class="o">*</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">connectivity</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">shells</span><span class="p">))</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">connectivities</span><span class="p">:</span>                                             <span class="c1"># springs, point masses, trusses, beams only</span>
+        <span class="k">return</span> <span class="k">lambda</span> <span class="n">values</span><span class="p">:</span> <span class="n">jnp</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n_nodes</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+    <span class="n">count</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">conn</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span> <span class="k">for</span> <span class="n">conn</span> <span class="ow">in</span> <span class="n">connectivities</span><span class="p">]),</span> <span class="n">minlength</span><span class="o">=</span><span class="n">n_nodes</span><span class="p">)</span>
+    <span class="n">weight</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="mf">1.0</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">count</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+    <span class="n">extrapolations</span> <span class="o">=</span> <span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">ref</span><span class="o">.</span><span class="n">extrapolation</span> <span class="k">for</span> <span class="n">ref</span> <span class="ow">in</span> <span class="n">topology</span><span class="o">.</span><span class="n">references</span><span class="p">),</span>
+                      <span class="o">*</span><span class="p">(</span><span class="n">shell</span><span class="o">.</span><span class="n">REFERENCES</span><span class="p">[</span><span class="n">b</span><span class="o">.</span><span class="n">cell_type</span><span class="p">]</span><span class="o">.</span><span class="n">extrapolation</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">shells</span><span class="p">))</span>
+    <span class="k">return</span> <span class="k">lambda</span> <span class="n">values</span><span class="p">:</span> <span class="n">_to_nodes</span><span class="p">(</span><span class="n">extrapolations</span><span class="p">,</span> <span class="n">connectivities</span><span class="p">,</span> <span class="n">values</span><span class="p">,</span> <span class="n">weight</span><span class="p">)</span>
+
+
+<span class="nd">@partial</span><span class="p">(</span><span class="n">jax</span><span class="o">.</span><span class="n">jit</span><span class="p">,</span> <span class="n">static_argnums</span><span class="o">=</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_points</span><span class="p">(</span><span class="n">dN_dx</span><span class="p">,</span> <span class="n">u_e</span><span class="p">,</span> <span class="n">parameters</span><span class="p">,</span> <span class="n">hoop</span><span class="p">,</span> <span class="n">mean</span><span class="p">,</span> <span class="n">law</span><span class="p">,</span> <span class="n">hypothesis</span><span class="p">,</span> <span class="n">frame</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Strain and stress [n_cells, n_points, 3, 3] of a block of cells: `solid.strain_and_stress` of each, with</span>
+<span class="sd">    ``u_e`` [n_cells, n_nodes, d], ``parameters`` the tuple of those of the law, [n_cells] each (E and nu, or the</span>
+<span class="sd">    nine of an orthotropic material), ``hoop`` [n_cells, n_points, n_nodes] or None, ``mean`` [n_cells, n_nodes, 3]</span>
+<span class="sd">    (the mean dilatation) or None, ``frame`` [n_cells, 3, 3] the axes of the material of each cell, [n_cells,</span>
+<span class="sd">    n_points, 3, 3] of each point, or None (`Structure._frames`, task T03.4)."""</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">kernel</span><span class="p">(</span><span class="n">dN_dx</span><span class="p">,</span> <span class="n">u_e</span><span class="p">,</span> <span class="n">parameters</span><span class="p">,</span> <span class="n">hoop</span><span class="p">,</span> <span class="n">mean</span><span class="p">,</span> <span class="n">frame</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">solid</span><span class="o">.</span><span class="n">strain_and_stress</span><span class="p">(</span><span class="n">dN_dx</span><span class="p">,</span> <span class="n">u_e</span><span class="p">,</span> <span class="o">*</span><span class="n">parameters</span><span class="p">,</span> <span class="n">density</span><span class="o">=</span><span class="n">law</span><span class="p">,</span> <span class="n">hoop</span><span class="o">=</span><span class="n">hoop</span><span class="p">,</span> <span class="n">hypothesis</span><span class="o">=</span><span class="n">hypothesis</span><span class="p">,</span>
+                                       <span class="n">mean</span><span class="o">=</span><span class="n">mean</span><span class="p">,</span> <span class="n">frame</span><span class="o">=</span><span class="n">frame</span><span class="p">)</span>
+    <span class="n">eps</span><span class="p">,</span> <span class="n">sigma</span> <span class="o">=</span> <span class="n">jax</span><span class="o">.</span><span class="n">vmap</span><span class="p">(</span><span class="n">kernel</span><span class="p">)(</span><span class="n">dN_dx</span><span class="p">,</span> <span class="n">u_e</span><span class="p">,</span> <span class="n">parameters</span><span class="p">,</span> <span class="n">hoop</span><span class="p">,</span> <span class="n">mean</span><span class="p">,</span> <span class="n">frame</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">_symmetric</span><span class="p">(</span><span class="n">eps</span><span class="p">),</span> <span class="n">_symmetric</span><span class="p">(</span><span class="n">sigma</span><span class="p">)</span>
+
+
+<span class="nd">@jax</span><span class="o">.</span><span class="n">jit</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_to_nodes</span><span class="p">(</span><span class="n">extrapolations</span><span class="p">,</span> <span class="n">connectivities</span><span class="p">,</span> <span class="n">values</span><span class="p">,</span> <span class="n">weight</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Mean at the nodes of point values (one [n_cells, n_points, 3, 3] per block, symmetric): each cell extrapolates</span>
+<span class="sd">    them to its nodes, ``segment_sum`` gathers them, ``weight`` [n_nodes] is 1 / (number of cells of the node), 1 at a</span>
+<span class="sd">    node of no cell (whose sum is zero); the mean made symmetric again (`_symmetric`)."""</span>
+    <span class="n">n_nodes</span> <span class="o">=</span> <span class="n">weight</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">jax</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">segment_sum</span><span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">"aq,cqij-&gt;caij"</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">conn</span><span class="o">.</span><span class="n">ravel</span><span class="p">(),</span>
+                                    <span class="n">num_segments</span><span class="o">=</span><span class="n">n_nodes</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">e</span><span class="p">,</span> <span class="n">conn</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">extrapolations</span><span class="p">,</span> <span class="n">connectivities</span><span class="p">,</span> <span class="n">values</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">_symmetric</span><span class="p">(</span><span class="n">total</span> <span class="o">*</span> <span class="n">weight</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">])</span>
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Sacha Durain.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 19 Dec 2026.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

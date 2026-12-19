@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>dyna_jax.integrators._schemes &#8212; DynaJAX</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/dynajax.css?v=f5b3d650" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/dyna_jax/integrators/_schemes';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://sdurain.github.io/dynajax/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://sdurain.github.io/dynajax/dev/_modules/dyna_jax/integrators/_schemes.html" />
+    <link rel="icon" href="../../../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="dev" />
+    <meta name="docbuild:last-update" content="19 Dec 2026"/>
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs..."
+         aria-label="Search the docs..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo-light.svg" class="logo__image only-light" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+    <img src="../../../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+  
+  
+    <p class="title logo__title">DynaJAX</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">dyna_jax.integrators._schemes</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for dyna_jax.integrators._schemes</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""The structural schemes as Diffrax solvers, their controller and their interpolation: the second-order</span>
+<span class="sd">`GeneralizedAlpha` and `CentralDifference` and their controller `PathSteps`, public (task T09.4, decision</span>
+<span class="sd">``docs/decisions/2026-12-16-public-protocol.md``), and the first-order theta method `_Theta`, private (heat; y a</span>
+<span class="sd">`_FirstState`, the system a `_system._FirstOrderSystem`).</span>
+
+<span class="sd">    y0 = SecondOrderState(u0, v0, a0, F0, history0, jnp.zeros(2))</span>
+<span class="sd">    diffrax.diffeqsolve(TERM, GeneralizedAlpha(rho_inf=0.5), t0=ts[0], t1=ts[-1], dt0=None, y0=y0, args=system,</span>
+<span class="sd">                        stepsize_controller=PathSteps(ts, substeps=4), saveat=diffrax.SaveAt(ts=ts), ...)</span>
+<span class="sd">    _Theta(1.0)                 C x' + G = 0, y0 = _FirstState(x0, rate0, G0, history0, zeros(2)); 1: implicit Euler</span>
+<span class="sd">    CentralDifference()         with PathSteps(ts, dt=stable_step): each interval cut in steps of at most dt</span>
+<span class="sd">                                with PathSteps(ts, dt=stable_step, substeps=k): at least k of them (task P6)</span>
+
+<span class="sd">The rule of the skill (decision ``docs/decisions/2026-11-26-time-integration.md``, "The rule of the skill"): a scheme</span>
+<span class="sd">is a ``diffrax.AbstractSolver`` that makes one step from ``y0`` at ``t0`` to ``t1``. Diffrax keeps the time loop, the</span>
+<span class="sd">saves, the adjoints (``RecursiveCheckpointAdjoint``, ``ForwardMode``, ``DirectAdjoint``), the stops and statuses, and</span>
+<span class="sd">the restart (``y0``); the steps on the instants of a path are a step-size controller (`PathSteps`), the exact saves</span>
+<span class="sd">an interpolation (`_StepEnds`). No loop over time, no sub-step inside a step, no checkpoint here. The system is the</span>
+<span class="sd">``args`` (`_system.SecondOrderSystem`; `_system._FirstOrderSystem` for `_Theta`), y a `_system.SecondOrderState` (a</span>
+<span class="sd">`_system._FirstState` for `_Theta`), the ``solver_state`` (the cache of `prepare`, the size of the</span>
+<span class="sd">last live step; of `GeneralizedAlpha`, also the largest `_system.StepSolution.reach` of its steps) what a restart</span>
+<span class="sd">recomputes.</span>
+
+<span class="sd">**The guard t1 &gt; t0.** Under ``jax.vmap`` the cases whose time is done still step, masked, with t0 = t1: a scheme then</span>
+<span class="sd">makes the step of its last live size from its state and keeps its state (a step of size 0 would make the step matrix</span>
+<span class="sd">singular in a masked lane, whose NaN would reach the derivatives through ``jnp.where``).</span>
+
+<span class="sd">**The adjoints.** The schemes refuse ``diffrax.BacksolveAdjoint``: they have no adjoint equation of their own and y</span>
+<span class="sd">holds the forces of the step and the history (Diffrax would integrate its adjoint state backward with them).</span>
+<span class="sd">"""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">ClassVar</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">diffrax</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dfx</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">equinox</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">eqx</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">jax</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">jax.numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jnp</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">diffrax._misc</span><span class="w"> </span><span class="kn">import</span> <span class="n">linear_rescale</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">dyna_jax.integrators._system</span><span class="w"> </span><span class="kn">import</span> <span class="n">_FirstState</span><span class="p">,</span> <span class="n">SecondOrderState</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">dyna_jax.integrators._system</span><span class="w"> </span><span class="kn">import</span> <span class="n">SecondOrderSystem</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_coefficients</span><span class="p">(</span><span class="n">rho_inf</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""(alpha_m, alpha_f, gamma, beta) of generalized-alpha for the spectral radius at infinity rho_inf (Chung and</span>
+<span class="sd">    Hulbert, 1993): second order, unconditionally stable, the high frequencies damped to rho_inf."""</span>
+    <span class="n">alpha_m</span> <span class="o">=</span> <span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">rho_inf</span> <span class="o">-</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">rho_inf</span> <span class="o">+</span> <span class="mf">1.0</span><span class="p">)</span>
+    <span class="n">alpha_f</span> <span class="o">=</span> <span class="n">rho_inf</span> <span class="o">/</span> <span class="p">(</span><span class="n">rho_inf</span> <span class="o">+</span> <span class="mf">1.0</span><span class="p">)</span>
+    <span class="n">gamma</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">-</span> <span class="n">alpha_m</span> <span class="o">+</span> <span class="n">alpha_f</span>
+    <span class="k">return</span> <span class="n">alpha_m</span><span class="p">,</span> <span class="n">alpha_f</span><span class="p">,</span> <span class="n">gamma</span><span class="p">,</span> <span class="mf">0.25</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">alpha_m</span> <span class="o">+</span> <span class="n">alpha_f</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>
+
+
+<span class="c1">#: Why the structural schemes refuse ``diffrax.BacksolveAdjoint``, and what to take instead.</span>
+<span class="n">_BACKSOLVE</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"diffrax.BacksolveAdjoint is refused (no adjoint equation of their own, the forces of the step and the "</span>
+             <span class="s2">"history in y); take RecursiveCheckpointAdjoint, ForwardMode or DirectAdjoint"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_backsolved</span><span class="p">(</span><span class="n">y0</span><span class="p">,</span> <span class="n">state</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Whether ``y0`` is the augmented state of the backward solve of ``diffrax.BacksolveAdjoint``: a tuple (y, the</span>
+<span class="sd">    adjoints of y, of the args and of the terms) whose first entry is a ``state``."""</span>
+    <span class="k">return</span> <span class="nb">type</span><span class="p">(</span><span class="n">y0</span><span class="p">)</span> <span class="ow">is</span> <span class="nb">tuple</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">y0</span><span class="p">)</span> <span class="o">==</span> <span class="mi">4</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">y0</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">state</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_checked</span><span class="p">(</span><span class="n">y0</span><span class="p">):</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">y0</span><span class="p">,</span> <span class="n">SecondOrderState</span><span class="p">):</span>
+        <span class="k">return</span>
+    <span class="k">if</span> <span class="n">_backsolved</span><span class="p">(</span><span class="n">y0</span><span class="p">,</span> <span class="n">SecondOrderState</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"the second-order schemes (generalized-alpha, central differences): </span><span class="si">{</span><span class="n">_BACKSOLVE</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"the second-order schemes (generalized-alpha, central differences) integrate a "</span>
+                     <span class="sa">f</span><span class="s2">"SecondOrderState (u, v, a, forces, history, counts), got </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">y0</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">: y0 = "</span>
+                     <span class="s2">"SecondOrderState(u0, v0, a0, F0, history0, jnp.zeros(2))"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_checked_first</span><span class="p">(</span><span class="n">y0</span><span class="p">):</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">y0</span><span class="p">,</span> <span class="n">_FirstState</span><span class="p">):</span>
+        <span class="k">return</span>
+    <span class="k">if</span> <span class="n">_backsolved</span><span class="p">(</span><span class="n">y0</span><span class="p">,</span> <span class="n">_FirstState</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"the theta method: </span><span class="si">{</span><span class="n">_BACKSOLVE</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'forces'</span><span class="p">,</span><span class="w"> </span><span class="s1">'fluxes'</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"the theta method integrates a _FirstState (x, rate, forces, history, counts), got "</span>
+                     <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">y0</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_in_range</span><span class="p">(</span><span class="n">rho_inf</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Whether every entry of ``rho_inf`` (NumPy or JAX) is in [0, 1]: a NaN is not."""</span>
+    <span class="k">return</span> <span class="p">((</span><span class="n">rho_inf</span> <span class="o">&gt;=</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">rho_inf</span> <span class="o">&lt;=</span> <span class="mf">1.0</span><span class="p">))</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_first_size</span><span class="p">(</span><span class="n">t0</span><span class="p">,</span> <span class="n">t1</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The size of the last live step before any: that of the first step, 1 if it is empty (a masked step must</span>
+<span class="sd">    have a finite step matrix: its result is dropped)."""</span>
+    <span class="k">return</span> <span class="n">jnp</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">t1</span> <span class="o">&gt;</span> <span class="n">t0</span><span class="p">,</span> <span class="n">t1</span> <span class="o">-</span> <span class="n">t0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_guarded</span><span class="p">(</span><span class="n">live</span><span class="p">,</span> <span class="n">new</span><span class="p">,</span> <span class="n">old</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The new state of a live step, the old one of a masked step (t1 = t0 under ``jax.vmap``)."""</span>
+    <span class="k">return</span> <span class="n">jax</span><span class="o">.</span><span class="n">tree</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="k">lambda</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="n">jnp</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">live</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">),</span> <span class="n">new</span><span class="p">,</span> <span class="n">old</span><span class="p">)</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_StepEnds</span><span class="p">(</span><span class="n">dfx</span><span class="o">.</span><span class="n">AbstractLocalInterpolation</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Linear in a step, exact at its two ends: a state saved at an instant of the path, a step end, is the state of</span>
+<span class="sd">    that step bit for bit (``SaveAt(ts=path)`` equals ``SaveAt(steps=True)`` there)."""</span>
+
+    <span class="n">t0</span><span class="p">:</span> <span class="n">Any</span>
+    <span class="n">t1</span><span class="p">:</span> <span class="n">Any</span>
+    <span class="n">y0</span><span class="p">:</span> <span class="n">Any</span>
+    <span class="n">y1</span><span class="p">:</span> <span class="n">Any</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">evaluate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">t0</span><span class="p">,</span> <span class="n">t1</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">left</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+        <span class="k">del</span> <span class="n">left</span>
+        <span class="k">if</span> <span class="n">t1</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">jax</span><span class="o">.</span><span class="n">tree</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="k">lambda</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="n">a</span> <span class="o">-</span> <span class="n">b</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">t1</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">t0</span><span class="p">))</span>
+        <span class="n">s</span> <span class="o">=</span> <span class="n">linear_rescale</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">t0</span><span class="p">,</span> <span class="n">t0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">t1</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">jax</span><span class="o">.</span><span class="n">tree</span><span class="o">.</span><span class="n">map</span><span class="p">(</span>
+            <span class="k">lambda</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="n">jnp</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">t0</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">t1</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">jnp</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">t0</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">t0</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">a</span> <span class="o">+</span> <span class="n">s</span> <span class="o">*</span> <span class="p">(</span><span class="n">b</span> <span class="o">-</span> <span class="n">a</span><span class="p">))),</span> <span class="bp">self</span><span class="o">.</span><span class="n">y0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">y1</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="PathSteps">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.integrators.PathSteps.html#dyna_jax.integrators.PathSteps">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">PathSteps</span><span class="p">(</span><span class="n">dfx</span><span class="o">.</span><span class="n">AbstractStepSizeController</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The step-size controller of the schemes of the library: the steps on the instants ``ts`` [n_t] (increasing,</span>
+<span class="sd">    in the units of t) of a path. In each interval [ts_k, ts_k+1], n_k uniform steps, ts_k + (ts_k+1 - ts_k) j / n_k,</span>
+<span class="sd">    and ts_k+1 exactly: n_k = ``substeps`` (an integer &gt;= 1) when ``dt`` is None, or max(``substeps``, ceil((ts_k+1 -</span>
+<span class="sd">    ts_k) / dt (1 - 1e-12))) with a largest step ``dt`` (the stable step of central differences, which the caller</span>
+<span class="sd">    computes; traced: under ``jax.vmap`` each case its number of steps; the 1e-12 keeps a length of 1000 steps from</span>
+<span class="sd">    becoming 1001 by round-off): ``substeps`` a floor, never a step above ``dt`` (task P6: a floor at least the steps</span>
+<span class="sd">    of the stiffest case of a batch gives every case the same steps, so that none is masked). Every step is accepted</span>
+<span class="sd">    (no error estimate).</span>
+
+<span class="sd">    The solve runs from ``ts[0]`` to ``ts[-1]`` with ``dt0=None``; ``max_steps`` is at least the number of steps, the</span>
+<span class="sd">    sum of the n_k (``substeps * (len(ts) - 1)`` without ``dt``; ``RecursiveCheckpointAdjoint`` sizes its checkpoints</span>
+<span class="sd">    by it); ``diffrax.SaveAt(ts=ts)`` saves the states of the ends of the steps exactly (the interpolation of the</span>
+<span class="sd">    schemes is exact there, linear inside a step)::</span>
+
+<span class="sd">        stepsize_controller=PathSteps(ts, substeps=4)           # GeneralizedAlpha: 4 steps per interval</span>
+<span class="sd">        stepsize_controller=PathSteps(ts, dt=0.9 * critical)    # CentralDifference: steps of at most 0.9 critical</span>
+<span class="sd">    """</span>
+
+    <span class="n">ts</span><span class="p">:</span> <span class="n">Any</span>
+    <span class="n">dt</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">substeps</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">eqx</span><span class="o">.</span><span class="n">field</span><span class="p">(</span><span class="n">static</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__check_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">substeps</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">substeps</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">substeps</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"substeps must be an integer &gt;= 1, got </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">substeps</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+
+<div class="viewcode-block" id="PathSteps.wrap">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.integrators.PathSteps.html#dyna_jax.integrators.PathSteps.wrap">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">wrap</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">direction</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PathSteps</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the controller made ready for the integration (Diffrax protocol).</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        direction : {1, -1}</span>
+<span class="sd">            Forwards or backwards in time.</span>
+
+<span class="sd">        Notes</span>
+<span class="sd">        -----</span>
+<span class="sd">        See ``docs/guide/numerics.md#pathstepswrap``. """</span>
+        <span class="k">return</span> <span class="bp">self</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_count</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">k</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">dt</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">jnp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">substeps</span><span class="p">,</span> <span class="n">jnp</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+        <span class="n">length</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ts</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">ts</span><span class="p">[</span><span class="n">k</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">jnp</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="n">length</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">dt</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="mf">1e-12</span><span class="p">))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">int32</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">substeps</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_time</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+        <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ts</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">ts</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">jnp</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">j</span> <span class="o">&gt;=</span> <span class="n">n</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">a</span> <span class="o">+</span> <span class="p">(</span><span class="n">b</span> <span class="o">-</span> <span class="n">a</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">j</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span> <span class="o">/</span> <span class="n">n</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">dtype</span><span class="p">)))</span>
+
+<div class="viewcode-block" id="PathSteps.init">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.integrators.PathSteps.html#dyna_jax.integrators.PathSteps.init">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">init</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">terms</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">t0</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">t1</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y0</span><span class="p">:</span> <span class="n">SecondOrderState</span><span class="p">,</span> <span class="n">dt0</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="n">args</span><span class="p">:</span> <span class="n">SecondOrderSystem</span><span class="p">,</span>
+             <span class="n">func</span><span class="p">:</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">error_order</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Start the controller (Diffrax protocol): the end of the first step and its state.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        terms, t0, t1, y0, dt0, args, func, error_order : object</span>
+<span class="sd">            Unused: the steps are those of the path (``dt0`` is None).</span>
+<span class="sd">        """</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_count</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">first</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">jnp</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_time</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">first</span><span class="p">,</span> <span class="n">n</span><span class="p">),</span> <span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">jnp</span><span class="o">.</span><span class="n">int32</span><span class="p">),</span> <span class="n">first</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="PathSteps.adapt_step_size">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.integrators.PathSteps.html#dyna_jax.integrators.PathSteps.adapt_step_size">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">adapt_step_size</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">t0</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">t1</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y0</span><span class="p">:</span> <span class="n">SecondOrderState</span><span class="p">,</span> <span class="n">y1_candidate</span><span class="p">:</span> <span class="n">SecondOrderState</span><span class="p">,</span>
+                        <span class="n">args</span><span class="p">:</span> <span class="n">SecondOrderSystem</span><span class="p">,</span> <span class="n">y_error</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">error_order</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+                        <span class="n">controller_state</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Accept the step and give the next one: the steps of the path (Diffrax protocol).</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        t0, t1 : float</span>
+<span class="sd">            The step just made.</span>
+<span class="sd">        y0, y1_candidate : SecondOrderState</span>
+<span class="sd">            The states at its start and end.</span>
+<span class="sd">        args : SecondOrderSystem</span>
+<span class="sd">            The system.</span>
+<span class="sd">        y_error : object</span>
+<span class="sd">            Unused.</span>
+<span class="sd">        error_order : int or None</span>
+<span class="sd">            Unused.</span>
+<span class="sd">        controller_state : object</span>
+<span class="sd">            The interval, the step and the steps of the interval.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        tuple</span>
+<span class="sd">            Diffrax's ``(keep_step, next_t0, next_t1, made_jump, controller_state, result)``.</span>
+
+<span class="sd">        Notes</span>
+<span class="sd">        -----</span>
+<span class="sd">        See ``docs/guide/numerics.md#pathstepsadapt_step_size``. """</span>
+        <span class="n">k</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="n">controller_state</span>                      <span class="c1"># the step just made: the j-th of the n of interval k</span>
+        <span class="n">last</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ts</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="mi">2</span>
+        <span class="n">done</span> <span class="o">=</span> <span class="n">j</span> <span class="o">&gt;=</span> <span class="n">n</span>
+        <span class="n">k</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">done</span><span class="p">,</span> <span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span>
+        <span class="n">kept</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">last</span><span class="p">)</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">done</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_count</span><span class="p">(</span><span class="n">kept</span><span class="p">),</span> <span class="n">n</span><span class="p">)</span>
+        <span class="n">j</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">done</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+        <span class="n">following</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">k</span> <span class="o">&gt;</span> <span class="n">last</span><span class="p">,</span> <span class="n">t1</span> <span class="o">+</span> <span class="p">(</span><span class="n">t1</span> <span class="o">-</span> <span class="n">t0</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">_time</span><span class="p">(</span><span class="n">kept</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span>   <span class="c1"># beyond the end: clipped there</span>
+        <span class="k">return</span> <span class="kc">True</span><span class="p">,</span> <span class="n">t1</span><span class="p">,</span> <span class="n">following</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">n</span><span class="p">),</span> <span class="n">dfx</span><span class="o">.</span><span class="n">RESULTS</span><span class="o">.</span><span class="n">successful</span></div>
+</div>
+
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_Scheme</span><span class="p">(</span><span class="n">dfx</span><span class="o">.</span><span class="n">AbstractSolver</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""What the structural schemes share: their term (`_system.TERM`, never called), their interpolation and</span>
+<span class="sd">    their order (``transient_settings`` refuses an instance of this class: an analysis chooses its structural scheme</span>
+<span class="sd">    by name, the instances are for ``diffrax.diffeqsolve`` of a system of the user)."""</span>
+
+    <span class="n">term_structure</span><span class="p">:</span> <span class="n">ClassVar</span> <span class="o">=</span> <span class="n">dfx</span><span class="o">.</span><span class="n">AbstractTerm</span>
+    <span class="n">interpolation_cls</span><span class="p">:</span> <span class="n">ClassVar</span> <span class="o">=</span> <span class="n">_StepEnds</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">order</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">terms</span><span class="p">):</span>
+        <span class="k">return</span> <span class="mi">2</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">func</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">terms</span><span class="p">,</span> <span class="n">t0</span><span class="p">,</span> <span class="n">y0</span><span class="p">,</span> <span class="n">args</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">terms</span><span class="o">.</span><span class="n">vf</span><span class="p">(</span><span class="n">t0</span><span class="p">,</span> <span class="n">y0</span><span class="p">,</span> <span class="n">args</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="GeneralizedAlpha">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.integrators.GeneralizedAlpha.html#dyna_jax.integrators.GeneralizedAlpha">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">GeneralizedAlpha</span><span class="p">(</span><span class="n">_Scheme</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Chung and Hulbert's generalized-alpha, the forces interpolated (decision of 26/11, "The schemes"), a solver of</span>
+<span class="sd">    Diffrax for a `SecondOrderSystem`: y a `SecondOrderState`, the term `TERM`, the steps of `PathSteps`::</span>
+
+<span class="sd">        diffrax.diffeqsolve(TERM, GeneralizedAlpha(0.5), ts[0], ts[-1], None, y0, args=system,</span>
+<span class="sd">                            stepsize_controller=PathSteps(ts, substeps=4), saveat=diffrax.SaveAt(ts=ts),</span>
+<span class="sd">                            max_steps=4 * (len(ts) - 1))</span>
+
+<span class="sd">    ``rho_inf`` in [0, 1], a number (static: another value compiles again) or a JAX scalar (traced, differentiable);</span>
+<span class="sd">    out of [0, 1], a ValueError at the construction (a number, a concrete array), an error at the start of the solve</span>
+<span class="sd">    when it is traced (``eqx.error_if``). The step:</span>
+
+<span class="sd">        (1 - alpha_m) M a_n+1 + alpha_m M a_n + (1 - alpha_f) F(t_n+1, u_n+1, v_n+1; h_n) + alpha_f F_n = 0</span>
+
+<span class="sd">    with F_n, the forces of the end of the previous step, in y. The predictor a_n+1 = a_n: u^ = advance(u_n, h v_n +</span>
+<span class="sd">    h^2/2 a_n), v^ = v_n + h a_n; the system's `step_solver` finds du with c_a = (1 - alpha_m) / (beta h^2), c_v = c_u</span>
+<span class="sd">    gamma / (beta h), c_u = 1 - alpha_f and b = M a_n + alpha_f F_n (the tangent c_a M + c_v C + c_u K); then Newmark's</span>
+<span class="sd">    relations on the whole vector, u_n+1 = advance(u^, du), v_n+1 = v^ + gamma du / (beta h), a_n+1 = a_n + du / (beta</span>
+<span class="sd">    h^2): v and a of the held dofs are those of Newmark on their imposed u; when the imposed motion is exact (the</span>
+<span class="sd">    system's ``exact_motion``: a function of time), its u and v at t_n+1 and its a at t_n+1 + (alpha_m - alpha_f) h</span>
+<span class="sd">    instead (`_exact`), the free rows taking their inertia and damping. The forces at the end of the step are</span>
+<span class="sd">    those of u_n+1 with the history of the start, the force that the update keeps (consistent with the radial return</span>
+<span class="sd">    of a friction). On a linear system F_n = F(u_n), the scheme of Chung and Hulbert itself: second order in u and v,</span>
+<span class="sd">    rho_inf (in [0, 1]) the spectral radius at infinity, rho_inf = 1 the trapezoidal rule (energy conserved); its</span>
+<span class="sd">    a_n is of second order at t_n + (alpha_m - alpha_f) h, of first order at t_n when rho_inf &lt; 1 (measured on matrices,</span>
+<span class="sd">    ``tests/test_schemes.py``). A Newton that fails returns its result: Diffrax stops that case with the status. The</span>
+<span class="sd">    cache of the next step is that of the system's `prepare`, or the one that the step returns (`StepSolution.cache`).</span>
+<span class="sd">    ``diffrax.BacksolveAdjoint`` is refused (ValueError).</span>
+<span class="sd">    """</span>
+
+    <span class="n">rho_inf</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="mf">0.5</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__check_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rho_inf</span><span class="p">,</span> <span class="n">jax</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">Tracer</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">bool</span><span class="p">(</span><span class="n">_in_range</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rho_inf</span><span class="p">))):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"rho_inf must be in [0, 1], got </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">rho_inf</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+
+<div class="viewcode-block" id="GeneralizedAlpha.init">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.integrators.GeneralizedAlpha.html#dyna_jax.integrators.GeneralizedAlpha.init">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">init</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">terms</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">t0</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">t1</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y0</span><span class="p">:</span> <span class="n">SecondOrderState</span><span class="p">,</span> <span class="n">args</span><span class="p">:</span> <span class="n">SecondOrderSystem</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Start the solver (Diffrax protocol): the solver state and the size of the first step.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        terms : object</span>
+<span class="sd">            Unused.</span>
+<span class="sd">        t0, t1 : float</span>
+<span class="sd">            The first interval.</span>
+<span class="sd">        y0 : SecondOrderState</span>
+<span class="sd">            The initial state (``ValueError`` otherwise).</span>
+<span class="sd">        args : SecondOrderSystem</span>
+<span class="sd">            The system. A traced ``rho_inf`` outside [0, 1] stops the solve.</span>
+<span class="sd">        """</span>
+        <span class="n">_checked</span><span class="p">(</span><span class="n">y0</span><span class="p">)</span>
+        <span class="n">nan</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">full</span><span class="p">((),</span> <span class="n">jnp</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+        <span class="n">first</span> <span class="o">=</span> <span class="n">_first_size</span><span class="p">(</span><span class="n">t0</span><span class="p">,</span> <span class="n">t1</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rho_inf</span><span class="p">,</span> <span class="n">jax</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">Tracer</span><span class="p">):</span>
+            <span class="n">first</span> <span class="o">=</span> <span class="n">eqx</span><span class="o">.</span><span class="n">error_if</span><span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="o">~</span><span class="n">_in_range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rho_inf</span><span class="p">),</span> <span class="s2">"GeneralizedAlpha: rho_inf must be in [0, 1] (the "</span>
+                                 <span class="s2">"spectral radius at infinity; out of it the steps diverge)"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">args</span><span class="o">.</span><span class="n">prepare</span><span class="p">(</span><span class="n">t0</span><span class="p">,</span> <span class="p">(</span><span class="n">nan</span><span class="p">,</span> <span class="n">nan</span><span class="p">,</span> <span class="n">nan</span><span class="p">),</span> <span class="n">y0</span><span class="o">.</span><span class="n">u</span><span class="p">,</span> <span class="n">y0</span><span class="o">.</span><span class="n">history</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="n">first</span><span class="p">,</span> <span class="n">jnp</span><span class="o">.</span><span class="n">zeros</span><span class="p">(())</span></div>
+
+
+<div class="viewcode-block" id="GeneralizedAlpha.step">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.integrators.GeneralizedAlpha.html#dyna_jax.integrators.GeneralizedAlpha.step">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">step</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">terms</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">t0</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">t1</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y0</span><span class="p">:</span> <span class="n">SecondOrderState</span><span class="p">,</span> <span class="n">args</span><span class="p">:</span> <span class="n">SecondOrderSystem</span><span class="p">,</span>
+             <span class="n">solver_state</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">made_jump</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Make one implicit step over ``[t0, t1]`` (Diffrax protocol).</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        terms : object</span>
+<span class="sd">            Unused.</span>
+<span class="sd">        t0, t1 : float</span>
+<span class="sd">            The step interval.</span>
+<span class="sd">        y0 : SecondOrderState</span>
+<span class="sd">            The state at ``t0``.</span>
+<span class="sd">        args : SecondOrderSystem</span>
+<span class="sd">            The system.</span>
+<span class="sd">        solver_state : object</span>
+<span class="sd">            The state `init` and the previous step gave.</span>
+<span class="sd">        made_jump : bool</span>
+<span class="sd">            Whether the step follows a jump of the controller.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        tuple</span>
+<span class="sd">            Diffrax's ``(y1, error, dense_info, solver_state, result)``.</span>
+
+<span class="sd">        Notes</span>
+<span class="sd">        -----</span>
+<span class="sd">        See ``docs/guide/numerics.md#generalizedalphastep``. """</span>
+        <span class="n">_checked</span><span class="p">(</span><span class="n">y0</span><span class="p">)</span>
+        <span class="n">system</span><span class="p">,</span> <span class="p">(</span><span class="n">cache</span><span class="p">,</span> <span class="n">last</span><span class="p">,</span> <span class="n">reach</span><span class="p">)</span> <span class="o">=</span> <span class="n">args</span><span class="p">,</span> <span class="n">solver_state</span>
+        <span class="n">live</span> <span class="o">=</span> <span class="n">t1</span> <span class="o">&gt;</span> <span class="n">t0</span>
+        <span class="n">h</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">live</span><span class="p">,</span> <span class="n">t1</span> <span class="o">-</span> <span class="n">t0</span><span class="p">,</span> <span class="n">last</span><span class="p">)</span>              <span class="c1"># masked: the last live step again, then dropped</span>
+        <span class="n">alpha_m</span><span class="p">,</span> <span class="n">alpha_f</span><span class="p">,</span> <span class="n">gamma</span><span class="p">,</span> <span class="n">beta</span> <span class="o">=</span> <span class="n">_coefficients</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rho_inf</span><span class="p">)</span>
+        <span class="n">c_u</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">-</span> <span class="n">alpha_f</span>
+        <span class="n">c_a</span> <span class="o">=</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">alpha_m</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">beta</span> <span class="o">*</span> <span class="n">h</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+        <span class="n">c_v</span> <span class="o">=</span> <span class="n">c_u</span> <span class="o">*</span> <span class="n">gamma</span> <span class="o">/</span> <span class="p">(</span><span class="n">beta</span> <span class="o">*</span> <span class="n">h</span><span class="p">)</span>
+        <span class="n">cache</span> <span class="o">=</span> <span class="n">system</span><span class="o">.</span><span class="n">prepare</span><span class="p">(</span><span class="n">t1</span><span class="p">,</span> <span class="p">(</span><span class="n">c_a</span><span class="p">,</span> <span class="n">c_v</span><span class="p">,</span> <span class="n">c_u</span><span class="p">),</span> <span class="n">y0</span><span class="o">.</span><span class="n">u</span><span class="p">,</span> <span class="n">y0</span><span class="o">.</span><span class="n">history</span><span class="p">,</span> <span class="n">cache</span><span class="p">)</span>
+        <span class="n">u_hat</span> <span class="o">=</span> <span class="n">system</span><span class="o">.</span><span class="n">advance</span><span class="p">(</span><span class="n">y0</span><span class="o">.</span><span class="n">u</span><span class="p">,</span> <span class="n">h</span> <span class="o">*</span> <span class="n">y0</span><span class="o">.</span><span class="n">v</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">h</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="n">y0</span><span class="o">.</span><span class="n">a</span><span class="p">)</span>
+        <span class="n">v_hat</span> <span class="o">=</span> <span class="n">y0</span><span class="o">.</span><span class="n">v</span> <span class="o">+</span> <span class="n">h</span> <span class="o">*</span> <span class="n">y0</span><span class="o">.</span><span class="n">a</span>
+        <span class="n">b</span> <span class="o">=</span> <span class="n">system</span><span class="o">.</span><span class="n">inertia</span><span class="p">(</span><span class="n">y0</span><span class="o">.</span><span class="n">a</span><span class="p">)</span> <span class="o">+</span> <span class="n">alpha_f</span> <span class="o">*</span> <span class="n">y0</span><span class="o">.</span><span class="n">forces</span>
+        <span class="n">exact</span> <span class="o">=</span> <span class="n">system</span><span class="o">.</span><span class="n">exact_motion</span><span class="p">()</span>           <span class="c1"># held dofs, or the slaves of relations with a second member</span>
+        <span class="k">if</span> <span class="n">exact</span><span class="p">:</span>
+            <span class="n">u_hat</span><span class="p">,</span> <span class="n">v_hat</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">jump</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_exact</span><span class="p">(</span><span class="n">system</span><span class="p">,</span> <span class="n">t1</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">y0</span><span class="o">.</span><span class="n">a</span><span class="p">,</span> <span class="n">u_hat</span><span class="p">,</span> <span class="n">v_hat</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+        <span class="n">solved</span> <span class="o">=</span> <span class="n">system</span><span class="o">.</span><span class="n">step_solver</span><span class="p">((</span><span class="n">t0</span><span class="p">,</span> <span class="n">y0</span><span class="o">.</span><span class="n">u</span><span class="p">,</span> <span class="n">y0</span><span class="o">.</span><span class="n">v</span><span class="p">),</span> <span class="n">t1</span><span class="p">,</span> <span class="p">(</span><span class="n">c_a</span><span class="p">,</span> <span class="n">c_v</span><span class="p">,</span> <span class="n">c_u</span><span class="p">),</span> <span class="p">(</span><span class="n">u_hat</span><span class="p">,</span> <span class="n">v_hat</span><span class="p">),</span> <span class="n">b</span><span class="p">,</span> <span class="n">y0</span><span class="o">.</span><span class="n">history</span><span class="p">,</span> <span class="n">cache</span><span class="p">)</span>
+        <span class="n">du</span> <span class="o">=</span> <span class="n">solved</span><span class="o">.</span><span class="n">du</span>
+        <span class="n">counts</span> <span class="o">=</span> <span class="n">y0</span><span class="o">.</span><span class="n">counts</span> <span class="o">+</span> <span class="n">jnp</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">jnp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">solved</span><span class="o">.</span><span class="n">iterations</span><span class="p">,</span> <span class="n">y0</span><span class="o">.</span><span class="n">counts</span><span class="o">.</span><span class="n">dtype</span><span class="p">),</span> <span class="n">jnp</span><span class="o">.</span><span class="n">ones</span><span class="p">((),</span> <span class="n">y0</span><span class="o">.</span><span class="n">counts</span><span class="o">.</span><span class="n">dtype</span><span class="p">)])</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="n">y0</span><span class="o">.</span><span class="n">a</span> <span class="o">+</span> <span class="n">du</span> <span class="o">/</span> <span class="p">(</span><span class="n">beta</span> <span class="o">*</span> <span class="n">h</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+        <span class="n">y1</span> <span class="o">=</span> <span class="n">SecondOrderState</span><span class="p">(</span><span class="n">system</span><span class="o">.</span><span class="n">advance</span><span class="p">(</span><span class="n">u_hat</span><span class="p">,</span> <span class="n">du</span><span class="p">),</span> <span class="n">v_hat</span> <span class="o">+</span> <span class="p">(</span><span class="n">gamma</span> <span class="o">/</span> <span class="p">(</span><span class="n">beta</span> <span class="o">*</span> <span class="n">h</span><span class="p">))</span> <span class="o">*</span> <span class="n">du</span><span class="p">,</span> <span class="n">a</span> <span class="o">+</span> <span class="n">jump</span> <span class="k">if</span> <span class="n">exact</span> <span class="k">else</span> <span class="n">a</span><span class="p">,</span>
+                              <span class="n">solved</span><span class="o">.</span><span class="n">forces</span><span class="p">,</span> <span class="n">solved</span><span class="o">.</span><span class="n">history</span><span class="p">,</span> <span class="n">counts</span><span class="p">)</span>
+        <span class="n">y1</span> <span class="o">=</span> <span class="n">_guarded</span><span class="p">(</span><span class="n">live</span><span class="p">,</span> <span class="n">y1</span><span class="p">,</span> <span class="n">y0</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">solved</span><span class="o">.</span><span class="n">cache</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>        <span class="c1"># what the step leaves to the next one (`StepSolution.cache`): that of a</span>
+            <span class="n">cache</span> <span class="o">=</span> <span class="n">solved</span><span class="o">.</span><span class="n">cache</span>            <span class="c1"># masked step too, made from its state (a select would copy it)</span>
+        <span class="k">if</span> <span class="n">solved</span><span class="o">.</span><span class="n">reach</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>        <span class="c1"># the largest bound of the live steps (`_system.StepSolution.reach`)</span>
+            <span class="n">reach</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">reach</span><span class="p">,</span> <span class="n">jnp</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">live</span><span class="p">,</span> <span class="n">jax</span><span class="o">.</span><span class="n">lax</span><span class="o">.</span><span class="n">stop_gradient</span><span class="p">(</span><span class="n">solved</span><span class="o">.</span><span class="n">reach</span><span class="p">),</span> <span class="mf">0.0</span><span class="p">))</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">dfx</span><span class="o">.</span><span class="n">RESULTS</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">live</span><span class="p">,</span> <span class="n">solved</span><span class="o">.</span><span class="n">result</span><span class="p">,</span> <span class="n">dfx</span><span class="o">.</span><span class="n">RESULTS</span><span class="o">.</span><span class="n">successful</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">y1</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="nb">dict</span><span class="p">(</span><span class="n">y0</span><span class="o">=</span><span class="n">y0</span><span class="p">,</span> <span class="n">y1</span><span class="o">=</span><span class="n">y1</span><span class="p">),</span> <span class="p">(</span><span class="n">cache</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">reach</span><span class="p">),</span> <span class="n">result</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_exact</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">system</span><span class="p">,</span> <span class="n">t1</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">u_hat</span><span class="p">,</span> <span class="n">v_hat</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""``(u^, v^, b, jump)`` of a step whose imposed motion is exact (`_system.SecondOrderSystem.exact_motion`):</span>
+<span class="sd">        the constrained part of the prediction put on u and v of the motion at t1, so that the step leaves it there</span>
+<span class="sd">        (its increment zero), the acceleration a of the motion at t1 + (alpha_m - alpha_f) h, where the accelerations</span>
+<span class="sd">        of the scheme are of second order (the free ones), its change ``jump`` from that of a_n added to b by its</span>
+<span class="sd">        inertia (1 - alpha_m) M jump and to a_n+1 by the caller: the free rows see the inertia and the damping of the</span>
+<span class="sd">        exact motion. At rho_inf = 1 the time is t1 (alpha_m = alpha_f) and the reactions converge at order 2, where</span>
+<span class="sd">        Newmark's relations on the imposed displacements keep an oscillation of period 2h (decision of TR4)."""</span>
+        <span class="n">alpha_m</span><span class="p">,</span> <span class="n">alpha_f</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">_coefficients</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rho_inf</span><span class="p">)</span>
+        <span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">accelerated</span> <span class="o">=</span> <span class="n">system</span><span class="o">.</span><span class="n">motion</span><span class="p">(</span><span class="n">t1</span><span class="p">)</span>
+        <span class="n">shift</span> <span class="o">=</span> <span class="n">alpha_m</span> <span class="o">-</span> <span class="n">alpha_f</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">shift</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span> <span class="ow">and</span> <span class="n">shift</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">):</span>
+            <span class="n">accelerated</span> <span class="o">=</span> <span class="n">system</span><span class="o">.</span><span class="n">motion</span><span class="p">(</span><span class="n">t1</span> <span class="o">+</span> <span class="n">shift</span> <span class="o">*</span> <span class="n">h</span><span class="p">)[</span><span class="mi">2</span><span class="p">]</span>
+        <span class="n">jump</span> <span class="o">=</span> <span class="n">accelerated</span> <span class="o">-</span> <span class="n">system</span><span class="o">.</span><span class="n">constrained</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+        <span class="n">u_hat</span> <span class="o">=</span> <span class="n">u_hat</span> <span class="o">-</span> <span class="n">system</span><span class="o">.</span><span class="n">constrained</span><span class="p">(</span><span class="n">u_hat</span><span class="p">)</span> <span class="o">+</span> <span class="n">u</span>
+        <span class="n">v_hat</span> <span class="o">=</span> <span class="n">v_hat</span> <span class="o">-</span> <span class="n">system</span><span class="o">.</span><span class="n">constrained</span><span class="p">(</span><span class="n">v_hat</span><span class="p">)</span> <span class="o">+</span> <span class="n">v</span>
+        <span class="k">return</span> <span class="n">u_hat</span><span class="p">,</span> <span class="n">v_hat</span><span class="p">,</span> <span class="n">b</span> <span class="o">+</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">alpha_m</span><span class="p">)</span> <span class="o">*</span> <span class="n">system</span><span class="o">.</span><span class="n">inertia</span><span class="p">(</span><span class="n">jump</span><span class="p">),</span> <span class="n">jump</span></div>
+
+
+
+<div class="viewcode-block" id="CentralDifference">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.integrators.CentralDifference.html#dyna_jax.integrators.CentralDifference">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">CentralDifference</span><span class="p">(</span><span class="n">_Scheme</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Central differences, half step, step, half step (decision of 26/11, "The schemes"), an explicit solver of</span>
+<span class="sd">    Diffrax for a `SecondOrderSystem` (y a `SecondOrderState`, the term `TERM`): one `inverse_mass` per step, its</span>
+<span class="sd">    `step_solver` never called; the steps of `PathSteps` with ``dt`` below the critical step, which the caller</span>
+<span class="sd">    computes (above it the solve diverges)::</span>
+
+<span class="sd">        diffrax.diffeqsolve(TERM, CentralDifference(), ts[0], ts[-1], None, y0, args=system,</span>
+<span class="sd">                            stepsize_controller=PathSteps(ts, dt=0.9 * critical), saveat=diffrax.SaveAt(ts=ts),</span>
+<span class="sd">                            max_steps=n)            # n at least the number of steps, sum of ceil(interval / dt)</span>
+
+<span class="sd">    The step:</span>
+
+<span class="sd">        v_n+1/2 = v_n + h/2 a_n,  u_n+1 = advance(u_n, h v_n+1/2),  F_n+1 = F(t_n+1, u_n+1, v_n+1/2; h_n),</span>
+<span class="sd">        a_n+1 = M^-1 (-F_n+1),    v_n+1 = v_n+1/2 + h/2 a_n+1,       h_n+1 = update</span>
+
+<span class="sd">    The damping takes v_n+1/2 (beta K included): the critical step is 2 / omega_max (sqrt(1 + xi^2) - xi), xi the</span>
+<span class="sd">    damping ratio of omega_max, and the scheme is of second order without damping, of first order in the damping</span>
+<span class="sd">    (measured on matrices, ``tests/test_schemes.py``). On the held dofs, u_n+1 = imposed(t_n+1) and v_n+1/2 =</span>
+<span class="sd">    (u_n+1 - u_n) / h (what the forces see), then v_n+1 = v_n+1/2 and a_n+1 = 0 there (`inverse_mass` is zero on</span>
+<span class="sd">    them); when the imposed motion is exact (the system's ``exact_motion``: a function of time), v_n+1 and a_n+1 there</span>
+<span class="sd">    are those of the motion at t_n+1 and the free accelerations take its inertia, a_n+1 = M^-1 (-F_n+1 - M a_h) + a_h</span>
+<span class="sd">    (a consistent mass couples them to it). A step whose state is not finite returns ``diffrax.RESULTS.nonfinite``:</span>
+<span class="sd">    Diffrax stops that case there. ``diffrax.BacksolveAdjoint`` is refused (ValueError).</span>
+<span class="sd">    """</span>
+
+<div class="viewcode-block" id="CentralDifference.init">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.integrators.CentralDifference.html#dyna_jax.integrators.CentralDifference.init">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">init</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">terms</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">t0</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">t1</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y0</span><span class="p">:</span> <span class="n">SecondOrderState</span><span class="p">,</span> <span class="n">args</span><span class="p">:</span> <span class="n">SecondOrderSystem</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Start the solver (Diffrax protocol): the solver state and the size of the first step.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        terms : object</span>
+<span class="sd">            Unused.</span>
+<span class="sd">        t0, t1 : float</span>
+<span class="sd">            The first interval.</span>
+<span class="sd">        y0 : SecondOrderState</span>
+<span class="sd">            The initial state (``ValueError`` otherwise).</span>
+<span class="sd">        args : SecondOrderSystem</span>
+<span class="sd">            The system; its `prepare` gives the cache.</span>
+<span class="sd">        """</span>
+        <span class="n">_checked</span><span class="p">(</span><span class="n">y0</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">args</span><span class="o">.</span><span class="n">prepare</span><span class="p">(</span><span class="n">t0</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">y0</span><span class="o">.</span><span class="n">u</span><span class="p">,</span> <span class="n">y0</span><span class="o">.</span><span class="n">history</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="n">_first_size</span><span class="p">(</span><span class="n">t0</span><span class="p">,</span> <span class="n">t1</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="CentralDifference.step">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.integrators.CentralDifference.html#dyna_jax.integrators.CentralDifference.step">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">step</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">terms</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">t0</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">t1</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y0</span><span class="p">:</span> <span class="n">SecondOrderState</span><span class="p">,</span> <span class="n">args</span><span class="p">:</span> <span class="n">SecondOrderSystem</span><span class="p">,</span>
+             <span class="n">solver_state</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">made_jump</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Make one explicit step over ``[t0, t1]`` (Diffrax protocol).</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        terms : object</span>
+<span class="sd">            Unused.</span>
+<span class="sd">        t0, t1 : float</span>
+<span class="sd">            The step interval.</span>
+<span class="sd">        y0 : SecondOrderState</span>
+<span class="sd">            The state at ``t0``.</span>
+<span class="sd">        args : SecondOrderSystem</span>
+<span class="sd">            The system.</span>
+<span class="sd">        solver_state : object</span>
+<span class="sd">            The state `init` and the previous step gave.</span>
+<span class="sd">        made_jump : bool</span>
+<span class="sd">            Whether the step follows a jump of the controller.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        tuple</span>
+<span class="sd">            Diffrax's ``(y1, error, dense_info, solver_state, result)``.</span>
+
+<span class="sd">        Notes</span>
+<span class="sd">        -----</span>
+<span class="sd">        See ``docs/guide/numerics.md#centraldifferencestep``. """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_advance</span><span class="p">(</span><span class="n">t0</span><span class="p">,</span> <span class="n">t1</span><span class="p">,</span> <span class="n">y0</span><span class="p">,</span> <span class="n">args</span><span class="p">,</span> <span class="n">solver_state</span><span class="p">)[:</span><span class="mi">5</span><span class="p">]</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_advance</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">t0</span><span class="p">,</span> <span class="n">t1</span><span class="p">,</span> <span class="n">y0</span><span class="p">,</span> <span class="n">args</span><span class="p">,</span> <span class="n">solver_state</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""`step` and the damping force of the step, C v_n+1/2 (`_system.SecondOrderSystem.forces_and_damping`, None</span>
+<span class="sd">        when the system does not give it apart): the energy balance of the analysis takes its work from it."""</span>
+        <span class="n">_checked</span><span class="p">(</span><span class="n">y0</span><span class="p">)</span>
+        <span class="n">system</span><span class="p">,</span> <span class="p">(</span><span class="n">cache</span><span class="p">,</span> <span class="n">last</span><span class="p">)</span> <span class="o">=</span> <span class="n">args</span><span class="p">,</span> <span class="n">solver_state</span>
+        <span class="n">live</span> <span class="o">=</span> <span class="n">t1</span> <span class="o">&gt;</span> <span class="n">t0</span>
+        <span class="n">h</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">live</span><span class="p">,</span> <span class="n">t1</span> <span class="o">-</span> <span class="n">t0</span><span class="p">,</span> <span class="n">last</span><span class="p">)</span>
+        <span class="n">cache</span> <span class="o">=</span> <span class="n">system</span><span class="o">.</span><span class="n">prepare</span><span class="p">(</span><span class="n">t1</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">y0</span><span class="o">.</span><span class="n">u</span><span class="p">,</span> <span class="n">y0</span><span class="o">.</span><span class="n">history</span><span class="p">,</span> <span class="n">cache</span><span class="p">)</span>
+        <span class="n">v_half</span> <span class="o">=</span> <span class="n">y0</span><span class="o">.</span><span class="n">v</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">h</span> <span class="o">*</span> <span class="n">y0</span><span class="o">.</span><span class="n">a</span>
+        <span class="n">u</span> <span class="o">=</span> <span class="n">system</span><span class="o">.</span><span class="n">advance</span><span class="p">(</span><span class="n">y0</span><span class="o">.</span><span class="n">u</span><span class="p">,</span> <span class="n">h</span> <span class="o">*</span> <span class="n">v_half</span><span class="p">)</span>
+        <span class="c1"># an exact motion of central differences holds dofs: the explicit schemes refuse the second members of the</span>
+        <span class="c1"># relations along the path (`analysis._explicit._related`), the other exact motions of generalized-alpha</span>
+        <span class="n">exact</span> <span class="o">=</span> <span class="n">system</span><span class="o">.</span><span class="n">held</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">system</span><span class="o">.</span><span class="n">exact_motion</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">system</span><span class="o">.</span><span class="n">held</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">motion</span> <span class="o">=</span> <span class="n">system</span><span class="o">.</span><span class="n">motion</span><span class="p">(</span><span class="n">t1</span><span class="p">)</span> <span class="k">if</span> <span class="n">exact</span> <span class="k">else</span> <span class="p">(</span><span class="n">system</span><span class="o">.</span><span class="n">imposed</span><span class="p">(</span><span class="n">t1</span><span class="p">),)</span>
+            <span class="n">u</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">system</span><span class="o">.</span><span class="n">held</span><span class="p">,</span> <span class="n">motion</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">u</span><span class="p">)</span>
+            <span class="n">v_half</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">system</span><span class="o">.</span><span class="n">held</span><span class="p">,</span> <span class="p">(</span><span class="n">u</span> <span class="o">-</span> <span class="n">y0</span><span class="o">.</span><span class="n">u</span><span class="p">)</span> <span class="o">/</span> <span class="n">h</span><span class="p">,</span> <span class="n">v_half</span><span class="p">)</span>
+        <span class="n">forces</span><span class="p">,</span> <span class="n">damping</span> <span class="o">=</span> <span class="n">system</span><span class="o">.</span><span class="n">forces_and_damping</span><span class="p">(</span><span class="n">t1</span><span class="p">,</span> <span class="n">u</span><span class="p">,</span> <span class="n">v_half</span><span class="p">,</span> <span class="n">y0</span><span class="o">.</span><span class="n">history</span><span class="p">,</span> <span class="n">cache</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">exact</span><span class="p">:</span>
+            <span class="n">accelerated</span> <span class="o">=</span> <span class="n">motion</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>                             <span class="c1"># zero on the free unknowns</span>
+            <span class="n">a</span> <span class="o">=</span> <span class="n">system</span><span class="o">.</span><span class="n">inverse_mass</span><span class="p">(</span><span class="o">-</span><span class="n">forces</span> <span class="o">-</span> <span class="n">system</span><span class="o">.</span><span class="n">inertia</span><span class="p">(</span><span class="n">accelerated</span><span class="p">))</span> <span class="o">+</span> <span class="n">accelerated</span>
+            <span class="n">v</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">system</span><span class="o">.</span><span class="n">held</span><span class="p">,</span> <span class="n">motion</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">v_half</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">h</span> <span class="o">*</span> <span class="n">a</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">a</span> <span class="o">=</span> <span class="n">system</span><span class="o">.</span><span class="n">inverse_mass</span><span class="p">(</span><span class="o">-</span><span class="n">forces</span><span class="p">)</span>
+            <span class="n">v</span> <span class="o">=</span> <span class="n">v_half</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">h</span> <span class="o">*</span> <span class="n">a</span>
+        <span class="n">history</span> <span class="o">=</span> <span class="n">system</span><span class="o">.</span><span class="n">update</span><span class="p">((</span><span class="n">t0</span><span class="p">,</span> <span class="n">y0</span><span class="o">.</span><span class="n">u</span><span class="p">,</span> <span class="n">y0</span><span class="o">.</span><span class="n">v</span><span class="p">),</span> <span class="p">(</span><span class="n">t1</span><span class="p">,</span> <span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">),</span> <span class="n">y0</span><span class="o">.</span><span class="n">history</span><span class="p">,</span> <span class="n">cache</span><span class="p">)</span>
+        <span class="n">counts</span> <span class="o">=</span> <span class="n">y0</span><span class="o">.</span><span class="n">counts</span> <span class="o">+</span> <span class="n">jnp</span><span class="o">.</span><span class="n">asarray</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span> <span class="n">y0</span><span class="o">.</span><span class="n">counts</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+        <span class="n">finite</span> <span class="o">=</span> <span class="n">_finite</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">forces</span><span class="p">,</span> <span class="o">*</span><span class="n">jax</span><span class="o">.</span><span class="n">tree</span><span class="o">.</span><span class="n">leaves</span><span class="p">(</span><span class="n">history</span><span class="p">))</span>
+        <span class="n">y1</span> <span class="o">=</span> <span class="n">_guarded</span><span class="p">(</span><span class="n">live</span><span class="p">,</span> <span class="n">SecondOrderState</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">forces</span><span class="p">,</span> <span class="n">history</span><span class="p">,</span> <span class="n">counts</span><span class="p">),</span> <span class="n">y0</span><span class="p">)</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">dfx</span><span class="o">.</span><span class="n">RESULTS</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">live</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">finite</span><span class="p">,</span> <span class="n">dfx</span><span class="o">.</span><span class="n">RESULTS</span><span class="o">.</span><span class="n">nonfinite</span><span class="p">,</span> <span class="n">dfx</span><span class="o">.</span><span class="n">RESULTS</span><span class="o">.</span><span class="n">successful</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">y1</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="nb">dict</span><span class="p">(</span><span class="n">y0</span><span class="o">=</span><span class="n">y0</span><span class="p">,</span> <span class="n">y1</span><span class="o">=</span><span class="n">y1</span><span class="p">),</span> <span class="p">(</span><span class="n">cache</span><span class="p">,</span> <span class="n">h</span><span class="p">),</span> <span class="n">result</span><span class="p">,</span> <span class="n">damping</span></div>
+
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_Theta</span><span class="p">(</span><span class="n">_Scheme</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The theta method of the first-order system C x' + G(t, x; h) = 0 (Hughes, *The Finite Element Method*, 8.2), the</span>
+<span class="sd">    fluxes interpolated, the decision ``docs/decisions/2026-12-11-first-order-schemes.md``:</span>
+
+<span class="sd">        C (x_n+1 - x_n) / h + theta G(t_n+1, x_n+1; h_n) + (1 - theta) G_n = 0,    G_n in y</span>
+
+<span class="sd">    The predictor x^ = x_n; the system's `step_solver` finds dx with c_x = 1 / h, c_g = theta and b = (1 - theta) G_n;</span>
+<span class="sd">    x_n+1 = x^ + dx, exactly ``imposed(t_n+1)`` on the held unknowns, rate_n+1 = (dx / h - (1 - theta) rate_n) / theta</span>
+<span class="sd">    (no solve by C: C rate = -G holds by recurrence from a start that satisfies it). theta in [1/2, 1]: 1 is implicit</span>
+<span class="sd">    Euler (order 1, L-stable: the amplification factor z = (1 - (1 - theta) h lam) / (1 + theta h lam) of a mode K phi</span>
+<span class="sd">    = lam C phi tends to 0), 1/2 Crank-Nicolson (order 2, A-stable, z tends to -1: the stiff modes oscillate from step</span>
+<span class="sd">    to step without damping, the scheme and not a defect), 2/3 Galerkin (order 1); below 1/2 the scheme is only</span>
+<span class="sd">    conditionally stable (out of scope). The discrete heat balance 1^T C (x_n+1 - x_n) = -h 1^T (theta G_n+1 + (1 -</span>
+<span class="sd">    theta) G_n) holds to round-off. No error estimate: the steps are those of `PathSteps`.</span>
+<span class="sd">    """</span>
+
+    <span class="n">theta</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">eqx</span><span class="o">.</span><span class="n">field</span><span class="p">(</span><span class="n">static</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__check_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="mf">0.5</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">theta</span> <span class="o">&lt;=</span> <span class="mf">1.0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"theta must be in [0.5, 1] (unconditionally stable), got </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">theta</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">order</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">terms</span><span class="p">):</span>
+        <span class="k">return</span> <span class="mi">2</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">theta</span> <span class="o">==</span> <span class="mf">0.5</span> <span class="k">else</span> <span class="mi">1</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">init</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">terms</span><span class="p">,</span> <span class="n">t0</span><span class="p">,</span> <span class="n">t1</span><span class="p">,</span> <span class="n">y0</span><span class="p">,</span> <span class="n">args</span><span class="p">):</span>
+        <span class="n">_checked_first</span><span class="p">(</span><span class="n">y0</span><span class="p">)</span>
+        <span class="n">nan</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">full</span><span class="p">((),</span> <span class="n">jnp</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">args</span><span class="o">.</span><span class="n">prepare</span><span class="p">(</span><span class="n">t0</span><span class="p">,</span> <span class="p">(</span><span class="n">nan</span><span class="p">,</span> <span class="n">nan</span><span class="p">),</span> <span class="n">y0</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">y0</span><span class="o">.</span><span class="n">history</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="n">_first_size</span><span class="p">(</span><span class="n">t0</span><span class="p">,</span> <span class="n">t1</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">step</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">terms</span><span class="p">,</span> <span class="n">t0</span><span class="p">,</span> <span class="n">t1</span><span class="p">,</span> <span class="n">y0</span><span class="p">,</span> <span class="n">args</span><span class="p">,</span> <span class="n">solver_state</span><span class="p">,</span> <span class="n">made_jump</span><span class="p">):</span>
+        <span class="n">_checked_first</span><span class="p">(</span><span class="n">y0</span><span class="p">)</span>
+        <span class="n">system</span><span class="p">,</span> <span class="p">(</span><span class="n">cache</span><span class="p">,</span> <span class="n">last</span><span class="p">)</span> <span class="o">=</span> <span class="n">args</span><span class="p">,</span> <span class="n">solver_state</span>
+        <span class="n">live</span> <span class="o">=</span> <span class="n">t1</span> <span class="o">&gt;</span> <span class="n">t0</span>
+        <span class="n">h</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">live</span><span class="p">,</span> <span class="n">t1</span> <span class="o">-</span> <span class="n">t0</span><span class="p">,</span> <span class="n">last</span><span class="p">)</span>              <span class="c1"># masked: the last live step again, then dropped</span>
+        <span class="n">theta</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">theta</span>
+        <span class="n">cache</span> <span class="o">=</span> <span class="n">system</span><span class="o">.</span><span class="n">prepare</span><span class="p">(</span><span class="n">t1</span><span class="p">,</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">/</span> <span class="n">h</span><span class="p">,</span> <span class="n">theta</span><span class="p">),</span> <span class="n">y0</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">y0</span><span class="o">.</span><span class="n">history</span><span class="p">,</span> <span class="n">cache</span><span class="p">)</span>
+        <span class="n">b</span> <span class="o">=</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">theta</span><span class="p">)</span> <span class="o">*</span> <span class="n">y0</span><span class="o">.</span><span class="n">forces</span>
+        <span class="n">solved</span> <span class="o">=</span> <span class="n">system</span><span class="o">.</span><span class="n">step_solver</span><span class="p">((</span><span class="n">t0</span><span class="p">,</span> <span class="n">y0</span><span class="o">.</span><span class="n">x</span><span class="p">),</span> <span class="n">t1</span><span class="p">,</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">/</span> <span class="n">h</span><span class="p">,</span> <span class="n">theta</span><span class="p">),</span> <span class="n">y0</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">y0</span><span class="o">.</span><span class="n">history</span><span class="p">,</span> <span class="n">cache</span><span class="p">)</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">system</span><span class="o">.</span><span class="n">advance</span><span class="p">(</span><span class="n">y0</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">solved</span><span class="o">.</span><span class="n">du</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">system</span><span class="o">.</span><span class="n">held</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">x</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">system</span><span class="o">.</span><span class="n">held</span><span class="p">,</span> <span class="n">system</span><span class="o">.</span><span class="n">imposed</span><span class="p">(</span><span class="n">t1</span><span class="p">),</span> <span class="n">x</span><span class="p">)</span>
+        <span class="n">rate</span> <span class="o">=</span> <span class="p">(</span><span class="n">solved</span><span class="o">.</span><span class="n">du</span> <span class="o">/</span> <span class="n">h</span> <span class="o">-</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">theta</span><span class="p">)</span> <span class="o">*</span> <span class="n">y0</span><span class="o">.</span><span class="n">rate</span><span class="p">)</span> <span class="o">/</span> <span class="n">theta</span>
+        <span class="n">one</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">ones</span><span class="p">((),</span> <span class="n">y0</span><span class="o">.</span><span class="n">counts</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+        <span class="n">counts</span> <span class="o">=</span> <span class="n">y0</span><span class="o">.</span><span class="n">counts</span> <span class="o">+</span> <span class="n">jnp</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">jnp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">solved</span><span class="o">.</span><span class="n">iterations</span><span class="p">,</span> <span class="n">y0</span><span class="o">.</span><span class="n">counts</span><span class="o">.</span><span class="n">dtype</span><span class="p">),</span> <span class="n">one</span><span class="p">])</span>
+        <span class="n">y1</span> <span class="o">=</span> <span class="n">_guarded</span><span class="p">(</span><span class="n">live</span><span class="p">,</span> <span class="n">_FirstState</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">rate</span><span class="p">,</span> <span class="n">solved</span><span class="o">.</span><span class="n">forces</span><span class="p">,</span> <span class="n">solved</span><span class="o">.</span><span class="n">history</span><span class="p">,</span> <span class="n">counts</span><span class="p">),</span> <span class="n">y0</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">solved</span><span class="o">.</span><span class="n">cache</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">cache</span> <span class="o">=</span> <span class="n">solved</span><span class="o">.</span><span class="n">cache</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">dfx</span><span class="o">.</span><span class="n">RESULTS</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">live</span><span class="p">,</span> <span class="n">solved</span><span class="o">.</span><span class="n">result</span><span class="p">,</span> <span class="n">dfx</span><span class="o">.</span><span class="n">RESULTS</span><span class="o">.</span><span class="n">successful</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">y1</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="nb">dict</span><span class="p">(</span><span class="n">y0</span><span class="o">=</span><span class="n">y0</span><span class="p">,</span> <span class="n">y1</span><span class="o">=</span><span class="n">y1</span><span class="p">),</span> <span class="p">(</span><span class="n">cache</span><span class="p">,</span> <span class="n">h</span><span class="p">),</span> <span class="n">result</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_finite</span><span class="p">(</span><span class="o">*</span><span class="n">arrays</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Whether every entry of ``arrays`` (floats) is finite, by one reduction: the sum of the arrays times zero (0</span>
+<span class="sd">    where finite, NaN at an infinity or a NaN, so that no sum overflows), those of the shape of the first summed before</span>
+<span class="sd">    the reduction; the same rule as one ``all(isfinite)`` per array (task P4: a reduction instead of five on the GPU,</span>
+<span class="sd">    10 us of a step of 90 on the beam of 1200 dofs)."""</span>
+    <span class="n">first</span> <span class="o">=</span> <span class="n">arrays</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span>
+    <span class="n">same</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="mf">0.0</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">arrays</span> <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span> <span class="o">==</span> <span class="n">first</span><span class="p">)</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="n">same</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">+</span> <span class="nb">sum</span><span class="p">((</span><span class="n">x</span> <span class="o">*</span> <span class="mf">0.0</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">arrays</span> <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="n">first</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">jnp</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">total</span><span class="p">)</span>
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Sacha Durain.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 19 Dec 2026.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

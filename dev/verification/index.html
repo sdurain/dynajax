@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Verification, validation and benchmarks &#8212; DynaJAX</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/dynajax.css?v=f5b3d650" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>window.MathJax = {"tex": {"macros": {"bm": ["\\boldsymbol{#1}", 1], "K": "\\mathbf{K}", "M": "\\mathbf{M}", "C": "\\mathbf{C}", "uu": "\\mathbf{u}", "ff": "\\mathbf{f}", "dd": "\\mathrm{d}", "grad": "\\nabla", "tr": "\\operatorname{tr}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'verification/index';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://sdurain.github.io/dynajax/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://sdurain.github.io/dynajax/dev/verification/index.html" />
+    <link rel="icon" href="../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Verification: does DynaJAX solve its equations right?" href="verification.html" />
+    <link rel="prev" title="Bibliography" href="../theory/bibliography.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="dev" />
+    <meta name="docbuild:last-update" content="19 Dec 2026"/>
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs..."
+         aria-label="Search the docs..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo-light.svg" class="logo__image only-light" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+    <img src="../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+  
+  
+    <p class="title logo__title">DynaJAX</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/why_differentiable.html">Why a differentiable solver?</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../theory/index.html">Theory manual</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../theory/finite_elements.html">Finite elements of the continuum</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/structural_elements.html">Structural elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/constitutive_laws.html">Constitutive laws</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/nonlinear_solvers.html">Solvers of the static equilibrium</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/linear_algebra.html">Sparse linear algebra</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/eigenproblems.html">Eigenproblems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/time_integration.html">Time integration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/frequency_response.html">Frequency response</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/contact.html">Contact and friction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/reduction.html">Model reduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/differentiation.html">Differentiation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/inverse_problems.html">Inverse problems and designs of experiments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/bibliography.html">Bibliography</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a aria-current="page" class="current reference internal" href="#">Verification, validation and benchmarks</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="verification.html">Verification: does DynaJAX solve its equations right?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gradients.html">Verification of the gradients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="validation.html">Validation: does the model describe the real structure?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="performance.html">Performance: measured computing times</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="checks/index.html">Checks run at each build</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="checks/plot_01_spatial_convergence.html">Convergence in space: Lamé’s cylinder and the patch test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="checks/plot_02_temporal_convergence.html">Convergence in time: generalized-alpha and central differences</a></li>
+<li class="toctree-l3"><a class="reference internal" href="checks/plot_03_gradient_checks.html">Gradient checks: every analysis against finite differences</a></li>
+<li class="toctree-l3"><a class="reference internal" href="checks/plot_04_compile_and_run_times.html">Compile and run times</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../background/index.html" class="nav-link">Background</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Verification, validation and benchmarks</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="verification-validation-and-benchmarks">
+<h1>Verification, validation and benchmarks<a class="headerlink" href="#verification-validation-and-benchmarks" title="Link to this heading">#</a></h1>
+<p>How far can the results of DynaJAX be trusted, and how fast are they computed? This section answers with what has
+been measured, where, when, and by which command, and says as plainly what has not been measured.</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="verification.html">Verification: does DynaJAX solve its equations right?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gradients.html">Verification of the gradients</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation.html">Validation: does the model describe the real structure?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="performance.html">Performance: measured computing times</a></li>
+<li class="toctree-l1"><a class="reference internal" href="checks/index.html">Checks run at each build</a></li>
+</ul>
+</div>
+<section id="three-questions-kept-apart">
+<h2>Three questions, kept apart<a class="headerlink" href="#three-questions-kept-apart" title="Link to this heading">#</a></h2>
+<p>The vocabulary is that of the verification and validation literature <a class="footnote-reference brackets" href="#footcite-roache1998" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a><a class="footnote-reference brackets" href="#footcite-oberkampf2010" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a><a class="footnote-reference brackets" href="#footcite-asme2006vv10" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a>:</p>
+<p><strong>Verification</strong>: <em>does the code solve its equations right?</em> The answer compares DynaJAX with something known
+exactly or independently: a closed form (Lamé, Hertz, Timoshenko, Euler-Bernoulli), a published numerical benchmark
+(NAFEMS), another code fed the same model (ANSYS, SciPy, Abaqus, and hytwin_solver, the author’s earlier PyTorch
+finite-element solver), a property that
+the discretization must have (a patch test, an order of convergence in space and in time), or, for the derivatives,
+finite differences and exact identities. It says nothing about whether the equations describe the structure.
+<a class="reference internal" href="verification.html"><span class="doc">Verification: does DynaJAX solve its equations right?</span></a> and <a class="reference internal" href="gradients.html"><span class="doc">Verification of the gradients</span></a>.</p>
+<p><strong>Validation</strong>: <em>do the equations represent the real structure?</em> The answer compares a model with measurements of a
+physical test. <strong>No such comparison exists in the repository today</strong>: every comparison it holds is with another
+computation, even when that computation is a reference model of a real bench. <a class="reference internal" href="validation.html"><span class="doc">Validation: does the model describe the real structure?</span></a> lists the
+experimental datasets the slow tests can read and what has, and has not, been done with them.</p>
+<p><strong>Performance</strong>: <em>how long does it take, and how much memory?</em> Only measured figures, each with its date, its
+machine, its device and its conditions. <a class="reference internal" href="performance.html"><span class="doc">Performance: measured computing times</span></a>.</p>
+</section>
+<section id="what-is-verified-how-and-where">
+<h2>What is verified, how, and where<a class="headerlink" href="#what-is-verified-how-and-where" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What</p></th>
+<th class="head"><p>How</p></th>
+<th class="head"><p>Where</p></th>
+<th class="head"><p>Run by</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Solid, planar and shell elements</p></td>
+<td><p>NAFEMS LE1, LE2, LE3, LE5, LE6, LE10; FV12, FV13, FV15, FV16, FV32, FV41, FV52; a thick plate against its exact 3D frequencies</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">verification/cases_nafems.py</span></code>, <code class="docutils literal notranslate"><span class="pre">verification/cases_shells.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">verification</span></code>; <code class="docutils literal notranslate"><span class="pre">tools/check.sh</span></code> (fast levels), <code class="docutils literal notranslate"><span class="pre">--full</span></code> (slow levels)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Transient analysis</p></td>
+<td><p>NAFEMS 21T, and the exact modal superposition of the same model</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">verification/cases_nafems.py</span></code></p></td>
+<td><p>the same</p></td>
+</tr>
+<tr class="row-even"><td><p>Contact</p></td>
+<td><p>NAFEMS R0094 benchmark 1 (Hertz, an elastic roller on an elastic block); Hertz, Cattaneo-Mindlin and Lamé in the tests</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">verification/cases_nafems.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/test_hertz.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/test_contact_*.py</span></code></p></td>
+<td><p>the same; <code class="docutils literal notranslate"><span class="pre">tools/check.sh</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Matrices, loads and modes of real models</p></td>
+<td><p>the same deck in ANSYS (pin-disc, 357 558 dofs) and in hytwin_solver (bracket, box, bolted specimen)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">verification/cases_cross_code.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/test_oracle_hytwin.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">verification</span> <span class="pre">--kind</span> <span class="pre">cross-code</span></code> (the pin-disc needs <code class="docutils literal notranslate"><span class="pre">HYTWIN_PINDISC</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p>Elements, quadrature, laws, schemes</p></td>
+<td><p>patch tests, rigid modes, exactness of the rules, closed forms (Lamé, Timoshenko, Euler-Bernoulli), Chung and Hulbert’s recurrence</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/</span></code> (each docstring states its tolerance and its measured figure)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tools/check.sh</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Orders of convergence</p></td>
+<td><p><span class="math notranslate nohighlight">\(h\)</span>-convergence of the planar cells; order 2 in time of both schemes; the spectral radius of generalized-alpha</p></td>
+<td><p><a class="reference internal" href="checks/plot_01_spatial_convergence.html"><span class="doc">Convergence in space: Lamé’s cylinder and the patch test</span></a>, <a class="reference internal" href="checks/plot_02_temporal_convergence.html"><span class="doc">Convergence in time: generalized-alpha and central differences</span></a></p></td>
+<td><p>each build of this site</p></td>
+</tr>
+<tr class="row-even"><td><p>Derivatives</p></td>
+<td><p>central finite differences with their step, exact identities of homogeneous responses, forward against reverse mode</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/</span></code> (236 test functions call a derivative transformation, counted in December 2026); <a class="reference internal" href="checks/plot_03_gradient_checks.html"><span class="doc">Gradient checks: every analysis against finite differences</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tools/check.sh</span></code>; each build of this site</p></td>
+</tr>
+<tr class="row-odd"><td><p>Computing times</p></td>
+<td><p>the performance harness and the benchmarks of <code class="docutils literal notranslate"><span class="pre">bench/</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bench/results/</span></code>, <a class="reference internal" href="performance.html"><span class="doc">Performance: measured computing times</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tools/perf.sh</span></code>; <a class="reference internal" href="checks/plot_04_compile_and_run_times.html"><span class="doc">Compile and run times</span></a> at each build</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="reproducing">
+<h2>Reproducing<a class="headerlink" href="#reproducing" title="Link to this heading">#</a></h2>
+<p>From the root of a clone, with the environment of <a class="reference internal" href="../getting_started/installation.html"><span class="doc">Installation</span></a>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>verification<span class="w">                     </span><span class="c1"># every case: verification/results/verification-cpu.md</span>
+python<span class="w"> </span>-m<span class="w"> </span>verification<span class="w"> </span>--tier<span class="w"> </span>fast<span class="w">         </span><span class="c1"># the levels that tools/check.sh runs</span>
+python<span class="w"> </span>-m<span class="w"> </span>verification<span class="w"> </span>--kind<span class="w"> </span>cross-code<span class="w">   </span><span class="c1"># the comparisons with ANSYS, Abaqus, hytwin_solver</span>
+<span class="nv">JAX_PLATFORMS</span><span class="o">=</span>cuda,cpu<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>verification<span class="w">   </span><span class="c1"># the same on a GPU</span>
+tools/check.sh<span class="w">                             </span><span class="c1"># the test suite, the fast levels included</span>
+tools/check.sh<span class="w"> </span>--full<span class="w">                      </span><span class="c1"># + the slow tests and levels, and the real data</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">verification</span></code> exits with status 1 when a verified quantity misses its tolerance, and writes a Markdown
+and a JSON report: the value, the reference and its source, the gap, the tolerance and the time of each quantity.
+The cases on the pin-disc bench of the author’s PhD thesis need its ANSYS deck and matrices (<code class="docutils literal notranslate"><span class="pre">HYTWIN_PINDISC</span></code>,
+outside the repository) and are skipped with a warning without them. The four scripts of <a class="reference internal" href="checks/index.html"><span class="doc">Checks run at each build</span></a>, from
+<a class="reference internal" href="checks/plot_01_spatial_convergence.html"><span class="doc">Convergence in space: Lamé’s cylinder and the patch test</span></a> to
+<a class="reference internal" href="checks/plot_04_compile_and_run_times.html"><span class="doc">Compile and run times</span></a>, run at each build of this site; download them at the
+bottom of their pages.</p>
+<p>.. rubric:: References</p>
+<div class="docutils container" id="id4">
+</div>
+</section>
+</section>
+<hr class="footnotes docutils" />
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="footcite-roache1998" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
+<p>Patrick J. Roache. <em>Verification and Validation in Computational Science and Engineering</em>. Hermosa Publishers, Albuquerque, NM, 1998.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-oberkampf2010" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">2</a><span class="fn-bracket">]</span></span>
+<p>William L. Oberkampf and Christopher J. Roy. <em>Verification and Validation in Scientific Computing</em>. Cambridge University Press, Cambridge, 2010.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-asme2006vv10" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id3">3</a><span class="fn-bracket">]</span></span>
+<p>American Society of Mechanical Engineers. Guide for verification and validation in computational solid mechanics. Technical Report V&amp;V 10-2006, ASME, New York, 2006.</p>
+</aside>
+</aside>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../theory/bibliography.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Bibliography</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="verification.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Verification: does DynaJAX solve its equations right?</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#three-questions-kept-apart">Three questions, kept apart</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-verified-how-and-where">What is verified, how, and where</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reproducing">Reproducing</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Sacha Durain.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 19 Dec 2026.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

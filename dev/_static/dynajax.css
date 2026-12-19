@@ -1,0 +1,203 @@
+/* The DynaJAX site: a technical manual. Steel is the structure (links, navigation, headings); amber marks what is
+   differentiable, and only that. Fonts served by the site (fonts/README.txt, SIL OFL 1.1). */
+
+@font-face { font-family: "Source Serif 4"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("fonts/source-serif-4-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Source Serif 4"; font-style: italic; font-weight: 400; font-display: swap;
+  src: url("fonts/source-serif-4-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Source Serif 4"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url("fonts/source-serif-4-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("fonts/source-sans-3-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url("fonts/source-sans-3-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Source Code Pro"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("fonts/source-code-pro-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Source Code Pro"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url("fonts/source-code-pro-latin-600-normal.woff2") format("woff2"); }
+
+/* -- Tokens ----------------------------------------------------------------------------------------------------- */
+html {
+  --pst-font-family-base: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --pst-font-family-heading: "Source Sans 3", var(--pst-font-family-base-system);
+  --pst-font-family-monospace: "Source Code Pro", var(--pst-font-family-monospace-system);
+  --pst-font-size-h1: 2.25rem;
+  --pst-font-size-h2: 1.6rem;
+  --pst-font-size-h3: 1.25rem;
+  --pst-font-size-h4: 1.05rem;
+  --pst-font-weight-heading: 600;
+}
+html[data-theme="light"] {
+  --dj-ink: #16232b; --dj-muted: #52626d; --dj-surface: #f3f6f8; --dj-rule: #d5dee4;
+  --dj-steel: #0b5a78; --dj-steel-deep: #083f55; --dj-amber: #a34a12; --dj-amber-mark: #e8743b;
+  --dj-code-bg: #eef3f6; --dj-masthead: #0b2f3f; --dj-ok: #1f7a45; --dj-limit: #b3263e;
+  --pst-color-text-base: var(--dj-ink); --pst-color-text-muted: var(--dj-muted); --pst-color-heading: var(--dj-ink);
+  --pst-heading-color: var(--dj-ink);
+  --pst-color-surface: var(--dj-surface); --pst-color-border: var(--dj-rule); --pst-color-border-muted: var(--dj-rule);
+  --pst-color-primary: var(--dj-steel); --pst-color-primary-highlight: var(--dj-steel-deep);
+  --pst-color-link: var(--dj-steel); --pst-color-link-hover: var(--dj-steel-deep);
+  --pst-color-secondary: var(--dj-amber); --pst-color-secondary-highlight: #7f3a0e;
+  --pst-color-accent: var(--dj-amber-mark);
+  --pst-color-inline-code: #0b4a63; --sg-script-pre: var(--dj-surface);
+}
+html[data-theme="dark"] {
+  --dj-ink: #dbe4e9; --dj-muted: #93a4af; --dj-surface: #151d23; --dj-rule: #26333c;
+  --dj-steel: #6cc4e4; --dj-steel-deep: #9bd8ee; --dj-amber: #f2a066; --dj-amber-mark: #f2a066;
+  --dj-code-bg: #1a252d; --dj-masthead: #0b2f3f; --dj-ok: #5cc98a; --dj-limit: #f0828f;
+  --pst-color-background: #0f151a; --pst-color-on-background: #121a20;
+  --pst-color-text-base: var(--dj-ink); --pst-color-text-muted: var(--dj-muted); --pst-color-heading: var(--dj-ink);
+  --pst-heading-color: var(--dj-ink);
+  --pst-color-surface: var(--dj-surface); --pst-color-border: var(--dj-rule); --pst-color-border-muted: var(--dj-rule);
+  --pst-color-primary: var(--dj-steel); --pst-color-primary-highlight: var(--dj-steel-deep);
+  --pst-color-link: var(--dj-steel); --pst-color-link-hover: var(--dj-steel-deep);
+  --pst-color-secondary: var(--dj-amber); --pst-color-secondary-highlight: #f7bf96;
+  --pst-color-accent: var(--dj-amber-mark);
+  --pst-color-inline-code: #cfe3ec; --sg-script-pre: var(--dj-surface);
+}
+
+/* -- Reading column --------------------------------------------------------------------------------------------- */
+.bd-article { font-size: 1.0625rem; line-height: 1.6; }
+.bd-article :is(p, li, dd) { max-width: 72ch; text-wrap: pretty; }
+.bd-article :is(h1, h2, h3, h4) { font-family: var(--pst-font-family-heading); text-wrap: balance;
+  letter-spacing: -0.005em; line-height: 1.2; }
+.bd-article h2 { margin-top: 3rem; padding-top: 0.6rem; border-top: 1px solid var(--dj-rule); }
+.bd-article h3 { margin-top: 2rem; }
+.bd-header, .bd-sidebar, .bd-sidebar-secondary, .bd-footer, .prev-next-area, .sd-btn, .sd-card, table,
+.sphx-glr-thumbcontainer, .admonition-title, figcaption, .caption { font-family: var(--pst-font-family-heading); }
+figcaption, .caption { color: var(--dj-muted); font-size: 0.9rem; }
+
+/* Inline code: steel ink on a quiet tint, no border; plain in the sidebars */
+code.literal, .bd-article code:not(pre code) { background: var(--dj-code-bg); border: 0; padding: 0.08em 0.3em;
+  border-radius: 3px; font-size: 0.86em; color: var(--pst-color-inline-code); }
+a code.literal, a code { color: var(--pst-color-link); }
+.bd-sidenav code, .bd-links code, .bd-toc code, .toc-entry code { background: none; padding: 0; font-size: 0.95em;
+  color: inherit; }
+.bd-links__title { display: none; }
+
+/* Code blocks: listings ruled like a report */
+div.highlight pre { font-size: 0.84rem; line-height: 1.5; border: 1px solid var(--dj-rule); border-radius: 4px;
+  box-shadow: none; }
+html[data-theme="dark"] div.highlight pre { scrollbar-color: var(--dj-rule) transparent; }
+
+/* Tables */
+table.dj-table td, table.dj-table th { padding: 0.4rem 0.75rem; }
+.dj-ok { color: var(--dj-ok); font-weight: 600; }
+.dj-limit { color: var(--dj-limit); font-weight: 600; }
+.dj-d { color: var(--dj-amber); font-family: var(--pst-font-family-base); font-weight: 600; }
+
+/* -- Admonitions: a 3 px rule, no shadow -------------------------------------------------------------------------- */
+.admonition, div.admonition { box-shadow: none !important; border-left-width: 3px !important; border-radius: 4px; }
+.admonition > .admonition-title { color: var(--dj-ink); font-weight: 600; }
+.admonition.dj-objectives, div.dj-objectives { border-left-color: var(--dj-ok) !important; }
+.admonition.dj-objectives > .admonition-title { background-color: color-mix(in srgb, var(--dj-ok) 10%, transparent); }
+.admonition.dj-objectives > .admonition-title::after { color: var(--dj-ok); }
+.admonition.dj-mistakes { border-left-color: var(--dj-limit) !important; }
+.admonition.dj-mistakes > .admonition-title { background-color: color-mix(in srgb, var(--dj-limit) 10%, transparent); }
+.admonition.dj-mistakes > .admonition-title::after { color: var(--dj-limit); }
+.admonition.dj-differentiable { border-left-color: var(--dj-amber-mark) !important; }
+.admonition.dj-differentiable > .admonition-title {
+  background-color: color-mix(in srgb, var(--dj-amber-mark) 12%, transparent); }
+.admonition.dj-differentiable > .admonition-title::after { content: "∂"; font: 600 1.15em var(--pst-font-family-base);
+  color: var(--dj-amber); }
+
+/* -- Landing page -------------------------------------------------------------------------------------------------- */
+section:has(> .dj-hero) > h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.bd-main .bd-content .bd-article-container:has(.dj-hero) { max-width: 74rem; }
+.dj-hero.docutils.container { max-width: none; margin: 0.5rem 0 1rem; }
+.dj-hero p.dj-hero-title { font: 600 clamp(2rem, 4.2vw, 3.3rem)/1.08 var(--pst-font-family-heading);
+  letter-spacing: -0.015em; color: var(--dj-ink); text-wrap: balance; max-width: 30ch; margin: 1.25rem 0 1.1rem; }
+.dj-hero p.dj-hero-lead { font-size: 1.2rem; line-height: 1.55; color: var(--dj-muted); max-width: 60ch; margin: 0; }
+.dj-hero .dj-actions p { display: inline-block; margin: 1.4rem 0.6rem 0 0; }
+.dj-hero a.sd-btn { transition: none; font: 600 1rem/1.2 var(--pst-font-family-heading);
+  padding: 0.6rem 1.15rem; border-radius: 4px; }
+html .dj-hero a.sd-btn-primary { background: var(--dj-steel); border-color: var(--dj-steel); }
+html .dj-hero a.sd-btn-primary, html .dj-hero a.sd-btn-primary span { color: var(--pst-color-background) !important; }
+html .dj-hero a.sd-btn-outline-primary { border-color: var(--dj-steel); }
+html .dj-hero a.sd-btn-outline-primary,
+html .dj-hero a.sd-btn-outline-primary span { color: var(--dj-steel) !important; }
+html .dj-hero a.sd-btn-outline-primary:hover { background: var(--dj-code-bg); }
+html .dj-hero a.sd-btn-primary:hover { background: var(--dj-steel-deep); border-color: var(--dj-steel-deep); }
+.dj-hero .dj-install { margin-top: 1.5rem; max-width: 34rem; }
+.dj-hero .dj-install div.highlight pre { font-size: 0.95rem; margin: 0; padding: 0.75rem 1rem; }
+.dj-hero .dj-install div[class*="highlight-"] { margin: 0; }
+.dj-hero .dj-install > p { font: 0.92rem/1.4 var(--pst-font-family-heading); color: var(--dj-muted);
+  margin: 0.45rem 0 0; }
+.dj-strip.sd-container-fluid { padding: 0; margin-top: 2.25rem; }
+.dj-strip .sd-col { display: flex; flex-direction: column; }
+.dj-strip img { width: 100%; height: 14.5rem; object-fit: contain; background: none !important; }
+.dj-strip p { font: 1rem/1.4 var(--pst-font-family-heading); margin: 0.6rem 0 0; }
+.dj-strip p + p { margin-top: 0.25rem; }
+
+.dj-feature-cell { border-top: 2px solid var(--dj-steel); padding-top: 0.55rem; }
+.dj-feature-cell.dj-d-cell { border-top-color: var(--dj-amber-mark); }
+.dj-feature-cell p:first-child { font: 600 1.05rem/1.3 var(--pst-font-family-heading); color: var(--dj-ink);
+  margin-bottom: 0.3rem; }
+.dj-feature-cell p { color: var(--dj-muted); font-size: 0.98rem; }
+
+.dj-highlights img { width: 100%; aspect-ratio: 3 / 2; object-fit: contain; padding: 0.4rem;
+  border: 1px solid var(--dj-rule); border-radius: 4px; background: #ffffff; }
+.dj-highlights p { font: 600 0.92rem/1.3 var(--pst-font-family-heading); margin: 0.4rem 0 0; }
+.dj-highlights a { color: var(--dj-ink); text-decoration: none; }
+.dj-highlights a:hover { color: var(--dj-steel); }
+
+.dj-paths .sd-card { border: 0 !important; border-top: 1px solid var(--dj-rule) !important; border-radius: 0 !important;
+  box-shadow: none !important; background: none; }
+.dj-paths .sd-card-body { padding: 0.75rem 0 0.25rem; }
+.dj-paths .sd-card-title { font: 600 0.78rem/1.2 var(--pst-font-family-heading); letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--dj-muted); margin-bottom: 0.4rem; }
+.dj-paths ul { list-style: none; padding-left: 0; margin: 0; }
+.dj-paths li { margin: 0.2rem 0; font-family: var(--pst-font-family-heading); }
+
+.sd-card { border-color: var(--dj-rule) !important; border-radius: 6px !important; box-shadow: none !important; }
+.sd-card:hover { border-color: var(--dj-steel) !important; }
+.sd-card .sd-card-title { color: var(--dj-ink); font-weight: 600; }
+
+/* -- Examples: badges, outputs, the download note ------------------------------------------------------------------ */
+.dj-meta { margin: 0.2rem 0 1.1rem; }
+.dj-badge { display: inline-block; font: 600 0.78rem/1.3 var(--pst-font-family-heading); padding: 0.12rem 0.55rem;
+  border-radius: 3px; margin: 0.1rem 0.2rem 0.1rem 0; white-space: nowrap; background: var(--dj-surface);
+  color: var(--dj-ink); border: 1px solid var(--dj-rule); }
+.dj-badge[class*="dj-level-"] { background: var(--dj-steel); color: var(--pst-color-background);
+  border-color: transparent; }
+.dj-feature { background: none; border-color: transparent; color: var(--dj-muted); font-weight: 500;
+  padding: 0 0.2rem; }
+.dj-runtime { background: none; border-color: transparent; color: var(--dj-muted); font-weight: 500; }
+ul.dj-level-list { list-style: none; padding-left: 0.4rem; }
+ul.dj-level-list li { margin: 0.25rem 0; }
+.sphx-glr-download-link-note { display: none; }
+.sphx-glr-script-out .highlight pre, .dj-output .highlight pre, .dj-output.highlight pre {
+  border-left: 3px solid var(--dj-rule); background: var(--dj-surface); }
+p.sphx-glr-script-out { font: 600 0.8rem var(--pst-font-family-heading); color: var(--dj-muted); }
+
+/* -- Examples: the pages written from the notebooks of examples/ --------------------------------------------------- */
+.dj-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1rem; }
+.dj-figures p { margin: 0; }
+.dj-examples .sd-card-img-top { aspect-ratio: 16 / 9; object-fit: contain; background: #ffffff; padding: 0.5rem; }
+
+/* -- Gallery: pictures first, large -------------------------------------------------------------------------------- */
+.sphx-glr-thumbnails { grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)) !important; gap: 1.25rem; }
+.sphx-glr-thumbcontainer { padding: 0 !important; overflow: hidden; border: 1px solid var(--dj-rule) !important;
+  border-radius: 6px !important; box-shadow: none !important; align-items: stretch !important;
+  background: var(--pst-color-background) !important; min-height: 0 !important; }
+.sphx-glr-thumbcontainer:hover { border-color: var(--dj-steel) !important; box-shadow: none !important; }
+.sphx-glr-thumbcontainer img { max-width: 100% !important; max-height: none !important; width: 100%;
+  aspect-ratio: 3 / 2; object-fit: cover; background: #ffffff; }
+.sphx-glr-thumbcontainer .sphx-glr-thumbnail-title { padding: 0.5rem 0.9rem 0.85rem; text-align: left;
+  font: 600 0.95rem/1.3 var(--pst-font-family-heading); }
+.sphx-glr-thumbcontainer a.internal { padding: 0 !important; }
+.sphx-glr-thumbcontainer[tooltip]::before, .sphx-glr-thumbcontainer[tooltip]:hover::after,
+.sphx-glr-thumbcontainer[tooltip]:hover::before { display: none !important; }
+html[data-theme="dark"] .bd-article img:not(.dj-hero img) { background: #ffffff; }
+
+/* -- API pages ----------------------------------------------------------------------------------------------------- */
+dl.py .sig, dl.py .sig * { font-weight: 400; font-style: normal; }
+dl.py .sig-name { font-weight: 600 !important; }
+dl.py > dt.sig { font-family: var(--pst-font-family-monospace); font-size: 0.88rem; background: var(--dj-surface);
+  border-left: 3px solid var(--dj-steel); padding: 0.5rem 0.75rem; }
+dl.field-list > dt { font-family: var(--pst-font-family-heading); }
+.dj-minigallery .sphx-glr-thumbnails { grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)) !important; }
+
+/* -- Logo and name in the navigation bar --------------------------------------------------------------------------- */
+.navbar-brand img.logo__image { height: 2rem; width: 2rem; }
+.navbar-brand p.title.logo__title { font: 600 1.25rem/1 var(--pst-font-family-heading); letter-spacing: 0.01em;
+  color: var(--dj-ink); margin-left: 0.15rem; }

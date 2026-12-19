@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Performance: measured computing times &#8212; DynaJAX</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/dynajax.css?v=f5b3d650" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'verification/performance';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://sdurain.github.io/dynajax/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://sdurain.github.io/dynajax/dev/verification/performance.html" />
+    <link rel="icon" href="../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Checks run at each build" href="checks/index.html" />
+    <link rel="prev" title="Validation: does the model describe the real structure?" href="validation.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="dev" />
+    <meta name="docbuild:last-update" content="19 Dec 2026"/>
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs..."
+         aria-label="Search the docs..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo-light.svg" class="logo__image only-light" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+    <img src="../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+  
+  
+    <p class="title logo__title">DynaJAX</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/why_differentiable.html">Why a differentiable solver?</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../theory/index.html">Theory manual</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../theory/finite_elements.html">Finite elements of the continuum</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/structural_elements.html">Structural elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/constitutive_laws.html">Constitutive laws</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/nonlinear_solvers.html">Solvers of the static equilibrium</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/linear_algebra.html">Sparse linear algebra</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/eigenproblems.html">Eigenproblems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/time_integration.html">Time integration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/frequency_response.html">Frequency response</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/contact.html">Contact and friction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/reduction.html">Model reduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/differentiation.html">Differentiation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/inverse_problems.html">Inverse problems and designs of experiments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/bibliography.html">Bibliography</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Verification, validation and benchmarks</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="verification.html">Verification: does DynaJAX solve its equations right?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gradients.html">Verification of the gradients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="validation.html">Validation: does the model describe the real structure?</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Performance: measured computing times</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="checks/index.html">Checks run at each build</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="checks/plot_01_spatial_convergence.html">Convergence in space: Lamé’s cylinder and the patch test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="checks/plot_02_temporal_convergence.html">Convergence in time: generalized-alpha and central differences</a></li>
+<li class="toctree-l3"><a class="reference internal" href="checks/plot_03_gradient_checks.html">Gradient checks: every analysis against finite differences</a></li>
+<li class="toctree-l3"><a class="reference internal" href="checks/plot_04_compile_and_run_times.html">Compile and run times</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../background/index.html" class="nav-link">Background</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Verification, validation and benchmarks</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Performance: measured computing times</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="performance-measured-computing-times">
+<h1>Performance: measured computing times<a class="headerlink" href="#performance-measured-computing-times" title="Link to this heading">#</a></h1>
+<p>Every figure on this page was measured, and each table says when, how and with what. None is an estimate. The
+figures come from the performance harness of the repository (<code class="docutils literal notranslate"><span class="pre">bench/suite.py</span></code>, its campaigns in
+<code class="docutils literal notranslate"><span class="pre">bench/results/suite/</span></code>), from the scripts of <code class="docutils literal notranslate"><span class="pre">bench/</span></code>, and from measurements made during development, quoted with
+their date. One script of this site measures again at each build, on the machine that builds it.</p>
+<section id="machine-and-conditions">
+<h2>Machine and conditions<a class="headerlink" href="#machine-and-conditions" title="Link to this heading">#</a></h2>
+<p>Unless a table says otherwise, the figures were measured on one workstation: two Intel Xeon Gold 5215 at 2.50 GHz
+(2 sockets of 10 cores, 2 threads per core), 1 TB of memory, one NVIDIA Tesla V100S-PCIE-32GB; JAX and jaxlib 0.11.2,
+float64 everywhere. The workstation was <strong>shared</strong> with other jobs: the harness notes the load of each measure
+(between 17 and 70 in these campaigns), measures the CPU on one socket of 10 cores (the less busy one) and, unless
+stated, with one OpenBLAS thread. <strong>Warm</strong> is a call after the compilation (the median or the best of the repeats);
+<strong>first</strong> is the first call of a process, which traces and compiles its programs.</p>
+</section>
+<section id="measured-at-each-build">
+<h2>Measured at each build<a class="headerlink" href="#measured-at-each-build" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="checks/plot_04_compile_and_run_times.html"><span class="doc">Compile and run times</span></a> times the assembly, a static analysis and a modal
+analysis of a hex8 beam at four sizes, first call and best warm call, and prints the date, the CPU, the load of the
+machine, the version of JAX and the devices with its table. Its figures are those of the machine that built this
+site, on its CPU, at the time of the build: they vary from one build to the next with that machine and its load,
+and they are not comparable with the tables below.</p>
+</section>
+<section id="assembly-solve-and-analyses-against-the-size">
+<h2>Assembly, solve and analyses against the size<a class="headerlink" href="#assembly-solve-and-analyses-against-the-size" title="Link to this heading">#</a></h2>
+<p>The harness on the hex8 beam <code class="docutils literal notranslate"><span class="pre">box(4n,</span> <span class="pre">n,</span> <span class="pre">n)</span></code> of the benchmarks, median of the warm calls. CPU: campaign
+<code class="docutils literal notranslate"><span class="pre">2026-12-02_b6935ba</span></code> (2026-12-02, socket 1, PARDISO the default direct solver of the CPU); GPU: campaign
+<code class="docutils literal notranslate"><span class="pre">2026-12-01_5199c90</span></code> (2026-12-01, the V100S). <code class="docutils literal notranslate"><span class="pre">static</span></code> is a static analysis with its gradient; <code class="docutils literal notranslate"><span class="pre">modal</span></code> 10 modes;
+<code class="docutils literal notranslate"><span class="pre">transient_implicit</span></code> 50 steps of generalized-alpha; <code class="docutils literal notranslate"><span class="pre">transient_explicit</span></code> the central differences of the case.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Case</p></th>
+<th class="head"><p>1 200 dofs</p></th>
+<th class="head"><p>7 776</p></th>
+<th class="head"><p>24 336</p></th>
+<th class="head"><p>55 488</p></th>
+<th class="head"><p>105 840</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">assembly</span></code> K and M, CPU</p></td>
+<td><p>2.9 ms</p></td>
+<td><p>12.6 ms</p></td>
+<td><p>46 ms</p></td>
+<td><p>106 ms</p></td>
+<td><p>243 ms</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">assembly</span></code> K and M, GPU</p></td>
+<td><p>0.35 ms</p></td>
+<td><p>0.82 ms</p></td>
+<td><p>1.5 ms</p></td>
+<td><p>3.1 ms</p></td>
+<td><p>5.4 ms</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">static</span></code>, CPU (<code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code>: PARDISO)</p></td>
+<td><p>33 ms</p></td>
+<td><p>166 ms</p></td>
+<td><p>458 ms</p></td>
+<td><p>1.20 s</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">static</span></code>, CPU, Jacobi / multigrid</p></td>
+<td><p>71 / 92 ms</p></td>
+<td><p>0.81 / 0.69 s</p></td>
+<td><p>3.5 / 2.1 s</p></td>
+<td><p>9.3 / 4.3 s</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">static</span></code>, GPU (<code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code>: Jacobi)</p></td>
+<td><p>13 ms</p></td>
+<td><p>33 ms</p></td>
+<td><p>63 ms</p></td>
+<td><p>117 ms</p></td>
+<td><p>225 ms</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">modal</span></code>, CPU (ARPACK and PARDISO)</p></td>
+<td><p>74 ms</p></td>
+<td><p>0.53 s</p></td>
+<td><p>1.65 s</p></td>
+<td><p>4.37 s</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">modal</span></code>, GPU (Lanczos through the host)</p></td>
+<td><p>62 ms</p></td>
+<td><p>0.76 s</p></td>
+<td><p>6.4 s</p></td>
+<td><p>32.6 s</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transient_implicit</span></code>, CPU (<code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code>)</p></td>
+<td><p>0.17 s</p></td>
+<td><p>1.04 s</p></td>
+<td><p>2.79 s</p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transient_implicit</span></code>, GPU, <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code> / <code class="docutils literal notranslate"><span class="pre">&quot;factorization&quot;</span></code></p></td>
+<td><p>0.20 / 0.042 s</p></td>
+<td><p>0.49 / 0.10 s</p></td>
+<td><p>1.01 / 0.19 s</p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transient_explicit</span></code>, CPU / GPU</p></td>
+<td><p>79 / 72 ms</p></td>
+<td><p>0.52 s / 106 ms</p></td>
+<td><p>1.35 s / 139 ms</p></td>
+<td><p>— / 222 ms</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The first calls of the same campaigns (tracing and compilation included): <code class="docutils literal notranslate"><span class="pre">static</span></code> 1.6 to 3.3 s on the CPU, 2.1 to
+2.8 s on the GPU; <code class="docutils literal notranslate"><span class="pre">transient_implicit</span></code> 2.6 to 5.6 s on the CPU, 5.4 to 6.1 s on the GPU. The peaks of host memory of
+these processes: 0.7 to 3.6 GB.</p>
+<p>Over these sizes the assembly is 8 to 45 times faster on the GPU than on one CPU socket, and the static analysis by
+Jacobi on the GPU 2.5 to 10 times faster than by PARDISO on the CPU. The modal analysis is not faster on the GPU: ARPACK
+and the factorization of the shifted matrix run on the host. Since 2026-12-11, <code class="docutils literal notranslate"><span class="pre">method=&quot;lobpcg&quot;</span></code> runs it on the card
+(below).</p>
+</section>
+<section id="sparse-factorization">
+<h2>Sparse factorization<a class="headerlink" href="#sparse-factorization" title="Link to this heading">#</a></h2>
+<p>The factorization of K alone (<code class="docutils literal notranslate"><span class="pre">bench/bench_sparse_solvers.py</span></code>, 2026-11-28, one socket of 10 cores under a load of 17
+to 28):</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Model (free dofs)</p></th>
+<th class="head"><p>SuperLU</p></th>
+<th class="head"><p>SuperLU, symmetric mode</p></th>
+<th class="head"><p>PARDISO, 1 thread</p></th>
+<th class="head"><p>PARDISO, 8 threads</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>hex8 block n = 10 (14 520)</p></td>
+<td><p>1.78 s</p></td>
+<td><p>1.73 s</p></td>
+<td><p>0.54 s</p></td>
+<td><p>0.30 s</p></td>
+</tr>
+<tr class="row-odd"><td><p>hex8 block n = 15 (46 080)</p></td>
+<td><p>22.6 s</p></td>
+<td><p>24.7 s</p></td>
+<td><p>3.37 s</p></td>
+<td><p>1.41 s</p></td>
+</tr>
+<tr class="row-even"><td><p>hex8 block n = 20 (105 840)</p></td>
+<td><p>169 s</p></td>
+<td><p>170 s</p></td>
+<td><p>13.9 s</p></td>
+<td><p>4.39 s</p></td>
+</tr>
+<tr class="row-odd"><td><p>tet4 hollow cube h = 0.05 (10 350)</p></td>
+<td><p>7.50 s</p></td>
+<td><p>0.90 s</p></td>
+<td><p>0.33 s</p></td>
+<td><p>0.25 s</p></td>
+</tr>
+<tr class="row-even"><td><p>tet4 hollow cube h = 0.04 (23 058)</p></td>
+<td><p>64.4 s</p></td>
+<td><p>4.21 s</p></td>
+<td><p>0.78 s</p></td>
+<td><p>0.39 s</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>On a calm machine SuperLU took 13.7 s and 95 s at 46 080 and 105 840 dofs. End to end, <code class="docutils literal notranslate"><span class="pre">static_analysis</span></code> of the
+tet4 cube h = 0.04 took 58.4 s by SuperLU and 1.09 s by PARDISO, the same compliance to 4e-14. PARDISO is the
+default of the CPU since 2026-12-02.</p>
+<p>On the GPU, NVIDIA’s cuDSS against TensorMesh’s cuDSS on the same card, on TensorMesh’s tet4 hollow cube (2026-11-28):</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>dofs (free)</p></th>
+<th class="head"><p>cuDSS: factorization / solve</p></th>
+<th class="head"><p>TensorMesh: factorization / solve</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">static_analysis</span></code>: cuDSS / Jacobi / multigrid</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>14 373 (6 375)</p></td>
+<td><p>0.027 s / 0.7 ms</p></td>
+<td><p>0.064 s / 0.7 ms</p></td>
+<td><p>0.033 / 0.008 / 0.059 s</p></td>
+</tr>
+<tr class="row-odd"><td><p>40 017 (23 058)</p></td>
+<td><p>0.080 s / 1.8 ms</p></td>
+<td><p>0.17 s / 1.6 ms</p></td>
+<td><p>0.089 / 0.020 / 0.35 s</p></td>
+</tr>
+<tr class="row-even"><td><p>91 050 (60 201)</p></td>
+<td><p>0.20 s / 3.3 ms</p></td>
+<td><p>0.54 s / 3.4 ms</p></td>
+<td><p>0.24 / 0.044 / 0.98 s</p></td>
+</tr>
+<tr class="row-odd"><td><p>141 660 (99 801)</p></td>
+<td><p>0.32 s / 4.1 ms</p></td>
+<td><p>0.87 s / 5.3 ms</p></td>
+<td><p>0.38 / 0.070 / 1.9 s</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>On this compact, well-conditioned cube Jacobi is the fastest; on slender structures it stops at its iteration limit.
+The algebraic multigrid (2026-11-28 and 29, the V100S free, one CPU socket under load) keeps 16 to 17 iterations of
+conjugate gradient on hex8 cantilevers of 9 720 and 69 360 dofs where Jacobi needs 345 and 681; the warm static
+analysis of the larger takes 1.58 s by the multigrid on the GPU, 4.13 s on the CPU, 77.5 s by SuperLU on the CPU, and
+Jacobi fails at its iteration limit.</p>
+<p><strong>Modes on the GPU by LOBPCG</strong> (2026-12-11, the clamped beam, 10 modes, warm): 0.34, 1.49 and 9.4 s on the V100S at
+2 160, 14 520 and 46 080 free dofs, against 1.22, 2.92 and 11.5 s for LOBPCG on the CPU and 0.14, 0.95 and 3.7 s for
+ARPACK on the CPU; the gradient of the 10 modes at 46 080 dofs on the GPU 6.9 s by LOBPCG against 13.9 s by Lanczos
+through the host.</p>
+</section>
+<section id="jit-compilation-and-the-persistent-cache">
+<h2>JIT compilation and the persistent cache<a class="headerlink" href="#jit-compilation-and-the-persistent-cache" title="Link to this heading">#</a></h2>
+<p>The first call of an analysis traces, lowers and compiles its programs, and every new process pays it again. JAX can
+keep the compiled programs on disk; DynaJAX does not turn this on for you. Two variables, set before JAX is imported,
+do:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">JAX_COMPILATION_CACHE_DIR</span><span class="o">=</span>~/.cache/dyna_jax/jax-compilation-cache
+<span class="nb">export</span><span class="w"> </span><span class="nv">JAX_PERSISTENT_CACHE_MIN_COMPILE_TIME_SECS</span><span class="o">=</span><span class="m">0</span>
+</pre></div>
+</div>
+<p>The first call of a fresh process without the cache, then with a warm cache (2026-11-28, the beam <code class="docutils literal notranslate"><span class="pre">box(16,</span> <span class="pre">4,</span> <span class="pre">4)</span></code>,
+1 200 free dofs, load 30, best of two processes):</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Analysis</p></th>
+<th class="head"><p>CPU (one socket)</p></th>
+<th class="head"><p>GPU (V100S)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">static_analysis</span></code>, value and gradient</p></td>
+<td><p>2.78 → 1.47 s</p></td>
+<td><p>3.21 → 1.84 s</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transient_analysis</span></code>, generalized-alpha, 50 steps</p></td>
+<td><p>3.61 → 2.31 s</p></td>
+<td><p>8.20 → 3.30 s</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transient_analysis</span></code>, central differences, 200 (CPU) or 1000 (GPU) steps</p></td>
+<td><p>3.12 → 1.91 s</p></td>
+<td><p>6.19 → 2.19 s</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">modal_analysis</span></code>, 10 modes</p></td>
+<td><p>0.72 → 0.30 s</p></td>
+<td><p>0.86 → 0.29 s</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">doe.run</span></code>, 64 points by batches of 16</p></td>
+<td><p>5.02 → 3.76 s</p></td>
+<td><p>4.58 → 1.84 s</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">jax.grad</span></code> through 1000 explicit steps</p></td>
+<td><p>12.3 → 9.5 s</p></td>
+<td><p>10.7 → 7.7 s</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Only XLA’s compilation is cached, not the tracing in Python: 1.0 to 1.8 s of a warm first call of 1.5 to 3.3 s is
+tracing. <code class="docutils literal notranslate"><span class="pre">jax.export</span></code>, which would keep the tracing too, refuses these programs (their host callbacks). The folder
+grows with each new program (184 MB for the 21 277 programs of the quick test suite); delete it now and then.</p>
+</section>
+<section id="the-explicit-step">
+<h2>The explicit step<a class="headerlink" href="#the-explicit-step" title="Link to this heading">#</a></h2>
+<p>Central differences, ms per step of <code class="docutils literal notranslate"><span class="pre">transient_analysis</span></code> as a user calls it, against the same leapfrog written by
+hand in JAX (harness case <code class="docutils literal notranslate"><span class="pre">explicit_hand</span></code>, 2026-11-29, CPU socket 0 and the V100S). “Before” and “now” are the library
+before and after an optimization of the explicit step; the ratio is to the loop by hand:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>free dofs</p></th>
+<th class="head"><p>GPU before → now</p></th>
+<th class="head"><p>ratio to the hand loop</p></th>
+<th class="head"><p>CPU before → now</p></th>
+<th class="head"><p>ratio to the hand loop</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1 200</p></td>
+<td><p>0.395 → 0.088</p></td>
+<td><p>17.3 → 3.9</p></td>
+<td><p>2.90 → 1.23</p></td>
+<td><p>11.2 → 4.7</p></td>
+</tr>
+<tr class="row-odd"><td><p>7 776</p></td>
+<td><p>0.504 → 0.148</p></td>
+<td><p>7.1 → 2.1</p></td>
+<td><p>11.4 → 8.14</p></td>
+<td><p>5.7 → 4.1</p></td>
+</tr>
+<tr class="row-even"><td><p>55 488</p></td>
+<td><p>1.26 → 0.859</p></td>
+<td><p>2.1 → 1.43</p></td>
+<td><p>58.1 → 42.6</p></td>
+<td><p>8.7 → 6.2</p></td>
+</tr>
+<tr class="row-odd"><td><p>180 000</p></td>
+<td><p>3.31 → 2.76</p></td>
+<td><p>1.6 → 1.35</p></td>
+<td><p>152 → 104</p></td>
+<td><p>5.9 → 4.0</p></td>
+</tr>
+<tr class="row-even"><td><p>418 176</p></td>
+<td><p>7.18 → 6.43</p></td>
+<td><p>1.47 → 1.32</p></td>
+<td><p>—</p></td>
+<td><p>—</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The cell matrices of the linear laws (2026-11-29, the next optimization) took the internal force of a step
+of the beam of 55 488 dofs from 0.735 to 0.105 ms on the GPU and from 37.6 to 7.64 ms on the CPU, and its whole
+explicit analysis from 7.99 to 2.32 s on the CPU (200 steps) and from 0.854 to 0.223 s on the GPU (1000 steps). A
+batch of 1024 cases of 1 200 dofs on the GPU advances 1.87e5 case-steps per second, against 2.84e5 for the loop by
+hand (first campaign of the harness, 2026-11-28).</p>
+</section>
+<section id="larger-computations">
+<h2>Larger computations<a class="headerlink" href="#larger-computations" title="Link to this heading">#</a></h2>
+<p><strong>Topology optimization against TensorMesh and JAX-FEM</strong> (2026-11-30, <code class="docutils literal notranslate"><span class="pre">bench/bench_topology.py</span></code>; a 2D cantilever of
+60 x 30 quad4, SIMP, 51 iterations of MMA, the sensitivity by <code class="docutils literal notranslate"><span class="pre">jax.grad</span></code> through <code class="docutils literal notranslate"><span class="pre">static_analysis</span></code>; CPU 8 cores of
+one socket for both codes, the V100S, no other job running):</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>60 x 30</p></th>
+<th class="head"><p>DynaJAX CPU</p></th>
+<th class="head"><p>DynaJAX GPU (factorization on the host)</p></th>
+<th class="head"><p>DynaJAX GPU (Jacobi)</p></th>
+<th class="head"><p>TensorMesh here, CPU / GPU</p></th>
+<th class="head"><p>TensorMesh published</p></th>
+<th class="head"><p>JAX-FEM published</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>final compliance</p></td>
+<td><p>83.807</p></td>
+<td><p>83.807</p></td>
+<td><p>83.807</p></td>
+<td><p>83.755 / 83.755</p></td>
+<td><p>83.75</p></td>
+<td><p>84.03</p></td>
+</tr>
+<tr class="row-odd"><td><p>per iteration after the first</p></td>
+<td><p>69 ms</p></td>
+<td><p>30 ms</p></td>
+<td><p>80 ms</p></td>
+<td><p>81 / 79 ms</p></td>
+<td><p>152 ms</p></td>
+<td><p>559 ms</p></td>
+</tr>
+<tr class="row-even"><td><p>51 iterations</p></td>
+<td><p>6.5 s</p></td>
+<td><p>5.9 s</p></td>
+<td><p>8.3 s</p></td>
+<td><p>4.9 / 5.1 s</p></td>
+<td><p>7.77 s</p></td>
+<td><p>28.51 s</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>DynaJAX’s 51 iterations count the compilation of the first (2.9 s on the CPU, 4.2 s on the GPU); the published
+figures of the two other codes were measured on other machines and count other things (a VTK file written every 5
+iterations for TensorMesh, the setup and compilation for JAX-FEM).</p>
+<p><strong>The reduced pin-disc with frictional contact</strong>, the friction bench of the author’s PhD thesis (2026-11-30;
+1 379 reduced dofs, 441 contact pairs, a step of 1 µs; the machine shared, load 25 to 55), ms per step:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>growth, kept tangent</p></th>
+<th class="head"><p>growth, exact Newton</p></th>
+<th class="head"><p>nonlinear, kept tangent</p></th>
+<th class="head"><p>nonlinear, exact Newton</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>CPU, one core</p></td>
+<td><p>31.3</p></td>
+<td><p>539</p></td>
+<td><p>49.0</p></td>
+<td><p>677</p></td>
+</tr>
+<tr class="row-odd"><td><p>CPU, 40 threads</p></td>
+<td><p>11.5</p></td>
+<td><p>86.8</p></td>
+<td><p>14.7</p></td>
+<td><p>237</p></td>
+</tr>
+<tr class="row-even"><td><p>GPU V100S</p></td>
+<td><p>0.90</p></td>
+<td><p>9.1</p></td>
+<td><p>1.15</p></td>
+<td><p>13.8</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The thesis code of the same bench takes 82.6 ms per step on 4 threads.</p>
+</section>
+<section id="memory">
+<h2>Memory<a class="headerlink" href="#memory" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>A SuperLU factorization of 46 080 dofs takes 0.8 GB (2026-10-16); PARDISO’s peak is 0.33 to 0.41 times SuperLU’s
+(2026-11-29).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">linalg.STORE</span></code> keeps at most 64 factorizations and 16 GiB of host memory: a harmonic analysis of 30 720 dofs reaches
+it after 20 frequencies (33.7 GB for the process, 2026-12-02).</p></li>
+<li><p>The cell matrices (2026-11-29) take 4.6 kB per hex8 cell, 28.8 kB per hex20 and 1.2 kB per tet4; under <code class="docutils literal notranslate"><span class="pre">jax.vmap</span></code> over
+a value that enters K each case has its own (16 cases of the beam of 55 488 dofs: 1.2 GB more on the GPU).</p></li>
+<li><p>The GPU memory stays in JAX’s pool until the process ends (measured on 2026-12-03: 2 364 MiB still held after deleting
+an array of 2 GiB). On a shared card set <code class="docutils literal notranslate"><span class="pre">XLA_PYTHON_CLIENT_PREALLOCATE=false</span></code>; <code class="docutils literal notranslate"><span class="pre">XLA_PYTHON_CLIENT_ALLOCATOR=platform</span></code>
+gives each array back when it is deleted, each step slower (1.08 to 1.23 times measured).</p></li>
+<li><p>The verification suite run on 2026-12-15 peaked at about 20 GiB of resident memory (20 777 392 kB by GNU time), for
+its pin-disc case (<a class="reference internal" href="verification.html"><span class="doc">Verification: does DynaJAX solve its equations right?</span></a>).</p></li>
+</ul>
+</section>
+<section id="how-to-measure">
+<h2>How to measure<a class="headerlink" href="#how-to-measure" title="Link to this heading">#</a></h2>
+<p>From the root of a clone; on a shared machine, take the bench lock so that one bench runs at a time:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>flock<span class="w"> </span>~/.cache/dyna_jax/perf.lock<span class="w"> </span>tools/perf.sh<span class="w"> </span>--quick<span class="w">                </span><span class="c1"># the main paths, compared with main</span>
+tools/perf.sh<span class="w"> </span>--full<span class="w"> </span>--devices<span class="w"> </span>cpu,gpu<span class="w"> </span>--cases<span class="w"> </span>static,modal<span class="w"> </span>--sizes<span class="w"> </span><span class="m">4</span>,8
+python<span class="w"> </span>bench/suite.py<span class="w"> </span>--list<span class="w">                                           </span><span class="c1"># the cases, variants and sizes</span>
+python<span class="w"> </span>bench/suite.py<span class="w"> </span>--devices<span class="w"> </span>cpu<span class="w"> </span>--cases<span class="w"> </span>static,modal<span class="w"> </span>--sizes<span class="w"> </span><span class="m">4</span>,8<span class="w"> </span>--repeats<span class="w"> </span><span class="m">3</span>
+python<span class="w"> </span>bench/compare.py<span class="w"> </span>bench/results/suite/&lt;before&gt;.json<span class="w"> </span>bench/results/suite/&lt;after&gt;.json
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">bench/suite.py</span></code> runs one subprocess per measure (case, variant, size, device), picks the less busy socket, notes the
+load and <code class="docutils literal notranslate"><span class="pre">nvidia-smi</span></code>, and writes a campaign <code class="docutils literal notranslate"><span class="pre">bench/results/suite/&lt;date&gt;_&lt;commit&gt;[-quick].json</span></code> with the first call,
+the warm calls, the iterations, the memory peaks and a control value. <code class="docutils literal notranslate"><span class="pre">bench/compare.py</span></code> calls a branch <strong>slower</strong>
+when its best warm call exceeds 1.25 times that of main and by 0.05 s, after measuring it again once. The other
+scripts of <code class="docutils literal notranslate"><span class="pre">bench/</span></code> (sparse solvers, cuDSS, contact solves, explicit ablations, batches, host callbacks, topology,
+the pin-disc) each print their own table.</p>
+</section>
+<section id="caveats">
+<h2>Caveats<a class="headerlink" href="#caveats" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>A shared machine.</strong> The load of other jobs changes CPU times (SuperLU above: 22.6 s under load against
+13.7 s on a calm machine for the same factorization). Compare figures of the same campaign, or two campaigns by
+<code class="docutils literal notranslate"><span class="pre">bench/compare.py</span></code>, never two figures of different dates.</p></li>
+<li><p><strong>The first call compiles.</strong> A static analysis of 1 200 dofs took 1.6 s at its first call and 33 ms warm (CPU,
+2026-12-02). Time the warm calls for the cost of a computation, the first call for the cost of a new process, and
+use the persistent cache in short scripts.</p></li>
+<li><p><strong>Threads.</strong> Most CPU figures use one socket and often one BLAS thread; PARDISO, SciPy and XLA scale differently
+with threads. Each table says its setting.</p></li>
+<li><p><strong>Dated figures.</strong> The library got faster during development (PARDISO the default on 2026-12-02, the cell matrices on
+2026-11-29, the host callbacks on 2026-11-30): a figure holds for its date and its commit.</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="validation.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Validation: does the model describe the real structure?</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="checks/index.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Checks run at each build</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#machine-and-conditions">Machine and conditions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#measured-at-each-build">Measured at each build</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#assembly-solve-and-analyses-against-the-size">Assembly, solve and analyses against the size</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sparse-factorization">Sparse factorization</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#jit-compilation-and-the-persistent-cache">JIT compilation and the persistent cache</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-explicit-step">The explicit step</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#larger-computations">Larger computations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#memory">Memory</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-to-measure">How to measure</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#caveats">Caveats</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Sacha Durain.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 19 Dec 2026.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

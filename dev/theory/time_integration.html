@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Time integration &#8212; DynaJAX</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/dynajax.css?v=f5b3d650" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>window.MathJax = {"tex": {"macros": {"bm": ["\\boldsymbol{#1}", 1], "K": "\\mathbf{K}", "M": "\\mathbf{M}", "C": "\\mathbf{C}", "uu": "\\mathbf{u}", "ff": "\\mathbf{f}", "dd": "\\mathrm{d}", "grad": "\\nabla", "tr": "\\operatorname{tr}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'theory/time_integration';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://sdurain.github.io/dynajax/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://sdurain.github.io/dynajax/dev/theory/time_integration.html" />
+    <link rel="icon" href="../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Frequency response" href="frequency_response.html" />
+    <link rel="prev" title="Eigenproblems" href="eigenproblems.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="dev" />
+    <meta name="docbuild:last-update" content="19 Dec 2026"/>
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs..."
+         aria-label="Search the docs..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo-light.svg" class="logo__image only-light" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+    <img src="../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+  
+  
+    <p class="title logo__title">DynaJAX</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/why_differentiable.html">Why a differentiable solver?</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Theory manual</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="finite_elements.html">Finite elements of the continuum</a></li>
+<li class="toctree-l2"><a class="reference internal" href="structural_elements.html">Structural elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="constitutive_laws.html">Constitutive laws</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nonlinear_solvers.html">Solvers of the static equilibrium</a></li>
+<li class="toctree-l2"><a class="reference internal" href="linear_algebra.html">Sparse linear algebra</a></li>
+<li class="toctree-l2"><a class="reference internal" href="eigenproblems.html">Eigenproblems</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Time integration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frequency_response.html">Frequency response</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contact.html">Contact and friction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reduction.html">Model reduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="differentiation.html">Differentiation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="inverse_problems.html">Inverse problems and designs of experiments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bibliography.html">Bibliography</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../verification/index.html">Verification, validation and benchmarks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../verification/verification.html">Verification: does DynaJAX solve its equations right?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verification/gradients.html">Verification of the gradients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verification/validation.html">Validation: does the model describe the real structure?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verification/performance.html">Performance: measured computing times</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../verification/checks/index.html">Checks run at each build</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../verification/checks/plot_01_spatial_convergence.html">Convergence in space: Lamé’s cylinder and the patch test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../verification/checks/plot_02_temporal_convergence.html">Convergence in time: generalized-alpha and central differences</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../verification/checks/plot_03_gradient_checks.html">Gradient checks: every analysis against finite differences</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../verification/checks/plot_04_compile_and_run_times.html">Compile and run times</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../background/index.html" class="nav-link">Background</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Theory manual</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Time integration</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="time-integration">
+<h1>Time integration<a class="headerlink" href="#time-integration" title="Link to this heading">#</a></h1>
+<p>A transient analysis follows the motion of a structure under loads and supports that vary in time. DynaJAX has one
+entry for it, <a class="reference internal" href="../api/generated/dyna_jax.analysis.transient_analysis.html#dyna_jax.analysis.transient_analysis" title="dyna_jax.analysis.transient_analysis"><code class="xref py py-func docutils literal notranslate"><span class="pre">transient_analysis()</span></code></a>, set by
+<a class="reference internal" href="../api/generated/dyna_jax.analysis.transient_settings.html#dyna_jax.analysis.transient_settings" title="dyna_jax.analysis.transient_settings"><code class="xref py py-func docutils literal notranslate"><span class="pre">transient_settings()</span></code></a>; the scheme is a keyword, <code class="docutils literal notranslate"><span class="pre">scheme=</span></code>, whose values are the two
+structural schemes of <a class="reference internal" href="../api/analysis.html#dyna_jax.analysis.SCHEMES" title="dyna_jax.analysis.SCHEMES"><code class="xref py py-data docutils literal notranslate"><span class="pre">SCHEMES</span></code></a> or the name of a solver of Diffrax
+<a class="footnote-reference brackets" href="#footcite-kidger2021" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">scheme=</span></code></p></th>
+<th class="head"><p>Kind</p></th>
+<th class="head"><p>What it integrates</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;generalized-alpha&quot;</span></code> (default)</p></td>
+<td><p>implicit, second order</p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathbf M\mathbf a+\mathbf F=\mathbf 0\)</span>, Chung-Hulbert</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;central-difference&quot;</span></code></p></td>
+<td><p>explicit, second order</p></td>
+<td><p>the same, lumped mass, automatic stable step</p></td>
+</tr>
+<tr class="row-even"><td><p>a Diffrax solver (<code class="docutils literal notranslate"><span class="pre">&quot;Tsit5&quot;</span></code>…)</p></td>
+<td><p>Runge-Kutta</p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathbf u'=\mathbf v\)</span>, <span class="math notranslate nohighlight">\(\mathbf v'=\mathbf M^{-1}(-\mathbf F)\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The design rule of the implementation is that each
+structural scheme is a <code class="docutils literal notranslate"><span class="pre">diffrax.AbstractSolver</span></code> that makes <strong>one step</strong>: Diffrax owns the time loop, the saved
+instants, the adjoints of the reverse mode, the statuses of failure and the restart. The same schemes integrate a
+<a class="reference internal" href="../api/generated/dyna_jax.model.Structure.html#dyna_jax.model.Structure" title="dyna_jax.model.Structure"><code class="xref py py-class docutils literal notranslate"><span class="pre">Structure</span></code></a>, a <a class="reference internal" href="../api/generated/dyna_jax.reduction.ReducedModel.html#dyna_jax.reduction.ReducedModel" title="dyna_jax.reduction.ReducedModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">ReducedModel</span></code></a> (<a class="reference internal" href="reduction.html"><span class="doc">Model reduction</span></a>), a
+<a class="reference internal" href="../api/generated/dyna_jax.model.MatrixModel.html#dyna_jax.model.MatrixModel" title="dyna_jax.model.MatrixModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">MatrixModel</span></code></a>, and a structure on its modes (<code class="docutils literal notranslate"><span class="pre">transient_settings(modes=n)</span></code>).</p>
+<section id="th-ti-semidiscrete">
+<span id="the-semi-discrete-equation"></span><h2>The semi-discrete equation<a class="headerlink" href="#th-ti-semidiscrete" title="Link to this heading">#</a></h2>
+<p><strong>Physical problem.</strong> A body <span class="math notranslate nohighlight">\(\Omega\)</span> of density <span class="math notranslate nohighlight">\(\rho\)</span> moves under body forces <span class="math notranslate nohighlight">\(\boldsymbol b(t)\)</span>, tractions
+<span class="math notranslate nohighlight">\(\bar{\boldsymbol t}(t)\)</span> on <span class="math notranslate nohighlight">\(\Gamma_t\)</span> and displacements <span class="math notranslate nohighlight">\(\bar{\boldsymbol u}(t)\)</span> imposed on <span class="math notranslate nohighlight">\(\Gamma_u\)</span>, from given
+initial displacement and velocity. <strong>Hypotheses</strong>: small strains; viscous damping of Rayleigh’s type; contact forces
+given by a law of the pairs (<a class="reference internal" href="contact.html"><span class="doc">Contact and friction</span></a>).</p>
+<p><strong>Governing equations and weak form.</strong> <span class="math notranslate nohighlight">\(\rho\ddot{\boldsymbol u} - \operatorname{div}\boldsymbol\sigma =
+\boldsymbol b\)</span> in <span class="math notranslate nohighlight">\(\Omega\)</span>; for every admissible variation <span class="math notranslate nohighlight">\(\delta\boldsymbol u\)</span> (zero on <span class="math notranslate nohighlight">\(\Gamma_u\)</span>),</p>
+<div class="math notranslate nohighlight" id="equation-eq-ti-weak">
+<span class="eqno">(1)<a class="headerlink" href="#equation-eq-ti-weak" title="Link to this equation">#</a></span>\[\int_\Omega \rho\,\ddot{\boldsymbol u}\cdot\delta\boldsymbol u\,\mathrm dV
++ \int_\Omega \boldsymbol\sigma:\boldsymbol\varepsilon(\delta\boldsymbol u)\,\mathrm dV
+= \int_\Omega \boldsymbol b\cdot\delta\boldsymbol u\,\mathrm dV + \int_{\Gamma_t}\bar{\boldsymbol t}\cdot
+\delta\boldsymbol u\,\mathrm dS .\]</div>
+<p><strong>Discretization.</strong> The finite elements of <a class="reference internal" href="finite_elements.html"><span class="doc">Finite elements of the continuum</span></a> turn <a class="reference internal" href="#equation-eq-ti-weak">(1)</a> into the system that every
+scheme integrates (<code class="docutils literal notranslate"><span class="pre">dyna_jax/analysis/_transient_system.py</span></code>):</p>
+<div class="math notranslate nohighlight" id="equation-eq-ti-semidiscrete">
+<span class="eqno">(2)<a class="headerlink" href="#equation-eq-ti-semidiscrete" title="Link to this equation">#</a></span>\[\mathbf M\,\mathbf a + \mathbf F(t,\mathbf u,\mathbf v;\mathbf h) = \mathbf 0,\qquad
+\mathbf F = \mathbf f_{\text{int}}(\mathbf u) + \mathbf C\mathbf v - \mathbf f(t) - \mathbf c(\mathbf h)
+- \mathbf f_c(t,\mathbf u;\mathbf h),\]</div>
+<p>written on <strong>every</strong> dof, free and held, cell by cell and without an assembled matrix:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\mathbf f_{\text{int}}\)</span> is <span class="math notranslate nohighlight">\(\mathbf K_e\mathbf u_e\)</span> of cell matrices computed once for the linear laws (isotropic
+and orthotropic elasticity; an isotropic block stores <span class="math notranslate nohighlight">\(\mathbf K_e = E_c\,\mathbf K_e(1)\)</span>), and the gradient of the
+strain energy for every other law (laws are energies, <a class="reference internal" href="constitutive_laws.html"><span class="doc">Constitutive laws</span></a>);</p></li>
+<li><p><span class="math notranslate nohighlight">\(\mathbf C = \sum_c(\alpha_c\mathbf M_c + \beta_c\mathbf K_c)\)</span> is Rayleigh’s damping <a class="footnote-reference brackets" href="#footcite-rayleigh1877" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a> per
+cell, <span class="math notranslate nohighlight">\(\alpha_c\)</span> the structure-wide <code class="docutils literal notranslate"><span class="pre">mass</span></code> of <a class="reference internal" href="../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup.damping" title="dyna_jax.model.Setup.damping"><code class="xref py py-meth docutils literal notranslate"><span class="pre">damping()</span></code></a> plus the <code class="docutils literal notranslate"><span class="pre">damping_mass</span></code> of the
+component of the cell (<a class="reference internal" href="../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup.assign" title="dyna_jax.model.Setup.assign"><code class="xref py py-meth docutils literal notranslate"><span class="pre">assign()</span></code></a>), likewise <span class="math notranslate nohighlight">\(\beta_c\)</span>; a mode of circular frequency
+<span class="math notranslate nohighlight">\(\omega\)</span> has the damping ratio <span class="math notranslate nohighlight">\(\xi(\omega) = \alpha/(2\omega) + \beta\omega/2\)</span>;</p></li>
+<li><p><span class="math notranslate nohighlight">\(\mathbf f(t)\)</span> are the loads of the declarations at the values of the path at <span class="math notranslate nohighlight">\(t\)</span>, <span class="math notranslate nohighlight">\(\mathbf c\)</span> a learned
+correction (the <code class="docutils literal notranslate"><span class="pre">correction=</span></code> argument, evaluated at the end of each step and carried as history), <span class="math notranslate nohighlight">\(\mathbf f_c\)</span>
+the contact forces of the same hook as the statics, given the contact history <span class="math notranslate nohighlight">\(\mathbf h\)</span> of the start of the
+step.</p></li>
+</ul>
+<p>The <strong>mass</strong> is consistent or lumped (<a class="reference internal" href="../api/generated/dyna_jax.model.Structure.html#dyna_jax.model.Structure.mass" title="dyna_jax.model.Structure.mass"><code class="xref py py-meth docutils literal notranslate"><span class="pre">mass()</span></code></a>, <a class="reference internal" href="../api/analysis.html#dyna_jax.analysis.MASSES" title="dyna_jax.analysis.MASSES"><code class="xref py py-data docutils literal notranslate"><span class="pre">MASSES</span></code></a>):
+<code class="docutils literal notranslate"><span class="pre">mass=None</span></code> takes the consistent mass for generalized-alpha and the lumped mass for central differences and the
+Diffrax solvers. Where <span class="math notranslate nohighlight">\(\mathbf M^{-1}\)</span> is needed (the initial acceleration, the explicit steps, the first-order form)
+the lumped mass is inverted on its diagonal, the consistent one by a conjugate gradient preconditioned by its
+diagonal, to <code class="docutils literal notranslate"><span class="pre">tol</span></code>: it is never factorized. The held dofs follow their imposed motion; their rows of
+<a class="reference internal" href="#equation-eq-ti-semidiscrete">(2)</a> give the reactions.</p>
+</section>
+<section id="th-ti-galpha">
+<span id="generalized-alpha-implicit"></span><h2>Generalized-alpha (implicit)<a class="headerlink" href="#th-ti-galpha" title="Link to this heading">#</a></h2>
+<p><strong>Purpose.</strong> An implicit scheme of second order, unconditionally stable on linear systems, whose numerical
+dissipation removes the modes that the step does not resolve and keeps the resolved ones, controlled by one
+parameter, the spectral radius at infinite step <span class="math notranslate nohighlight">\(\rho_\infty\in[0,1]\)</span> <a class="footnote-reference brackets" href="#footcite-chung1993" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a>. It contains Newmark’s
+average-acceleration rule <a class="footnote-reference brackets" href="#footcite-newmark1959" id="id4" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a> (<span class="math notranslate nohighlight">\(\rho_\infty = 1\)</span>) and is close to the HHT-<span class="math notranslate nohighlight">\(\alpha\)</span> method
+<a class="footnote-reference brackets" href="#footcite-hilber1977" id="id5" role="doc-noteref"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></a>.</p>
+<p><strong>Parameters</strong> (<code class="docutils literal notranslate"><span class="pre">_coefficients</span></code>, <code class="docutils literal notranslate"><span class="pre">dyna_jax/integrators/_schemes.py</span></code>), those of Chung and Hulbert:</p>
+<div class="math notranslate nohighlight" id="equation-eq-ti-galpha-parameters">
+<span class="eqno">(3)<a class="headerlink" href="#equation-eq-ti-galpha-parameters" title="Link to this equation">#</a></span>\[\alpha_m = \frac{2\rho_\infty - 1}{\rho_\infty + 1},\qquad \alpha_f = \frac{\rho_\infty}{\rho_\infty + 1},\qquad
+\gamma = \tfrac12 - \alpha_m + \alpha_f,\qquad \beta = \tfrac14\,(1 - \alpha_m + \alpha_f)^2 .\]</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p><span class="math notranslate nohighlight">\(\rho_\infty\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(\alpha_m\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(\alpha_f\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(\gamma\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(\beta\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(c_u = 1-\alpha_f\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(c_a h^2\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(c_v h\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0</p></td>
+<td><p><span class="math notranslate nohighlight">\(-1\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(3/2\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(1\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(1\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(2\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(3/2\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>0.5 (default)</p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(1/3\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(5/6\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(4/9\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(2/3\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(9/4\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(5/4\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>0.8</p></td>
+<td><p><span class="math notranslate nohighlight">\(1/3\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(4/9\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(11/18\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(25/81\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(5/9\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(54/25\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(11/10\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>1</p></td>
+<td><p><span class="math notranslate nohighlight">\(1/2\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(1/2\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(1/2\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(1/4\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(1/2\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(2\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(1\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The parameters of <a class="reference internal" href="#equation-eq-ti-galpha-parameters">(3)</a> and the coefficients of the step equation <a class="reference internal" href="#equation-eq-ti-galpha-step">(5)</a>,
+exact.</p>
+<p><strong>Balance in the “forces interpolated” form</strong> (not the <span class="math notranslate nohighlight">\(\alpha\)</span>-point form; <code class="docutils literal notranslate"><span class="pre">_GeneralizedAlpha</span></code>): with
+<span class="math notranslate nohighlight">\(\mathbf F_{n+1} = \mathbf F(t_{n+1},\mathbf u_{n+1},\mathbf v_{n+1};\mathbf h_n)\)</span> and <span class="math notranslate nohighlight">\(\mathbf F_n\)</span>, the forces at the
+end of the previous step, stored in the state,</p>
+<div class="math notranslate nohighlight" id="equation-eq-ti-galpha-balance">
+<span class="eqno">(4)<a class="headerlink" href="#equation-eq-ti-galpha-balance" title="Link to this equation">#</a></span>\[(1-\alpha_m)\,\mathbf M\mathbf a_{n+1} + \alpha_m\,\mathbf M\mathbf a_n + (1-\alpha_f)\,\mathbf F_{n+1}
++ \alpha_f\,\mathbf F_n = \mathbf 0 .\]</div>
+<p>On a linear system <span class="math notranslate nohighlight">\(\mathbf F_n = \mathbf K\mathbf u_n + \mathbf C\mathbf v_n - \mathbf f_n\)</span> and
+<a class="reference internal" href="#equation-eq-ti-galpha-balance">(4)</a> is Chung and Hulbert’s scheme itself. Storing <span class="math notranslate nohighlight">\(\mathbf F_n\)</span> rather than re-evaluating it
+interpolates the contact and friction forces like the others, and the forces of the end of a step are those of
+<span class="math notranslate nohighlight">\(\mathbf u_{n+1}\)</span> with the history of its start, the force that the radial return of friction keeps.</p>
+<p><strong>Algorithm</strong> (one step of size <span class="math notranslate nohighlight">\(h\)</span> from <span class="math notranslate nohighlight">\((\mathbf u_n,\mathbf v_n,\mathbf a_n,\mathbf F_n)\)</span>):</p>
+<ol class="arabic">
+<li><p>Predict with <span class="math notranslate nohighlight">\(\mathbf a^\ast = \mathbf a_n\)</span>: <span class="math notranslate nohighlight">\(\hat{\mathbf u} = \mathbf u_n + h\mathbf v_n + \tfrac{h^2}{2}
+\mathbf a_n\)</span>, <span class="math notranslate nohighlight">\(\hat{\mathbf v} = \mathbf v_n + h\mathbf a_n\)</span>.</p></li>
+<li><p>Solve for the correction <span class="math notranslate nohighlight">\(\Delta\mathbf u\)</span> on the free rows (the held rows take the imposed motion minus the
+prediction):</p>
+<div class="math notranslate nohighlight" id="equation-eq-ti-galpha-step">
+<span class="eqno">(5)<a class="headerlink" href="#equation-eq-ti-galpha-step" title="Link to this equation">#</a></span>\[   c_a\,\mathbf M\,\Delta\mathbf u + c_u\,\mathbf F\!\left(t_{n+1},\hat{\mathbf u}+\Delta\mathbf u,
+   \hat{\mathbf v}+\tfrac{c_v}{c_u}\Delta\mathbf u;\mathbf h_n\right) + \mathbf b = \mathbf 0,\quad
+   c_a = \frac{1-\alpha_m}{\beta h^2},\ c_u = 1-\alpha_f,\ c_v = c_u\frac{\gamma}{\beta h},\
+   \mathbf b = \mathbf M\mathbf a_n + \alpha_f\mathbf F_n ,\]</div>
+<p>whose tangent is the <strong>step matrix</strong> <span class="math notranslate nohighlight">\(\mathbf S = c_a\mathbf M + c_v\mathbf C + c_u\mathbf K_T\)</span>.</p>
+</li>
+<li><p>Update by Newmark’s relations on the whole vector: <span class="math notranslate nohighlight">\(\mathbf u_{n+1} = \hat{\mathbf u} + \Delta\mathbf u\)</span>,
+<span class="math notranslate nohighlight">\(\mathbf v_{n+1} = \hat{\mathbf v} + \frac{\gamma}{\beta h}\Delta\mathbf u\)</span>, <span class="math notranslate nohighlight">\(\mathbf a_{n+1} = \mathbf a_n +
+\frac{1}{\beta h^2}\Delta\mathbf u\)</span>; store <span class="math notranslate nohighlight">\(\mathbf F_{n+1}\)</span> and the history of the end of the step.</p></li>
+</ol>
+<p><strong>Mathematical properties.</strong> With <a class="reference internal" href="#equation-eq-ti-galpha-parameters">(3)</a>, the scheme is second order in <span class="math notranslate nohighlight">\(\mathbf u\)</span> and
+<span class="math notranslate nohighlight">\(\mathbf v\)</span> (<span class="math notranslate nohighlight">\(\gamma = \tfrac12 - \alpha_m + \alpha_f\)</span>), unconditionally stable on a linear undamped system
+(<span class="math notranslate nohighlight">\(\alpha_m\le\alpha_f\le\tfrac12\)</span> and <span class="math notranslate nohighlight">\(\beta\ge\tfrac14 + \tfrac12(\alpha_f-\alpha_m)\)</span> hold for every
+<span class="math notranslate nohighlight">\(\rho_\infty\in[0,1]\)</span>), and the spectral radius of its amplification matrix tends to <span class="math notranslate nohighlight">\(\rho_\infty\)</span> as <span class="math notranslate nohighlight">\(\omega h\to
+\infty\)</span>: an unresolved mode loses the fraction <span class="math notranslate nohighlight">\(1-\rho_\infty\)</span> of its amplitude per step, a resolved one keeps it to
+second order in <span class="math notranslate nohighlight">\(\omega h\)</span> <a class="footnote-reference brackets" href="#footcite-chung1993" id="id6" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a><a class="footnote-reference brackets" href="#footcite-hughes2000" id="id7" role="doc-noteref"><span class="fn-bracket">[</span>6<span class="fn-bracket">]</span></a>. <span class="math notranslate nohighlight">\(\rho_\infty = 1\)</span> is the trapezoidal rule, which conserves
+the energy of a linear system exactly. The accelerations <span class="math notranslate nohighlight">\(\mathbf a_n\)</span> are of second order at the instant
+<span class="math notranslate nohighlight">\(t_n + (\alpha_m - \alpha_f)h\)</span> and of first order at <span class="math notranslate nohighlight">\(t_n\)</span> when <span class="math notranslate nohighlight">\(\rho_\infty&lt;1\)</span>; the reactions inherit that order.
+These properties are measured on matrices in <code class="docutils literal notranslate"><span class="pre">tests/test_schemes.py</span></code>. On a nonlinear system (contact) the
+trapezoidal rule no longer conserves energy and unresolved modes can grow <a class="footnote-reference brackets" href="#footcite-simotarnow1992" id="id8" role="doc-noteref"><span class="fn-bracket">[</span>7<span class="fn-bracket">]</span></a><a class="footnote-reference brackets" href="#footcite-kuhl1999" id="id9" role="doc-noteref"><span class="fn-bracket">[</span>8<span class="fn-bracket">]</span></a>.</p>
+<p><strong>The default <span class="math notranslate nohighlight">\(\rho_\infty = 0.5\)</span></strong> was chosen by measurement with contact. On the oracle’s block on an incline
+(friction 0.3), at 135 times the explicit critical step, <span class="math notranslate nohighlight">\(\rho_\infty = 1\)</span> and <span class="math notranslate nohighlight">\(0.8\)</span> chatter, every pair opening at
+some step and the normal force reaching 28.7 and 19.9 times the weight, while <span class="math notranslate nohighlight">\(0.5\)</span> keeps it within 2 % of the weight
+(measured on 26 and 27 November 2026). Another <code class="docutils literal notranslate"><span class="pre">rho_inf</span></code> is refused by the other schemes.</p>
+<p><strong>Linear steps</strong> (no contact, small strains): <a class="reference internal" href="#equation-eq-ti-galpha-step">(5)</a> is linear, one solve per step, by the
+<code class="docutils literal notranslate"><span class="pre">preconditioner</span></code> of the statics (<a class="reference internal" href="linear_algebra.html"><span class="doc">Sparse linear algebra</span></a>): <code class="docutils literal notranslate"><span class="pre">&quot;factorization&quot;</span></code> factorizes <span class="math notranslate nohighlight">\(\mathbf S\)</span> once per step size
+and reuses it while <span class="math notranslate nohighlight">\((c_a, c_v, c_u)\)</span> agree to <code class="docutils literal notranslate"><span class="pre">SAME_STEP</span></code> = <span class="math notranslate nohighlight">\(10^{-8}\)</span> relative (<code class="docutils literal notranslate"><span class="pre">dyna_jax/integrators/_system.py</span></code>);
+<code class="docutils literal notranslate"><span class="pre">&quot;jacobi&quot;</span></code> runs a conjugate gradient preconditioned by <span class="math notranslate nohighlight">\(\operatorname{diag}\mathbf S\)</span> in pure JAX; <code class="docutils literal notranslate"><span class="pre">&quot;multigrid&quot;</span></code> a
+conjugate gradient preconditioned by a V-cycle of smoothed aggregation rebuilt once per step size; <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code> is the
+factorization on the CPU and Jacobi on the GPU.</p>
+<p><strong>Steps with contact.</strong> Divided by <span class="math notranslate nohighlight">\(c_u\)</span>, <a class="reference internal" href="#equation-eq-ti-galpha-step">(5)</a> is the equilibrium of a static increment with an
+affine term,</p>
+<div class="math notranslate nohighlight" id="equation-eq-ti-contact-step">
+<span class="eqno">(6)<a class="headerlink" href="#equation-eq-ti-contact-step" title="Link to this equation">#</a></span>\[\mathbf K\mathbf u + \mathbf A(\mathbf u - \hat{\mathbf u}) + \mathbf C\hat{\mathbf v} - \mathbf f - \mathbf c
+- \mathbf f_c(\mathbf u) + \mathbf b/c_u = \mathbf 0,\qquad \mathbf A = (c_a\mathbf M + c_v\mathbf C)/c_u ,\]</div>
+<p>solved by the machinery of the static analysis from the prediction (<a class="reference internal" href="nonlinear_solvers.html"><span class="doc">Solvers of the static equilibrium</span></a>, <a class="reference internal" href="contact.html"><span class="doc">Contact and friction</span></a>): every
+contact method, Coulomb’s friction, small and large sliding, with the static predictor (the stuck trial in small
+sliding, the tangent at <span class="math notranslate nohighlight">\(\hat{\mathbf u}\)</span> in large sliding), the tolerances <code class="docutils literal notranslate"><span class="pre">tol</span></code>, <code class="docutils literal notranslate"><span class="pre">max_steps=50</span></code> and
+<code class="docutils literal notranslate"><span class="pre">contact_tol=1e-4</span></code> of <a class="reference internal" href="../api/generated/dyna_jax.analysis.transient_settings.html#dyna_jax.analysis.transient_settings" title="dyna_jax.analysis.transient_settings"><code class="xref py py-func docutils literal notranslate"><span class="pre">transient_settings()</span></code></a>, and, for every method but the Lagrange
+multipliers, the exact Woodbury solve on the contact dofs with <span class="math notranslate nohighlight">\(\mathbf B = \mathbf S/c_u\)</span>, whose columns
+<span class="math notranslate nohighlight">\(\mathbf Z = c_u\mathbf S^{-1}\mathbf E\)</span> are kept in the cache per step size (<a class="reference internal" href="linear_algebra.html"><span class="doc">Sparse linear algebra</span></a>). A free body is
+allowed: the mass holds it.</p>
+<p><strong>Convergence conditions.</strong> A linear step converges when its solve does; a nonlinear one when its Newton meets <code class="docutils literal notranslate"><span class="pre">tol</span></code>
+within <code class="docutils literal notranslate"><span class="pre">max_steps</span></code>. A failed step returns its Diffrax status: with <code class="docutils literal notranslate"><span class="pre">throw=True</span></code> (default) the analysis raises, with
+<code class="docutils literal notranslate"><span class="pre">throw=False</span></code> the case stops with its status (<a class="reference internal" href="../api/generated/dyna_jax.analysis.TransientResult.html#dyna_jax.analysis.TransientResult" title="dyna_jax.analysis.TransientResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">TransientResult</span></code></a>).</p>
+</section>
+<section id="th-ti-central">
+<span id="central-differences-explicit"></span><h2>Central differences (explicit)<a class="headerlink" href="#th-ti-central" title="Link to this heading">#</a></h2>
+<p><strong>Scheme</strong> (<code class="docutils literal notranslate"><span class="pre">_CentralDifference</span></code>, half step, step, half step):</p>
+<div class="math notranslate nohighlight" id="equation-eq-ti-central">
+<span class="eqno">(7)<a class="headerlink" href="#equation-eq-ti-central" title="Link to this equation">#</a></span>\[\mathbf v_{n+1/2} = \mathbf v_n + \tfrac h2\mathbf a_n,\quad
+\mathbf u_{n+1} = \mathbf u_n + h\,\mathbf v_{n+1/2},\quad
+\mathbf a_{n+1} = \mathbf M^{-1}\big(-\mathbf F(t_{n+1},\mathbf u_{n+1},\mathbf v_{n+1/2};\mathbf h_n)\big),\quad
+\mathbf v_{n+1} = \mathbf v_{n+1/2} + \tfrac h2\mathbf a_{n+1}.\]</div>
+<p>The damping takes <span class="math notranslate nohighlight">\(\mathbf v_{n+1/2}\)</span>: the scheme is second order without damping and first order in the damping. On
+the held dofs <span class="math notranslate nohighlight">\(\mathbf u_{n+1}\)</span> is the imposed value, <span class="math notranslate nohighlight">\(\mathbf v_{n+1/2} = (\mathbf u_{n+1}-\mathbf u_n)/h\)</span> and
+<span class="math notranslate nohighlight">\(\mathbf a_{n+1} = \mathbf 0\)</span> (for a motion given as a function of time, the exact velocity and acceleration, the free
+rows taking its inertia). With the lumped mass a step makes no linear solve. A non-finite state stops the case with
+<code class="docutils literal notranslate"><span class="pre">diffrax.RESULTS.nonfinite</span></code>.</p>
+<p><strong>Stable step</strong> (<code class="docutils literal notranslate"><span class="pre">_stable_step</span></code>, <code class="docutils literal notranslate"><span class="pre">dyna_jax/analysis/_explicit.py</span></code>). The critical step of <a class="reference internal" href="#equation-eq-ti-central">(7)</a> for a mode
+of circular frequency <span class="math notranslate nohighlight">\(\omega\)</span> and damping ratio <span class="math notranslate nohighlight">\(\xi\)</span> is <span class="math notranslate nohighlight">\(\frac{2}{\omega}(\sqrt{1+\xi^2}-\xi)\)</span>
+<a class="footnote-reference brackets" href="#footcite-belytschko2014" id="id10" role="doc-noteref"><span class="fn-bracket">[</span>9<span class="fn-bracket">]</span></a>; it decreases with <span class="math notranslate nohighlight">\(\omega\)</span> and <span class="math notranslate nohighlight">\(\xi\)</span>. DynaJAX bounds the highest frequency from above and
+takes</p>
+<div class="math notranslate nohighlight" id="equation-eq-ti-stable-step">
+<span class="eqno">(8)<a class="headerlink" href="#equation-eq-ti-stable-step" title="Link to this equation">#</a></span>\[h = 0.9\,\frac{2}{\omega}\left(\sqrt{1+\xi^2}-\xi\right),\qquad
+\omega^2 = \underbrace{\max_e\lambda_{\max}(\mathbf K_e,\mathbf M_e)}_{\text{Irons}}
++ \underbrace{\max_i\sum_j\big|\mathbf M^{-1/2}\mathbf K_s\mathbf M^{-1/2}\big|_{ij}}_{\text{Weyl, Gershgorin}},
+\qquad \xi = \max_{\text{dampings}}\Big(\frac{\alpha}{2\omega}+\frac{\beta\omega}{2}\Big).\]</div>
+<ul class="simple">
+<li><p><strong>Irons’ bound</strong> <a class="footnote-reference brackets" href="#footcite-hughes2000" id="id11" role="doc-noteref"><span class="fn-bracket">[</span>6<span class="fn-bracket">]</span></a>: the highest eigenvalue of an assembly is below the highest eigenvalue of
+its cells, each with its own mass. It is computed per cell, in chunks of 256 cells: on the CPU by LAPACK’s
+tridiagonal reduction and a bisection on the Sturm count (64 bisections) <a class="footnote-reference brackets" href="#footcite-wilkinson1965" id="id12" role="doc-noteref"><span class="fn-bracket">[</span>10<span class="fn-bracket">]</span></a><a class="footnote-reference brackets" href="#footcite-demmel1997" id="id13" role="doc-noteref"><span class="fn-bracket">[</span>11<span class="fn-bracket">]</span></a>,
+elsewhere by <code class="docutils literal notranslate"><span class="pre">eigvalsh</span></code>; an isotropic block takes <span class="math notranslate nohighlight">\((E_c/\rho_c)\,\lambda_{\max}(\mathbf K_e(1),\mathbf M_e(1))\)</span>,
+computed once for a batch over <span class="math notranslate nohighlight">\(E\)</span> and <span class="math notranslate nohighlight">\(\rho\)</span>; a truss adds its exact <span class="math notranslate nohighlight">\(4E/(\rho L^2)\)</span> on its lumped mass.</p></li>
+<li><p><strong>Weyl’s term</strong> of the springs: for symmetric matrices <span class="math notranslate nohighlight">\(\lambda_{\max}(\mathbf A+\mathbf B)\le\lambda_{\max}
+(\mathbf A)+\lambda_{\max}(\mathbf B)\)</span>, and Gershgorin’s largest row sum bounds the term of the discrete springs and
+of the <strong>contact springs</strong>, <span class="math notranslate nohighlight">\(\mathbf K_s = \sum_{\text{pairs}} k\,\mathbf B^{\mathsf T}\mathbf B\)</span> with <span class="math notranslate nohighlight">\(\mathbf B =
+(\mathbf I, -N_a\mathbf I)\)</span>, every pair taken closed and stuck, normal and tangential, at the largest penalty of the
+path, on the lumped mass (computed as <span class="math notranslate nohighlight">\(\max_i z_i(|\mathbf K_s|\mathbf z)_i\)</span>, <span class="math notranslate nohighlight">\(\mathbf z = \mathbf M^{-1/2}
+\mathbf 1\)</span>).</p></li>
+<li><p><strong>Stability argument</strong> (docstring of <code class="docutils literal notranslate"><span class="pre">_stable_step</span></code>): the scheme is stable when $\mathbf M - \tfrac h2\mathbf C</p>
+<ul>
+<li><p>\tfrac{h^2}{4}(\mathbf K + \mathbf K_c)<span class="math notranslate nohighlight">\( is positive definite; with \)</span>\mathbf K_e\le I,\mathbf M_e<span class="math notranslate nohighlight">\( on each cell
+(\)</span>I<span class="math notranslate nohighlight">\( Irons' bound) and \)</span>\mathbf K_c\le W\mathbf M<span class="math notranslate nohighlight">\( (\)</span>W<span class="math notranslate nohighlight">\( Weyl's term), that matrix is at least
+\)</span>\sum_e(1 - h\alpha_e/2 - h\beta_e I/2 - h^2(I+W)/4),\mathbf M_e$, positive for the step of
+<a class="reference internal" href="#equation-eq-ti-stable-step">(8)</a> at the largest damping ratio.</p></li>
+</ul>
+</li>
+</ul>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Constant</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SAFETY</span></code></p></td>
+<td><p>0.9</p></td>
+<td><p>the step is 0.9 times the bound of the critical step</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">BISECTIONS</span></code></p></td>
+<td><p>64</p></td>
+<td><p>bisections of the Sturm count of a cell’s largest eigenvalue (CPU)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">LINEAR</span></code></p></td>
+<td><p>hex8, tet4, quad4, tri3</p></td>
+<td><p>the cells accepted (their lumped mass is the row sums of the consistent one)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MARGIN</span></code></p></td>
+<td><p>0.5</p></td>
+<td><p>large sliding: a slave is searched again past half the margin of its last search</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Steps per interval.</strong> In each interval <span class="math notranslate nohighlight">\([t_k, t_{k+1}]\)</span> of the path the scheme takes <span class="math notranslate nohighlight">\(n_k = \max(\texttt{substeps},
+\lceil (t_{k+1}-t_k)/h\,(1-10^{-12})\rceil)\)</span> uniform steps (<code class="docutils literal notranslate"><span class="pre">_PathSteps</span></code>): <code class="docutils literal notranslate"><span class="pre">substeps</span></code> is a floor, never a step above
+the stable one. Under <code class="docutils literal notranslate"><span class="pre">jax.vmap</span></code> each case has its own number of steps unless the floor is that of the stiffest case.</p>
+<p><strong>Large sliding.</strong> The bound uses the pairing of the build; each step checks the springs of the current pairing
+against the room the step leaves, <span class="math notranslate nohighlight">\((4 - 2\alpha h)/(h(h+2\beta))\)</span> minus Irons’ bound (<code class="docutils literal notranslate"><span class="pre">_room</span></code>), and raises beyond.
+The candidate facets are searched again only when a slave has moved relative to the master by more than <code class="docutils literal notranslate"><span class="pre">MARGIN</span></code>
+times the margin of the search (the <strong>margin search</strong>, one decision for all the cases of a <code class="docutils literal notranslate"><span class="pre">vmap</span></code>).</p>
+<p><strong>Contact without stiffness damping</strong> logs a WARNING that suggests <span class="math notranslate nohighlight">\(\beta = 2/\omega_{\max}\)</span>, which damps the highest
+mode critically and multiplies the step by <span class="math notranslate nohighlight">\(\sqrt2 - 1\)</span>.</p>
+<p><strong>Limits.</strong> Linear cells only (quadratic cells and reduced integration refused); beams (their rotary inertia gives
+a minute step), shells, the augmented Lagrangian, Lagrange multipliers and the consistent mass with contact are
+refused, and so is <code class="docutils literal notranslate"><span class="pre">derivatives=&quot;both&quot;</span></code>.</p>
+</section>
+<section id="th-ti-diffrax">
+<span id="diffrax-solvers-on-the-first-order-form"></span><h2>Diffrax solvers on the first-order form<a class="headerlink" href="#th-ti-diffrax" title="Link to this heading">#</a></h2>
+<p>A scheme given by the name of a Diffrax class or as an instance integrates the first-order form (<code class="docutils literal notranslate"><span class="pre">_FirstOrder</span></code>,
+<code class="docutils literal notranslate"><span class="pre">dyna_jax/analysis/_explicit.py</span></code>) with the state <span class="math notranslate nohighlight">\(\mathbf y = (\mathbf u, \mathbf v, \mathbf e, \text{counts})\)</span>:</p>
+<div class="math notranslate nohighlight" id="equation-eq-ti-first-order">
+<span class="eqno">(9)<a class="headerlink" href="#equation-eq-ti-first-order" title="Link to this equation">#</a></span>\[\mathbf u' = \mathbf v,\qquad \mathbf v' = \mathbf M^{-1}\big(-\mathbf F(t,\mathbf u,\mathbf v)\big),\qquad
+\mathbf e' = \big(0,\ \mathbf P\cdot\mathbf v,\ \mathbf C\mathbf v\cdot\mathbf v\big),\]</div>
+<p><span class="math notranslate nohighlight">\(\mathbf P\)</span> the applied forces (loads, correction, supports), so that <span class="math notranslate nohighlight">\(\mathbf e\)</span> integrates the work and the damping
+dissipation for the energy balance; the held dofs follow their motion (their velocity by <code class="docutils literal notranslate"><span class="pre">jax.jvp</span></code> of the linear
+interpolation of the path, or of the function of time). An adaptive solver (Tsit5 <a class="footnote-reference brackets" href="#footcite-tsitouras2011" id="id14" role="doc-noteref"><span class="fn-bracket">[</span>12<span class="fn-bracket">]</span></a>, Dopri5
+<a class="footnote-reference brackets" href="#footcite-dormand1980" id="id15" role="doc-noteref"><span class="fn-bracket">[</span>13<span class="fn-bracket">]</span></a>, Kvaerno5 <a class="footnote-reference brackets" href="#footcite-kvaerno2004" id="id16" role="doc-noteref"><span class="fn-bracket">[</span>14<span class="fn-bracket">]</span></a>…) takes <code class="docutils literal notranslate"><span class="pre">diffrax.PIDController(rtol,</span> <span class="pre">atol)</span></code> whose norm is
+the root mean square of the errors of <span class="math notranslate nohighlight">\(\mathbf u\)</span> and <span class="math notranslate nohighlight">\(\mathbf v\)</span> on the free dofs, clipped to the instants of the
+path, with <span class="math notranslate nohighlight">\(\texttt{rtol}, \texttt{atol} = 10^{-7}, 10^{-9}\)</span> by default and a smallest step of <span class="math notranslate nohighlight">\(10^{-12}\)</span> of the span
+(below it, the status <code class="docutils literal notranslate"><span class="pre">dt_min_reached</span></code>); a fixed-step solver takes <code class="docutils literal notranslate"><span class="pre">substeps</span></code> steps per interval
+<a class="footnote-reference brackets" href="#footcite-hairer1993" id="id17" role="doc-noteref"><span class="fn-bracket">[</span>15<span class="fn-bracket">]</span></a>. An implicit Diffrax solver with its dense Newton is refused above <code class="docutils literal notranslate"><span class="pre">DENSE_LIMIT</span></code> = 2000 unknowns
+of <span class="math notranslate nohighlight">\(\mathbf y\)</span>; it is allowed, with a WARNING, when its root finder is <code class="docutils literal notranslate"><span class="pre">optimistix.Newton</span></code> with a Krylov solver of
+lineax. A support moving along samples takes the lumped mass there. These solvers take only
+systems without history: no contact, or the frictionless penalty in small sliding (an energy). An explicit one is
+limited by the stability of the highest mode of a full model, and a load pulse shorter than a step can be missed.</p>
+</section>
+<section id="start-restart-and-imposed-motion">
+<h2>Start, restart and imposed motion<a class="headerlink" href="#start-restart-and-imposed-motion" title="Link to this heading">#</a></h2>
+<p><strong>Start</strong> (<code class="docutils literal notranslate"><span class="pre">start=</span></code>, positional): <code class="docutils literal notranslate"><span class="pre">None</span></code> (rest, or the declared <a class="reference internal" href="../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup.initial_velocity" title="dyna_jax.model.Setup.initial_velocity"><code class="xref py py-meth docutils literal notranslate"><span class="pre">initial_velocity()</span></code></a>),
+a <a class="reference internal" href="../api/generated/dyna_jax.analysis.StaticResult.html#dyna_jax.analysis.StaticResult" title="dyna_jax.analysis.StaticResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">StaticResult</span></code></a> (a preload, with its contact state), a
+<a class="reference internal" href="../api/generated/dyna_jax.analysis.TransientState.html#dyna_jax.analysis.TransientState" title="dyna_jax.analysis.TransientState"><code class="xref py py-class docutils literal notranslate"><span class="pre">TransientState</span></code></a> (an exact restart: <span class="math notranslate nohighlight">\(\mathbf u\)</span>, <span class="math notranslate nohighlight">\(\mathbf v\)</span>, <span class="math notranslate nohighlight">\(\mathbf a\)</span>,
+<span class="math notranslate nohighlight">\(\mathbf F_n\)</span>, history) or a mapping of displacement and velocity. The initial acceleration solves
+<span class="math notranslate nohighlight">\(\mathbf M\mathbf a_0 = -\mathbf F(t_0,\mathbf u_0,\mathbf v_0)\)</span> on the free dofs.</p>
+<p><strong>Imposed motion.</strong> Values of the path given per instant are interpolated linearly in time
+(<code class="docutils literal notranslate"><span class="pre">diffrax.LinearInterpolation</span></code>). Loads and imposed displacements may also be functions of time: their velocity and
+acceleration are then exact, by <code class="docutils literal notranslate"><span class="pre">jax.jvp</span></code> of <code class="docutils literal notranslate"><span class="pre">jax.jvp</span></code>.
+Generalized-alpha then holds <span class="math notranslate nohighlight">\(\mathbf u\)</span> and <span class="math notranslate nohighlight">\(\mathbf v\)</span> of the motion at <span class="math notranslate nohighlight">\(t_{n+1}\)</span> and its acceleration at
+<span class="math notranslate nohighlight">\(t_{n+1} + (\alpha_m-\alpha_f)h\)</span>, the instant at which the accelerations of the scheme are of second order, its
+inertia added to <span class="math notranslate nohighlight">\(\mathbf b\)</span>. A support moving along samples at <span class="math notranslate nohighlight">\(\rho_\infty = 1\)</span> keeps an oscillation of period <span class="math notranslate nohighlight">\(2h\)</span>
+in the accelerations and reactions (Newmark’s relations on samples).</p>
+<p><strong>Energy balance</strong> (<code class="docutils literal notranslate"><span class="pre">TransientResult.energy</span></code>): per step, the work of the applied forces <span class="math notranslate nohighlight">\(W \mathrel{+}= \Delta\mathbf
+u\cdot(\mathbf P_n + \mathbf P_{n+1})/2\)</span>, the damping dissipation <span class="math notranslate nohighlight">\(D \mathrel{+}= \Delta\mathbf u\cdot\mathbf C
+(\mathbf v_n + \mathbf v_{n+1})/2\)</span> (central differences: <span class="math notranslate nohighlight">\(\Delta\mathbf u\cdot\mathbf C\mathbf v_{n+1/2}\)</span>), with contact
+the friction dissipation and the work of a drive; the <code class="docutils literal notranslate"><span class="pre">&quot;numerical&quot;</span></code> energy is <span class="math notranslate nohighlight">\(E_0 + W - D - (T + U)\)</span> (minus the
+contact springs and the friction, plus the drive), <span class="math notranslate nohighlight">\(T = \tfrac12\mathbf v\cdot\mathbf M\mathbf v\)</span>, <span class="math notranslate nohighlight">\(U\)</span> the strain
+energy. It is zero to round-off for a linear structure at <span class="math notranslate nohighlight">\(\rho_\infty = 1\)</span>, and measures the numerical dissipation of
+the scheme otherwise.</p>
+</section>
+<section id="th-ti-modes">
+<span id="transient-on-the-modes"></span><h2>Transient on the modes<a class="headerlink" href="#th-ti-modes" title="Link to this heading">#</a></h2>
+<p>With <code class="docutils literal notranslate"><span class="pre">transient_settings(modes=n)</span></code>, a structure is integrated on its <span class="math notranslate nohighlight">\(n\)</span> lowest modes, computed inside the analysis by
+<a class="reference internal" href="../api/generated/dyna_jax.analysis.modal_analysis.html#dyna_jax.analysis.modal_analysis" title="dyna_jax.analysis.modal_analysis"><code class="xref py py-func docutils literal notranslate"><span class="pre">modal_analysis()</span></code></a> at its values (<span class="math notranslate nohighlight">\(\boldsymbol\Phi^{\mathsf T}\mathbf M\boldsymbol\Phi =
+\mathbf I\)</span>, <span class="math notranslate nohighlight">\(\boldsymbol\Phi^{\mathsf T}\mathbf K\boldsymbol\Phi = \boldsymbol\Lambda\)</span>;
+<code class="docutils literal notranslate"><span class="pre">dyna_jax/analysis/_modal_basis.py</span></code>):</p>
+<div class="math notranslate nohighlight" id="equation-eq-ti-modal">
+<span class="eqno">(10)<a class="headerlink" href="#equation-eq-ti-modal" title="Link to this equation">#</a></span>\[\ddot{\mathbf q} + \mathbf C_r\dot{\mathbf q} + \boldsymbol\Lambda\mathbf q = \boldsymbol\Phi^{\mathsf T}\mathbf f(t),
+\qquad \mathbf C_r = \boldsymbol\Phi^{\mathsf T}\mathbf C\boldsymbol\Phi + \operatorname{diag}(2\zeta\omega_j),
+\qquad \mathbf u_f = \boldsymbol\Phi\mathbf q + \big[\mathbf K^{-1} - \boldsymbol\Phi\boldsymbol\Lambda^{-1}
+\boldsymbol\Phi^{\mathsf T}\big]\mathbf f(t),\]</div>
+<p><span class="math notranslate nohighlight">\(\zeta\)</span> the modal ratio of <code class="docutils literal notranslate"><span class="pre">Setup.damping(ratio=)</span></code>, which the analyses of every dof refuse (it is no matrix of
+cells). The bracket is the <strong>mode-acceleration static
+correction</strong> of the modes left out <a class="footnote-reference brackets" href="#footcite-geradin2015" id="id18" role="doc-noteref"><span class="fn-bracket">[</span>16<span class="fn-bracket">]</span></a><a class="footnote-reference brackets" href="#footcite-craig2006" id="id19" role="doc-noteref"><span class="fn-bracket">[</span>17<span class="fn-bracket">]</span></a> (<code class="docutils literal notranslate"><span class="pre">residual=True</span></code> by default; <span class="math notranslate nohighlight">\(\mathbf K\)</span>
+factorized once, solved at the saved instants only, not in <span class="math notranslate nohighlight">\(\mathbf v\)</span>, <span class="math notranslate nohighlight">\(\mathbf a\)</span> nor the energy). The loads are
+projected once by <code class="docutils literal notranslate"><span class="pre">jax.vjp</span></code>. The modal system is integrated as a dense matrix model by generalized-alpha or a Diffrax
+solver (central differences refused). Refused: contact, a correction, an imposed displacement on the path, large
+strains, <span class="math notranslate nohighlight">\(n\)</span> at least the number of free dofs, <code class="docutils literal notranslate"><span class="pre">residual=True</span></code> on a free structure.</p>
+</section>
+<section id="reduced-models-and-matrix-models">
+<h2>Reduced models and matrix models<a class="headerlink" href="#reduced-models-and-matrix-models" title="Link to this heading">#</a></h2>
+<p>A <a class="reference internal" href="../api/generated/dyna_jax.reduction.ReducedModel.html#dyna_jax.reduction.ReducedModel" title="dyna_jax.reduction.ReducedModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">ReducedModel</span></code></a> is integrated by the same schemes on its coordinates and the values of
+its liftings, each implicit step an equation on the rows of its contact pairs; central differences take a step
+computed on the reduced matrices themselves (no cell bound), <span class="math notranslate nohighlight">\(h = 0.9\cdot 4/(c + \sqrt{c^2+4\omega^2})\)</span> with
+<span class="math notranslate nohighlight">\(\omega^2 = \lambda_{\max}(\mathbf K_r + \mathbf W^{\mathsf T}k\mathbf W,\mathbf M_r)\)</span> and
+<span class="math notranslate nohighlight">\(c = \lambda_{\max}(\mathbf C_r,\mathbf M_r)\)</span> (<a class="reference internal" href="reduction.html"><span class="doc">Model reduction</span></a>). A
+<a class="reference internal" href="../api/generated/dyna_jax.model.MatrixModel.html#dyna_jax.model.MatrixModel" title="dyna_jax.model.MatrixModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">MatrixModel</span></code></a> integrates <span class="math notranslate nohighlight">\(\mathbf M\mathbf a + \mathbf C\mathbf v + \mathbf K\mathbf u =
+\sum_i s_i(t)\mathbf f_i + \mathbf c\)</span> without held dofs, generalized-alpha factorizing <span class="math notranslate nohighlight">\(\mathbf S\)</span> once per step size;
+central differences are refused there.</p>
+<div class="dj-differentiable admonition">
+<p class="admonition-title">Differentiability</p>
+<p>The time loop is differentiated by Diffrax’s adjoints, chosen by <code class="docutils literal notranslate"><span class="pre">transient_settings(derivatives=)</span></code>
+(<a class="reference internal" href="../api/analysis.html#dyna_jax.analysis.DERIVATIVES" title="dyna_jax.analysis.DERIVATIVES"><code class="xref py py-data docutils literal notranslate"><span class="pre">DERIVATIVES</span></code></a>):</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;reverse&quot;</span></code> (default, <code class="docutils literal notranslate"><span class="pre">jax.grad</span></code>): <code class="docutils literal notranslate"><span class="pre">diffrax.RecursiveCheckpointAdjoint(checkpoints)</span></code>, by default
+<span class="math notranslate nohighlight">\(\lfloor\sqrt{2n}\rfloor\)</span> checkpoints for <span class="math notranslate nohighlight">\(n\)</span> steps known before the solve, 447 when they are not (central
+differences, adaptive solvers), capped so that they hold at most <code class="docutils literal notranslate"><span class="pre">CHECKPOINT_BYTES</span></code> = <span class="math notranslate nohighlight">\(2^{30}\)</span> bytes of state and
+solver state;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;forward&quot;</span></code> (<code class="docutils literal notranslate"><span class="pre">jax.jvp</span></code>, <code class="docutils literal notranslate"><span class="pre">jax.jacfwd</span></code>, <code class="docutils literal notranslate"><span class="pre">doe.run(gradients=True)</span></code>): <code class="docutils literal notranslate"><span class="pre">diffrax.ForwardMode</span></code>; a <code class="docutils literal notranslate"><span class="pre">jax.jacfwd</span></code> of the
+default reverse mode raises JAX’s error (a custom VJP under a JVP);</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;both&quot;</span></code>: <code class="docutils literal notranslate"><span class="pre">diffrax.DirectAdjoint</span></code>, for second derivatives by <code class="docutils literal notranslate"><span class="pre">jax.jacfwd(jax.grad(...))</span></code>; refused with central
+differences and adaptive solvers, whose number of steps is unknown before the solve;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">diffrax.BacksolveAdjoint</span></code> is refused: the structural schemes have no adjoint equation of their own (their state
+holds the forces of the step and the history).</p></li>
+</ul>
+<p>Inside a step, the step matrix is factorized without gradient and each solve is a <code class="docutils literal notranslate"><span class="pre">jax.lax.custom_linear_solve</span></code>
+(<a class="reference internal" href="linear_algebra.html"><span class="doc">Sparse linear algebra</span></a>); a step with contact is a static equilibrium differentiated implicitly inside the checkpointed
+adjoint (<a class="reference internal" href="differentiation.html"><span class="doc">Differentiation</span></a>). The stable step of central differences and the step sizes of adaptive solvers are
+under <code class="docutils literal notranslate"><span class="pre">stop_gradient</span></code>: the number of steps has no derivative, and a finite difference across a change of that number
+is not a derivative of the analysis. Through impacts and friction the gradient is that of the discrete trajectory; the
+advice is windows of a few impacts (at most about <span class="math notranslate nohighlight">\(2\times10^4\)</span>
+explicit or a few hundred implicit steps), mapped with <code class="docutils literal notranslate"><span class="pre">jax.vmap</span></code>.</p>
+</div>
+</section>
+<section id="limits">
+<h2>Limits<a class="headerlink" href="#limits" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Generalized-alpha takes fixed steps per interval: it has no error estimator and no adaptive step.</p></li>
+<li><p>Central differences: linear cells and the penalty only for contact, lumped mass with contact, reactions of first
+order on a support moving along samples; a stiffness damping is advised with contact.</p></li>
+<li><p>Diffrax solvers: no contact history; implicit ones with a dense Newton up to 2000 unknowns of the first-order form.</p></li>
+<li><p>Beyond the budgets of the exact contact solve (<code class="docutils literal notranslate"><span class="pre">WOODBURY_DOFS</span></code> = 1024 contact dofs, <code class="docutils literal notranslate"><span class="pre">WOODBURY_BYTES</span></code> = <span class="math notranslate nohighlight">\(2^{28}\)</span>
+bytes of <span class="math notranslate nohighlight">\(\mathbf Z\)</span>), the contact steps fall back to Krylov solves preconditioned by <span class="math notranslate nohighlight">\(\mathbf S\)</span> alone, with many
+more host solves per step.</p></li>
+</ul>
+</section>
+<section id="implementation-and-examples">
+<h2>Implementation and examples<a class="headerlink" href="#implementation-and-examples" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Entry and settings: <code class="docutils literal notranslate"><span class="pre">dyna_jax/analysis/transient.py</span></code> (<a class="reference internal" href="../api/generated/dyna_jax.analysis.transient_analysis.html#dyna_jax.analysis.transient_analysis" title="dyna_jax.analysis.transient_analysis"><code class="xref py py-func docutils literal notranslate"><span class="pre">transient_analysis()</span></code></a>,
+<a class="reference internal" href="../api/generated/dyna_jax.analysis.transient_settings.html#dyna_jax.analysis.transient_settings" title="dyna_jax.analysis.transient_settings"><code class="xref py py-func docutils literal notranslate"><span class="pre">transient_settings()</span></code></a>, <a class="reference internal" href="../api/generated/dyna_jax.analysis.TransientSettings.html#dyna_jax.analysis.TransientSettings" title="dyna_jax.analysis.TransientSettings"><code class="xref py py-class docutils literal notranslate"><span class="pre">TransientSettings</span></code></a>,
+<a class="reference internal" href="../api/generated/dyna_jax.analysis.TransientResult.html#dyna_jax.analysis.TransientResult" title="dyna_jax.analysis.TransientResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">TransientResult</span></code></a>, <a class="reference internal" href="../api/generated/dyna_jax.analysis.TransientState.html#dyna_jax.analysis.TransientState" title="dyna_jax.analysis.TransientState"><code class="xref py py-class docutils literal notranslate"><span class="pre">TransientState</span></code></a>).</p></li>
+<li><p>Schemes: <code class="docutils literal notranslate"><span class="pre">dyna_jax/integrators/_schemes.py</span></code> (<code class="docutils literal notranslate"><span class="pre">_coefficients</span></code>, <code class="docutils literal notranslate"><span class="pre">_GeneralizedAlpha</span></code>, <code class="docutils literal notranslate"><span class="pre">_CentralDifference</span></code>,
+<code class="docutils literal notranslate"><span class="pre">_PathSteps</span></code>); private protocol of the systems: <code class="docutils literal notranslate"><span class="pre">dyna_jax/integrators/_system.py</span></code>.</p></li>
+<li><p>The structure as a system and its energy balance: <code class="docutils literal notranslate"><span class="pre">dyna_jax/analysis/_transient_system.py</span></code>; central differences,
+stable step and first-order form: <code class="docutils literal notranslate"><span class="pre">dyna_jax/analysis/_explicit.py</span></code>; modes: <code class="docutils literal notranslate"><span class="pre">dyna_jax/analysis/_modal_basis.py</span></code>;
+reduced and matrix models: <code class="docutils literal notranslate"><span class="pre">dyna_jax/analysis/_reduced.py</span></code>, <code class="docutils literal notranslate"><span class="pre">dyna_jax/analysis/_matrices.py</span></code>.</p></li>
+<li><p>Examples: <a class="reference internal" href="../learn/plot_09_structural_dynamics.html"><span class="doc">Structural dynamics: a step load, damping, time steps and a frequency response</span></a>, <a class="reference internal" href="../user_guide/dynamics.html"><span class="doc">Dynamics: modes, transient and harmonic analyses</span></a>,
+<a class="reference internal" href="../examples/CEA_temporal_comparaison.html"><span class="doc">Squeal of a pin-on-disc: complex eigenvalues against a reduced transient analysis</span></a>; verification against the NAFEMS forced-vibration benchmark 21T in
+<a class="reference internal" href="../verification/verification.html"><span class="doc">Verification: does DynaJAX solve its equations right?</span></a>.</p></li>
+</ul>
+<p>.. rubric:: References</p>
+<div class="docutils container" id="id20">
+</div>
+</section>
+</section>
+<hr class="footnotes docutils" />
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="footcite-kidger2021" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
+<p>Patrick Kidger. <em>On Neural Differential Equations</em>. PhD thesis, University of Oxford, 2021.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-rayleigh1877" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">2</a><span class="fn-bracket">]</span></span>
+<p>John William (Lord Rayleigh) Strutt. <em>The Theory of Sound</em>. Macmillan, London, 1877.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-chung1993" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id3">1</a>,<a role="doc-backlink" href="#id6">2</a>)</span>
+<p>J. Chung and G. M. Hulbert. A time integration algorithm for structural dynamics with improved numerical dissipation: the generalized-α method. <em>Journal of Applied Mechanics</em>, 60(2):371–375, 1993. <a class="reference external" href="https://doi.org/10.1115/1.2900803">doi:10.1115/1.2900803</a>.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-newmark1959" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id4">4</a><span class="fn-bracket">]</span></span>
+<p>Nathan M. Newmark. A method of computation for structural dynamics. <em>Journal of the Engineering Mechanics Division, ASCE</em>, 85(EM3):67–94, 1959.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-hilber1977" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id5">5</a><span class="fn-bracket">]</span></span>
+<p>Hans M. Hilber, Thomas J. R. Hughes, and Robert L. Taylor. Improved numerical dissipation for time integration algorithms in structural dynamics. <em>Earthquake Engineering &amp; Structural Dynamics</em>, 5(3):283–292, 1977.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-hughes2000" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>6<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id7">1</a>,<a role="doc-backlink" href="#id11">2</a>)</span>
+<p>Thomas J. R. Hughes. <em>The Finite Element Method: Linear Static and Dynamic Finite Element Analysis</em>. Dover Publications, Mineola, NY, 2000.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-simotarnow1992" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id8">7</a><span class="fn-bracket">]</span></span>
+<p>J. C. Simo and N. Tarnow. The discrete energy-momentum method. Conserving algorithms for nonlinear elastodynamics. <em>Zeitschrift für angewandte Mathematik und Physik</em>, 43(5):757–792, 1992.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-kuhl1999" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id9">8</a><span class="fn-bracket">]</span></span>
+<p>D. Kuhl and M. A. Crisfield. Energy-conserving and decaying algorithms in non-linear structural dynamics. <em>International Journal for Numerical Methods in Engineering</em>, 45(5):569–599, 1999.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-belytschko2014" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id10">9</a><span class="fn-bracket">]</span></span>
+<p>Ted Belytschko, Wing Kam Liu, Brian Moran, and Khalil I. Elkhodary. <em>Nonlinear Finite Elements for Continua and Structures</em>. Wiley, Chichester, 2 edition, 2014.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-wilkinson1965" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id12">10</a><span class="fn-bracket">]</span></span>
+<p>J. H. Wilkinson. <em>The Algebraic Eigenvalue Problem</em>. Clarendon Press, Oxford, 1965.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-demmel1997" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id13">11</a><span class="fn-bracket">]</span></span>
+<p>James W. Demmel. <em>Applied Numerical Linear Algebra</em>. SIAM, Philadelphia, 1997.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-tsitouras2011" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id14">12</a><span class="fn-bracket">]</span></span>
+<p>Ch. Tsitouras. Runge-Kutta pairs of order 5(4) satisfying only the first column simplifying assumption. <em>Computers &amp; Mathematics with Applications</em>, 62(2):770–775, 2011.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-dormand1980" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id15">13</a><span class="fn-bracket">]</span></span>
+<p>J. R. Dormand and P. J. Prince. A family of embedded Runge-Kutta formulae. <em>Journal of Computational and Applied Mathematics</em>, 6(1):19–26, 1980.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-kvaerno2004" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id16">14</a><span class="fn-bracket">]</span></span>
+<p>Anne Kværnø. Singly diagonally implicit Runge-Kutta methods with an explicit first stage. <em>BIT Numerical Mathematics</em>, 44(3):489–502, 2004.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-hairer1993" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id17">15</a><span class="fn-bracket">]</span></span>
+<p>E. Hairer, S. P. Nørsett, and G. Wanner. <em>Solving Ordinary Differential Equations I: Nonstiff Problems</em>. Springer, Berlin, 2 edition, 1993.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-geradin2015" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id18">16</a><span class="fn-bracket">]</span></span>
+<p>Michel Géradin and Daniel J. Rixen. <em>Mechanical Vibrations: Theory and Application to Structural Dynamics</em>. Wiley, Chichester, 3 edition, 2015.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-craig2006" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id19">17</a><span class="fn-bracket">]</span></span>
+<p>Roy R. Craig and Andrew J. Kurdila. <em>Fundamentals of Structural Dynamics</em>. Wiley, Hoboken, NJ, 2 edition, 2006.</p>
+</aside>
+</aside>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="eigenproblems.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Eigenproblems</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="frequency_response.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Frequency response</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-ti-semidiscrete">The semi-discrete equation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-ti-galpha">Generalized-alpha (implicit)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-ti-central">Central differences (explicit)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-ti-diffrax">Diffrax solvers on the first-order form</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#start-restart-and-imposed-motion">Start, restart and imposed motion</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-ti-modes">Transient on the modes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reduced-models-and-matrix-models">Reduced models and matrix models</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#limits">Limits</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#implementation-and-examples">Implementation and examples</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Sacha Durain.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 19 Dec 2026.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>How to predict brake squeal (complex eigenvalue analysis) &#8212; DynaJAX</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/dynajax.css?v=f5b3d650" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'howto/brake_squeal';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://sdurain.github.io/dynajax/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://sdurain.github.io/dynajax/dev/howto/brake_squeal.html" />
+    <link rel="icon" href="../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="How to build and use a reduced model" href="reduced_model.html" />
+    <link rel="prev" title="How to model contact with friction" href="contact_with_friction.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="dev" />
+    <meta name="docbuild:last-update" content="19 Dec 2026"/>
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs..."
+         aria-label="Search the docs..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo-light.svg" class="logo__image only-light" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+    <img src="../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+  
+  
+    <p class="title logo__title">DynaJAX</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="read_a_model.html">How to read a model from a file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="modes_and_frf.html">How to compute modes and a frequency response</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contact_with_friction.html">How to model contact with friction</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">How to predict brake squeal (complex eigenvalue analysis)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reduced_model.html">How to build and use a reduced model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gradient.html">How to compute and check a gradient</a></li>
+<li class="toctree-l1"><a class="reference internal" href="many_designs.html">How to evaluate many designs at once</a></li>
+<li class="toctree-l1"><a class="reference internal" href="run_on_a_gpu.html">How to run on a GPU</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">How-to guides</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">How to predict brake squeal (complex eigenvalue analysis)</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="how-to-predict-brake-squeal-complex-eigenvalue-analysis">
+<h1>How to predict brake squeal (complex eigenvalue analysis)<a class="headerlink" href="#how-to-predict-brake-squeal-complex-eigenvalue-analysis" title="Link to this heading">#</a></h1>
+<p>The complex eigenvalue analysis (<a class="reference internal" href="../reference/glossary.html#term-CEA"><span class="xref std std-term">CEA</span></a>) linearizes a structure about a sliding equilibrium with friction and
+looks for modes of positive real part: the unstable modes that the squeal of a brake grows from.</p>
+<p><strong>The steps</strong>, each a public entry:</p>
+<ol class="arabic simple">
+<li><p><strong>The sliding equilibrium.</strong> A contact with <code class="docutils literal notranslate"><span class="pre">friction=</span></code> and a moving master, <code class="docutils literal notranslate"><span class="pre">drive=&quot;rotation&quot;</span></code> with <code class="docutils literal notranslate"><span class="pre">omega=</span></code> for
+a disc (<a class="reference internal" href="contact_with_friction.html"><span class="doc">How to model contact with friction</span></a>, <a class="reference internal" href="../user_guide/contact.html"><span class="doc">Contact and friction</span></a>), solved by
+<a class="reference internal" href="../api/generated/dyna_jax.analysis.static_analysis.html#dyna_jax.analysis.static_analysis" title="dyna_jax.analysis.static_analysis"><code class="xref py py-func docutils literal notranslate"><span class="pre">static_analysis()</span></code></a>.</p></li>
+<li><p><strong>The linearization</strong> about it: <a class="reference internal" href="../api/generated/dyna_jax.analysis.linearize.html#dyna_jax.analysis.linearize" title="dyna_jax.analysis.linearize"><code class="xref py py-func docutils literal notranslate"><span class="pre">linearize()</span></code></a> gives the stiffness (nonsymmetric with
+friction), the mass and the damping.</p></li>
+<li><p><strong>The complex modes</strong>: <a class="reference internal" href="../api/generated/dyna_jax.analysis.modal_analysis.html#dyna_jax.analysis.modal_analysis" title="dyna_jax.analysis.modal_analysis"><code class="xref py py-func docutils literal notranslate"><span class="pre">modal_analysis()</span></code></a> with <code class="docutils literal notranslate"><span class="pre">C=</span></code> and
+<code class="docutils literal notranslate"><span class="pre">modal_settings(symmetric=False)</span></code>; a positive real part is unstable.</p></li>
+<li><p><strong>Along the friction</strong>: the same at each friction coefficient, or by <a class="reference internal" href="../reference/glossary.html#term-homotopy"><span class="xref std std-term">homotopy</span></a>
+(<code class="docutils literal notranslate"><span class="pre">modal_settings(method=&quot;homotopy&quot;)</span></code>, <a class="reference internal" href="../api/generated/dyna_jax.reduction.homotopy_basis.html#dyna_jax.reduction.homotopy_basis" title="dyna_jax.reduction.homotopy_basis"><code class="xref py py-func docutils literal notranslate"><span class="pre">homotopy_basis()</span></code></a> for a reduced model), to follow
+and name each mode.</p></li>
+</ol>
+<p><strong>The model</strong>: the coarse disc brake of Sadet et al. (<code class="docutils literal notranslate"><span class="pre">examples/geom_usecase/sadet_brake_coarse.msh</span></code>), two pads
+pressed on a disc that turns, a friction coefficient of 0.6. This function is that of the script that draws the
+figure below, <code class="docutils literal notranslate"><span class="pre">tools/site/brake_image.py</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">brake</span><span class="p">(</span><span class="n">friction</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">dj</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">Structure</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The coarse brake pressed at 25 bar, its disc turning at 8.17 rad/s (the notebook's model)."""</span>
+    <span class="n">deck</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">exchange</span><span class="o">.</span><span class="n">read_deck</span><span class="p">(</span><span class="n">ROOT</span> <span class="o">/</span> <span class="s2">"examples"</span> <span class="o">/</span> <span class="s2">"geom_usecase"</span> <span class="o">/</span> <span class="s2">"sadet_brake_coarse.msh"</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s2">"m"</span><span class="p">)</span>
+    <span class="n">mesh</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">Mesh</span><span class="o">.</span><span class="n">from_deck</span><span class="p">(</span><span class="n">deck</span><span class="p">)</span>
+    <span class="n">ground</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">node_sets</span><span class="p">[</span><span class="s2">"GROUND"</span><span class="p">]</span>
+    <span class="n">mesh</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">with_cells</span><span class="p">(</span><span class="s2">"spring1"</span><span class="p">,</span> <span class="n">ground</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">],</span> <span class="n">element_set</span><span class="o">=</span><span class="s2">"GROUND"</span><span class="p">)</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">Setup</span><span class="p">(</span><span class="n">mesh</span><span class="p">)</span>
+    <span class="n">damping</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"damping_mass"</span><span class="p">:</span> <span class="mf">25.0</span><span class="p">,</span> <span class="s2">"damping_stiffness"</span><span class="p">:</span> <span class="mf">5e-8</span><span class="p">}</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">material</span><span class="p">(</span><span class="s2">"disc"</span><span class="p">,</span> <span class="n">E</span><span class="o">=</span><span class="mf">130e9</span><span class="p">,</span> <span class="n">nu</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">rho</span><span class="o">=</span><span class="mf">7200.0</span><span class="p">,</span> <span class="o">**</span><span class="n">damping</span><span class="p">)</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">material</span><span class="p">(</span><span class="s2">"plate"</span><span class="p">,</span> <span class="n">E</span><span class="o">=</span><span class="mf">170e9</span><span class="p">,</span> <span class="n">nu</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">rho</span><span class="o">=</span><span class="mf">7300.0</span><span class="p">,</span> <span class="o">**</span><span class="n">damping</span><span class="p">)</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">material</span><span class="p">(</span><span class="s2">"lining"</span><span class="p">,</span> <span class="n">law</span><span class="o">=</span><span class="s2">"orthotropic_elastic"</span><span class="p">,</span> <span class="n">rho</span><span class="o">=</span><span class="mf">2600.0</span><span class="p">,</span> <span class="n">Ex</span><span class="o">=</span><span class="mf">6.5e9</span><span class="p">,</span> <span class="n">Ey</span><span class="o">=</span><span class="mf">6.5e9</span><span class="p">,</span> <span class="n">Ez</span><span class="o">=</span><span class="mf">3.5e9</span><span class="p">,</span> <span class="n">nu_xy</span><span class="o">=</span><span class="mf">0.15</span><span class="p">,</span>
+                   <span class="n">nu_yz</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">nu_xz</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">G_xy</span><span class="o">=</span><span class="mf">6.5e9</span> <span class="o">/</span> <span class="mf">2.3</span><span class="p">,</span> <span class="n">G_yz</span><span class="o">=</span><span class="mf">1e9</span><span class="p">,</span> <span class="n">G_xz</span><span class="o">=</span><span class="mf">1e9</span><span class="p">,</span> <span class="o">**</span><span class="n">damping</span><span class="p">)</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="s2">"disc"</span><span class="p">,</span> <span class="n">cells</span><span class="o">=</span><span class="s2">"DISC"</span><span class="p">)</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="s2">"plate"</span><span class="p">,</span> <span class="n">cells</span><span class="o">=</span><span class="s2">"PLATE"</span><span class="p">)</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="s2">"lining"</span><span class="p">,</span> <span class="n">cells</span><span class="o">=</span><span class="s2">"LINING"</span><span class="p">)</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">elements</span><span class="p">(</span><span class="s2">"ground"</span><span class="p">,</span> <span class="n">cells</span><span class="o">=</span><span class="s2">"GROUND"</span><span class="p">,</span> <span class="n">formulation</span><span class="o">=</span><span class="s2">"spring"</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="mf">0.25879</span><span class="p">)</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">displacement</span><span class="p">(</span><span class="s2">"hub"</span><span class="p">,</span> <span class="n">nodes</span><span class="o">=</span><span class="s2">"HUB"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">displacement</span><span class="p">(</span><span class="s2">"guide"</span><span class="p">,</span> <span class="n">nodes</span><span class="o">=</span><span class="s2">"GUIDE"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">pressure</span><span class="p">(</span><span class="s2">"press"</span><span class="p">,</span> <span class="n">facets</span><span class="o">=</span><span class="s2">"BACK"</span><span class="p">,</span> <span class="n">p</span><span class="o">=</span><span class="mf">25e5</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">side</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"IN"</span><span class="p">,</span> <span class="s2">"OUT"</span><span class="p">):</span>
+        <span class="n">model</span><span class="o">.</span><span class="n">contact</span><span class="p">(</span><span class="sa">f</span><span class="s2">"rub_</span><span class="si">{</span><span class="n">side</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">slave</span><span class="o">=</span><span class="sa">f</span><span class="s2">"CONTACT_</span><span class="si">{</span><span class="n">side</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">master</span><span class="o">=</span><span class="sa">f</span><span class="s2">"TARGET_</span><span class="si">{</span><span class="n">side</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">friction</span><span class="o">=</span><span class="n">friction</span><span class="p">,</span>
+                      <span class="n">method</span><span class="o">=</span><span class="s2">"lagrange"</span><span class="p">,</span> <span class="n">drive</span><span class="o">=</span><span class="s2">"rotation"</span><span class="p">,</span> <span class="n">omega</span><span class="o">=</span><span class="mf">8.17</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="s2">"z"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">model</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+</pre></div>
+</div>
+<p><strong>The analysis</strong>, the end of the same script (about a minute on the CPU):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pressed</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">static_analysis</span><span class="p">(</span><span class="n">structure</span><span class="p">)</span>
+<span class="n">lin</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">linearize</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="n">pressed</span><span class="p">,</span> <span class="n">slip_damping</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">modes</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">modal_analysis</span><span class="p">(</span><span class="n">lin</span><span class="o">.</span><span class="n">stiffness</span><span class="p">,</span> <span class="n">lin</span><span class="o">.</span><span class="n">mass</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="n">C</span><span class="o">=</span><span class="n">lin</span><span class="o">.</span><span class="n">damping</span><span class="p">,</span>
+                                   <span class="n">settings</span><span class="o">=</span><span class="n">dj</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">modal_settings</span><span class="p">(</span><span class="n">symmetric</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+<span class="n">k</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">modes</span><span class="o">.</span><span class="n">eigenvalues</span><span class="o">.</span><span class="n">real</span><span class="p">))</span>
+<span class="n">_log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"most unstable mode </span><span class="si">%d</span><span class="s2">: </span><span class="si">%.1f</span><span class="s2"> Hz, real part </span><span class="si">%.1f</span><span class="s2"> 1/s"</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">modes</span><span class="o">.</span><span class="n">eigenvalues</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">imag</span><span class="p">)</span> <span class="o">/</span> <span class="mf">6.283185</span><span class="p">,</span>
+          <span class="nb">float</span><span class="p">(</span><span class="n">modes</span><span class="o">.</span><span class="n">eigenvalues</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">real</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>The most unstable mode is at 15.39 kHz, with a real part of +6005 1/s (the article gives 15.38 kHz).</p>
+<figure class="align-default" id="id1">
+<a class="reference internal image-reference" href="../_images/brake-squeal.png"><img alt="The unstable complex mode of the disc brake" src="../_images/brake-squeal.png" style="width: 70%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">The mode that squeals: its displacement along the axis of the disc, amplified.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p><strong>Worked cases</strong>, run and explained step by step:
+<a class="reference internal" href="../examples/CEA_homotopique.html"><span class="doc">Complex eigenvalue analysis of the brake of Sadet et al.: FOM, ROM and ROM + homotopy</span></a> (the disc brake of Sadet et al., by the full model, a reduced model and the
+homotopy) and <a class="reference internal" href="../examples/CEA_temporal_comparaison.html"><span class="doc">Squeal of a pin-on-disc: complex eigenvalues against a reduced transient analysis</span></a> (a pin-on-disc: its CEA against its reduced
+transient). The method and its derivatives: <a class="reference internal" href="../theory/eigenproblems.html"><span class="doc">Eigenproblems</span></a>.</p>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="contact_with_friction.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">How to model contact with friction</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="reduced_model.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">How to build and use a reduced model</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Sacha Durain.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 19 Dec 2026.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

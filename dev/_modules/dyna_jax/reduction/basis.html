@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>dyna_jax.reduction.basis &#8212; DynaJAX</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/dynajax.css?v=f5b3d650" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/dyna_jax/reduction/basis';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://sdurain.github.io/dynajax/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://sdurain.github.io/dynajax/dev/_modules/dyna_jax/reduction/basis.html" />
+    <link rel="icon" href="../../../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="dev" />
+    <meta name="docbuild:last-update" content="19 Dec 2026"/>
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs..."
+         aria-label="Search the docs..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo-light.svg" class="logo__image only-light" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+    <img src="../../../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+  
+  
+    <p class="title logo__title">DynaJAX</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">dyna_jax.reduction.basis</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for dyna_jax.reduction.basis</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""The blocks of a reduction basis and their concatenation (task RB1, decision</span>
+<span class="sd">``docs/decisions/2026-12-03-reduction-basis.md``)::</span>
+
+<span class="sd">    K, M = structure.stiffness(), structure.mass()</span>
+<span class="sd">    modal = dj.analysis.modal_analysis(K, M, 50, cache="results/modes.npz")          # Phi, the free modes</span>
+<span class="sd">    static = dj.reduction.static_basis(structure, ["rub", "loads"], cache="results/static.npz")</span>
+<span class="sd">    basis = dj.reduction.concatenate_basis([modal.modes, static], orthonormal=K)     # B^T K B = I</span>
+<span class="sd">    reduced = dj.reduction.reduce(basis, structure, keep="TOP")                      # the reduced model</span>
+
+<span class="sd">**The static basis** (`static_basis`) holds the static responses that a basis of free modes misses: for a contact,</span>
+<span class="sd">Psi = K^-1 G^T, one column per direction of each of its pairs (G the rows of their relative motion,</span>
+<span class="sd">`model.contact._relative_rows`: the static modes of the contact of the thesis); for ``"loads"``, Psi_f = K^-1 F, one</span>
+<span class="sd">column per named value of a force, a pressure, a gravity, an imposed displacement (its load -K_fp L, L its lifting)</span>
+<span class="sd">and a right-hand side of a linear relation (`model.Structure.load` is linear in these values: F its derivative). With</span>
+<span class="sd">Psi_f, the static of the reduced model is that of the full one whenever the forces of the contact and the loads are</span>
+<span class="sd">those of the pairs and of the declarations. One factorization of K on the free dofs (symmetric positive definite: the</span>
+<span class="sd">symmetric path of `linalg.factorize`, the default backend of the host, PARDISO with Intel MKL) gives every column, by</span>
+<span class="sd">blocks of `CHUNK` right-hand sides. A body that the force of a support driven by a force holds with the contact</span>
+<span class="sd">(``Structure.topology.drive_holds``, decision ``2026-12-03-linear-constraints.md``) has K singular: the masters of</span>
+<span class="sd">those supports are held (K_h, a fixed-interface basis of Craig and Bampton), every column zero there, and their</span>
+<span class="sd">constraint modes R = [I; -K_h^-1 K_hm] are appended (the motion of each master with the rest free: a rigid motion of</span>
+<span class="sd">the body, of no stiffness).</span>
+
+<span class="sd">**The concatenation** (`concatenate_basis`) puts the blocks side by side, X [n, c], and with ``orthonormal=A`` (K or M)</span>
+<span class="sd">gives B = X T, B^T A B = I: the Gram matrix X^T A X (`_structure.products`: by blocks of columns, on threads), scaled to</span>
+<span class="sd">a unit diagonal, its ``eigh``, the directions of eigenvalue below ``tol`` times the largest (`DEPENDENT`) and the</span>
+<span class="sd">columns of no energy dropped (a complete basis leaves its static modes dependent to the round-off), T = D^-1 V s^-1/2.</span>
+<span class="sd">The method of the basis of ``analysis.reduced_model``, whose</span>
+<span class="sd">Gram matrix came from the identities of the free modes and of the static modes: here A is applied, whatever the blocks.</span>
+<span class="sd">B is formed in place of X, by blocks of rows: the peak of memory is X and the blocks given (the basis of the pin-disc of</span>
+<span class="sd">case 736 of the pin-disc, 337 074 free dofs by 1379 columns: 3.7 GB each).</span>
+
+<span class="sd">**The basis of the homotopy** (`homotopy_basis`, task T02.12, decision ``docs/decisions/2026-12-17-reduced-cea.md``)</span>
+<span class="sd">is that of ``modal_settings(method="homotopy")`` of `analysis.modal_analysis` (`linalg._homotopy._basis`, the same</span>
+<span class="sd">code): the real modes of a symmetric nominal problem and the static corrections of their series of the homotopy</span>
+<span class="sd">perturbation, M0-orthonormal, built once (at a friction of reference) and returned without its columns set aside, for</span>
+<span class="sd">``linearize(structure, static, basis=system.free_dofs(T))`` at every equilibrium: the CEA reduced on one basis.</span>
+
+<span class="sd">Everything here is on the host (NumPy, SciPy), without derivative, but the basis of the homotopy, computed in JAX on</span>
+<span class="sd">the device of the matrices and returned to the host; the analyses of the reduced model differentiate its live values</span>
+<span class="sd">(`reduction.reduce`), those of ``linearize(..., basis=)`` its basis and its values.</span>
+
+<span class="sd">Messages (loggers ``dyna_jax.reduction.basis``): INFO, the factorization, the columns and their times, the columns</span>
+<span class="sd">kept and dropped by the concatenation, the vectors of the basis of the homotopy, and with ``cache=`` whether the file</span>
+<span class="sd">was read (or why not) and written;</span>
+<span class="sd">WARNING, a file that could not be written (the result is returned all the same); DEBUG, the dropped directions.</span>
+<span class="sd">"""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">jax</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">jax.numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jnp</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">scipy.sparse</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">jax.tree_util</span><span class="w"> </span><span class="kn">import</span> <span class="n">register_pytree_node_class</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">dyna_jax.linalg</span><span class="w"> </span><span class="kn">import</span> <span class="n">_devices</span><span class="p">,</span> <span class="n">_homotopy</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dyna_jax.linalg.backends</span><span class="w"> </span><span class="kn">import</span> <span class="n">SingularMatrixError</span><span class="p">,</span> <span class="n">_factorize</span><span class="p">,</span> <span class="n">_host_default</span><span class="p">,</span> <span class="n">_label</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dyna_jax.linalg.eigen</span><span class="w"> </span><span class="kn">import</span> <span class="n">Options</span><span class="p">,</span> <span class="n">_integer</span><span class="p">,</span> <span class="n">_is_dense</span><span class="p">,</span> <span class="n">_options</span><span class="p">,</span> <span class="n">_size</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dyna_jax.linalg.eigen_complex</span><span class="w"> </span><span class="kn">import</span> <span class="n">_complex_check</span><span class="p">,</span> <span class="n">_complex_method</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dyna_jax.linalg.sparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">SparseMatrix</span><span class="p">,</span> <span class="n">_CSCStructure</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dyna_jax.model.structure</span><span class="w"> </span><span class="kn">import</span> <span class="n">Structure</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dyna_jax.reduction</span><span class="w"> </span><span class="kn">import</span> <span class="n">_cache</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dyna_jax.reduction</span><span class="w"> </span><span class="kn">import</span> <span class="n">_structure</span> <span class="k">as</span> <span class="n">_on</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dyna_jax.reduction._structure</span><span class="w"> </span><span class="kn">import</span> <span class="n">CHUNK</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sequence</span>
+
+<span class="n">_log</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+
+<span class="c1">#: Eigenvalue of the Gram matrix in the matrix of ``orthonormal=``, scaled to a unit diagonal (each column of X of</span>
+<span class="c1">#: unit energy), relative to its largest, under which a direction of X is dropped as dependent on the others (the</span>
+<span class="c1">#: default of ``tol``): a complete basis (every mode) leaves its static modes dependent to the round-off (eigenvalues</span>
+<span class="c1">#: near 1e-15), and a direction kept at s carries the errors of eigh over s (about 1e-16 n / s) into B^T A B = I.</span>
+<span class="n">DEPENDENT</span> <span class="o">=</span> <span class="mf">1e-12</span>
+<span class="c1">#: A constraint mode of `static_basis` (a rigid motion of a body) whose energy in the matrix of ``orthonormal=``,</span>
+<span class="c1">#: relative to the largest diagonal entry of that matrix times its squared norm, is below this has none there: B^T A</span>
+<span class="c1">#: B = I cannot hold (the stiffness K), `concatenate_basis` refuses it. Measured on the pin-disc of case 736 (the blade</span>
+<span class="c1">#: held by the force of its ends, 03/12): 1.2e-19 in K, 5.1e-3 in M.</span>
+<span class="n">NO_ENERGY</span> <span class="o">=</span> <span class="mf">1e-10</span>
+<span class="c1">#: Rows of B per product X T (`concatenate_basis`, in place of X: the memory of one block, ROWS x m floats).</span>
+<span class="n">ROWS</span> <span class="o">=</span> <span class="mi">4096</span>
+<span class="c1">#: The source files whose code computes the static basis from K, G and F (its key with ``cache=``, `reduction._cache`):</span>
+<span class="c1">#: the factorizations and the solves, and this module.</span>
+<span class="n">CODE</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"linalg"</span><span class="p">,</span> <span class="s2">"reduction/basis.py"</span><span class="p">,</span> <span class="s2">"reduction/_cache.py"</span><span class="p">)</span>
+<span class="c1">#: `linalg._homotopy._basis` compiled whole, once per shape and settings: op by op, each sparse product on the basis</span>
+<span class="c1">#: gathers x on the entries of K ([nnz, p] in memory: 35 GB on the brake of the paper, more than the GPU holds);</span>
+<span class="c1">#: compiled, XLA fuses the gather into the sum (measured: the same eigenvalues, 2.8 s against 11 s on 3 240 dofs)</span>
+<span class="n">_BASIS</span> <span class="o">=</span> <span class="n">jax</span><span class="o">.</span><span class="n">jit</span><span class="p">(</span><span class="n">_homotopy</span><span class="o">.</span><span class="n">_basis</span><span class="p">,</span> <span class="n">static_argnums</span><span class="o">=</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+
+
+<div class="viewcode-block" id="StaticBasis">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.reduction.StaticBasis.html#dyna_jax.reduction.StaticBasis">[docs]</a>
+<span class="nd">@register_pytree_node_class</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">StaticBasis</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The static responses of `static_basis`, on the free dofs of the structure (host).</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    vectors : [n_free, k] float64 (NumPy), one column per static response, in the order of ``what``: per contact one</span>
+<span class="sd">        per direction of each pair (``d`` per pair), then one per load value, then the constraint modes</span>
+<span class="sd">    sources : k strings, where each column comes from: ``"rub[12].z"`` (the contact ``rub``, its pair 12, the direction</span>
+<span class="sd">        z of its relative motion), ``"press.z"`` (a load value: the key of its named value), ``"ends.z_force: constraint</span>
+<span class="sd">        mode"`` (the motion of the master of a support driven by a force, the rest free)</span>
+<span class="sd">    constraint : the columns of the constraint modes (a tuple of int): rigid motions of no stiffness, which</span>
+<span class="sd">        `concatenate_basis` orthonormalizes by the mass only</span>
+
+<span class="sd">    A block of `concatenate_basis` (``concatenate_basis([modal.modes, static], orthonormal=K)``); ``np.asarray(static)``</span>
+<span class="sd">    gives ``vectors``. A JAX pytree (``vectors`` its leaf, the rest static).</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">vectors</span><span class="p">,</span> <span class="n">sources</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">,</span> <span class="n">constraint</span><span class="p">:</span> <span class="nb">tuple</span> <span class="o">=</span> <span class="p">()):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">vectors</span> <span class="o">=</span> <span class="n">vectors</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">sources</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">sources</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">constraint</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">j</span><span class="p">)</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">constraint</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">tree_flatten</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Flatten for JAX: the vectors are the child, the sources and the constraint are static.</span>
+
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vectors</span><span class="p">,),</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">sources</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">constraint</span><span class="p">)</span>
+
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">tree_unflatten</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">aux</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">children</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">StaticBasis</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Rebuild the basis from its static ``aux`` and its ``children`` (the pytree protocol of JAX).</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        aux : object</span>
+<span class="sd">            The sources and the constraint, as `tree_flatten` gave them.</span>
+<span class="sd">        children : tuple</span>
+<span class="sd">            The vectors, as `tree_flatten` gave them.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">children</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="o">*</span><span class="n">aux</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">shape</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The shape of the vectors array."""</span>
+        <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vectors</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__array__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vectors</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">out</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span> <span class="k">if</span> <span class="n">copy</span> <span class="k">else</span> <span class="n">out</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="n">constraint</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">constraint</span><span class="p">)</span>
+        <span class="n">contacts</span><span class="p">,</span> <span class="n">loads</span> <span class="o">=</span> <span class="p">{},</span> <span class="mi">0</span>
+        <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">source</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">sources</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">constraint</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="k">if</span> <span class="s2">"["</span> <span class="ow">in</span> <span class="n">source</span><span class="p">:</span>
+                <span class="n">name</span> <span class="o">=</span> <span class="n">source</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"["</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+                <span class="n">contacts</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">contacts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">loads</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="n">parts</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">count</span><span class="si">}</span><span class="s2"> of the contact </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">count</span> <span class="ow">in</span> <span class="n">contacts</span><span class="o">.</span><span class="n">items</span><span class="p">()]</span>
+        <span class="n">parts</span> <span class="o">+=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">loads</span><span class="si">}</span><span class="s2"> load values"</span><span class="p">]</span> <span class="k">if</span> <span class="n">loads</span> <span class="k">else</span> <span class="p">[]</span>
+        <span class="n">parts</span> <span class="o">+=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">constraint</span><span class="p">)</span><span class="si">}</span><span class="s2"> constraint modes"</span><span class="p">]</span> <span class="k">if</span> <span class="n">constraint</span> <span class="k">else</span> <span class="p">[]</span>
+        <span class="n">shape</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">shape</span>
+        <span class="n">size</span> <span class="o">=</span> <span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2"> columns on </span><span class="si">{</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span><span class="si">}</span><span class="s2"> free dofs"</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span> <span class="k">else</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">sources</span><span class="p">)</span><span class="si">}</span><span class="s2"> columns, vectors </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>        <span class="c1"># a leaf mapped by jax.vmap: not [n, k]</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"StaticBasis(</span><span class="si">{</span><span class="n">size</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="s1">'none'</span><span class="si">}</span><span class="s2">)"</span></div>
+
+
+
+<div class="viewcode-block" id="static_basis">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.reduction.static_basis.html#dyna_jax.reduction.static_basis">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">static_basis</span><span class="p">(</span><span class="n">structure</span><span class="p">:</span> <span class="n">Structure</span><span class="p">,</span> <span class="n">what</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">values</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span>
+                 <span class="n">cache</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">backend</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">StaticBasis</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Compute the static responses of ``structure`` as a `StaticBasis` of columns on its free dofs.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    structure : Structure</span>
+<span class="sd">        A built model that its displacements hold.</span>
+<span class="sd">    what : str or list of str</span>
+<span class="sd">        Contact names (``K^-1 G^T``, one column per direction of each pair) and ``"loads"`` (``K^-1 F``, one column per</span>
+<span class="sd">        load value, a number each). Contacts in declaration order, ``"loads"`` last.</span>
+<span class="sd">    values : dict, optional</span>
+<span class="sd">        Named values (partial). Not traced.</span>
+<span class="sd">    cache : str or Path, optional</span>
+<span class="sd">        A file read back when it holds these columns, written otherwise.</span>
+<span class="sd">    backend : str, optional</span>
+<span class="sd">        Sparse solver of the factorization of K (host only). Default: the default of the host.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    StaticBasis</span>
+<span class="sd">        A block for `concatenate_basis`. On the host, without derivative.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    See ``docs/guide/reduction.md#static_basis``.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; static = dj.reduction.static_basis(structure, ["rub", "loads"], cache="results/static.npz")</span>
+<span class="sd">    """</span>
+    <span class="n">began</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="n">Structure</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"static_basis: takes a Structure (setup.build()), got </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">structure</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">_on</span><span class="o">.</span><span class="n">concrete</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="s2">"static_basis: the static basis is built on the host from concrete values: call it outside "</span>
+                 <span class="s2">"jax.jit, jax.vmap and jax.grad (the analyses of the reduced model are differentiable in the live "</span>
+                 <span class="s2">"values)"</span><span class="p">)</span>
+    <span class="n">contacts</span><span class="p">,</span> <span class="n">loaded</span> <span class="o">=</span> <span class="n">_what</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="n">what</span><span class="p">)</span>
+    <span class="n">impl</span> <span class="o">=</span> <span class="n">_on</span><span class="o">.</span><span class="n">host_backend</span><span class="p">(</span><span class="n">backend</span><span class="p">,</span> <span class="s2">"static_basis"</span><span class="p">)</span>
+    <span class="n">_on</span><span class="o">.</span><span class="n">check_contacts</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="s2">"static_basis"</span><span class="p">,</span> <span class="n">contacts</span><span class="p">)</span>
+    <span class="n">_on</span><span class="o">.</span><span class="n">held</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="s2">"static_basis"</span><span class="p">)</span>
+    <span class="n">params</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">structure</span><span class="o">.</span><span class="n">_merged</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="s2">"static_basis"</span><span class="p">)</span>
+    <span class="n">dofmap</span><span class="p">,</span> <span class="n">d</span> <span class="o">=</span> <span class="n">structure</span><span class="o">.</span><span class="n">dofmap</span><span class="p">,</span> <span class="n">structure</span><span class="o">.</span><span class="n">dofmap</span><span class="o">.</span><span class="n">dofs_per_node</span>
+    <span class="n">K</span> <span class="o">=</span> <span class="n">structure</span><span class="o">.</span><span class="n">stiffness</span><span class="p">(</span><span class="n">params</span><span class="p">)</span><span class="o">.</span><span class="n">to_scipy</span><span class="p">()</span><span class="o">.</span><span class="n">tocsc</span><span class="p">()</span>
+    <span class="n">G</span> <span class="o">=</span> <span class="n">_on</span><span class="o">.</span><span class="n">rows</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="n">contacts</span><span class="p">)</span>
+    <span class="n">loads</span> <span class="o">=</span> <span class="n">_on</span><span class="o">.</span><span class="n">load_keys</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span> <span class="s2">"static_basis"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="n">loaded</span> <span class="k">else</span> <span class="p">()</span>
+    <span class="n">F</span> <span class="o">=</span> <span class="n">_on</span><span class="o">.</span><span class="n">load_columns</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span> <span class="n">loads</span><span class="p">)</span>
+    <span class="n">held</span> <span class="o">=</span> <span class="n">_on</span><span class="o">.</span><span class="n">masters</span><span class="p">(</span><span class="n">structure</span><span class="p">)</span>
+    <span class="n">sources</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">p</span><span class="o">.</span><span class="n">contact</span><span class="si">}</span><span class="s2">[</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">].</span><span class="si">{</span><span class="n">axis</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">structure</span><span class="o">.</span><span class="n">topology</span><span class="o">.</span><span class="n">contacts</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">contact</span> <span class="ow">in</span> <span class="n">contacts</span>
+               <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">slave</span><span class="o">.</span><span class="n">size</span><span class="p">)</span> <span class="k">for</span> <span class="n">axis</span> <span class="ow">in</span> <span class="s2">"xyz"</span><span class="p">[:</span><span class="n">d</span><span class="p">]]</span>
+    <span class="n">sources</span> <span class="o">+=</span> <span class="nb">list</span><span class="p">(</span><span class="n">loads</span><span class="p">)</span> <span class="o">+</span> <span class="n">_constraint_sources</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="n">held</span><span class="p">)</span>
+    <span class="n">constraint</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">G</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">F</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="nb">len</span><span class="p">(</span><span class="n">sources</span><span class="p">)))</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">dofmap</span><span class="o">.</span><span class="n">n_free</span> <span class="o">-</span> <span class="n">held</span><span class="o">.</span><span class="n">size</span>                                 <span class="c1"># the size of the factorization</span>
+    <span class="n">chosen</span> <span class="o">=</span> <span class="n">impl</span> <span class="k">if</span> <span class="n">impl</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">_host_default</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+    <span class="n">assembled</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">cache</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">path</span> <span class="o">=</span> <span class="n">_cache</span><span class="o">.</span><span class="n">path_of</span><span class="p">(</span><span class="n">cache</span><span class="p">,</span> <span class="s2">"static_basis"</span><span class="p">)</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="n">_cache</span><span class="o">.</span><span class="n">key</span><span class="p">(</span><span class="n">_cache</span><span class="o">.</span><span class="n">code</span><span class="p">(</span><span class="n">CODE</span><span class="p">),</span> <span class="p">{</span><span class="s2">"the stiffness K"</span><span class="p">:</span> <span class="n">K</span><span class="p">,</span> <span class="s2">"the rows of the pairs G"</span><span class="p">:</span> <span class="n">G</span><span class="p">,</span> <span class="s2">"the loads F"</span><span class="p">:</span> <span class="n">F</span><span class="p">,</span>
+                                             <span class="s2">"the masters held"</span><span class="p">:</span> <span class="n">held</span><span class="p">},</span>
+                         <span class="p">{</span><span class="s2">"what"</span><span class="p">:</span> <span class="p">[</span><span class="o">*</span><span class="n">contacts</span><span class="p">,</span> <span class="o">*</span><span class="p">([</span><span class="s2">"loads"</span><span class="p">]</span> <span class="k">if</span> <span class="n">loaded</span> <span class="k">else</span> <span class="p">[])],</span> <span class="s2">"backend"</span><span class="p">:</span> <span class="n">chosen</span><span class="o">.</span><span class="n">name</span><span class="p">})</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">manifest</span><span class="p">,</span> <span class="n">arrays</span> <span class="o">=</span> <span class="n">_cache</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s2">"static_basis"</span><span class="p">,</span> <span class="n">key</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">manifest</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"sources"</span><span class="p">)</span> <span class="o">!=</span> <span class="n">sources</span> <span class="ow">or</span> <span class="n">arrays</span><span class="p">[</span><span class="s2">"vectors"</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="p">(</span><span class="n">dofmap</span><span class="o">.</span><span class="n">n_free</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">sources</span><span class="p">)):</span>
+                <span class="k">raise</span> <span class="n">_cache</span><span class="o">.</span><span class="n">Mismatch</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2"> holds other columns"</span><span class="p">)</span>
+        <span class="k">except</span> <span class="n">_cache</span><span class="o">.</span><span class="n">Mismatch</span> <span class="k">as</span> <span class="n">why</span><span class="p">:</span>
+            <span class="n">_log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"static basis: </span><span class="si">%s</span><span class="s2">: the columns are computed, then written there"</span><span class="p">,</span> <span class="n">why</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">out</span> <span class="o">=</span> <span class="n">StaticBasis</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asfortranarray</span><span class="p">(</span><span class="n">arrays</span><span class="p">[</span><span class="s2">"vectors"</span><span class="p">]),</span> <span class="n">sources</span><span class="p">,</span> <span class="n">constraint</span><span class="p">)</span>
+            <span class="n">_log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"static basis: read from </span><span class="si">%s</span><span class="s2"> (</span><span class="si">%.3g</span><span class="s2"> MB; computed by </span><span class="si">%s</span><span class="s2"> in </span><span class="si">%.3g</span><span class="s2"> s, </span><span class="si">%s</span><span class="s2">) in </span><span class="si">%.3g</span><span class="s2"> s: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span>
+                      <span class="n">path</span><span class="o">.</span><span class="n">stat</span><span class="p">()</span><span class="o">.</span><span class="n">st_size</span> <span class="o">/</span> <span class="mf">1e6</span><span class="p">,</span> <span class="n">manifest</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"backend"</span><span class="p">),</span> <span class="n">manifest</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"seconds"</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"nan"</span><span class="p">)),</span>
+                      <span class="n">manifest</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"date"</span><span class="p">),</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">began</span><span class="p">,</span> <span class="n">out</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">out</span>
+
+    <span class="n">n</span><span class="p">,</span> <span class="n">c</span> <span class="o">=</span> <span class="n">dofmap</span><span class="o">.</span><span class="n">n_free</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">sources</span><span class="p">)</span>
+    <span class="n">free</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">setdiff1d</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="p">),</span> <span class="n">held</span><span class="p">)</span> <span class="k">if</span> <span class="n">held</span><span class="o">.</span><span class="n">size</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="n">Kh</span> <span class="o">=</span> <span class="n">K</span> <span class="k">if</span> <span class="n">free</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">K</span><span class="p">[</span><span class="n">free</span><span class="p">][:,</span> <span class="n">free</span><span class="p">]</span><span class="o">.</span><span class="n">tocsc</span><span class="p">()</span>
+    <span class="n">times</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"operators"</span><span class="p">:</span> <span class="n">assembled</span> <span class="o">-</span> <span class="n">began</span><span class="p">}</span>
+    <span class="n">began</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">factor</span> <span class="o">=</span> <span class="n">_factorize</span><span class="p">(</span><span class="n">chosen</span><span class="p">,</span> <span class="n">_CSCStructure</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">Kh</span><span class="o">.</span><span class="n">indptr</span><span class="p">,</span> <span class="n">Kh</span><span class="o">.</span><span class="n">indices</span><span class="p">),</span> <span class="n">Kh</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+    <span class="k">except</span> <span class="n">SingularMatrixError</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">SingularMatrixError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"static_basis: the stiffness of the structure (</span><span class="si">{</span><span class="n">m</span><span class="si">}</span><span class="s2"> free dofs"</span>
+                                  <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">', its masters held'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">held</span><span class="o">.</span><span class="n">size</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">''</span><span class="si">}</span><span class="s2">) is singular: is every body held by "</span>
+                                  <span class="sa">f</span><span class="s2">"its displacements? (</span><span class="si">{</span><span class="n">err</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
+    <span class="n">times</span><span class="p">[</span><span class="s2">"factorization"</span><span class="p">]</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">began</span>
+    <span class="n">began</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+    <span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="n">c</span><span class="p">),</span> <span class="n">order</span><span class="o">=</span><span class="s2">"F"</span><span class="p">)</span>
+    <span class="n">right</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">G</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">tocsc</span><span class="p">(),</span> <span class="n">sp</span><span class="o">.</span><span class="n">csc_matrix</span><span class="p">(</span><span class="n">F</span><span class="p">)],</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"csc"</span><span class="p">)</span>          <span class="c1"># the right-hand sides [n, rows + loads]</span>
+    <span class="k">if</span> <span class="n">held</span><span class="o">.</span><span class="n">size</span><span class="p">:</span>                                                                 <span class="c1"># and K_hm of the constraint modes</span>
+        <span class="n">right</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">right</span><span class="p">,</span> <span class="o">-</span><span class="n">K</span><span class="p">[:,</span> <span class="n">held</span><span class="p">]],</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"csc"</span><span class="p">)</span>
+        <span class="n">X</span><span class="p">[</span><span class="n">held</span><span class="p">,</span> <span class="n">right</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">held</span><span class="o">.</span><span class="n">size</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">held</span><span class="o">.</span><span class="n">size</span><span class="p">)]</span> <span class="o">=</span> <span class="mf">1.0</span>
+    <span class="k">if</span> <span class="n">free</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">right</span> <span class="o">=</span> <span class="n">right</span><span class="p">[</span><span class="n">free</span><span class="p">]</span>
+    <span class="n">touched</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">right</span><span class="o">.</span><span class="n">indptr</span><span class="p">))</span>                              <span class="c1"># the columns that are not zero</span>
+    <span class="k">for</span> <span class="n">start</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">touched</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">CHUNK</span><span class="p">):</span>
+        <span class="n">columns</span> <span class="o">=</span> <span class="n">touched</span><span class="p">[</span><span class="n">start</span><span class="p">:</span><span class="n">start</span> <span class="o">+</span> <span class="n">CHUNK</span><span class="p">]</span>
+        <span class="n">block</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">right</span><span class="p">[:,</span> <span class="n">columns</span><span class="p">]</span><span class="o">.</span><span class="n">toarray</span><span class="p">(),</span> <span class="n">order</span><span class="o">=</span><span class="s2">"F"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">free</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">X</span><span class="p">[:,</span> <span class="n">columns</span><span class="p">]</span> <span class="o">=</span> <span class="n">factor</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">block</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">X</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ix_</span><span class="p">(</span><span class="n">free</span><span class="p">,</span> <span class="n">columns</span><span class="p">)]</span> <span class="o">=</span> <span class="n">factor</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">block</span><span class="p">)</span>
+    <span class="k">del</span> <span class="n">factor</span>
+    <span class="n">times</span><span class="p">[</span><span class="s2">"solves"</span><span class="p">]</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">began</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">StaticBasis</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">sources</span><span class="p">,</span> <span class="n">constraint</span><span class="p">)</span>
+    <span class="n">times</span><span class="p">[</span><span class="s2">"total"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">times</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+    <span class="k">if</span> <span class="n">_log</span><span class="o">.</span><span class="n">isEnabledFor</span><span class="p">(</span><span class="n">logging</span><span class="o">.</span><span class="n">INFO</span><span class="p">):</span>
+        <span class="n">_log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"static basis: </span><span class="si">%d</span><span class="s2"> free dofs</span><span class="si">%s</span><span class="s2">, factorization (</span><span class="si">%s</span><span class="s2">) </span><span class="si">%.3g</span><span class="s2"> s, </span><span class="si">%d</span><span class="s2"> solves in </span><span class="si">%.3g</span><span class="s2"> s (by </span><span class="si">%d</span><span class="s2">), the "</span>
+                  <span class="s2">"operators in </span><span class="si">%.3g</span><span class="s2"> s: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="sa">f</span><span class="s2">" (</span><span class="si">{</span><span class="n">held</span><span class="o">.</span><span class="n">size</span><span class="si">}</span><span class="s2"> masters of supports driven by a force held: their "</span>
+                  <span class="s2">"constraint modes)"</span> <span class="k">if</span> <span class="n">held</span><span class="o">.</span><span class="n">size</span> <span class="k">else</span> <span class="s2">""</span><span class="p">,</span> <span class="n">_label</span><span class="p">(</span><span class="n">chosen</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">backend</span><span class="p">),</span> <span class="n">times</span><span class="p">[</span><span class="s2">"factorization"</span><span class="p">],</span>
+                  <span class="n">touched</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">times</span><span class="p">[</span><span class="s2">"solves"</span><span class="p">],</span> <span class="n">CHUNK</span><span class="p">,</span> <span class="n">times</span><span class="p">[</span><span class="s2">"operators"</span><span class="p">],</span> <span class="n">out</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">cache</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">began</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">size</span> <span class="o">=</span> <span class="n">_cache</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s2">"static_basis"</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="p">{</span><span class="s2">"vectors"</span><span class="p">:</span> <span class="n">X</span><span class="p">},</span>
+                                <span class="p">{</span><span class="s2">"sources"</span><span class="p">:</span> <span class="n">sources</span><span class="p">,</span> <span class="s2">"backend"</span><span class="p">:</span> <span class="n">chosen</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s2">"seconds"</span><span class="p">:</span> <span class="n">times</span><span class="p">[</span><span class="s2">"total"</span><span class="p">],</span>
+                                 <span class="s2">"times"</span><span class="p">:</span> <span class="n">times</span><span class="p">})</span>
+        <span class="k">except</span> <span class="ne">OSError</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+            <span class="n">_log</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"static basis: the columns could not be written to </span><span class="si">%s</span><span class="s2"> (</span><span class="si">%s</span><span class="s2">): returned, not kept"</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">err</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">_log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"static basis: written to </span><span class="si">%s</span><span class="s2"> (</span><span class="si">%.3g</span><span class="s2"> MB) in </span><span class="si">%.3g</span><span class="s2"> s"</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">size</span> <span class="o">/</span> <span class="mf">1e6</span><span class="p">,</span>
+                      <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">began</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">out</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_what</span><span class="p">(</span><span class="n">structure</span><span class="p">:</span> <span class="n">Structure</span><span class="p">,</span> <span class="n">what</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""``(contacts, loads)``: the names of the contacts of ``what`` in its order, and whether it holds ``"loads"``."""</span>
+    <span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="n">what</span><span class="p">]</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">what</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="n">what</span>
+    <span class="n">known</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span><span class="o">.</span><span class="n">contact</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">structure</span><span class="o">.</span><span class="n">topology</span><span class="o">.</span><span class="n">contacts</span><span class="p">]</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">names</span><span class="p">,</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">))</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">names</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"static_basis: what is a list of the names of contacts </span><span class="si">{</span><span class="n">known</span><span class="si">}</span><span class="s2"> and 'loads' (the static "</span>
+                         <span class="sa">f</span><span class="s2">"responses to compute), got </span><span class="si">{</span><span class="n">what</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">unknown</span> <span class="o">=</span> <span class="p">[</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span> <span class="k">if</span> <span class="n">name</span> <span class="o">!=</span> <span class="s2">"loads"</span> <span class="ow">and</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">known</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">unknown</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"static_basis: </span><span class="si">{</span><span class="n">unknown</span><span class="si">}</span><span class="s2"> in what are neither contacts of the structure </span><span class="si">{</span><span class="n">known</span><span class="si">}</span><span class="s2"> nor 'loads'"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">names</span><span class="p">))</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">names</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"static_basis: what names a contact or 'loads' twice: </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">names</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">contacts</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">known</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span><span class="p">)</span>          <span class="c1"># in the order of the structure (its rows)</span>
+    <span class="k">if</span> <span class="p">[</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span> <span class="k">if</span> <span class="n">name</span> <span class="o">!=</span> <span class="s2">"loads"</span><span class="p">]</span> <span class="o">!=</span> <span class="nb">list</span><span class="p">(</span><span class="n">contacts</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"static_basis: the contacts of what in the order of their declaration, </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">contacts</span><span class="p">)</span><span class="si">}</span><span class="s2"> "</span>
+                         <span class="sa">f</span><span class="s2">"(the rows of the pairs), got </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">names</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="s2">"loads"</span> <span class="ow">in</span> <span class="n">names</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"static_basis: 'loads' comes last in what (the columns follow its order: the contacts, then "</span>
+                         <span class="sa">f</span><span class="s2">"the loads), got </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">names</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">contacts</span><span class="p">,</span> <span class="s2">"loads"</span> <span class="ow">in</span> <span class="n">names</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_constraint_sources</span><span class="p">(</span><span class="n">structure</span><span class="p">:</span> <span class="n">Structure</span><span class="p">,</span> <span class="n">held</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The source of each constraint mode (``held``, the free dofs of the masters): the force keys of the supports</span>
+<span class="sd">    whose masters reach it."""</span>
+    <span class="n">dofmap</span><span class="p">,</span> <span class="n">d</span> <span class="o">=</span> <span class="n">structure</span><span class="o">.</span><span class="n">dofmap</span><span class="p">,</span> <span class="n">structure</span><span class="o">.</span><span class="n">dofmap</span><span class="o">.</span><span class="n">dofs_per_node</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">dof</span> <span class="ow">in</span> <span class="n">held</span><span class="p">:</span>
+        <span class="n">keys</span> <span class="o">=</span> <span class="p">[</span><span class="n">key</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">column</span><span class="p">,</span> <span class="n">master</span> <span class="ow">in</span> <span class="n">structure</span><span class="o">.</span><span class="n">topology</span><span class="o">.</span><span class="n">driven</span>
+                <span class="k">if</span> <span class="n">dof</span> <span class="ow">in</span> <span class="n">dofmap</span><span class="o">.</span><span class="n">_reached</span><span class="p">([</span><span class="n">d</span> <span class="o">*</span> <span class="n">master</span> <span class="o">+</span> <span class="n">column</span><span class="p">])]</span>
+        <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">keys</span><span class="p">)</span><span class="si">}</span><span class="s2">: constraint mode"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">out</span>
+
+
+<div class="viewcode-block" id="concatenate_basis">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.reduction.concatenate_basis.html#dyna_jax.reduction.concatenate_basis">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">concatenate_basis</span><span class="p">(</span><span class="n">blocks</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">orthonormal</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">tol</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEPENDENT</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return the basis [n, m] of the columns of ``blocks`` side by side, orthonormalized or not.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    blocks : list of array [n, k] or StaticBasis</span>
+<span class="sd">        On the same dofs: modes (``ModalResult.modes``) and static bases (`static_basis`), in the order of the columns.</span>
+<span class="sd">    orthonormal : SparseMatrix, array [n, n] or None</span>
+<span class="sd">        Required. The matrix A of the orthonormalization (``K`` or ``M``, symmetric positive semi-definite): ``B^T A B =</span>
+<span class="sd">        I``, dependent directions dropped. None: the columns are only put side by side. The constraint modes of a</span>
+<span class="sd">        `StaticBasis` have no energy in K: take the mass.</span>
+<span class="sd">    tol : float, default 1e-12</span>
+<span class="sd">        Eigenvalue of the unit-diagonal Gram matrix, relative to its largest, under which a direction is dropped.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    np.ndarray</span>
+<span class="sd">        [n, m], m &lt;= the columns given. On the host, without derivative.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    See ``docs/guide/reduction.md#concatenate_basis``.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; basis = dj.reduction.concatenate_basis([modal.modes, static], orthonormal=K)</span>
+<span class="sd">    """</span>
+    <span class="n">began</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">blocks</span><span class="p">,</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">))</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">blocks</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"concatenate_basis: blocks is a list of [n, k] arrays or StaticBasis, got </span><span class="si">{</span><span class="n">blocks</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">arrays</span><span class="p">,</span> <span class="n">constraint</span><span class="p">,</span> <span class="n">first</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">block</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">blocks</span><span class="p">):</span>
+        <span class="n">vectors</span> <span class="o">=</span> <span class="n">block</span><span class="o">.</span><span class="n">vectors</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">block</span><span class="p">,</span> <span class="n">StaticBasis</span><span class="p">)</span> <span class="k">else</span> <span class="n">block</span>
+        <span class="n">_concrete</span><span class="p">(</span><span class="n">vectors</span><span class="p">)</span>
+        <span class="n">array</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">vectors</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">array</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">2</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">issubdtype</span><span class="p">(</span><span class="n">array</span><span class="o">.</span><span class="n">dtype</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"concatenate_basis: the block </span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2"> is a real [n, k] array (one column per vector), "</span>
+                             <span class="sa">f</span><span class="s2">"got </span><span class="si">{</span><span class="n">array</span><span class="o">.</span><span class="n">dtype</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">array</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">arrays</span> <span class="ow">and</span> <span class="n">array</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">arrays</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"concatenate_basis: the blocks are on the same dofs, got </span><span class="si">{</span><span class="n">arrays</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> rows for "</span>
+                             <span class="sa">f</span><span class="s2">"the block 0 and </span><span class="si">{</span><span class="n">array</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> for the block </span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">block</span><span class="p">,</span> <span class="n">StaticBasis</span><span class="p">):</span>
+            <span class="n">constraint</span> <span class="o">+=</span> <span class="p">[</span><span class="n">first</span> <span class="o">+</span> <span class="n">j</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">block</span><span class="o">.</span><span class="n">constraint</span><span class="p">]</span>
+        <span class="n">arrays</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">array</span><span class="p">)</span>
+        <span class="n">first</span> <span class="o">+=</span> <span class="n">array</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">n</span><span class="p">,</span> <span class="n">widths</span> <span class="o">=</span> <span class="n">arrays</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="n">a</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">arrays</span><span class="p">]</span>
+    <span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="nb">sum</span><span class="p">(</span><span class="n">widths</span><span class="p">)),</span> <span class="n">order</span><span class="o">=</span><span class="s2">"F"</span><span class="p">)</span>
+    <span class="n">start</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">array</span> <span class="ow">in</span> <span class="n">arrays</span><span class="p">:</span>
+        <span class="n">X</span><span class="p">[:,</span> <span class="n">start</span><span class="p">:</span><span class="n">start</span> <span class="o">+</span> <span class="n">array</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]]</span> <span class="o">=</span> <span class="n">array</span>
+        <span class="n">start</span> <span class="o">+=</span> <span class="n">array</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+    <span class="k">del</span> <span class="n">arrays</span>
+    <span class="k">if</span> <span class="n">orthonormal</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">_log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"concatenate_basis: </span><span class="si">%d</span><span class="s2"> columns (</span><span class="si">%s</span><span class="s2">) side by side, not orthonormalized, in </span><span class="si">%.3g</span><span class="s2"> s"</span><span class="p">,</span> <span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+                  <span class="s2">" + "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">widths</span><span class="p">)),</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">began</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">X</span>
+    <span class="n">A</span> <span class="o">=</span> <span class="n">_matrix</span><span class="p">(</span><span class="n">orthonormal</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+    <span class="n">gram</span> <span class="o">=</span> <span class="n">_on</span><span class="o">.</span><span class="n">products</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">X</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">constraint</span><span class="p">:</span>
+        <span class="n">scale</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">diagonal</span><span class="p">())</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">initial</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+        <span class="n">energy</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">gram</span><span class="p">)[</span><span class="n">constraint</span><span class="p">]</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">scale</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">square</span><span class="p">(</span><span class="n">X</span><span class="p">[:,</span> <span class="n">constraint</span><span class="p">])</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span>
+                                                         <span class="n">np</span><span class="o">.</span><span class="n">finfo</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">tiny</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">energy</span> <span class="o">&lt;</span> <span class="n">NO_ENERGY</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"concatenate_basis: the constraint modes of the static basis (the motion of the masters "</span>
+                             <span class="s2">"of the supports driven by a force, the rest free: rigid motions) have no energy in the "</span>
+                             <span class="sa">f</span><span class="s2">"matrix of orthonormal= (</span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="n">energy</span><span class="o">.</span><span class="n">min</span><span class="p">())</span><span class="si">:</span><span class="s2">.2g</span><span class="si">}</span><span class="s2"> of its scale): B^T A B = I cannot "</span>
+                             <span class="s2">"hold; orthonormalize by the mass, orthonormal=M (structure.mass()), or give "</span>
+                             <span class="s2">"orthonormal=None"</span><span class="p">)</span>
+    <span class="n">T</span><span class="p">,</span> <span class="n">idle</span><span class="p">,</span> <span class="n">dependent</span> <span class="o">=</span> <span class="n">_orthonormal</span><span class="p">(</span><span class="n">gram</span><span class="p">,</span> <span class="n">tol</span><span class="p">)</span>
+    <span class="n">B</span> <span class="o">=</span> <span class="n">_times</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">T</span><span class="p">)</span>
+    <span class="n">_log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"concatenate_basis: </span><span class="si">%d</span><span class="s2"> columns (</span><span class="si">%s</span><span class="s2">), orthonormalized in the matrix given: </span><span class="si">%d</span><span class="s2"> directions kept, </span><span class="si">%d</span><span class="s2"> dropped "</span>
+              <span class="s2">"(</span><span class="si">%d</span><span class="s2"> columns of no energy, </span><span class="si">%d</span><span class="s2"> dependent below tol </span><span class="si">%g</span><span class="s2">), in </span><span class="si">%.3g</span><span class="s2"> s"</span><span class="p">,</span> <span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+              <span class="s2">" + "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">widths</span><span class="p">)),</span> <span class="n">B</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">idle</span> <span class="o">+</span> <span class="n">dependent</span><span class="p">,</span> <span class="n">idle</span><span class="p">,</span> <span class="n">dependent</span><span class="p">,</span> <span class="n">tol</span><span class="p">,</span>
+              <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">began</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">B</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_concrete</span><span class="p">(</span><span class="n">array</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">_on</span><span class="o">.</span><span class="n">concrete</span><span class="p">(</span><span class="n">array</span><span class="p">,</span> <span class="s2">"concatenate_basis: the basis is built on the host from concrete arrays: call it outside "</span>
+                 <span class="s2">"jax.jit, jax.vmap and jax.grad"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_matrix</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The matrix of ``orthonormal=`` on the host: SciPy CSR (sparse given) or a NumPy array [n, n]."""</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">SparseMatrix</span><span class="p">):</span>
+        <span class="n">_concrete</span><span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
+        <span class="n">A</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">to_scipy</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">sp</span><span class="o">.</span><span class="n">issparse</span><span class="p">(</span><span class="n">A</span><span class="p">):</span>
+        <span class="n">A</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">tocsr</span><span class="p">()</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">_concrete</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+        <span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">A</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"concatenate_basis: orthonormal is a matrix [n, n] on the dofs of the blocks (</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">), K or M, "</span>
+                         <span class="sa">f</span><span class="s2">"or None; got </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">A</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_orthonormal</span><span class="p">(</span><span class="n">gram</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">tol</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""``(T, idle, dependent)``: T [c, m] such that T^T gram T = I, from ``eigh`` of the Gram matrix scaled to a unit</span>
+<span class="sd">    diagonal, its directions of eigenvalue below ``tol`` times the largest (and the columns of no energy) dropped;</span>
+<span class="sd">    the counts of those columns and of those directions."""</span>
+    <span class="n">scale</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">gram</span><span class="p">),</span> <span class="mf">0.0</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span>
+    <span class="n">alive</span> <span class="o">=</span> <span class="n">scale</span> <span class="o">&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">finfo</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">eps</span> <span class="o">*</span> <span class="nb">max</span><span class="p">(</span><span class="n">scale</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">initial</span><span class="o">=</span><span class="mf">0.0</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">finfo</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">tiny</span><span class="p">)</span>
+    <span class="n">inverse</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">alive</span><span class="p">,</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">alive</span><span class="p">,</span> <span class="n">scale</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="mf">0.0</span><span class="p">)</span>
+    <span class="n">scaled</span> <span class="o">=</span> <span class="n">gram</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ix_</span><span class="p">(</span><span class="n">alive</span><span class="p">,</span> <span class="n">alive</span><span class="p">)]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">outer</span><span class="p">(</span><span class="n">inverse</span><span class="p">[</span><span class="n">alive</span><span class="p">],</span> <span class="n">inverse</span><span class="p">[</span><span class="n">alive</span><span class="p">])</span>
+    <span class="n">s</span><span class="p">,</span> <span class="n">V</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">eigh</span><span class="p">(</span><span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">scaled</span> <span class="o">+</span> <span class="n">scaled</span><span class="o">.</span><span class="n">T</span><span class="p">))</span>
+    <span class="n">kept</span> <span class="o">=</span> <span class="n">s</span> <span class="o">&gt;</span> <span class="n">tol</span> <span class="o">*</span> <span class="nb">max</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">initial</span><span class="o">=</span><span class="mf">0.0</span><span class="p">),</span> <span class="mf">1.0</span><span class="p">)</span>
+    <span class="n">T</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">gram</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="nb">int</span><span class="p">(</span><span class="n">kept</span><span class="o">.</span><span class="n">sum</span><span class="p">())))</span>
+    <span class="n">T</span><span class="p">[</span><span class="n">alive</span><span class="p">]</span> <span class="o">=</span> <span class="n">inverse</span><span class="p">[</span><span class="n">alive</span><span class="p">][:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">V</span><span class="p">[:,</span> <span class="n">kept</span><span class="p">]</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="n">kept</span><span class="p">])</span>
+    <span class="n">idle</span><span class="p">,</span> <span class="n">dependent</span> <span class="o">=</span> <span class="nb">int</span><span class="p">((</span><span class="o">~</span><span class="n">alive</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="nb">int</span><span class="p">((</span><span class="o">~</span><span class="n">kept</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+    <span class="k">if</span> <span class="n">_log</span><span class="o">.</span><span class="n">isEnabledFor</span><span class="p">(</span><span class="n">logging</span><span class="o">.</span><span class="n">DEBUG</span><span class="p">):</span>
+        <span class="n">_log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"concatenate_basis: the scaled Gram matrix, eigenvalues </span><span class="si">%.3g</span><span class="s2"> to </span><span class="si">%.3g</span><span class="s2">; </span><span class="si">%d</span><span class="s2"> columns of no energy, </span><span class="si">%d</span><span class="s2"> "</span>
+                   <span class="s2">"directions below </span><span class="si">%g</span><span class="s2">"</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">initial</span><span class="o">=</span><span class="mf">0.0</span><span class="p">),</span> <span class="n">s</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">initial</span><span class="o">=</span><span class="mf">0.0</span><span class="p">),</span> <span class="n">idle</span><span class="p">,</span> <span class="n">dependent</span><span class="p">,</span> <span class="n">tol</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">T</span><span class="p">,</span> <span class="n">idle</span><span class="p">,</span> <span class="n">dependent</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_times</span><span class="p">(</span><span class="n">X</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">T</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""X T [n, m] written over the first m columns of X (Fortran order, m &lt;= its columns), by blocks of `ROWS` rows:</span>
+<span class="sd">    the memory of one block of rows beside X."""</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">T</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">start</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">ROWS</span><span class="p">):</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="nb">slice</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">start</span> <span class="o">+</span> <span class="n">ROWS</span><span class="p">)</span>
+        <span class="n">X</span><span class="p">[</span><span class="n">rows</span><span class="p">,</span> <span class="p">:</span><span class="n">m</span><span class="p">]</span> <span class="o">=</span> <span class="n">X</span><span class="p">[</span><span class="n">rows</span><span class="p">]</span> <span class="o">@</span> <span class="n">T</span>
+    <span class="k">return</span> <span class="n">X</span><span class="p">[:,</span> <span class="p">:</span><span class="n">m</span><span class="p">]</span>
+
+
+<div class="viewcode-block" id="homotopy_basis">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.reduction.homotopy_basis.html#dyna_jax.reduction.homotopy_basis">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">homotopy_basis</span><span class="p">(</span><span class="n">K</span><span class="p">:</span> <span class="n">SparseMatrix</span> <span class="o">|</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span><span class="p">,</span> <span class="n">M</span><span class="p">:</span> <span class="n">SparseMatrix</span> <span class="o">|</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span><span class="p">,</span> <span class="n">n_modes</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span>
+                   <span class="n">C</span><span class="p">:</span> <span class="n">SparseMatrix</span> <span class="o">|</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                   <span class="n">nominal</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">SparseMatrix</span> <span class="o">|</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span><span class="p">,</span> <span class="n">SparseMatrix</span> <span class="o">|</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">order</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span>
+                   <span class="n">real_modes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">sigma</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">complex</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">symmetric</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+                   <span class="n">cache</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return the basis of the homotopy method: real modes of a nominal problem and the vectors of their series.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    K, M : SparseMatrix or array [n, n]</span>
+<span class="sd">        Stiffness and mass of the problem (``linearize``: K_T and M_T, not symmetric with friction).</span>
+<span class="sd">    n_modes : int</span>
+<span class="sd">        The complex modes of interest: as many real modes perturbed, those nearest the shift.</span>
+<span class="sd">    C : SparseMatrix or array [n, n], optional</span>
+<span class="sd">        Damping. Default None: none.</span>
+<span class="sd">    nominal : (SparseMatrix, SparseMatrix) or (array, array), optional</span>
+<span class="sd">        The symmetric nominal (K0, M0) on the pattern of K, ``linearize(..., friction=False)``. Default: the symmetric</span>
+<span class="sd">        parts of K and M.</span>
+<span class="sd">    order : int, default 3</span>
+<span class="sd">        Order d of the series; 0: the real modes alone.</span>
+<span class="sd">    real_modes : int, optional</span>
+<span class="sd">        Real modes of the nominal, ``n_modes &lt;= real_modes &lt; n``. Default ``min(2 * n_modes, n - 1)``.</span>
+<span class="sd">    sigma : float or complex, optional</span>
+<span class="sd">        Shift (rad/s): the real modes perturbed are those nearest ``|Im sigma|``. Default: the lowest.</span>
+<span class="sd">    symmetric : bool, default False</span>
+<span class="sd">        True: no vectors of the transposed problem (the left modes), for K, M and C symmetric.</span>
+<span class="sd">    cache : str or Path, optional</span>
+<span class="sd">        A file read back when it holds this basis, written otherwise.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    np.ndarray</span>
+<span class="sd">        [n, p], M0-orthonormal, the dependent columns dropped: ``p &lt;= real_modes + 4 n_modes order`` (2 with</span>
+<span class="sd">        ``symmetric``). On the host, without derivative.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    The basis of the homotopy built once: ``linearize(structure, static, basis=system.free_dofs(T))`` at every</span>
+<span class="sd">    equilibrium. Outside ``jit``, ``vmap`` and ``grad``. See ``docs/guide/reduction.md#homotopy_basis``.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; T = dj.reduction.homotopy_basis(system.stiffness, system.mass, 52, C=system.damping,</span>
+<span class="sd">    ...                                 nominal=(bonded.stiffness, bonded.mass))</span>
+<span class="sd">    &gt;&gt;&gt; small = dj.analysis.linearize(structure, static, basis=system.free_dofs(T))</span>
+<span class="sd">    """</span>
+    <span class="n">began</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+    <span class="n">_on</span><span class="o">.</span><span class="n">concrete</span><span class="p">((</span><span class="n">K</span><span class="p">,</span> <span class="n">M</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">nominal</span><span class="p">),</span> <span class="s2">"homotopy_basis: the basis is built once, its dependent columns dropped on the "</span>
+                 <span class="s2">"host (a number of columns that depends on the values): call it outside jax.jit, jax.vmap and "</span>
+                 <span class="s2">"jax.grad (linearize(..., basis=) projects on it under them)"</span><span class="p">)</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="n">_integer</span><span class="p">(</span><span class="s2">"n_modes"</span><span class="p">,</span> <span class="n">n_modes</span><span class="p">)</span>
+    <span class="n">options</span> <span class="o">=</span> <span class="n">_options</span><span class="p">(</span><span class="n">Options</span><span class="p">(</span><span class="s2">"homotopy"</span><span class="p">,</span> <span class="n">sigma</span><span class="p">,</span> <span class="n">homotopy_order</span><span class="o">=</span><span class="n">order</span><span class="p">,</span> <span class="n">real_modes</span><span class="o">=</span><span class="n">real_modes</span><span class="p">),</span> <span class="n">symmetric</span><span class="p">)</span>
+    <span class="n">options</span> <span class="o">=</span> <span class="n">_complex_method</span><span class="p">(</span><span class="n">K</span><span class="p">,</span> <span class="n">M</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">options</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(</span><span class="n">symmetric</span><span class="p">),</span> <span class="s2">"mass"</span><span class="p">)</span>
+    <span class="n">options</span> <span class="o">=</span> <span class="n">_homotopy</span><span class="o">.</span><span class="n">_defaults</span><span class="p">(</span><span class="n">options</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">_size</span><span class="p">(</span><span class="n">K</span><span class="p">))</span>
+    <span class="n">_complex_check</span><span class="p">(</span><span class="n">K</span><span class="p">,</span> <span class="n">M</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">options</span><span class="p">,</span> <span class="n">nominal</span><span class="p">)</span>
+    <span class="n">platform</span> <span class="o">=</span> <span class="n">_devices</span><span class="o">.</span><span class="n">platform</span><span class="p">((</span><span class="n">K</span><span class="p">,</span> <span class="n">M</span><span class="p">))</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="n">key</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">cache</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">path</span> <span class="o">=</span> <span class="n">_cache</span><span class="o">.</span><span class="n">path_of</span><span class="p">(</span><span class="n">cache</span><span class="p">,</span> <span class="s2">"homotopy_basis"</span><span class="p">)</span>
+        <span class="n">inputs</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"the stiffness K"</span><span class="p">:</span> <span class="n">K</span><span class="p">,</span> <span class="s2">"the mass M"</span><span class="p">:</span> <span class="n">M</span><span class="p">,</span> <span class="s2">"the damping C"</span><span class="p">:</span> <span class="n">C</span><span class="p">}</span>
+        <span class="k">if</span> <span class="n">nominal</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">inputs</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">"the nominal stiffness K0"</span><span class="p">:</span> <span class="n">nominal</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"the nominal mass M0"</span><span class="p">:</span> <span class="n">nominal</span><span class="p">[</span><span class="mi">1</span><span class="p">]})</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="n">_cache</span><span class="o">.</span><span class="n">key</span><span class="p">(</span><span class="n">_cache</span><span class="o">.</span><span class="n">code</span><span class="p">(</span><span class="n">CODE</span><span class="p">),</span> <span class="n">inputs</span><span class="p">,</span> <span class="p">{</span><span class="s2">"n_modes"</span><span class="p">:</span> <span class="n">k</span><span class="p">,</span> <span class="s2">"the settings"</span><span class="p">:</span> <span class="n">options</span><span class="o">.</span><span class="n">_asdict</span><span class="p">(),</span>
+                                                     <span class="s2">"the device"</span><span class="p">:</span> <span class="n">platform</span><span class="p">})</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">manifest</span><span class="p">,</span> <span class="n">arrays</span> <span class="o">=</span> <span class="n">_cache</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s2">"homotopy_basis"</span><span class="p">,</span> <span class="n">key</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">arrays</span><span class="p">[</span><span class="s2">"vectors"</span><span class="p">]</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">2</span> <span class="ow">or</span> <span class="n">arrays</span><span class="p">[</span><span class="s2">"vectors"</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">_size</span><span class="p">(</span><span class="n">K</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="n">_cache</span><span class="o">.</span><span class="n">Mismatch</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2"> holds vectors of another shape"</span><span class="p">)</span>
+        <span class="k">except</span> <span class="n">_cache</span><span class="o">.</span><span class="n">Mismatch</span> <span class="k">as</span> <span class="n">why</span><span class="p">:</span>
+            <span class="n">_log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"homotopy basis: </span><span class="si">%s</span><span class="s2">: the basis is computed, then written there"</span><span class="p">,</span> <span class="n">why</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">out</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">arrays</span><span class="p">[</span><span class="s2">"vectors"</span><span class="p">])</span>
+            <span class="n">_log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"homotopy basis: read from </span><span class="si">%s</span><span class="s2"> (</span><span class="si">%.3g</span><span class="s2"> MB; computed in </span><span class="si">%.3g</span><span class="s2"> s, </span><span class="si">%s</span><span class="s2">) in </span><span class="si">%.3g</span><span class="s2"> s: </span><span class="si">%d</span><span class="s2"> vectors on </span><span class="si">%d</span><span class="s2"> "</span>
+                      <span class="s2">"dofs"</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">path</span><span class="o">.</span><span class="n">stat</span><span class="p">()</span><span class="o">.</span><span class="n">st_size</span> <span class="o">/</span> <span class="mf">1e6</span><span class="p">,</span> <span class="n">manifest</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"seconds"</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"nan"</span><span class="p">)),</span>
+                      <span class="n">manifest</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"date"</span><span class="p">),</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">began</span><span class="p">,</span> <span class="n">out</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">out</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+            <span class="k">return</span> <span class="n">out</span>
+    <span class="k">if</span> <span class="n">C</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>                                                      <span class="c1"># no damping: a zero matrix</span>
+        <span class="n">C</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">K</span><span class="p">))</span> <span class="k">if</span> <span class="n">_is_dense</span><span class="p">(</span><span class="n">K</span><span class="p">)</span> <span class="k">else</span> <span class="n">K</span><span class="o">.</span><span class="n">with_values</span><span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">K</span><span class="o">.</span><span class="n">values</span><span class="p">))</span>
+    <span class="n">T</span><span class="p">,</span> <span class="n">aside</span><span class="p">,</span> <span class="n">checks</span><span class="p">,</span> <span class="n">shift</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">_BASIS</span><span class="p">(</span><span class="o">*</span><span class="n">_homotopy</span><span class="o">.</span><span class="n">_arrays</span><span class="p">(</span><span class="n">K</span><span class="p">,</span> <span class="n">M</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">nominal</span><span class="p">),</span> <span class="n">k</span><span class="p">,</span> <span class="n">options</span><span class="p">)</span>
+    <span class="n">_homotopy</span><span class="o">.</span><span class="n">_check_nominal</span><span class="p">(</span><span class="s2">"homotopy_basis"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">checks</span><span class="p">),</span> <span class="nb">complex</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">shift</span><span class="p">)),</span> <span class="n">options</span><span class="o">.</span><span class="n">real_modes</span><span class="p">)</span>
+    <span class="n">aside</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">aside</span><span class="p">)</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">T</span><span class="p">)[:,</span> <span class="o">~</span><span class="n">aside</span><span class="p">]</span>
+    <span class="n">seconds</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">began</span>
+    <span class="k">if</span> <span class="n">_log</span><span class="o">.</span><span class="n">isEnabledFor</span><span class="p">(</span><span class="n">logging</span><span class="o">.</span><span class="n">INFO</span><span class="p">):</span>
+        <span class="n">_log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"homotopy basis: </span><span class="si">%d</span><span class="s2"> real modes, order </span><span class="si">%d</span><span class="s2">, </span><span class="si">%d</span><span class="s2"> modes perturbed</span><span class="si">%s</span><span class="s2">: </span><span class="si">%d</span><span class="s2"> vectors on </span><span class="si">%d</span><span class="s2"> dofs (</span><span class="si">%d</span><span class="s2"> dependent "</span>
+                  <span class="s2">"dropped), in </span><span class="si">%.3g</span><span class="s2"> s</span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">options</span><span class="o">.</span><span class="n">real_modes</span><span class="p">,</span> <span class="n">options</span><span class="o">.</span><span class="n">homotopy_order</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span>
+                  <span class="s2">""</span> <span class="k">if</span> <span class="n">options</span><span class="o">.</span><span class="n">symmetric</span> <span class="k">else</span> <span class="s2">" and their left modes"</span><span class="p">,</span> <span class="n">out</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">out</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="nb">int</span><span class="p">(</span><span class="n">aside</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span>
+                  <span class="n">seconds</span><span class="p">,</span> <span class="n">_devices</span><span class="o">.</span><span class="n">suffix</span><span class="p">(</span><span class="n">platform</span><span class="p">,</span> <span class="n">_devices</span><span class="o">.</span><span class="n">resolved</span><span class="p">(</span><span class="s2">"reduction.homotopy_basis"</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">platform</span><span class="p">,</span>
+                                                                       <span class="n">entry</span><span class="o">=</span><span class="s2">"homotopy_basis"</span><span class="p">)))</span>
+    <span class="k">if</span> <span class="n">cache</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">began</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">size</span> <span class="o">=</span> <span class="n">_cache</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s2">"homotopy_basis"</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="p">{</span><span class="s2">"vectors"</span><span class="p">:</span> <span class="n">out</span><span class="p">},</span> <span class="p">{</span><span class="s2">"seconds"</span><span class="p">:</span> <span class="n">seconds</span><span class="p">})</span>
+        <span class="k">except</span> <span class="ne">OSError</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+            <span class="n">_log</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"homotopy basis: the basis could not be written to </span><span class="si">%s</span><span class="s2"> (</span><span class="si">%s</span><span class="s2">): returned, not kept"</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">err</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">_log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"homotopy basis: written to </span><span class="si">%s</span><span class="s2"> (</span><span class="si">%.3g</span><span class="s2"> MB) in </span><span class="si">%.3g</span><span class="s2"> s"</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">size</span> <span class="o">/</span> <span class="mf">1e6</span><span class="p">,</span>
+                      <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">began</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">out</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Sacha Durain.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 19 Dec 2026.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

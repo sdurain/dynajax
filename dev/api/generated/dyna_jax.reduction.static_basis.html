@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>static_basis &#8212; DynaJAX</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/dynajax.css?v=f5b3d650" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api/generated/dyna_jax.reduction.static_basis';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://sdurain.github.io/dynajax/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://sdurain.github.io/dynajax/dev/api/generated/dyna_jax.reduction.static_basis.html" />
+    <link rel="icon" href="../../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="ReducedModel" href="dyna_jax.reduction.ReducedModel.html" />
+    <link rel="prev" title="reduce" href="dyna_jax.reduction.reduce.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="dev" />
+    <meta name="docbuild:last-update" content="19 Dec 2026"/>
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs..."
+         aria-label="Search the docs..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo-light.svg" class="logo__image only-light" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+    <img src="../../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+  
+  
+    <p class="title logo__title">DynaJAX</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../index.html">API reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 has-children"><a class="reference internal" href="../model.html">Model: <code class="docutils literal notranslate"><span class="pre">dyna_jax.model</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.model.Assembly.html">Assembly</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.model.Boundary.html">Boundary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.model.ContactState.html">ContactState</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.model.MatrixModel.html">MatrixModel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.model.Mesh.html">Mesh</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.model.Part.html">Part</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.model.PartDefinition.html">PartDefinition</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.model.ProductTree.html">ProductTree</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.model.Setup.html">Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.model.StressState.html">StressState</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.model.Structure.html">Structure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.model.Zone.html">Zone</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../analysis.html">Analyses: <code class="docutils literal notranslate"><span class="pre">dyna_jax.analysis</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.analysis.harmonic_analysis.html">harmonic_analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.analysis.harmonic_settings.html">harmonic_settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.analysis.linearize.html">linearize</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.analysis.mac.html">mac</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.analysis.modal_analysis.html">modal_analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.analysis.modal_settings.html">modal_settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.analysis.operating_shapes.html">operating_shapes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.analysis.static_analysis.html">static_analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.analysis.transient_analysis.html">transient_analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.analysis.transient_settings.html">transient_settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.analysis.HarmonicResult.html">HarmonicResult</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.analysis.HarmonicSettings.html">HarmonicSettings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.analysis.LinearizedSystem.html">LinearizedSystem</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.analysis.ModalResult.html">ModalResult</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.analysis.StaticResult.html">StaticResult</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.analysis.TransientResult.html">TransientResult</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.analysis.TransientSettings.html">TransientSettings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.analysis.TransientState.html">TransientState</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="../reduction.html">Reduction: <code class="docutils literal notranslate"><span class="pre">dyna_jax.reduction</span></code></a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.reduction.concatenate_basis.html">concatenate_basis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.reduction.homotopy_basis.html">homotopy_basis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.reduction.reduce.html">reduce</a></li>
+<li class="toctree-l3 current active"><a aria-current="page" class="current reference internal" href="#">static_basis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.reduction.ReducedModel.html">ReducedModel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.reduction.StaticBasis.html">StaticBasis</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../linalg.html">Linear algebra: <code class="docutils literal notranslate"><span class="pre">dyna_jax.linalg</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.linalg.backend_names.html">backend_names</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.linalg.factorize.html">factorize</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.linalg.get_backend.html">get_backend</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.linalg.register_backend.html">register_backend</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.linalg.DenseFactorization.html">DenseFactorization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.linalg.Factorization.html">Factorization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.linalg.Pardiso.html">Pardiso</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.linalg.SparseMatrix.html">SparseMatrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.linalg.SparsePattern.html">SparsePattern</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.linalg.SuperLU.html">SuperLU</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.linalg.FactorizationEvictedError.html">FactorizationEvictedError</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.linalg.SingularMatrixError.html">SingularMatrixError</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../assembly.html">Assembly: <code class="docutils literal notranslate"><span class="pre">dyna_jax.assembly</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.assembly.Assembler.html">Assembler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.assembly.DofMap.html">DofMap</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../elements.html">Elements: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.elements.reference_element.html">reference_element</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.elements.ReferenceElement.html">ReferenceElement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/dyna_jax.elements.beam.html"><code class="docutils literal notranslate"><span class="pre">beam</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.beam</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/dyna_jax.elements.contact.html"><code class="docutils literal notranslate"><span class="pre">contact</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.contact</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/dyna_jax.elements.discrete.html"><code class="docutils literal notranslate"><span class="pre">discrete</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.discrete</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/dyna_jax.elements.hex20.html"><code class="docutils literal notranslate"><span class="pre">hex20</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.hex20</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/dyna_jax.elements.hex8.html"><code class="docutils literal notranslate"><span class="pre">hex8</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.hex8</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/dyna_jax.elements.materials.html"><code class="docutils literal notranslate"><span class="pre">materials</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.materials</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/dyna_jax.elements.quad4.html"><code class="docutils literal notranslate"><span class="pre">quad4</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.quad4</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/dyna_jax.elements.quad8.html"><code class="docutils literal notranslate"><span class="pre">quad8</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.quad8</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/dyna_jax.elements.segment.html"><code class="docutils literal notranslate"><span class="pre">segment</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.segment</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/dyna_jax.elements.shell.html"><code class="docutils literal notranslate"><span class="pre">shell</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.shell</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/dyna_jax.elements.solid.html"><code class="docutils literal notranslate"><span class="pre">solid</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.solid</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/dyna_jax.elements.surface.html"><code class="docutils literal notranslate"><span class="pre">surface</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.surface</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/dyna_jax.elements.tet10.html"><code class="docutils literal notranslate"><span class="pre">tet10</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.tet10</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/dyna_jax.elements.tet4.html"><code class="docutils literal notranslate"><span class="pre">tet4</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.tet4</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/dyna_jax.elements.tri3.html"><code class="docutils literal notranslate"><span class="pre">tri3</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.tri3</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/dyna_jax.elements.tri6.html"><code class="docutils literal notranslate"><span class="pre">tri6</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.tri6</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../exchange.html">Exchange (reading and writing files): <code class="docutils literal notranslate"><span class="pre">dyna_jax.exchange</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.exchange.read_deck.html">read_deck</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.exchange.read_scene.html">read_scene</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.exchange.write_deck.html">write_deck</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.exchange.write_scene.html">write_scene</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.exchange.DeckData.html">DeckData</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.exchange.ElementBlock.html">ElementBlock</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.exchange.Field.html">Field</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.exchange.Scene.html">Scene</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.exchange.UnsupportedCard.html">UnsupportedCard</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../doe.html">Design of experiments: <code class="docutils literal notranslate"><span class="pre">dyna_jax.doe</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.doe.export.html">export</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.doe.lhs.html">lhs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.doe.load.html">load</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.doe.run.html">run</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.doe.Design.html">Design</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.doe.LogNormal.html">LogNormal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.doe.Normal.html">Normal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.doe.Results.html">Results</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.doe.Select.html">Select</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.doe.Uniform.html">Uniform</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../view.html">Viewer: <code class="docutils literal notranslate"><span class="pre">dyna_jax.view</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.view.figure.html">figure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.view.film.html">film</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.view.mac_figure.html">mac_figure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.view.scene.html">scene</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.view.shot.html">shot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.view.show.html">show</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.view.Style.html">Style</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../integrators.html">Integrators (Diffrax): <code class="docutils literal notranslate"><span class="pre">dyna_jax.integrators</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.integrators.CentralDifference.html">CentralDifference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.integrators.GeneralizedAlpha.html">GeneralizedAlpha</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.integrators.PathSteps.html">PathSteps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.integrators.SecondOrderState.html">SecondOrderState</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.integrators.SecondOrderSystem.html">SecondOrderSystem</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dyna_jax.integrators.StepSolution.html">StepSolution</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../transformations.html">JAX transformations of the public entries</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../user_guide/index.html">User guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../user_guide/mesh.html">Meshes, sets and regions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user_guide/elements.html">Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user_guide/materials.html">Materials and damping</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user_guide/boundary_conditions.html">Boundary conditions, loads and relations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user_guide/assembly_and_solvers.html">Assembly and linear solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user_guide/static.html">Static analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user_guide/dynamics.html">Dynamics: modes, transient and harmonic analyses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user_guide/contact.html">Contact and friction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user_guide/differentiation.html">Differentiation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user_guide/reduction.html">Reduced models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user_guide/design_of_experiments.html">Design of experiments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user_guide/gpu.html">CPU or GPU</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user_guide/postprocessing.html">Post-processing and visualization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user_guide/files.html">Model files and saved setups</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/glossary.html">Glossary</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../reference/index.html" class="nav-link">Reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">API reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../reduction.html" class="nav-link">Reduction: <code class="docutils literal notranslate"><span class="pre">dyna_jax.reduction</span></code></a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">static_basis</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="static-basis">
+<h1>static_basis<a class="headerlink" href="#static-basis" title="Link to this heading">#</a></h1>
+<dl class="py function">
+<dt class="sig sig-object py" id="dyna_jax.reduction.static_basis">
+<span class="sig-name descname"><span class="pre">static_basis</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">structure</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="dyna_jax.model.Structure.html#dyna_jax.model.Structure" title="dyna_jax.model.structure.Structure"><span class="pre">Structure</span></a></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">what</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">values</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">cache</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">PathLike</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">backend</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="dyna_jax.reduction.StaticBasis.html#dyna_jax.reduction.StaticBasis" title="dyna_jax.reduction.basis.StaticBasis"><span class="pre">StaticBasis</span></a></span></span><a class="reference internal" href="../../_modules/dyna_jax/reduction/basis.html#static_basis"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#dyna_jax.reduction.static_basis" title="Link to this definition">#</a></dt>
+<dd><p>Compute the static responses of <code class="docutils literal notranslate"><span class="pre">structure</span></code> as a <a class="reference internal" href="dyna_jax.reduction.StaticBasis.html#dyna_jax.reduction.StaticBasis" title="dyna_jax.reduction.StaticBasis"><code class="xref py dj-name docutils literal notranslate"><span class="pre">StaticBasis</span></code></a> of columns on its free dofs.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>structure</strong> (<a class="reference internal" href="dyna_jax.model.Structure.html#dyna_jax.model.Structure" title="dyna_jax.model.Structure"><em>Structure</em></a>) – A built model that its displacements hold.</p></li>
+<li><p><strong>what</strong> (<em>str</em><em> or </em><em>list</em><em> of </em><em>str</em>) – Contact names (<code class="docutils literal notranslate"><span class="pre">K^-1</span> <span class="pre">G^T</span></code>, one column per direction of each pair) and <code class="docutils literal notranslate"><span class="pre">&quot;loads&quot;</span></code> (<code class="docutils literal notranslate"><span class="pre">K^-1</span> <span class="pre">F</span></code>, one column per
+load value, a number each). Contacts in declaration order, <code class="docutils literal notranslate"><span class="pre">&quot;loads&quot;</span></code> last.</p></li>
+<li><p><strong>values</strong> (<em>dict</em><em>, </em><em>optional</em>) – Named values (partial). Not traced.</p></li>
+<li><p><strong>cache</strong> (<em>str</em><em> or </em><em>Path</em><em>, </em><em>optional</em>) – A file read back when it holds these columns, written otherwise.</p></li>
+<li><p><strong>backend</strong> (<em>str</em><em>, </em><em>optional</em>) – Sparse solver of the factorization of K (host only). Default: the default of the host.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>StaticBasis</em> – A block for <a class="reference internal" href="dyna_jax.reduction.concatenate_basis.html#dyna_jax.reduction.concatenate_basis" title="dyna_jax.reduction.concatenate_basis"><code class="xref py dj-name docutils literal notranslate"><span class="pre">concatenate_basis</span></code></a>. On the host, without derivative.</p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>See <a class="reference internal" href="../../user_guide/reduction.html"><span class="doc">Reduced models</span></a>.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">static</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">reduction</span><span class="o">.</span><span class="n">static_basis</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="p">[</span><span class="s2">"rub"</span><span class="p">,</span> <span class="s2">"loads"</span><span class="p">],</span> <span class="n">cache</span><span class="o">=</span><span class="s2">"results/static.npz"</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="dyna_jax.reduction.reduce.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">reduce</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="dyna_jax.reduction.ReducedModel.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">ReducedModel</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dyna_jax.reduction.static_basis"><code class="docutils literal notranslate"><span class="pre">static_basis()</span></code></a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Sacha Durain.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 19 Dec 2026.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

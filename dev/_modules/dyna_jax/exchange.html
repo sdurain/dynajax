@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>dyna_jax.exchange &#8212; DynaJAX</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/dynajax.css?v=f5b3d650" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/dyna_jax/exchange';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://sdurain.github.io/dynajax/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://sdurain.github.io/dynajax/dev/_modules/dyna_jax/exchange.html" />
+    <link rel="icon" href="../../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="dev" />
+    <meta name="docbuild:last-update" content="19 Dec 2026"/>
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs..."
+         aria-label="Search the docs..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo-light.svg" class="logo__image only-light" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+    <img src="../../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+  
+  
+    <p class="title logo__title">DynaJAX</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">dyna_jax.exchange</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for dyna_jax.exchange</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Exchange with other finite-element tools: reading meshes, writing decks patched, writing scenes for ParaView.</span>
+
+<span class="sd">``read_deck(path)`` reads the mesh of a model file and its named groups into a ``DeckData`` (file</span>
+<span class="sd">ids, element blocks, node / element sets, surfaces, instances, units, and every card it did not</span>
+<span class="sd">take, never dropped silently). ``dyna_jax.model.Mesh.from_deck(deck)`` turns it into the</span>
+<span class="sd">computational mesh. By default only the mesh is read, and the materials, supports and loads are</span>
+<span class="sd">declared in dyna_jax on the named groups; ``read_deck(path, setup=True)`` also reads the model</span>
+<span class="sd">setup of the file (``DeckData.setup``, schema ``SETUP_SCHEMA``), which</span>
+<span class="sd">``dyna_jax.model.Setup.from_deck(deck)`` declares: the Abaqus reader today (decisions</span>
+<span class="sd">``docs/decisions/2026-12-04-deck-setup.md`` and ``2026-12-04-abaqus-setup-reader.md``).</span>
+
+<span class="sd">The readers come from hytwin (decision D-018), ported from</span>
+<span class="sd">PyTorch to NumPy. Each format has its own private module behind ``read_deck``, the one entry of the reading (the</span>
+<span class="sd">extensions it recognizes: ``EXTENSIONS``):</span>
+
+<span class="sd">=========  =======================================  ==========================================</span>
+<span class="sd">format     extensions                               dependency (optional extra)</span>
+<span class="sd">=========  =======================================  ==========================================</span>
+<span class="sd">nastran    .bdf .dat .nas .fem (Nastran, OptiStruct)  pyNastran (BSD-3), extra ``nastran``</span>
+<span class="sd">abaqus     .inp                                     none</span>
+<span class="sd">ansys      .cdb                                     ansys-mapdl-reader (MIT), extra ``ansys``</span>
+<span class="sd">unv        .unv (I-DEAS universal file)             none</span>
+<span class="sd">meshio     .msh .med .vtk .vtu .xdmf .xmf .e .exo   meshio (MIT), extra ``meshio``</span>
+<span class="sd">           .ex2 (gmsh, MED, VTK, XDMF, Exodus)</span>
+<span class="sd">=========  =======================================  ==========================================</span>
+
+<span class="sd">``write_deck(deck, path, nodes=, values=)`` writes a deck read again with new coordinates and new values of its</span>
+<span class="sd">setup (Abaqus: nodes, instances, values; Ansys: nodes), the rest of the file copied byte for byte (decision</span>
+<span class="sd">``docs/decisions/2026-12-15-patched-deck-writer.md``).</span>
+
+<span class="sd">``read_deck`` writes what it read at INFO level to the logger ``dyna_jax.exchange``, one line (the file name, the</span>
+<span class="sd">nodes, the elements by type, the sets, the duration), and the cards not read on a second line by what they hold</span>
+<span class="sd">(materials, damping, rotation, gravity...; task MD7); the full path and each card not read at DEBUG level.</span>
+
+<span class="sd">The scene of a model or of its results (``scene.py``): ``Scene`` and ``Field`` hold plain arrays (nodes, cells,</span>
+<span class="sd">steps, fields, sets, a JSON ``meta``), which ``dyna_jax.view.scene`` builds and the viewer draws;</span>
+<span class="sd">``write_scene(scene, path)`` writes it to one VTKHDF file that ParaView 5.12 or newer opens, ``read_scene(path)``</span>
+<span class="sd">reads it back (schema ``SCHEMA``, ``"dyna_jax-scene/2"``). h5py (extra ``view``) is imported inside these two</span>
+<span class="sd">functions only.</span>
+<span class="sd">"""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">_logging</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">_time</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span> <span class="k">as</span> <span class="n">_Counter</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span> <span class="k">as</span> <span class="n">_Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">types</span><span class="w"> </span><span class="kn">import</span> <span class="n">MappingProxyType</span> <span class="k">as</span> <span class="n">_MappingProxyType</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">_np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">dyna_jax</span><span class="w"> </span><span class="kn">import</span> <span class="n">_messages</span> <span class="k">as</span> <span class="n">_say</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dyna_jax.exchange</span><span class="w"> </span><span class="kn">import</span> <span class="n">_abaqus</span><span class="p">,</span> <span class="n">_ansys</span><span class="p">,</span> <span class="n">_meshio</span><span class="p">,</span> <span class="n">_nastran</span><span class="p">,</span> <span class="n">_unv</span><span class="p">,</span> <span class="n">_write</span><span class="p">,</span> <span class="n">_write_abaqus</span><span class="p">,</span> <span class="n">_write_ansys</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dyna_jax.exchange.deck</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="n">ELEMENT_TYPES</span><span class="p">,</span> <span class="n">FACES</span><span class="p">,</span> <span class="n">SETUP_SCHEMA</span><span class="p">,</span> <span class="n">UNIT_KEYS</span><span class="p">,</span> <span class="n">DeckData</span><span class="p">,</span> <span class="n">ElementBlock</span><span class="p">,</span>
+                                    <span class="n">UnsupportedCard</span><span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dyna_jax.exchange.scene</span><span class="w"> </span><span class="kn">import</span> <span class="n">SCHEMA</span><span class="p">,</span> <span class="n">Field</span><span class="p">,</span> <span class="n">Scene</span><span class="p">,</span> <span class="n">read_scene</span><span class="p">,</span> <span class="n">write_scene</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">_os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterable</span> <span class="k">as</span> <span class="n">_Iterable</span>
+
+<span class="c1">#: Format name -&gt; (reader, file extensions, accepts an ``encoding``): the private readers of `read_deck`, which no</span>
+<span class="c1">#: other public name reaches (one entry for reading a model file).</span>
+<span class="n">_READERS</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"nastran"</span><span class="p">:</span> <span class="p">(</span><span class="n">_nastran</span><span class="o">.</span><span class="n">read_nastran</span><span class="p">,</span> <span class="p">(</span><span class="s2">".bdf"</span><span class="p">,</span> <span class="s2">".dat"</span><span class="p">,</span> <span class="s2">".nas"</span><span class="p">,</span> <span class="s2">".fem"</span><span class="p">),</span> <span class="kc">True</span><span class="p">),</span>
+    <span class="s2">"abaqus"</span><span class="p">:</span> <span class="p">(</span><span class="n">_abaqus</span><span class="o">.</span><span class="n">read_abaqus_inp</span><span class="p">,</span> <span class="p">(</span><span class="s2">".inp"</span><span class="p">,),</span> <span class="kc">True</span><span class="p">),</span>
+    <span class="s2">"ansys"</span><span class="p">:</span> <span class="p">(</span><span class="n">_ansys</span><span class="o">.</span><span class="n">read_ansys_cdb</span><span class="p">,</span> <span class="p">(</span><span class="s2">".cdb"</span><span class="p">,),</span> <span class="kc">True</span><span class="p">),</span>
+    <span class="s2">"unv"</span><span class="p">:</span> <span class="p">(</span><span class="n">_unv</span><span class="o">.</span><span class="n">read_unv</span><span class="p">,</span> <span class="p">(</span><span class="s2">".unv"</span><span class="p">,),</span> <span class="kc">False</span><span class="p">),</span>
+    <span class="s2">"meshio"</span><span class="p">:</span> <span class="p">(</span><span class="n">_meshio</span><span class="o">.</span><span class="n">read_meshio</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">_meshio</span><span class="o">.</span><span class="n">MESH_FORMATS</span><span class="p">),</span> <span class="kc">False</span><span class="p">),</span>
+<span class="p">}</span>
+<span class="c1">#: ``DeckData.source["format"]`` -&gt; (format name, file extensions, patch) of the formats that `write_deck` writes (the</span>
+<span class="c1">#: names of `_READERS`); the others have no writer (decision ``docs/decisions/2026-12-15-patched-deck-writer.md``).</span>
+<span class="n">_WRITERS</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="n">_abaqus</span><span class="o">.</span><span class="n">FORMAT</span><span class="p">:</span> <span class="p">(</span><span class="s2">"abaqus"</span><span class="p">,</span> <span class="n">_READERS</span><span class="p">[</span><span class="s2">"abaqus"</span><span class="p">][</span><span class="mi">1</span><span class="p">],</span> <span class="n">_write_abaqus</span><span class="o">.</span><span class="n">patch</span><span class="p">),</span>
+    <span class="s2">"ansys-cdb"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"ansys"</span><span class="p">,</span> <span class="n">_READERS</span><span class="p">[</span><span class="s2">"ansys"</span><span class="p">][</span><span class="mi">1</span><span class="p">],</span> <span class="n">_write_ansys</span><span class="o">.</span><span class="n">patch</span><span class="p">),</span>
+<span class="p">}</span>
+<span class="c1">#: The formats whose reader reads the model setup (``read_deck(..., setup=True)``), and the task that will give the</span>
+<span class="c1">#: others one (decision ``docs/decisions/2026-12-04-deck-setup.md``).</span>
+<span class="n">_SETUP_READERS</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">({</span><span class="s2">"abaqus"</span><span class="p">})</span>
+<span class="n">_SETUP_TASKS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"ansys"</span><span class="p">:</span> <span class="s2">"T12.2"</span><span class="p">,</span> <span class="s2">"nastran"</span><span class="p">:</span> <span class="s2">"T12.4"</span><span class="p">}</span>
+<span class="c1">#: File extension (lower case, with its dot) -&gt; format that `read_deck` chooses for it; read-only.</span>
+<span class="n">EXTENSIONS</span> <span class="o">=</span> <span class="n">_MappingProxyType</span><span class="p">({</span><span class="n">ext</span><span class="p">:</span> <span class="n">name</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="p">(</span><span class="n">_</span><span class="p">,</span> <span class="n">exts</span><span class="p">,</span> <span class="n">_</span><span class="p">)</span> <span class="ow">in</span> <span class="n">_READERS</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">for</span> <span class="n">ext</span> <span class="ow">in</span> <span class="n">exts</span><span class="p">})</span>
+<span class="c1">#: What the cards not read hold, by their name (the name of the card in its format, upper case, without its ``*``</span>
+<span class="c1">#: or ``,``): the INFO message of `read_deck` groups them so; the others are counted.</span>
+<span class="n">_HOLDS</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"materials"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"MP"</span><span class="p">,</span> <span class="s2">"MPDATA"</span><span class="p">,</span> <span class="s2">"MPTEMP"</span><span class="p">,</span> <span class="s2">"TB"</span><span class="p">,</span> <span class="s2">"TBDATA"</span><span class="p">,</span> <span class="s2">"TBTEMP"</span><span class="p">,</span> <span class="s2">"MAT1"</span><span class="p">,</span> <span class="s2">"MAT2"</span><span class="p">,</span> <span class="s2">"MAT8"</span><span class="p">,</span> <span class="s2">"MAT9"</span><span class="p">,</span> <span class="s2">"MATERIAL"</span><span class="p">,</span>
+                  <span class="s2">"ELASTIC"</span><span class="p">,</span> <span class="s2">"DENSITY"</span><span class="p">,</span> <span class="s2">"PLASTIC"</span><span class="p">,</span> <span class="s2">"HYPERELASTIC"</span><span class="p">,</span> <span class="s2">"CRPLIM"</span><span class="p">),</span>
+    <span class="s2">"damping"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"ALPHAD"</span><span class="p">,</span> <span class="s2">"BETAD"</span><span class="p">,</span> <span class="s2">"DMPRAT"</span><span class="p">,</span> <span class="s2">"MDAMP"</span><span class="p">,</span> <span class="s2">"DAMPING"</span><span class="p">),</span>
+    <span class="s2">"rotation"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"OMEGA"</span><span class="p">,</span> <span class="s2">"CMOMEGA"</span><span class="p">,</span> <span class="s2">"CGOMEGA"</span><span class="p">,</span> <span class="s2">"DOMEGA"</span><span class="p">,</span> <span class="s2">"DCGOMG"</span><span class="p">,</span> <span class="s2">"CGLOC"</span><span class="p">,</span> <span class="s2">"RFORCE"</span><span class="p">),</span>
+    <span class="s2">"gravity"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"ACEL"</span><span class="p">,</span> <span class="s2">"GRAV"</span><span class="p">),</span>
+    <span class="s2">"supports"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"D"</span><span class="p">,</span> <span class="s2">"DSYM"</span><span class="p">,</span> <span class="s2">"SPC"</span><span class="p">,</span> <span class="s2">"SPC1"</span><span class="p">,</span> <span class="s2">"BOUNDARY"</span><span class="p">),</span>
+    <span class="s2">"loads"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"F"</span><span class="p">,</span> <span class="s2">"SF"</span><span class="p">,</span> <span class="s2">"SFE"</span><span class="p">,</span> <span class="s2">"BF"</span><span class="p">,</span> <span class="s2">"BFE"</span><span class="p">,</span> <span class="s2">"BFUNIF"</span><span class="p">,</span> <span class="s2">"FORCE"</span><span class="p">,</span> <span class="s2">"MOMENT"</span><span class="p">,</span> <span class="s2">"PLOAD"</span><span class="p">,</span> <span class="s2">"PLOAD4"</span><span class="p">,</span> <span class="s2">"CLOAD"</span><span class="p">,</span> <span class="s2">"DLOAD"</span><span class="p">,</span> <span class="s2">"TEMP"</span><span class="p">),</span>
+<span class="p">}</span>
+<span class="n">_HOLD</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">hold</span> <span class="k">for</span> <span class="n">hold</span><span class="p">,</span> <span class="n">names</span> <span class="ow">in</span> <span class="n">_HOLDS</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span><span class="p">}</span>
+
+<span class="n">_log</span> <span class="o">=</span> <span class="n">_logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="read_deck">
+<a class="viewcode-back" href="../../api/generated/dyna_jax.exchange.read_deck.html#dyna_jax.exchange.read_deck">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">read_deck</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">_os</span><span class="o">.</span><span class="n">PathLike</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="nb">format</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">units</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+              <span class="n">element_map</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">skip_elements</span><span class="p">:</span> <span class="n">_Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">encoding</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+              <span class="n">setup</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DeckData</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Read the mesh of a model file and its named groups; with ``setup=True``, its model setup too.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    path : str or Path</span>
+<span class="sd">        The file. Abaqus, Nastran, ANSYS, UNV or any ``meshio`` format.</span>
+<span class="sd">    format : str, optional</span>
+<span class="sd">        ``"nastran"``, ``"abaqus"``, ``"ansys"``, ``"unv"`` or ``"meshio"``. Default: from the file extension.</span>
+<span class="sd">    units : str or dict, optional</span>
+<span class="sd">        Units when the file does not state them: a length unit (``"mm"``), or a dict with keys among ``length``,</span>
+<span class="sd">        ``mass``, ``time``, ``force``, ``temperature``. Values are never converted.</span>
+<span class="sd">    element_map : dict, optional</span>
+<span class="sd">        Element type of the file (``"CQUAD4"``, ``"C3D10"``, ...) to a neutral type of ``ELEMENT_TYPES``, for a type the</span>
+<span class="sd">        reader does not know.</span>
+<span class="sd">    skip_elements : iterable of str, optional</span>
+<span class="sd">        Element types of the file to drop (reported in ``DeckData.unsupported``).</span>
+<span class="sd">    encoding : str, optional</span>
+<span class="sd">        Text encoding of a Nastran, Abaqus or ANSYS file. Default ``"latin-1"``.</span>
+<span class="sd">    setup : bool, default False</span>
+<span class="sd">        Also read the model setup (materials, sections, supports, loads, contacts, steps) as plain data in</span>
+<span class="sd">        ``DeckData.setup``, which `Setup.from_deck` declares. Abaqus only.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    DeckData</span>
+<span class="sd">        File ids, element blocks, node and element sets, surfaces, instances, units, and ``unsupported``: every card</span>
+<span class="sd">        read but not taken, with the reason.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    See ``docs/guide/exchange.md#read_deck``.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; deck = dj.exchange.read_deck("model.inp", units="mm", setup=True)</span>
+<span class="sd">    &gt;&gt;&gt; setup = dj.model.Setup.from_deck(deck, step=0)</span>
+<span class="sd">    """</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="n">_Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">format</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="nb">format</span> <span class="o">=</span> <span class="n">EXTENSIONS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">suffix</span><span class="o">.</span><span class="n">lower</span><span class="p">())</span>
+        <span class="k">if</span> <span class="nb">format</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"no reader for the extension </span><span class="si">{</span><span class="n">path</span><span class="o">.</span><span class="n">suffix</span><span class="si">!r}</span><span class="s2"> of </span><span class="si">{</span><span class="n">path</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">; known "</span>
+                             <span class="sa">f</span><span class="s2">"extensions </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">EXTENSIONS</span><span class="p">)</span><span class="si">}</span><span class="s2">, or pass format= among </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">_READERS</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">format</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_READERS</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unknown format </span><span class="si">{</span><span class="nb">format</span><span class="si">!r}</span><span class="s2">; available: </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">_READERS</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">reader</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">accepts_encoding</span> <span class="o">=</span> <span class="n">_READERS</span><span class="p">[</span><span class="nb">format</span><span class="p">]</span>
+    <span class="n">options</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"units"</span><span class="p">:</span> <span class="n">units</span><span class="p">,</span> <span class="s2">"element_map"</span><span class="p">:</span> <span class="n">element_map</span><span class="p">,</span> <span class="s2">"skip_elements"</span><span class="p">:</span> <span class="n">skip_elements</span><span class="p">}</span>
+    <span class="k">if</span> <span class="n">encoding</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">accepts_encoding</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"encoding= applies to the text formats nastran, abaqus and ansys, not </span><span class="si">{</span><span class="nb">format</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">options</span><span class="p">[</span><span class="s2">"encoding"</span><span class="p">]</span> <span class="o">=</span> <span class="n">encoding</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">setup</span><span class="p">,</span> <span class="nb">bool</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"read_deck: setup is True or False, got </span><span class="si">{</span><span class="n">setup</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">setup</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">format</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_SETUP_READERS</span><span class="p">:</span>
+            <span class="n">task</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">" (task </span><span class="si">{</span><span class="n">_SETUP_TASKS</span><span class="p">[</span><span class="nb">format</span><span class="p">]</span><span class="si">}</span><span class="s2">)"</span> <span class="k">if</span> <span class="nb">format</span> <span class="ow">in</span> <span class="n">_SETUP_TASKS</span> <span class="k">else</span> <span class="s2">""</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"read_deck: setup=True: the </span><span class="si">{</span><span class="nb">format</span><span class="si">}</span><span class="s2"> reader does not read the model setup yet</span><span class="si">{</span><span class="n">task</span><span class="si">}</span><span class="s2">; "</span>
+                             <span class="sa">f</span><span class="s2">"the formats that do are </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">_SETUP_READERS</span><span class="p">)</span><span class="si">}</span><span class="s2">. Read the mesh with setup=False and "</span>
+                             <span class="s2">"declare the setup with dyna_jax.model.Setup on its named groups"</span><span class="p">)</span>
+        <span class="n">options</span><span class="p">[</span><span class="s2">"setup"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">began</span> <span class="o">=</span> <span class="n">_time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+    <span class="n">deck</span> <span class="o">=</span> <span class="n">reader</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">_log</span><span class="o">.</span><span class="n">isEnabledFor</span><span class="p">(</span><span class="n">_logging</span><span class="o">.</span><span class="n">INFO</span><span class="p">):</span>
+        <span class="n">_report</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="nb">format</span><span class="p">,</span> <span class="n">deck</span><span class="p">,</span> <span class="n">_time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">began</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">deck</span></div>
+
+
+
+<div class="viewcode-block" id="write_deck">
+<a class="viewcode-back" href="../../api/generated/dyna_jax.exchange.write_deck.html#dyna_jax.exchange.write_deck">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">write_deck</span><span class="p">(</span><span class="n">deck</span><span class="p">:</span> <span class="n">DeckData</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">_os</span><span class="o">.</span><span class="n">PathLike</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">nodes</span><span class="p">:</span> <span class="n">_np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+               <span class="n">values</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">_Path</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Write a deck again with new node coordinates and new values of its setup, patching only those fields.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    deck : DeckData</span>
+<span class="sd">        As returned by `read_deck` (``setup=True`` for ``values``). The file it was read from must exist and be</span>
+<span class="sd">        unchanged.</span>
+<span class="sd">    path : str or Path</span>
+<span class="sd">        The file written: the extension of the deck's format, not the original file.</span>
+<span class="sd">    nodes : array [n_nodes, 3] or [n_nodes, 2], optional</span>
+<span class="sd">        Coordinates in the order of ``deck.node_ids`` and in the units of the file (after `Structure.with_nodes`). A</span>
+<span class="sd">        coordinate equal to the one read is not rewritten.</span>
+<span class="sd">    values : dict, optional</span>
+<span class="sd">        ``{"&lt;declaration&gt;.&lt;keyword&gt;": number}`` of the declarations of ``deck.setup`` whose value is written in one</span>
+<span class="sd">        field of a card (E, nu, rho, ...). Fields by node or cell are refused.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Path</span>
+<span class="sd">        ``path``. Abaqus ``.inp`` (nodes and values), ANSYS ``.cdb`` (nodes). See ``docs/guide/exchange.md#write_deck``.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        The file changed, the output is the original, a key has no place, or a value is traced or does not fit.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; dj.exchange.write_deck(deck, "brake_updated.inp", values={"S355M.E": 1.9e5})</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">deck</span><span class="p">,</span> <span class="n">DeckData</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"write_deck: expected a DeckData read by read_deck, got </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">deck</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="n">_Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+    <span class="n">name</span><span class="p">,</span> <span class="n">files</span> <span class="o">=</span> <span class="n">_write</span><span class="o">.</span><span class="n">check_files</span><span class="p">(</span><span class="n">deck</span><span class="p">,</span> <span class="n">path</span><span class="p">)</span>
+    <span class="n">table</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">nodes</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">table</span> <span class="o">=</span> <span class="n">_write</span><span class="o">.</span><span class="n">numbers</span><span class="p">(</span><span class="n">nodes</span><span class="p">,</span> <span class="s2">"nodes"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">table</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">2</span> <span class="ow">or</span> <span class="n">table</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">deck</span><span class="o">.</span><span class="n">n_nodes</span> <span class="ow">or</span> <span class="n">table</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"write_deck: nodes has shape </span><span class="si">{</span><span class="n">table</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">, expected [</span><span class="si">{</span><span class="n">deck</span><span class="o">.</span><span class="n">n_nodes</span><span class="si">}</span><span class="s2">, 3] (or [..., 2] "</span>
+                             <span class="s2">"for a plane model), in the order of deck.node_ids"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">table</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="n">table</span> <span class="o">=</span> <span class="n">_np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">table</span><span class="p">,</span> <span class="n">deck</span><span class="o">.</span><span class="n">coords</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">:]],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">report</span> <span class="o">=</span> <span class="n">_WRITERS</span><span class="p">[</span><span class="n">deck</span><span class="o">.</span><span class="n">source</span><span class="p">[</span><span class="s2">"format"</span><span class="p">]][</span><span class="mi">2</span><span class="p">](</span><span class="n">deck</span><span class="p">,</span> <span class="n">files</span><span class="p">,</span> <span class="n">table</span><span class="p">,</span> <span class="n">values</span><span class="p">)</span>
+    <span class="n">written</span> <span class="o">=</span> <span class="n">_write</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">files</span><span class="p">,</span> <span class="n">path</span><span class="p">)</span>
+    <span class="n">_log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"wrote </span><span class="si">%s</span><span class="s2"> (</span><span class="si">%s</span><span class="s2">): </span><span class="si">%d</span><span class="s2"> nodes and </span><span class="si">%d</span><span class="s2"> values rewritten, </span><span class="si">%d</span><span class="s2"> file(s) written"</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">report</span><span class="p">[</span><span class="s2">"nodes"</span><span class="p">],</span>
+              <span class="n">report</span><span class="p">[</span><span class="s2">"values"</span><span class="p">],</span> <span class="nb">len</span><span class="p">(</span><span class="n">written</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">path</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_report</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">_Path</span><span class="p">,</span> <span class="nb">format</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">deck</span><span class="p">:</span> <span class="n">DeckData</span><span class="p">,</span> <span class="n">seconds</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The messages of `read_deck`: what was read (INFO, one line), the cards not read (INFO, by what they hold), the</span>
+<span class="sd">    full path and each card not read (DEBUG)."""</span>
+    <span class="n">types</span> <span class="o">=</span> <span class="n">_Counter</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">block</span> <span class="ow">in</span> <span class="n">deck</span><span class="o">.</span><span class="n">elements</span><span class="p">:</span>
+        <span class="n">types</span><span class="p">[</span><span class="n">block</span><span class="o">.</span><span class="n">type</span><span class="p">]</span> <span class="o">+=</span> <span class="nb">int</span><span class="p">(</span><span class="n">block</span><span class="o">.</span><span class="n">ids</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="n">sets</span> <span class="o">=</span> <span class="p">[</span><span class="n">_say</span><span class="o">.</span><span class="n">counted</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">sets</span><span class="p">),</span> <span class="n">noun</span><span class="p">)</span> <span class="k">for</span> <span class="n">sets</span><span class="p">,</span> <span class="n">noun</span> <span class="ow">in</span> <span class="p">((</span><span class="n">deck</span><span class="o">.</span><span class="n">node_sets</span><span class="p">,</span> <span class="s2">"node set"</span><span class="p">),</span>
+                                                              <span class="p">(</span><span class="n">deck</span><span class="o">.</span><span class="n">element_sets</span><span class="p">,</span> <span class="s2">"element set"</span><span class="p">),</span>
+                                                              <span class="p">(</span><span class="n">deck</span><span class="o">.</span><span class="n">surfaces</span><span class="p">,</span> <span class="s2">"surface"</span><span class="p">))</span> <span class="k">if</span> <span class="n">sets</span><span class="p">]</span>
+    <span class="n">_log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"read: </span><span class="si">%s</span><span class="s2"> (</span><span class="si">%s</span><span class="s2">): </span><span class="si">%s</span><span class="s2">, </span><span class="si">%s</span><span class="s2">; </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">path</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="nb">format</span><span class="p">,</span> <span class="n">_say</span><span class="o">.</span><span class="n">counted</span><span class="p">(</span><span class="n">deck</span><span class="o">.</span><span class="n">n_nodes</span><span class="p">,</span> <span class="s2">"node"</span><span class="p">),</span>
+              <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(([</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_say</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">types</span><span class="o">.</span><span class="n">items</span><span class="p">()]</span> <span class="ow">or</span> <span class="p">[</span><span class="s2">"no element"</span><span class="p">])</span> <span class="o">+</span> <span class="n">sets</span><span class="p">),</span>
+              <span class="n">_say</span><span class="o">.</span><span class="n">took</span><span class="p">(</span><span class="n">seconds</span><span class="p">))</span>
+    <span class="n">_log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"read: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">path</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">deck</span><span class="o">.</span><span class="n">setup</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">kinds</span> <span class="o">=</span> <span class="n">_Counter</span><span class="p">(</span><span class="n">body</span><span class="p">[</span><span class="s2">"kind"</span><span class="p">]</span> <span class="k">for</span> <span class="n">body</span> <span class="ow">in</span> <span class="n">deck</span><span class="o">.</span><span class="n">setup</span><span class="p">[</span><span class="s2">"declarations"</span><span class="p">])</span>
+        <span class="n">steps</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">step</span><span class="p">[</span><span class="s1">'name'</span><span class="p">]</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">step</span><span class="p">[</span><span class="s1">'analysis'</span><span class="p">]</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">step</span><span class="p">[</span><span class="s1">'declarations'</span><span class="p">])</span><span class="si">}</span><span class="s2"> declarations)"</span>
+                 <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="n">deck</span><span class="o">.</span><span class="n">setup</span><span class="p">[</span><span class="s2">"steps"</span><span class="p">]]</span>
+        <span class="n">added</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">names</span><span class="p">)</span> <span class="k">for</span> <span class="n">names</span> <span class="ow">in</span> <span class="n">deck</span><span class="o">.</span><span class="n">setup</span><span class="p">[</span><span class="s2">"sets"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+        <span class="n">_log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"setup of </span><span class="si">%s</span><span class="s2">: </span><span class="si">%d</span><span class="s2"> model declarations (</span><span class="si">%s</span><span class="s2">), </span><span class="si">%d</span><span class="s2"> steps</span><span class="si">%s</span><span class="s2">; </span><span class="si">%d</span><span class="s2"> sets added"</span><span class="p">,</span> <span class="n">path</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                  <span class="nb">sum</span><span class="p">(</span><span class="n">kinds</span><span class="o">.</span><span class="n">values</span><span class="p">()),</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">count</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">kind</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">kind</span><span class="p">,</span> <span class="n">count</span> <span class="ow">in</span> <span class="n">kinds</span><span class="o">.</span><span class="n">items</span><span class="p">())</span> <span class="ow">or</span> <span class="s2">"none"</span><span class="p">,</span>
+                  <span class="nb">len</span><span class="p">(</span><span class="n">steps</span><span class="p">),</span> <span class="sa">f</span><span class="s2">": </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">steps</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">steps</span> <span class="k">else</span> <span class="s2">""</span><span class="p">,</span> <span class="n">added</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">deck</span><span class="o">.</span><span class="n">unsupported</span><span class="p">:</span>
+        <span class="k">return</span>
+    <span class="n">held</span><span class="p">,</span> <span class="n">others</span> <span class="o">=</span> <span class="p">{},</span> <span class="n">_Counter</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">card</span> <span class="ow">in</span> <span class="n">deck</span><span class="o">.</span><span class="n">unsupported</span><span class="p">:</span>
+        <span class="n">hold</span> <span class="o">=</span> <span class="n">_HOLD</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">card</span><span class="o">.</span><span class="n">card</span><span class="o">.</span><span class="n">lstrip</span><span class="p">(</span><span class="s2">"*"</span><span class="p">)</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">","</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+        <span class="k">if</span> <span class="n">hold</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">others</span><span class="p">[</span><span class="n">card</span><span class="o">.</span><span class="n">card</span><span class="p">]</span> <span class="o">+=</span> <span class="n">card</span><span class="o">.</span><span class="n">count</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">held</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">hold</span><span class="p">,</span> <span class="p">{})[</span><span class="n">card</span><span class="o">.</span><span class="n">card</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">hold</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">held</span><span class="p">[</span><span class="n">hold</span><span class="p">])</span><span class="si">}</span><span class="s2">)"</span> <span class="k">for</span> <span class="n">hold</span> <span class="ow">in</span> <span class="n">_HOLDS</span> <span class="k">if</span> <span class="n">hold</span> <span class="ow">in</span> <span class="n">held</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">others</span><span class="p">:</span>
+        <span class="n">text</span> <span class="o">+=</span> <span class="p">(</span><span class="s2">"; "</span> <span class="k">if</span> <span class="n">text</span> <span class="k">else</span> <span class="s2">""</span><span class="p">)</span> <span class="o">+</span> <span class="n">_say</span><span class="o">.</span><span class="n">counted</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">others</span><span class="o">.</span><span class="n">values</span><span class="p">()),</span> <span class="s2">"other card"</span><span class="p">)</span>
+    <span class="n">_log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"read: not read from the deck: </span><span class="si">%s</span><span class="s2"> (DeckData.unsupported)"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">card</span> <span class="ow">in</span> <span class="n">deck</span><span class="o">.</span><span class="n">unsupported</span><span class="p">:</span>
+        <span class="n">_log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"not read: </span><span class="si">%s</span><span class="s2"> x</span><span class="si">%d</span><span class="s2"> at </span><span class="si">%s</span><span class="s2">: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">card</span><span class="o">.</span><span class="n">card</span><span class="p">,</span> <span class="n">card</span><span class="o">.</span><span class="n">count</span><span class="p">,</span> <span class="n">card</span><span class="o">.</span><span class="n">location</span><span class="p">,</span> <span class="n">card</span><span class="o">.</span><span class="n">reason</span><span class="p">)</span>
+
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"DeckData"</span><span class="p">,</span> <span class="s2">"ELEMENT_TYPES"</span><span class="p">,</span> <span class="s2">"EXTENSIONS"</span><span class="p">,</span> <span class="s2">"ElementBlock"</span><span class="p">,</span> <span class="s2">"FACES"</span><span class="p">,</span> <span class="s2">"Field"</span><span class="p">,</span> <span class="s2">"SCHEMA"</span><span class="p">,</span> <span class="s2">"SETUP_SCHEMA"</span><span class="p">,</span>
+           <span class="s2">"Scene"</span><span class="p">,</span> <span class="s2">"UNIT_KEYS"</span><span class="p">,</span> <span class="s2">"UnsupportedCard"</span><span class="p">,</span> <span class="s2">"read_deck"</span><span class="p">,</span> <span class="s2">"read_scene"</span><span class="p">,</span> <span class="s2">"write_deck"</span><span class="p">,</span> <span class="s2">"write_scene"</span><span class="p">]</span>
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Sacha Durain.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 19 Dec 2026.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

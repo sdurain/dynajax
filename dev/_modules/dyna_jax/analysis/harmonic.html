@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>dyna_jax.analysis.harmonic &#8212; DynaJAX</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/dynajax.css?v=f5b3d650" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/dyna_jax/analysis/harmonic';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://sdurain.github.io/dynajax/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://sdurain.github.io/dynajax/dev/_modules/dyna_jax/analysis/harmonic.html" />
+    <link rel="icon" href="../../../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="dev" />
+    <meta name="docbuild:last-update" content="19 Dec 2026"/>
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs..."
+         aria-label="Search the docs..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo-light.svg" class="logo__image only-light" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+    <img src="../../../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+  
+  
+    <p class="title logo__title">DynaJAX</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">dyna_jax.analysis.harmonic</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for dyna_jax.analysis.harmonic</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Harmonic analysis of a `Structure`: its steady response to its declared loads at given frequencies, each load</span>
+<span class="sd">A cos(omega t + phase), by the direct solve of Z(omega) u = f(omega) at each frequency, or by the superposition of</span>
+<span class="sd">the modes of the structure (``harmonic_settings(method="modal", modes=n)``, task T02.2).</span>
+
+<span class="sd">    f = jnp.linspace(10.0, 2000.0, 400)                                    # Hz</span>
+<span class="sd">    frf = harmonic_analysis(structure, None, {"frequency": f})</span>
+<span class="sd">    frf.displacement            [400, n_nodes, d] complex: amplitude and phase of every dof (and velocity,</span>
+<span class="sd">                                acceleration, reactions)</span>
+<span class="sd">    frf = harmonic_analysis(structure, None, {"frequency": f}, inputs=("shaker", "side"))</span>
+<span class="sd">    frf.displacement            [400, 2, n_nodes, d]: the response to each load declaration alone, the matrix of</span>
+<span class="sd">                                the transfer functions, one factorization per frequency for both</span>
+<span class="sd">    tip = harmonic_analysis(structure, None, {"frequency": f},</span>
+<span class="sd">                            observe={"tip": dj.doe.Select("displacement", nodes="TIP", structure=structure)})</span>
+<span class="sd">    tip.observed["tip"]         [400, n_tip, d]: evaluated at each frequency, the fields never stored</span>
+<span class="sd">    settings = harmonic_settings(solver="dense", chunk=8)                  # checked, JSON-ready</span>
+<span class="sd">    fast = harmonic_settings(method="modal", modes=40)                     # on the 40 lowest modes</span>
+
+<span class="sd">with d = ``structure.dofmap.dofs_per_node``. Convention e^{+i omega t}, omega = 2 pi f: on the free dofs</span>
+
+<span class="sd">    Z(omega) = K - omega^2 M + i omega C,      Z_ff u_f = f_f(omega) - Z_fp u_p(omega),</span>
+<span class="sd">    R_p = Z_pf u_f + Z_pp u_p - f_p(omega)     (the reactions of the supports)</span>
+
+<span class="sd">f(omega) the sum of the declared loads in complex amplitude A e^{i phase} (`Setup.force` and its ``phase=``), u_p the</span>
+<span class="sd">imposed displacements in complex amplitude (an excitation by the base), C the damping of ``Setup.damping`` (Rayleigh's,</span>
+<span class="sd">by region). The dynamic lifting Z_fp u_p carries the inertia and the damping of the imposed motion, not only its</span>
+<span class="sd">stiffness (the -K_fp u_p of `Structure.load`). With linear relations (``Setup.constraint``, a support driven by a</span>
+<span class="sd">force: decision ``docs/decisions/2026-12-03-linear-constraints.md``) the free dofs are the independent ones q, u = T q +</span>
+<span class="sd">u_0: Z is T^T Z T on them, the right-hand side T^T (f - Z u_0), u_0 the imposed displacements and the second members of</span>
+<span class="sd">the relations (in phase), and the reactions carry the forces of the slaves of the relations (r_P + B_S^T r_S).</span>
+<span class="sd">Decision ``docs/decisions/2026-12-02-harmonic-analysis.md`` (task T02.1); the textbooks: Geradin and Rixen,</span>
+<span class="sd">*Mechanical Vibrations* (harmonic response, base excitation), Ewins, *Modal Testing* (receptance, mobility,</span>
+<span class="sd">accelerance: ``displacement``, ``velocity``, ``acceleration`` per unit load).</span>
+
+<span class="sd">**On the modes** (``method="modal"``, decision ``docs/decisions/2026-12-11-harmonic-modal.md``; the modes and the static</span>
+<span class="sd">correction are those of the transient on the modes, `analysis._modal_basis`): Phi the n lowest modes of K and M on the</span>
+<span class="sd">free dofs (Phi^T M Phi = I, Lambda = diag(omega_j^2)), C_r = Phi^T C Phi + diag(2 zeta omega_j) (the Rayleigh damping of</span>
+<span class="sd">``Setup.damping`` and of the materials projected, plus the modal damping ratio ``"&lt;damping&gt;.ratio"``),</span>
+
+<span class="sd">    (Lambda - omega^2 I + i omega C_r) q(omega) = Phi^T g(omega),      u_f = Phi q + [K^-1 - Phi Lambda^-1 Phi^T] g</span>
+
+<span class="sd">the second term (``residual=True``, the default) the quasi-static response of the modes left out, which makes the</span>
+<span class="sd">response exact where the truncation misses it. Without imposed displacements g = f_f(omega). With an excitation by the</span>
+<span class="sd">base (u_p not zero) the motion is split into the quasi-static response u_qs = -K_ff^-1 K_fp u_p and the relative one w:</span>
+<span class="sd">u_f = u_qs + w, w the modal response to g = f_f + omega^2 [M (u_qs + u_p)]_f - i omega [C (u_qs + u_p)]_f (the standard</span>
+<span class="sd">relative-motion form, exact with every mode: [K (u_qs + u_p)]_f = 0); it needs K invertible, so a structure that its</span>
+<span class="sd">displacements hold (the static correction too). C_r diagonal (one Rayleigh damping on every cell, or none: detected on</span>
+<span class="sd">the declaration, not on the values) is a division per mode; with regions a dense complex solve of n unknowns per</span>
+<span class="sd">frequency. Nothing of the frequency loop goes back to the host: it is dense JAX, in batches of ``chunk`` frequencies,</span>
+<span class="sd">the way of the GPU; K is factorized once per analysis (the host, or the dense LU of the device up to `DENSE_LIMIT`).</span>
+<span class="sd">The reactions and velocities are those of the reconstructed fields (the truncation in them). The derivatives are in</span>
+<span class="sd">every value: those of E and rho through the eigenvalues and eigenvectors (`linalg.eigen`: one bordered factorization</span>
+<span class="sd">per mode and per reverse pass for the vectors, none for an output that reads the eigenvalues alone, as the</span>
+<span class="sd">observation of a modal coordinate in zeta), in zeta, Rayleigh's coefficients, the loads, their phases and the</span>
+<span class="sd">frequencies; ``jax.vmap`` equals the loop. **Take modes up to 1.5 to 2 times the highest frequency of the path**: above</span>
+<span class="sd">the last mode kept the modal response is wrong; the INFO message gives the last one. Memory of a batch:</span>
+<span class="sd">chunk x 16 x (n^2 + 8 n_free n_inputs) bytes at most 2^30 by default.</span>
+
+<span class="sd">`harmonic_analysis` writes its settings at INFO level to the logger ``dyna_jax.analysis.harmonic`` when it runs in</span>
+<span class="sd">Python (once per trace under ``jit``), the device last; on the GPU, a WARNING when ``"auto"`` takes the factorization</span>
+<span class="sd">of the host (more than `DENSE_LIMIT` free dofs: `linalg._devices`).</span>
+<span class="sd">"""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mapping</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">fields</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">partial</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">NamedTuple</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">equinox</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">eqx</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">jax</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">jax.numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jnp</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">dyna_jax.analysis</span><span class="w"> </span><span class="kn">import</span> <span class="n">_modal_basis</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dyna_jax.analysis.modal</span><span class="w"> </span><span class="kn">import</span> <span class="n">ModalSettings</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dyna_jax.reduction.reduced</span><span class="w"> </span><span class="kn">import</span> <span class="n">ReducedModel</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dyna_jax.analysis.static</span><span class="w"> </span><span class="kn">import</span> <span class="n">_TO_THE_CPU</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dyna_jax.analysis.transient</span><span class="w"> </span><span class="kn">import</span> <span class="n">MASSES</span><span class="p">,</span> <span class="n">_observations</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dyna_jax.linalg</span><span class="w"> </span><span class="kn">import</span> <span class="n">_devices</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dyna_jax.linalg.backends</span><span class="w"> </span><span class="kn">import</span> <span class="n">_BACKENDS</span><span class="p">,</span> <span class="n">_default</span><span class="p">,</span> <span class="n">_dtypes</span><span class="p">,</span> <span class="n">_label</span><span class="p">,</span> <span class="n">_where</span><span class="p">,</span> <span class="n">backend_names</span><span class="p">,</span> <span class="n">get_backend</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dyna_jax.linalg.dense</span><span class="w"> </span><span class="kn">import</span> <span class="n">_factorize_dense</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dyna_jax.linalg.eigen</span><span class="w"> </span><span class="kn">import</span> <span class="n">DENSE_LIMIT</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dyna_jax.linalg.factor_cache</span><span class="w"> </span><span class="kn">import</span> <span class="n">STORE</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dyna_jax.linalg.factorization</span><span class="w"> </span><span class="kn">import</span> <span class="n">_factorize</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dyna_jax.linalg.sparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">SparseMatrix</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dyna_jax.model._regions</span><span class="w"> </span><span class="kn">import</span> <span class="n">close_names</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dyna_jax.model.matrices</span><span class="w"> </span><span class="kn">import</span> <span class="n">MatrixModel</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dyna_jax.model.structure</span><span class="w"> </span><span class="kn">import</span> <span class="n">_LOADS</span><span class="p">,</span> <span class="n">Structure</span>
+
+<span class="n">_log</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+
+<span class="c1">#: The methods of `harmonic_settings`: the direct solve of Z(omega) at each frequency, and the modal superposition</span>
+<span class="c1">#: (task T02.2: the modes, then a small dense system per frequency).</span>
+<span class="n">HARMONIC_METHODS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"direct"</span><span class="p">,</span> <span class="s2">"modal"</span><span class="p">)</span>
+<span class="c1">#: The solvers of `harmonic_settings`: ``"factorization"`` (a sparse complex factorization on the host), ``"dense"``</span>
+<span class="c1">#: (a dense complex LU in JAX, on the device of the arrays), ``"auto"`` (the best of the device: `linalg._devices`).</span>
+<span class="n">HARMONIC_SOLVERS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"auto"</span><span class="p">,</span> <span class="s2">"factorization"</span><span class="p">,</span> <span class="s2">"dense"</span><span class="p">)</span>
+<span class="c1">#: The bytes of the dense matrices of a batch of frequencies (``chunk=None`` with the dense solver): chunk 16 n^2 at</span>
+<span class="c1">#: most this (at least one frequency).</span>
+<span class="n">DENSE_BYTES</span> <span class="o">=</span> <span class="mi">2</span><span class="o">**</span><span class="mi">30</span>
+
+
+<span class="c1"># ------------------------------------------------------------------------------------------------ the settings</span>
+<div class="viewcode-block" id="HarmonicSettings">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.analysis.HarmonicSettings.html#dyna_jax.analysis.HarmonicSettings">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">HarmonicSettings</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The settings of `harmonic_analysis`, checked and normalised: what `harmonic_settings` returns, and what</span>
+<span class="sd">    ``harmonic_analysis(..., settings=)`` takes (`harmonic_analysis` checks them again).</span>
+
+<span class="sd">    Fields (``dataclasses.asdict(settings)`` gives them by name, JSON-ready: ``harmonic_settings(**mapping)`` builds</span>
+<span class="sd">    them again): ``method``, ``solver``, ``backend``, ``mass``, ``chunk``, ``modes``, ``residual``, ``modal``, as</span>
+<span class="sd">    Python values (None where the default applies; with ``method="modal"`` ``residual`` is a bool and ``modal`` the</span>
+<span class="sd">    settings of the modes from `modal_settings`, ``asdict`` unfolds it into the dict of its fields). Frozen and</span>
+<span class="sd">    compared by value."""</span>
+
+    <span class="n">method</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">solver</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">backend</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">mass</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">chunk</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">modes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">residual</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">modal</span><span class="p">:</span> <span class="n">ModalSettings</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span></div>
+
+
+
+<div class="viewcode-block" id="harmonic_settings">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.analysis.harmonic_settings.html#dyna_jax.analysis.harmonic_settings">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">harmonic_settings</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"direct"</span><span class="p">,</span> <span class="n">solver</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"auto"</span><span class="p">,</span> <span class="n">backend</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                      <span class="n">mass</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">chunk</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">modes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                      <span class="n">residual</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">modal</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="n">ModalSettings</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">HarmonicSettings</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Check and gather the settings of `harmonic_analysis`.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    method : {"direct", "modal"}, default "direct"</span>
+<span class="sd">        Solve Z(omega) u = f at each frequency, or superpose the lowest ``modes`` and add a static correction.</span>
+<span class="sd">    solver : {"auto", "factorization", "dense"}, default "auto"</span>
+<span class="sd">        How Z is solved. ``"auto"``: the factorization on the CPU; on the GPU the dense LU up to `DENSE_LIMIT` free</span>
+<span class="sd">        dofs.</span>
+<span class="sd">    backend : str, optional</span>
+<span class="sd">        Sparse solver of the factorization, among those that factorize complex matrices (``"superlu"``).</span>
+<span class="sd">    mass : {"consistent", "lumped"}, optional</span>
+<span class="sd">        Mass of M and of the mass damping. Default: consistent.</span>
+<span class="sd">    chunk : int, optional</span>
+<span class="sd">        Most frequencies computed together. Default: chosen from the memory.</span>
+<span class="sd">    modes : int, optional</span>
+<span class="sd">        Number of modes of ``method="modal"`` (required there). Reach 1.5 to 2 times the highest frequency.</span>
+<span class="sd">    residual : bool, optional</span>
+<span class="sd">        Static correction of the modes left out (``"modal"`` only; default True).</span>
+<span class="sd">    modal : ModalSettings or dict, optional</span>
+<span class="sd">        Settings of the modes (`modal_settings`; ``"modal"`` only).</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    HarmonicSettings</span>
+<span class="sd">        Raises ``ValueError`` on a wrong choice; ``modes``, ``residual`` and ``modal`` are refused with ``"direct"``.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    Details of each setting: ``docs/guide/spectral-analyses.md#harmonic_settings``.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; fast = dj.analysis.harmonic_settings(method="modal", modes=40)</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">_settings</span><span class="p">(</span><span class="n">method</span><span class="p">,</span> <span class="n">solver</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="n">mass</span><span class="p">,</span> <span class="n">chunk</span><span class="p">,</span> <span class="n">modes</span><span class="p">,</span> <span class="n">residual</span><span class="p">,</span> <span class="n">modal</span><span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_settings</span><span class="p">(</span><span class="n">method</span><span class="p">,</span> <span class="n">solver</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="n">mass</span><span class="p">,</span> <span class="n">chunk</span><span class="p">,</span> <span class="n">modes</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">residual</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">modal</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">HarmonicSettings</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The one check of the settings."""</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">method</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">or</span> <span class="n">method</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">HARMONIC_METHODS</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"harmonic_settings: method=</span><span class="si">{</span><span class="n">method</span><span class="si">!r}</span><span class="s2"> unknown; choose among </span><span class="si">{</span><span class="n">HARMONIC_METHODS</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"direct"</span><span class="p">:</span>
+        <span class="n">given</span> <span class="o">=</span> <span class="p">[</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"modes"</span><span class="p">,</span> <span class="n">modes</span><span class="p">),</span> <span class="p">(</span><span class="s2">"residual"</span><span class="p">,</span> <span class="n">residual</span><span class="p">),</span> <span class="p">(</span><span class="s2">"modal"</span><span class="p">,</span> <span class="n">modal</span><span class="p">))</span>
+                 <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">given</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"harmonic_settings: </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">given</span><span class="p">)</span><span class="si">}</span><span class="s2"> are settings of method='modal': give "</span>
+                             <span class="s2">"method='modal', or leave them None"</span><span class="p">)</span>
+        <span class="n">modes</span> <span class="o">=</span> <span class="n">residual</span> <span class="o">=</span> <span class="n">modal</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">modes</span><span class="p">,</span> <span class="n">residual</span><span class="p">,</span> <span class="n">modal</span> <span class="o">=</span> <span class="n">_modal_part</span><span class="p">(</span><span class="n">solver</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="n">modes</span><span class="p">,</span> <span class="n">residual</span><span class="p">,</span> <span class="n">modal</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">solver</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">or</span> <span class="n">solver</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">HARMONIC_SOLVERS</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"harmonic_settings: solver=</span><span class="si">{</span><span class="n">solver</span><span class="si">!r}</span><span class="s2"> unknown; choose among </span><span class="si">{</span><span class="n">HARMONIC_SOLVERS</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">backend</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">backend</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"harmonic_settings: backend is the name of a sparse solver or None, got </span><span class="si">{</span><span class="n">backend</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">solver</span> <span class="o">==</span> <span class="s2">"dense"</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"harmonic_settings: backend is the solver of the factorization: it has no use with "</span>
+                             <span class="s2">"solver='dense'"</span><span class="p">)</span>
+        <span class="n">impl</span> <span class="o">=</span> <span class="n">get_backend</span><span class="p">(</span><span class="n">backend</span><span class="p">)</span>                                   <span class="c1"># an unknown name raises here</span>
+        <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"direct"</span> <span class="ow">and</span> <span class="s2">"complex128"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_dtypes</span><span class="p">(</span><span class="n">impl</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"harmonic_settings: backend=</span><span class="si">{</span><span class="n">backend</span><span class="si">!r}</span><span class="s2"> factorizes float64 matrices only, and Z(omega) "</span>
+                             <span class="sa">f</span><span class="s2">"= K - omega^2 M + i omega C is complex; take one of </span><span class="si">{</span><span class="n">_complex_backends</span><span class="p">()</span><span class="si">}</span><span class="s2"> (or None)"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">mass</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="p">(</span><span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">mass</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">or</span> <span class="n">mass</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">MASSES</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"harmonic_settings: mass=</span><span class="si">{</span><span class="n">mass</span><span class="si">!r}</span><span class="s2"> unknown; choose among </span><span class="si">{</span><span class="n">MASSES</span><span class="si">}</span><span class="s2"> or None"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">chunk</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">chunk</span><span class="p">,</span> <span class="p">(</span><span class="nb">bool</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">bool_</span><span class="p">))</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">chunk</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">integer</span><span class="p">))</span>
+                              <span class="ow">or</span> <span class="n">chunk</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"harmonic_settings: chunk must be an integer &gt;= 1 or None, got </span><span class="si">{</span><span class="n">chunk</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">HarmonicSettings</span><span class="p">(</span><span class="n">method</span><span class="p">,</span> <span class="n">solver</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="n">mass</span><span class="p">,</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">chunk</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">int</span><span class="p">(</span><span class="n">chunk</span><span class="p">),</span> <span class="n">modes</span><span class="p">,</span> <span class="n">residual</span><span class="p">,</span>
+                            <span class="n">modal</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_modal_part</span><span class="p">(</span><span class="n">solver</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="n">modes</span><span class="p">,</span> <span class="n">residual</span><span class="p">,</span> <span class="n">modal</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""``(modes, residual, modal)`` of ``method="modal"`` checked and normalized: an int, a bool and the</span>
+<span class="sd">    `ModalSettings` of the modes (`_modal_basis._modal_of`)."""</span>
+    <span class="k">if</span> <span class="n">modes</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">modes</span><span class="p">,</span> <span class="p">(</span><span class="nb">bool</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">bool_</span><span class="p">))</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">modes</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">integer</span><span class="p">))</span> <span class="ow">or</span> <span class="n">modes</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"harmonic_settings: method='modal' superposes modes=</span><span class="si">{</span><span class="n">modes</span><span class="si">!r}</span><span class="s2">: give an integer &gt;= 1 (the "</span>
+                         <span class="s2">"lowest modes, below the free dofs of the structure)"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">residual</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">residual</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">residual</span><span class="p">,</span> <span class="p">(</span><span class="nb">bool</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">bool_</span><span class="p">)):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"harmonic_settings: residual is True, False or None, got </span><span class="si">{</span><span class="n">residual</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">residual</span> <span class="ow">and</span> <span class="p">(</span><span class="n">solver</span> <span class="o">!=</span> <span class="s2">"auto"</span> <span class="ow">or</span> <span class="n">backend</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"harmonic_settings: solver and backend are those of the factorization of K of the static "</span>
+                         <span class="s2">"correction (residual=True): residual=False factorizes nothing, except for an excitation by "</span>
+                         <span class="s2">"the base, which takes the defaults (leave solver='auto' and "</span>
+                         <span class="s2">"backend=None)"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">modes</span><span class="p">),</span> <span class="nb">bool</span><span class="p">(</span><span class="n">residual</span><span class="p">),</span> <span class="n">_modal_basis</span><span class="o">.</span><span class="n">_modal_of</span><span class="p">(</span><span class="s2">"harmonic_settings"</span><span class="p">,</span> <span class="s2">"method='modal'"</span><span class="p">,</span> <span class="n">modal</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_complex_backends</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The names of the registered backends that factorize complex matrices."""</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">backend_names</span><span class="p">()</span> <span class="k">if</span> <span class="s2">"complex128"</span> <span class="ow">in</span> <span class="n">_dtypes</span><span class="p">(</span><span class="n">_BACKENDS</span><span class="p">[</span><span class="n">name</span><span class="p">])]</span>
+
+
+<span class="c1"># ------------------------------------------------------------------------------------------------ the result</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">_Names</span><span class="p">(</span><span class="nb">tuple</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The names of the inputs of a `HarmonicResult`: a tuple, and for JAX a pytree without leaves (its names in the</span>
+<span class="sd">    auxiliary data), so that the whole result goes out of ``jax.vmap`` and ``jax.jit``, where a string cannot."""</span>
+
+
+<span class="n">jax</span><span class="o">.</span><span class="n">tree_util</span><span class="o">.</span><span class="n">register_pytree_node</span><span class="p">(</span><span class="n">_Names</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">names</span><span class="p">:</span> <span class="p">((),</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">names</span><span class="p">)),</span> <span class="k">lambda</span> <span class="n">names</span><span class="p">,</span> <span class="n">_</span><span class="p">:</span> <span class="n">_Names</span><span class="p">(</span><span class="n">names</span><span class="p">))</span>
+
+
+<div class="viewcode-block" id="HarmonicResult">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.analysis.HarmonicResult.html#dyna_jax.analysis.HarmonicResult">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">HarmonicResult</span><span class="p">(</span><span class="n">NamedTuple</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The steady response of a structure at the frequencies of the path (``path["frequency"]``, [n_f]); under</span>
+<span class="sd">    ``jax.vmap`` every field with a leading axis of cases. The fields are complex amplitudes: the motion of a dof is</span>
+<span class="sd">    Re(u e^{i omega t}) = |u| cos(omega t + angle(u)).</span>
+
+<span class="sd">    frequency : [n_f], the frequencies (Hz)</span>
+<span class="sd">    displacement : [n_f, (n_in,) n_nodes, d] complex, u: the free dofs solved, the held ones their imposed value</span>
+<span class="sd">        (complex: amplitude and phase); None with ``observe``</span>
+<span class="sd">    velocity, acceleration : the same shape, i omega u and -omega^2 u; None with ``observe``</span>
+<span class="sd">    reactions : the same shape, the forces of the supports on the prescribed dofs, [Z(omega) u]_p - f_p, and on the</span>
+<span class="sd">        nodes held in a frame (``Setup.frame``), in global components (zero elsewhere); None with ``observe``</span>
+<span class="sd">    observed : ``{name: [n_f, (n_in,) ...]}``, the choices of ``observe`` at each frequency (and input); None without</span>
+<span class="sd">    inputs : the names of the inputs given (``inputs=``), () without: the axis n_in of the fields exists only with</span>
+<span class="sd">        them, in their order (a tuple, static under ``jax.vmap`` and ``jax.jit``)</span>
+<span class="sd">    values : the named values given (checked, float64), {} when none</span>
+<span class="sd">    path : the path given (checked, float64), ``"frequency"`` included</span>
+<span class="sd">    """</span>
+
+    <span class="n">frequency</span><span class="p">:</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span>
+    <span class="n">displacement</span><span class="p">:</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">velocity</span><span class="p">:</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">acceleration</span><span class="p">:</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">reactions</span><span class="p">:</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">observed</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">inputs</span><span class="p">:</span> <span class="nb">tuple</span>
+    <span class="n">values</span><span class="p">:</span> <span class="nb">dict</span>
+    <span class="n">path</span><span class="p">:</span> <span class="nb">dict</span></div>
+
+
+
+<span class="c1"># ------------------------------------------------------------------------------------------------- the entry</span>
+<div class="viewcode-block" id="harmonic_analysis">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.analysis.harmonic_analysis.html#dyna_jax.analysis.harmonic_analysis">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">harmonic_analysis</span><span class="p">(</span><span class="n">structure</span><span class="p">:</span> <span class="n">Structure</span><span class="p">,</span> <span class="n">values</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">inputs</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                      <span class="n">settings</span><span class="p">:</span> <span class="n">HarmonicSettings</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">observe</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">HarmonicResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Compute the steady harmonic response of ``structure`` at the frequencies of ``path``.</span>
+
+<span class="sd">    The declared loads are each ``A cos(omega t + phase)``. Solves ``Z(omega) u = f(omega)`` on the free dofs.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    structure : Structure</span>
+<span class="sd">        A built model without contact. Its materials need ``rho``; a structure that no displacement holds is singular at</span>
+<span class="sd">        f = 0.</span>
+<span class="sd">    values : dict or None</span>
+<span class="sd">        Named values ``{"&lt;declaration&gt;.&lt;keyword&gt;": value}`` (partial; None: the declared ones), the same at every</span>
+<span class="sd">        frequency.</span>
+<span class="sd">    path : dict</span>
+<span class="sd">        ``{"frequency": [n_f]}`` in Hz (&gt;= 0). Other keys: named load values with a leading axis [n_f, ...].</span>
+<span class="sd">    inputs : tuple of str, optional</span>
+<span class="sd">        Names of load declarations: the response to each one alone (transfer functions, an axis after the frequencies).</span>
+<span class="sd">        Default None: all loads together.</span>
+<span class="sd">    settings : HarmonicSettings, optional</span>
+<span class="sd">        From `harmonic_settings`. Default: the direct solve.</span>
+<span class="sd">    observe : dict, optional</span>
+<span class="sd">        ``{name: function}`` of the result of one frequency (or a ``doe.Select``): the outputs kept in place of the</span>
+<span class="sd">        fields.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    HarmonicResult</span>
+<span class="sd">        ``frequency``, ``displacement``, ``velocity``, ``acceleration``, ``reactions`` (complex), with the ``values``</span>
+<span class="sd">        and ``path`` given. Differentiable in the values, the frequencies and the coordinates.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    Many cases: ``jax.vmap``. Memory and the store of factors: ``docs/guide/spectral-analyses.md#harmonic_analysis``.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; f = jnp.linspace(10.0, 2000.0, 400)</span>
+<span class="sd">    &gt;&gt;&gt; frf = dj.analysis.harmonic_analysis(structure, None, {"frequency": f}, inputs=("shaker",))</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="n">ReducedModel</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"harmonic_analysis: a reduced model (reduction.reduce) is not taken: its contact makes "</span>
+                        <span class="s2">"it nonlinear; give the model.Structure (its modal superposition is "</span>
+                        <span class="s2">"harmonic_settings(method='modal', modes=n))"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="n">MatrixModel</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"harmonic_analysis: a model.MatrixModel is not taken (its response reads the loads with their "</span>
+                        <span class="s2">"phases, the inputs and the reactions of a structure: task TR3); its steady response at omega "</span>
+                        <span class="s2">"is Z u = f, Z = K - omega^2 M + i omega C: dj.linalg.factorize(Z).solve(model.load()) "</span>
+                        <span class="s2">"(sparse: Z = K.with_values(K.values - omega**2 * M.values + 1j * omega * C.values), its "</span>
+                        <span class="s2">"matrices on one pattern; jax.vmap over omega), or its modes, dj.analysis.modal_analysis("</span>
+                        <span class="s2">"model.stiffness(), model.mass(), n, C=model.damping())"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="n">Structure</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"harmonic_analysis: structure is a model.Structure (Setup.build()), got "</span>
+                        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">structure</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">settings</span> <span class="o">=</span> <span class="n">_checked_settings</span><span class="p">(</span><span class="n">settings</span><span class="p">)</span>
+    <span class="n">structure</span><span class="o">.</span><span class="n">_unspun</span><span class="p">(</span><span class="s2">"harmonic_analysis"</span><span class="p">,</span> <span class="s2">"its forced response in that frame (the Coriolis forces G in the "</span>
+                      <span class="s2">"impedance, the centrifugal load steady) is not in dyna_jax: take the response of "</span>
+                      <span class="s2">"transient_analysis, or the complex modes of modal_analysis(K, M, n, C=C + G, "</span>
+                      <span class="s2">"settings=modal_settings(symmetric=False)), K = structure.stiffness(), "</span>
+                      <span class="s2">"G = structure.gyroscopic()"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">structure</span><span class="o">.</span><span class="n">topology</span><span class="o">.</span><span class="n">contacts</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"harmonic_analysis is linear: a structure with contact is refused; the forced response "</span>
+                         <span class="s2">"about a prestressed contact state is not in dyna_jax (the contacts "</span>
+                         <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">structure</span><span class="o">.</span><span class="n">contacts</span><span class="p">)</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+    <span class="n">params</span><span class="p">,</span> <span class="n">given</span> <span class="o">=</span> <span class="n">structure</span><span class="o">.</span><span class="n">_merged</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="s2">"harmonic_analysis"</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="n">path</span><span class="p">,</span> <span class="n">analysis</span><span class="o">=</span><span class="s2">"harmonic"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">settings</span><span class="o">.</span><span class="n">method</span> <span class="o">==</span> <span class="s2">"direct"</span><span class="p">:</span>
+        <span class="n">params</span> <span class="o">=</span> <span class="n">structure</span><span class="o">.</span><span class="n">_unmodal</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="s2">"harmonic_analysis"</span><span class="p">,</span> <span class="s2">"take harmonic_settings(method='modal', modes=n), "</span>
+                                    <span class="s2">"or a Rayleigh damping (mass=, stiffness=)"</span><span class="p">)</span>
+    <span class="n">missing</span> <span class="o">=</span> <span class="p">[</span><span class="n">m</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">structure</span><span class="o">.</span><span class="n">topology</span><span class="o">.</span><span class="n">materials</span> <span class="k">if</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">m</span><span class="si">}</span><span class="s2">.rho"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">params</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">missing</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"harmonic_analysis: the materials </span><span class="si">{</span><span class="n">missing</span><span class="si">}</span><span class="s2"> have no rho (setup.material(name, ..., "</span>
+                         <span class="s2">"rho=...)): a harmonic analysis needs the mass of every cell"</span><span class="p">)</span>
+    <span class="n">frequency</span><span class="p">,</span> <span class="n">steps</span> <span class="o">=</span> <span class="n">_frequencies</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">given</span><span class="p">)</span>
+    <span class="n">names</span> <span class="o">=</span> <span class="n">_inputs</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="n">inputs</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span><span class="p">:</span>                  <span class="c1"># an input alone moves one face of a bond: the other one, prescribed, with it</span>
+        <span class="n">alone</span> <span class="o">=</span> <span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="n">value</span> <span class="k">if</span> <span class="n">key</span><span class="o">.</span><span class="n">rpartition</span><span class="p">(</span><span class="s2">"."</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">name</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">1</span> <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">steps</span> <span class="k">else</span> <span class="p">())</span>
+                 <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="p">{</span><span class="o">**</span><span class="n">params</span><span class="p">,</span> <span class="o">**</span><span class="n">steps</span><span class="p">}</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+        <span class="n">structure</span><span class="o">.</span><span class="n">_agreed</span><span class="p">(</span><span class="n">alone</span><span class="p">,</span> <span class="n">alone</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"harmonic_analysis: the input </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> alone"</span><span class="p">,</span>
+                          <span class="n">stepped</span><span class="o">=</span><span class="n">steps</span><span class="p">,</span> <span class="n">phased</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">choices</span> <span class="o">=</span> <span class="n">_observations</span><span class="p">(</span><span class="n">observe</span><span class="p">,</span> <span class="s2">"harmonic_analysis"</span><span class="p">,</span> <span class="s2">"a frequency"</span><span class="p">,</span> <span class="s2">"HarmonicResult"</span><span class="p">)</span>
+    <span class="n">n_free</span> <span class="o">=</span> <span class="n">structure</span><span class="o">.</span><span class="n">dofmap</span><span class="o">.</span><span class="n">n_free</span>
+    <span class="n">platform</span> <span class="o">=</span> <span class="n">_devices</span><span class="o">.</span><span class="n">platform</span><span class="p">((</span><span class="n">structure</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span> <span class="n">frequency</span><span class="p">,</span> <span class="n">steps</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">settings</span><span class="o">.</span><span class="n">method</span> <span class="o">==</span> <span class="s2">"modal"</span><span class="p">:</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">_modal_harmonic</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span> <span class="n">frequency</span><span class="p">,</span> <span class="n">steps</span><span class="p">,</span> <span class="n">choices</span><span class="p">,</span> <span class="n">names</span><span class="p">,</span> <span class="n">settings</span><span class="p">,</span> <span class="n">platform</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">result</span><span class="o">.</span><span class="n">_replace</span><span class="p">(</span><span class="n">values</span><span class="o">=</span><span class="n">given</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="p">{</span><span class="s2">"frequency"</span><span class="p">:</span> <span class="n">frequency</span><span class="p">,</span> <span class="o">**</span><span class="n">steps</span><span class="p">})</span>
+    <span class="n">kind</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="n">solve</span> <span class="o">=</span> <span class="n">_solver</span><span class="p">(</span><span class="n">settings</span><span class="p">,</span> <span class="n">n_free</span><span class="p">,</span> <span class="n">platform</span><span class="p">)</span>
+    <span class="n">chunk</span> <span class="o">=</span> <span class="n">_chunk</span><span class="p">(</span><span class="n">settings</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span> <span class="n">n_free</span><span class="p">,</span> <span class="n">frequency</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="n">lumped</span> <span class="o">=</span> <span class="n">settings</span><span class="o">.</span><span class="n">mass</span> <span class="o">==</span> <span class="s2">"lumped"</span>
+    <span class="k">if</span> <span class="n">_log</span><span class="o">.</span><span class="n">isEnabledFor</span><span class="p">(</span><span class="n">logging</span><span class="o">.</span><span class="n">INFO</span><span class="p">):</span>
+        <span class="n">label</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">backend</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">_label</span><span class="p">(</span><span class="n">backend</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">backend</span><span class="p">)</span>  <span class="c1"># "superlu, default"</span>
+        <span class="n">_log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"harmonic analysis: </span><span class="si">%s%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">_described</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="n">frequency</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span> <span class="n">label</span><span class="p">,</span> <span class="n">lumped</span><span class="p">,</span> <span class="n">chunk</span><span class="p">,</span> <span class="n">names</span><span class="p">,</span>
+                                                        <span class="n">choices</span><span class="p">),</span> <span class="n">_devices</span><span class="o">.</span><span class="n">suffix</span><span class="p">(</span><span class="n">platform</span><span class="p">,</span> <span class="n">solve</span><span class="p">))</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">_harmonic</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span> <span class="n">frequency</span><span class="p">,</span> <span class="n">steps</span><span class="p">,</span> <span class="n">choices</span><span class="p">,</span> <span class="n">names</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="n">lumped</span><span class="p">,</span> <span class="n">chunk</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">result</span><span class="o">.</span><span class="n">_replace</span><span class="p">(</span><span class="n">values</span><span class="o">=</span><span class="n">given</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="p">{</span><span class="s2">"frequency"</span><span class="p">:</span> <span class="n">frequency</span><span class="p">,</span> <span class="o">**</span><span class="n">steps</span><span class="p">})</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_checked_settings</span><span class="p">(</span><span class="n">settings</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">HarmonicSettings</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">settings</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">harmonic_settings</span><span class="p">()</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">settings</span><span class="p">,</span> <span class="n">HarmonicSettings</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"harmonic_analysis: settings= takes what dj.analysis.harmonic_settings(...) returns, got "</span>
+                        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">settings</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">_settings</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">settings</span><span class="p">,</span> <span class="n">field</span><span class="o">.</span><span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="n">fields</span><span class="p">(</span><span class="n">settings</span><span class="p">)))</span>       <span class="c1"># again: a hand-made one</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_frequencies</span><span class="p">(</span><span class="n">structure</span><span class="p">:</span> <span class="n">Structure</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">given</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""``(frequency [n_f], the other values of the path, checked)``."""</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">"frequency"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">path</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"harmonic_analysis: path is a dict with the frequencies (Hz) under 'frequency' "</span>
+                        <span class="sa">f</span><span class="s2">"(</span><span class="se">{{</span><span class="s2">'frequency': f, '&lt;load&gt;.&lt;keyword&gt;': values per frequency</span><span class="se">}}</span><span class="s2">), got "</span>
+                        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="ow">not</span><span class="w"> </span><span class="nb">isinstance</span><span class="p">(</span><span class="n">path</span><span class="p">,</span><span class="w"> </span><span class="n">Mapping</span><span class="p">)</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="nb">sorted</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">frequency</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">path</span><span class="p">[</span><span class="s2">"frequency"</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">jnp</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">frequency</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">frequency</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"harmonic_analysis: path['frequency'] holds the frequencies [n_f], n_f &gt;= 1, got shape "</span>
+                         <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">frequency</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">frequency</span><span class="p">,</span> <span class="n">jax</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">Tracer</span><span class="p">):</span>
+        <span class="n">host</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">frequency</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">host</span><span class="p">))</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">host</span> <span class="o">&gt;=</span> <span class="mf">0.0</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"harmonic_analysis: path['frequency'] must be finite and &gt;= 0 (Hz), got "</span>
+                             <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">host</span><span class="p">[</span><span class="o">~</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">host</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="p">(</span><span class="n">host</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">))][:</span><span class="mi">5</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">others</span> <span class="o">=</span> <span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="n">value</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">path</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">key</span> <span class="o">!=</span> <span class="s2">"frequency"</span><span class="p">}</span>
+    <span class="n">steps</span> <span class="o">=</span> <span class="n">structure</span><span class="o">.</span><span class="n">_path</span><span class="p">(</span><span class="n">others</span><span class="p">,</span> <span class="n">given</span><span class="p">,</span> <span class="s2">"harmonic_analysis"</span><span class="p">,</span> <span class="n">analysis</span><span class="o">=</span><span class="s2">"harmonic"</span><span class="p">)</span>
+    <span class="n">lengths</span> <span class="o">=</span> <span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="n">value</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">steps</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">value</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">frequency</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]}</span>
+    <span class="k">if</span> <span class="n">lengths</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"harmonic_analysis: the values of the path have one entry per frequency of "</span>
+                         <span class="sa">f</span><span class="s2">"path['frequency'] (</span><span class="si">{</span><span class="n">frequency</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">), got </span><span class="si">{</span><span class="n">lengths</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">frequency</span><span class="p">,</span> <span class="n">steps</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_inputs</span><span class="p">(</span><span class="n">structure</span><span class="p">:</span> <span class="n">Structure</span><span class="p">,</span> <span class="n">inputs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The names of the inputs, checked (`_Names`): () without."""</span>
+    <span class="k">if</span> <span class="n">inputs</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">_Names</span><span class="p">()</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">inputs</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">inputs</span><span class="p">,</span> <span class="p">(</span><span class="nb">tuple</span><span class="p">,</span> <span class="nb">list</span><span class="p">))</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">inputs</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"harmonic_analysis: inputs is None or a non-empty tuple of names of load declarations "</span>
+                        <span class="sa">f</span><span class="s2">"(force, pressure, gravity, displacement, constraint), got </span><span class="si">{</span><span class="n">inputs</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">loads</span> <span class="o">=</span> <span class="p">[</span><span class="n">d</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="p">(</span><span class="n">structure</span><span class="o">.</span><span class="n">topology</span><span class="o">.</span><span class="n">declarations</span> <span class="ow">or</span> <span class="p">{})</span><span class="o">.</span><span class="n">values</span><span class="p">()</span> <span class="k">if</span> <span class="n">d</span><span class="o">.</span><span class="n">kind</span> <span class="ow">in</span> <span class="n">_LOADS</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">inputs</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">or</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">loads</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"harmonic_analysis: the input </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> is no load declaration of this structure"</span>
+                             <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">close_names</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">),</span><span class="w"> </span><span class="n">loads</span><span class="p">,</span><span class="w"> </span><span class="sa">f</span><span class="s1">'its loads are </span><span class="si">{</span><span class="n">loads</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">inputs</span><span class="p">))</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">inputs</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"harmonic_analysis: the inputs are distinct, got </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">inputs</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">_Names</span><span class="p">(</span><span class="n">inputs</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_solver</span><span class="p">(</span><span class="n">settings</span><span class="p">:</span> <span class="n">HarmonicSettings</span><span class="p">,</span> <span class="n">n_free</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">platform</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">modal</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""``(kind, backend, resolved)``: the solver taken on ``platform`` (`linalg._devices`, its line</span>
+<span class="sd">    ``"harmonic_analysis.solver"``), ``"factorization"`` or ``"dense"``, the name of the backend of the</span>
+<span class="sd">    factorization (None with the dense LU), and its `_devices.Resolved` for the INFO message. ``"auto"`` on the GPU</span>
+<span class="sd">    above `DENSE_LIMIT` free dofs takes the factorization of the host, with a WARNING; ``"dense"`` given above it,</span>
+<span class="sd">    and a backend given where ``"auto"`` takes the dense LU, are refused. ``modal``: the factorization is that of the</span>
+<span class="sd">    real K of the static correction of the modes (any backend, real matrices), not of Z(omega)."""</span>
+    <span class="n">entry</span> <span class="o">=</span> <span class="s2">"harmonic_analysis"</span>
+    <span class="n">matrix</span> <span class="o">=</span> <span class="s2">"K"</span> <span class="k">if</span> <span class="n">modal</span> <span class="k">else</span> <span class="s2">"Z(omega)"</span>
+    <span class="n">solve</span> <span class="o">=</span> <span class="n">_devices</span><span class="o">.</span><span class="n">resolved</span><span class="p">(</span><span class="s2">"harmonic_analysis.solver"</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">solver</span><span class="p">,</span> <span class="n">platform</span><span class="p">,</span> <span class="n">entry</span><span class="o">=</span><span class="n">entry</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">solve</span><span class="o">.</span><span class="n">choice</span> <span class="o">==</span> <span class="s2">"dense"</span> <span class="ow">and</span> <span class="n">n_free</span> <span class="o">&gt;</span> <span class="n">DENSE_LIMIT</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">settings</span><span class="o">.</span><span class="n">solver</span> <span class="o">==</span> <span class="s2">"dense"</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"harmonic_analysis: solver='dense' builds n x n </span><span class="si">{</span><span class="s1">'real'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">modal</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'complex'</span><span class="si">}</span><span class="s2"> "</span>
+                             <span class="sa">f</span><span class="s2">"matrices: n = </span><span class="si">{</span><span class="n">n_free</span><span class="si">}</span><span class="s2"> free dofs &gt; DENSE_LIMIT = </span><span class="si">{</span><span class="n">DENSE_LIMIT</span><span class="si">}</span><span class="s2">; take "</span>
+                             <span class="s2">"solver='factorization' (or 'auto')"</span><span class="p">)</span>
+        <span class="n">solve</span> <span class="o">=</span> <span class="n">_devices</span><span class="o">.</span><span class="n">Resolved</span><span class="p">(</span><span class="s2">"factorization"</span><span class="p">,</span> <span class="s2">"host"</span><span class="p">,</span> <span class="n">platform</span> <span class="o">==</span> <span class="s2">"gpu"</span><span class="p">)</span>        <span class="c1"># "auto" above the limit</span>
+    <span class="k">if</span> <span class="n">solve</span><span class="o">.</span><span class="n">choice</span> <span class="o">==</span> <span class="s2">"dense"</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">settings</span><span class="o">.</span><span class="n">backend</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>          <span class="c1"># "auto" took it: the settings refuse a backend with "dense"</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"harmonic_analysis: backend=</span><span class="si">{</span><span class="n">settings</span><span class="o">.</span><span class="n">backend</span><span class="si">!r}</span><span class="s2"> is the solver of the factorization, "</span>
+                             <span class="sa">f</span><span class="s2">"but the computation runs on </span><span class="si">{</span><span class="n">platform</span><span class="si">}</span><span class="s2">, where solver='auto' takes the dense LU "</span>
+                             <span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="n">n_free</span><span class="si">}</span><span class="s2"> free dofs &lt;= DENSE_LIMIT); give solver='factorization', or no backend"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="s2">"dense"</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">solve</span>
+    <span class="n">impl</span> <span class="o">=</span> <span class="n">get_backend</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">backend</span><span class="p">)</span> <span class="k">if</span> <span class="n">settings</span><span class="o">.</span><span class="n">backend</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">_default</span><span class="p">(</span><span class="n">platform</span><span class="p">,</span> <span class="n">n_free</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">modal</span> <span class="ow">and</span> <span class="s2">"complex128"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_dtypes</span><span class="p">(</span><span class="n">impl</span><span class="p">):</span>     <span class="c1"># the defaults of real matrices (PARDISO, cuDSS): SuperLU</span>
+        <span class="n">impl</span> <span class="o">=</span> <span class="n">_BACKENDS</span><span class="p">[</span><span class="s2">"superlu"</span><span class="p">]</span>
+    <span class="n">solve</span> <span class="o">=</span> <span class="n">solve</span><span class="o">.</span><span class="n">_replace</span><span class="p">(</span><span class="n">where</span><span class="o">=</span><span class="n">_where</span><span class="p">(</span><span class="n">impl</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">solve</span><span class="o">.</span><span class="n">fallback</span><span class="p">:</span>
+        <span class="n">_log</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="n">_devices</span><span class="o">.</span><span class="n">fallback_message</span><span class="p">(</span>
+            <span class="n">entry</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"the factorization of </span><span class="si">{</span><span class="n">matrix</span><span class="si">}</span><span class="s2"> of </span><span class="si">{</span><span class="n">n_free</span><span class="si">}</span><span class="s2"> free dofs (above DENSE_LIMIT = </span><span class="si">{</span><span class="n">DENSE_LIMIT</span><span class="si">}</span><span class="s2">, the "</span>
+                   <span class="s2">"dense LU of the GPU)"</span><span class="p">,</span>
+            <span class="p">(</span><span class="sa">f</span><span class="s2">"K is factorized by </span><span class="si">{</span><span class="n">impl</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> on the host once (K goes to the host, the corrections of the "</span>
+             <span class="s2">"frequencies come back)"</span> <span class="k">if</span> <span class="n">modal</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"Z(omega) is factorized by </span><span class="si">{</span><span class="n">impl</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> on the host at every "</span>
+             <span class="s2">"frequency (its values and the loads go to the host, the responses come back)"</span><span class="p">),</span>
+            <span class="sa">f</span><span class="s2">"keep it, or run on the CPU (</span><span class="si">{</span><span class="n">_TO_THE_CPU</span><span class="si">}</span><span class="s2">)"</span><span class="p">))</span>
+    <span class="k">return</span> <span class="s2">"factorization"</span><span class="p">,</span> <span class="n">impl</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">solve</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_chunk</span><span class="p">(</span><span class="n">settings</span><span class="p">:</span> <span class="n">HarmonicSettings</span><span class="p">,</span> <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">n_free</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">n_f</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The frequencies computed together, in batches as equal as can be (`_batched`): at most ``settings.chunk``,</span>
+<span class="sd">    else at most 1 with the factorization and with the dense LU the most whose matrices hold `DENSE_BYTES` (at least</span>
+<span class="sd">    1); ``ceil(n_f / ceil(n_f / most))``, so that the last batch, completed by the last frequency again, repeats it</span>
+<span class="sd">    fewer times than there are batches. With the factorization, ``settings.chunk`` at most ``STORE.max_count``."""</span>
+    <span class="k">if</span> <span class="n">settings</span><span class="o">.</span><span class="n">chunk</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"factorization"</span> <span class="ow">and</span> <span class="n">settings</span><span class="o">.</span><span class="n">chunk</span> <span class="o">&gt;</span> <span class="n">STORE</span><span class="o">.</span><span class="n">max_count</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"harmonic_analysis: chunk=</span><span class="si">{</span><span class="n">settings</span><span class="o">.</span><span class="n">chunk</span><span class="si">}</span><span class="s2"> factorizations at once, beyond "</span>
+                             <span class="sa">f</span><span class="s2">"linalg.STORE.max_count = </span><span class="si">{</span><span class="n">STORE</span><span class="o">.</span><span class="n">max_count</span><span class="si">}</span><span class="s2"> (the store would evict the first ones "</span>
+                             <span class="s2">"before their solves): a smaller chunk, or dj.linalg.STORE.configure(max_count=...)"</span><span class="p">)</span>
+        <span class="n">most</span> <span class="o">=</span> <span class="n">settings</span><span class="o">.</span><span class="n">chunk</span>
+    <span class="k">elif</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"factorization"</span><span class="p">:</span>
+        <span class="n">most</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">most</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">DENSE_BYTES</span> <span class="o">//</span> <span class="p">(</span><span class="mi">16</span> <span class="o">*</span> <span class="nb">max</span><span class="p">(</span><span class="n">n_free</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">_equal</span><span class="p">(</span><span class="n">most</span><span class="p">,</span> <span class="n">n_f</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_equal</span><span class="p">(</span><span class="n">most</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">n_f</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""``ceil(n_f / ceil(n_f / most))``: the size of the batches of ``n_f`` frequencies, at most ``most``, as equal as</span>
+<span class="sd">    can be."""</span>
+    <span class="n">batches</span> <span class="o">=</span> <span class="o">-</span><span class="p">(</span><span class="o">-</span><span class="n">n_f</span> <span class="o">//</span> <span class="nb">min</span><span class="p">(</span><span class="n">most</span><span class="p">,</span> <span class="n">n_f</span><span class="p">))</span>
+    <span class="k">return</span> <span class="o">-</span><span class="p">(</span><span class="o">-</span><span class="n">n_f</span> <span class="o">//</span> <span class="n">batches</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_described</span><span class="p">(</span><span class="n">structure</span><span class="p">:</span> <span class="n">Structure</span><span class="p">,</span> <span class="n">frequency</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="n">lumped</span><span class="p">,</span> <span class="n">chunk</span><span class="p">,</span> <span class="n">names</span><span class="p">,</span> <span class="n">choices</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The settings of one analysis in a few words, for its INFO message."""</span>
+    <span class="n">held</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">count_nonzero</span><span class="p">(</span><span class="n">structure</span><span class="o">.</span><span class="n">topology</span><span class="o">.</span><span class="n">prescribed</span><span class="p">))</span>
+    <span class="n">n_f</span> <span class="o">=</span> <span class="n">frequency</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">span</span> <span class="o">=</span> <span class="s2">""</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">frequency</span><span class="p">,</span> <span class="n">jax</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">Tracer</span><span class="p">):</span>
+        <span class="n">span</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">" from </span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">frequency</span><span class="p">))</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">frequency</span><span class="p">))</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2"> Hz"</span>
+    <span class="n">solve</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"factorization (</span><span class="si">{</span><span class="n">backend</span><span class="si">}</span><span class="s2">)"</span> <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"factorization"</span> <span class="k">else</span> <span class="s2">"dense LU"</span>
+    <span class="n">parts</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">structure</span><span class="o">.</span><span class="n">dofmap</span><span class="o">.</span><span class="n">n_free</span><span class="si">}</span><span class="s2"> free dofs, </span><span class="si">{</span><span class="n">held</span><span class="si">}</span><span class="s2"> prescribed"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">n_f</span><span class="si">}</span><span class="s2"> frequencies</span><span class="si">{</span><span class="n">span</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+             <span class="s2">"damping"</span> <span class="k">if</span> <span class="n">structure</span><span class="o">.</span><span class="n">topology</span><span class="o">.</span><span class="n">damping</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="s2">"no damping"</span><span class="p">,</span>
+             <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'lumped'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">lumped</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'consistent'</span><span class="si">}</span><span class="s2"> mass"</span><span class="p">,</span>
+             <span class="sa">f</span><span class="s2">"Z by </span><span class="si">{</span><span class="n">solve</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">chunk</span><span class="si">}</span><span class="s2"> frequenc</span><span class="si">{</span><span class="s1">'y'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">chunk</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'ies'</span><span class="si">}</span><span class="s2"> at a time"</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">names</span><span class="p">:</span>
+        <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"inputs </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">names</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">choices</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"observe </span><span class="si">{</span><span class="p">[</span><span class="n">name</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">choices</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span>
+
+
+<span class="c1"># ---------------------------------------------------------------------------------------------- the computation</span>
+<span class="nd">@eqx</span><span class="o">.</span><span class="n">filter_jit</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_harmonic</span><span class="p">(</span><span class="n">structure</span><span class="p">:</span> <span class="n">Structure</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span> <span class="n">frequency</span><span class="p">,</span> <span class="n">steps</span><span class="p">,</span> <span class="n">choices</span><span class="p">,</span> <span class="n">names</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="n">lumped</span><span class="p">,</span> <span class="n">chunk</span>
+              <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">HarmonicResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""`harmonic_analysis` once its inputs are checked: K, M and C once, then the frequencies by ``jax.lax.map``, each</span>
+<span class="sd">    under ``jax.checkpoint``. Compiled once per structure, keys and shapes, observations, inputs and settings</span>
+<span class="sd">    (``eqx.filter_jit``: the arrays traced, the rest static)."""</span>
+    <span class="n">stiffness</span> <span class="o">=</span> <span class="n">structure</span><span class="o">.</span><span class="n">_element_stiffness</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+    <span class="n">K</span> <span class="o">=</span> <span class="n">structure</span><span class="o">.</span><span class="n">assembler</span><span class="o">.</span><span class="n">assemble</span><span class="p">(</span><span class="n">stiffness</span><span class="p">)</span>
+    <span class="n">M</span> <span class="o">=</span> <span class="n">structure</span><span class="o">.</span><span class="n">_lumped_mass</span><span class="p">(</span><span class="n">params</span><span class="p">)</span> <span class="k">if</span> <span class="n">lumped</span> <span class="k">else</span> <span class="n">structure</span><span class="o">.</span><span class="n">assembler</span><span class="o">.</span><span class="n">assemble</span><span class="p">(</span><span class="n">structure</span><span class="o">.</span><span class="n">_element_mass</span><span class="p">(</span><span class="n">params</span><span class="p">))</span>
+    <span class="n">C</span> <span class="o">=</span> <span class="n">structure</span><span class="o">.</span><span class="n">_damping</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">lumped</span><span class="o">=</span><span class="n">lumped</span><span class="p">,</span> <span class="n">stiffness</span><span class="o">=</span><span class="n">stiffness</span><span class="p">)</span>
+    <span class="n">one</span> <span class="o">=</span> <span class="n">jax</span><span class="o">.</span><span class="n">checkpoint</span><span class="p">(</span><span class="n">partial</span><span class="p">(</span><span class="n">_response</span><span class="p">,</span> <span class="n">choices</span><span class="o">=</span><span class="n">choices</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="n">names</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="n">kind</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="n">backend</span><span class="p">,</span> <span class="n">lumped</span><span class="o">=</span><span class="n">lumped</span><span class="p">))</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">_batched</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">one</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span> <span class="n">K</span><span class="p">,</span> <span class="n">M</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="o">*</span><span class="n">x</span><span class="p">),</span> <span class="p">(</span><span class="n">frequency</span><span class="p">,</span> <span class="n">steps</span><span class="p">),</span> <span class="n">chunk</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">choices</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">HarmonicResult</span><span class="p">(</span><span class="n">frequency</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">out</span><span class="p">,</span> <span class="n">names</span><span class="p">,</span> <span class="p">{},</span> <span class="p">{})</span>
+    <span class="k">return</span> <span class="n">HarmonicResult</span><span class="p">(</span><span class="n">frequency</span><span class="p">,</span> <span class="o">*</span><span class="n">out</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">names</span><span class="p">,</span> <span class="p">{},</span> <span class="p">{})</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_batched</span><span class="p">(</span><span class="n">body</span><span class="p">,</span> <span class="n">xs</span><span class="p">,</span> <span class="n">chunk</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""``jax.lax.map(body, xs, batch_size=chunk)`` (xs a pytree with a leading axis of the frequencies; ``chunk``, from</span>
+<span class="sd">    `_chunk`, at most their number), every batch inside its loop: an incomplete last batch is completed by the last</span>
+<span class="sd">    frequency again, its results dropped. ``jax.lax.map`` would compute those frequencies apart from its loop, and XLA</span>
+<span class="sd">    may run them before it, or rematerialize them beside it in the reverse pass: their factorizations were then</span>
+<span class="sd">    evicted from ``linalg.STORE`` by those of the batches before their solves (``chunk=64`` on 400 frequencies:</span>
+<span class="sd">    `linalg.FactorizationEvictedError`). In one loop the batches run one after the other, in the forward and in the</span>
+<span class="sd">    reverse pass: at most ``chunk`` factorizations of a call are alive at once (times the cases of a ``jax.vmap``)."""</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">jax</span><span class="o">.</span><span class="n">tree</span><span class="o">.</span><span class="n">leaves</span><span class="p">(</span><span class="n">xs</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">pad</span> <span class="o">=</span> <span class="o">-</span><span class="n">n</span> <span class="o">%</span> <span class="n">chunk</span>
+    <span class="k">if</span> <span class="n">pad</span><span class="p">:</span>
+        <span class="n">xs</span> <span class="o">=</span> <span class="n">jax</span><span class="o">.</span><span class="n">tree</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">jnp</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">x</span><span class="p">,</span> <span class="n">jnp</span><span class="o">.</span><span class="n">repeat</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">:],</span> <span class="n">pad</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)]),</span> <span class="n">xs</span><span class="p">)</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">jax</span><span class="o">.</span><span class="n">lax</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">body</span><span class="p">,</span> <span class="n">xs</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="n">chunk</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">jax</span><span class="o">.</span><span class="n">tree</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="k">lambda</span> <span class="n">y</span><span class="p">:</span> <span class="n">y</span><span class="p">[:</span><span class="n">n</span><span class="p">],</span> <span class="n">out</span><span class="p">)</span> <span class="k">if</span> <span class="n">pad</span> <span class="k">else</span> <span class="n">out</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_loads</span><span class="p">(</span><span class="n">structure</span><span class="p">:</span> <span class="n">Structure</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span> <span class="n">step</span><span class="p">,</span> <span class="n">names</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""``(external, lifted)`` at one frequency: the complex amplitudes of the loads [n_in, n_nodes, d] on every dof</span>
+<span class="sd">    (the declared ones, with their phases; ``names``: one input each, else all together) and of the imposed</span>
+<span class="sd">    displacements u_p of the same shape, None without any."""</span>
+    <span class="n">here</span> <span class="o">=</span> <span class="p">{</span><span class="o">**</span><span class="n">params</span><span class="p">,</span> <span class="o">**</span><span class="n">step</span><span class="p">}</span>
+    <span class="n">cases</span> <span class="o">=</span> <span class="p">[</span><span class="n">structure</span><span class="o">.</span><span class="n">_phased</span><span class="p">(</span><span class="n">here</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span><span class="p">]</span> <span class="k">if</span> <span class="n">names</span> <span class="k">else</span> <span class="p">[</span><span class="n">structure</span><span class="o">.</span><span class="n">_phased</span><span class="p">(</span><span class="n">here</span><span class="p">)]</span>
+
+    <span class="n">external</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">_complex</span><span class="p">(</span><span class="n">structure</span><span class="o">.</span><span class="n">_external</span><span class="p">(</span><span class="n">cos</span><span class="p">),</span> <span class="n">structure</span><span class="o">.</span><span class="n">_external</span><span class="p">(</span><span class="n">sin</span><span class="p">))</span> <span class="k">for</span> <span class="n">cos</span><span class="p">,</span> <span class="n">sin</span> <span class="ow">in</span> <span class="n">cases</span><span class="p">])</span>
+    <span class="n">lifted</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">structure</span><span class="o">.</span><span class="n">topology</span><span class="o">.</span><span class="n">lifted</span><span class="p">:</span>       <span class="c1"># the imposed displacements (and the relations)</span>
+        <span class="n">lifted</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">_complex</span><span class="p">(</span><span class="n">structure</span><span class="o">.</span><span class="n">_lifting</span><span class="p">(</span><span class="n">cos</span><span class="p">),</span> <span class="n">structure</span><span class="o">.</span><span class="n">_lifting</span><span class="p">(</span><span class="n">sin</span><span class="p">))</span> <span class="k">for</span> <span class="n">cos</span><span class="p">,</span> <span class="n">sin</span> <span class="ow">in</span> <span class="n">cases</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">external</span><span class="p">,</span> <span class="n">lifted</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_response</span><span class="p">(</span><span class="n">structure</span><span class="p">:</span> <span class="n">Structure</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span> <span class="n">K</span><span class="p">:</span> <span class="n">SparseMatrix</span><span class="p">,</span> <span class="n">M</span><span class="p">:</span> <span class="n">SparseMatrix</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">frequency</span><span class="p">,</span> <span class="n">step</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">choices</span><span class="p">,</span>
+              <span class="n">names</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="n">lumped</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The response at one frequency: the fields (displacement, velocity, acceleration, reactions), [(n_in,)</span>
+<span class="sd">    n_nodes, d] each, or the observations of ``choices``."""</span>
+    <span class="n">dofmap</span> <span class="o">=</span> <span class="n">structure</span><span class="o">.</span><span class="n">dofmap</span>
+    <span class="n">omega</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">frequency</span>
+    <span class="n">external</span><span class="p">,</span> <span class="n">lifted</span> <span class="o">=</span> <span class="n">_loads</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span> <span class="n">step</span><span class="p">,</span> <span class="n">names</span><span class="p">)</span>
+    <span class="n">product</span> <span class="o">=</span> <span class="n">partial</span><span class="p">(</span><span class="n">_dynamic</span><span class="p">,</span> <span class="n">structure</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span> <span class="n">omega</span><span class="p">,</span> <span class="n">lumped</span><span class="p">,</span> <span class="n">C</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="n">rhs</span> <span class="o">=</span> <span class="n">external</span>
+    <span class="k">if</span> <span class="n">lifted</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>              <span class="c1"># -Z_fp u_p on the free rows</span>
+        <span class="n">rhs</span> <span class="o">=</span> <span class="n">external</span> <span class="o">-</span> <span class="n">product</span><span class="p">(</span><span class="n">lifted</span><span class="p">)</span>
+    <span class="n">rhs</span> <span class="o">=</span> <span class="n">jax</span><span class="o">.</span><span class="n">vmap</span><span class="p">(</span><span class="n">dofmap</span><span class="o">.</span><span class="n">_project</span><span class="p">)(</span><span class="n">rhs</span><span class="p">)</span>                    <span class="c1"># [n_in, n_free]: T^T, the restriction without relations</span>
+    <span class="n">values</span> <span class="o">=</span> <span class="n">K</span><span class="o">.</span><span class="n">values</span> <span class="o">-</span> <span class="n">omega</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="n">M</span><span class="o">.</span><span class="n">values</span>
+    <span class="n">values</span> <span class="o">=</span> <span class="n">values</span> <span class="o">+</span> <span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">omega</span> <span class="o">*</span> <span class="n">C</span><span class="o">.</span><span class="n">values</span> <span class="k">if</span> <span class="n">C</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">values</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">complex128</span><span class="p">)</span>
+    <span class="n">Z</span> <span class="o">=</span> <span class="n">SparseMatrix</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">K</span><span class="o">.</span><span class="n">pattern</span><span class="p">)</span>
+    <span class="n">solver</span> <span class="o">=</span> <span class="n">_factorize</span><span class="p">(</span><span class="n">Z</span><span class="p">,</span> <span class="n">backend</span><span class="p">)</span> <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"factorization"</span> <span class="k">else</span> <span class="n">_factorize_dense</span><span class="p">(</span><span class="n">Z</span><span class="o">.</span><span class="n">todense</span><span class="p">())</span>
+    <span class="n">free</span> <span class="o">=</span> <span class="n">solver</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">rhs</span><span class="o">.</span><span class="n">T</span><span class="p">)</span><span class="o">.</span><span class="n">T</span>                                                 <span class="c1"># one solve, every input</span>
+    <span class="n">u</span> <span class="o">=</span> <span class="n">jax</span><span class="o">.</span><span class="n">vmap</span><span class="p">(</span><span class="n">dofmap</span><span class="o">.</span><span class="n">expand</span><span class="p">)(</span><span class="n">free</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">lifted</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">u</span> <span class="o">=</span> <span class="n">u</span> <span class="o">+</span> <span class="n">lifted</span>
+    <span class="k">return</span> <span class="n">_fields</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="n">product</span><span class="p">,</span> <span class="n">frequency</span><span class="p">,</span> <span class="n">omega</span><span class="p">,</span> <span class="n">u</span><span class="p">,</span> <span class="n">external</span><span class="p">,</span> <span class="n">names</span><span class="p">,</span> <span class="n">choices</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_fields</span><span class="p">(</span><span class="n">structure</span><span class="p">:</span> <span class="n">Structure</span><span class="p">,</span> <span class="n">product</span><span class="p">,</span> <span class="n">frequency</span><span class="p">,</span> <span class="n">omega</span><span class="p">,</span> <span class="n">u</span><span class="p">,</span> <span class="n">external</span><span class="p">,</span> <span class="n">names</span><span class="p">,</span> <span class="n">choices</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The fields of one frequency from its displacement ``u`` [n_in, n_nodes, d] (``product``: Z(omega) on every dof,</span>
+<span class="sd">    `_dynamic`): the velocity, the acceleration, the reactions [Z u]_p - f_p, then the fields (the input axis only with</span>
+<span class="sd">    ``names``) or the observations of ``choices``."""</span>
+    <span class="n">reactions</span> <span class="o">=</span> <span class="n">jax</span><span class="o">.</span><span class="n">vmap</span><span class="p">(</span><span class="n">structure</span><span class="o">.</span><span class="n">_reactions</span><span class="p">)(</span><span class="n">product</span><span class="p">(</span><span class="n">u</span><span class="p">)</span> <span class="o">-</span> <span class="n">external</span><span class="p">)</span>                       <span class="c1"># r_P + B_S^T r_S</span>
+    <span class="n">fields</span> <span class="o">=</span> <span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">omega</span> <span class="o">*</span> <span class="n">u</span><span class="p">,</span> <span class="o">-</span><span class="p">(</span><span class="n">omega</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="n">u</span><span class="p">,</span> <span class="n">reactions</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">choices</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">fields</span> <span class="k">if</span> <span class="n">names</span> <span class="k">else</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">fields</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">observed</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">r</span><span class="p">):</span>
+        <span class="c1"># the result of the frequency (`harmonic_analysis`, ``observe``)</span>
+        <span class="n">f</span> <span class="o">=</span> <span class="n">HarmonicResult</span><span class="p">(</span><span class="n">frequency</span><span class="p">,</span> <span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="p">(),</span> <span class="p">{},</span> <span class="p">{})</span>
+        <span class="k">return</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">choice</span><span class="p">(</span><span class="n">f</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">choice</span> <span class="ow">in</span> <span class="n">choices</span><span class="p">}</span>
+
+    <span class="k">return</span> <span class="n">jax</span><span class="o">.</span><span class="n">vmap</span><span class="p">(</span><span class="n">observed</span><span class="p">)(</span><span class="o">*</span><span class="n">fields</span><span class="p">)</span> <span class="k">if</span> <span class="n">names</span> <span class="k">else</span> <span class="n">observed</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">fields</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_complex</span><span class="p">(</span><span class="n">real</span><span class="p">,</span> <span class="n">imaginary</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">jax</span><span class="o">.</span><span class="n">lax</span><span class="o">.</span><span class="n">complex</span><span class="p">(</span><span class="n">real</span><span class="p">,</span> <span class="n">imaginary</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_dynamic</span><span class="p">(</span><span class="n">structure</span><span class="p">:</span> <span class="n">Structure</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span> <span class="n">omega</span><span class="p">,</span> <span class="n">lumped</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span> <span class="n">damped</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span> <span class="n">u</span><span class="p">,</span> <span class="n">stiffness</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Z(omega) u = K u - omega^2 M u + i omega C u on every dof [..., n_nodes, d] for complex fields u [..., n_nodes,</span>
+<span class="sd">    d] of every dof, without a matrix: the internal forces, the inertia and the damping force of the structure</span>
+<span class="sd">    (real-linear: applied to the real and imaginary parts, as one batch). ``stiffness=False``: without K u, the</span>
+<span class="sd">    dynamic part -omega^2 M u + i omega C u alone."""</span>
+    <span class="n">shape</span> <span class="o">=</span> <span class="n">u</span><span class="o">.</span><span class="n">shape</span>
+    <span class="n">parts</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">u</span><span class="o">.</span><span class="n">real</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="o">-</span><span class="mi">1</span><span class="p">,)</span> <span class="o">+</span> <span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">:]),</span> <span class="n">u</span><span class="o">.</span><span class="n">imag</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="o">-</span><span class="mi">1</span><span class="p">,)</span> <span class="o">+</span> <span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">:])])</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">apply</span><span class="p">(</span><span class="n">v</span><span class="p">):</span>
+        <span class="n">z</span> <span class="o">=</span> <span class="o">-</span><span class="n">omega</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="n">structure</span><span class="o">.</span><span class="n">_inertia</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">lumped</span><span class="o">=</span><span class="n">lumped</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">stiffness</span><span class="p">:</span>
+            <span class="n">z</span> <span class="o">=</span> <span class="n">z</span> <span class="o">+</span> <span class="n">structure</span><span class="o">.</span><span class="n">_internal_force</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="n">structure</span><span class="o">.</span><span class="n">_damping_force</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">lumped</span><span class="o">=</span><span class="n">lumped</span><span class="p">))</span> <span class="k">if</span> <span class="n">damped</span> <span class="k">else</span> <span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+
+    <span class="n">real</span><span class="p">,</span> <span class="n">damping</span> <span class="o">=</span> <span class="n">jax</span><span class="o">.</span><span class="n">vmap</span><span class="p">(</span><span class="n">apply</span><span class="p">)(</span><span class="n">parts</span><span class="p">)</span>
+    <span class="n">half</span> <span class="o">=</span> <span class="n">parts</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">//</span> <span class="mi">2</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">_complex</span><span class="p">(</span><span class="n">real</span><span class="p">[:</span><span class="n">half</span><span class="p">],</span> <span class="n">real</span><span class="p">[</span><span class="n">half</span><span class="p">:])</span>
+    <span class="k">if</span> <span class="n">damped</span><span class="p">:</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="n">out</span> <span class="o">+</span> <span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">omega</span> <span class="o">*</span> <span class="n">_complex</span><span class="p">(</span><span class="n">damping</span><span class="p">[:</span><span class="n">half</span><span class="p">],</span> <span class="n">damping</span><span class="p">[</span><span class="n">half</span><span class="p">:])</span>
+    <span class="k">return</span> <span class="n">out</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span>
+
+
+<span class="c1"># ------------------------------------------------------------------------------------------- the modal superposition</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_modal_harmonic</span><span class="p">(</span><span class="n">structure</span><span class="p">:</span> <span class="n">Structure</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span> <span class="n">frequency</span><span class="p">,</span> <span class="n">steps</span><span class="p">,</span> <span class="n">choices</span><span class="p">,</span> <span class="n">names</span><span class="p">,</span> <span class="n">settings</span><span class="p">,</span> <span class="n">platform</span>
+                    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">HarmonicResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""`harmonic_analysis` with ``method="modal"`` (see its docstring, "On the modes"): the refusals, the modes (one</span>
+<span class="sd">    jit, so that the last one is known to the INFO message), the solver of the factorization of K, the batches, then</span>
+<span class="sd">    `_modal_jit`."""</span>
+    <span class="n">n</span><span class="p">,</span> <span class="n">topology</span><span class="p">,</span> <span class="n">dofmap</span> <span class="o">=</span> <span class="n">settings</span><span class="o">.</span><span class="n">modes</span><span class="p">,</span> <span class="n">structure</span><span class="o">.</span><span class="n">topology</span><span class="p">,</span> <span class="n">structure</span><span class="o">.</span><span class="n">dofmap</span>
+    <span class="n">n_free</span> <span class="o">=</span> <span class="n">dofmap</span><span class="o">.</span><span class="n">n_free</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">&gt;=</span> <span class="n">n_free</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"harmonic_analysis: modes=</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> superposes fewer modes than the </span><span class="si">{</span><span class="n">n_free</span><span class="si">}</span><span class="s2"> free dofs of the "</span>
+                         <span class="s2">"structure (modal_analysis: n &lt; n_free); take fewer modes, or method='direct'"</span><span class="p">)</span>
+    <span class="n">lumped</span> <span class="o">=</span> <span class="n">settings</span><span class="o">.</span><span class="n">mass</span> <span class="o">==</span> <span class="s2">"lumped"</span>
+    <span class="n">based</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">topology</span><span class="o">.</span><span class="n">lifted</span><span class="p">)</span>                   <span class="c1"># an excitation by the base: its quasi-static part needs K^-1</span>
+    <span class="n">kind</span> <span class="o">=</span> <span class="n">backend</span> <span class="o">=</span> <span class="n">solve</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">settings</span><span class="o">.</span><span class="n">residual</span> <span class="ow">or</span> <span class="n">based</span><span class="p">:</span>
+        <span class="n">unheld</span> <span class="o">=</span> <span class="n">_modal_basis</span><span class="o">.</span><span class="n">_unheld</span><span class="p">(</span><span class="n">structure</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">unheld</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">what</span> <span class="o">=</span> <span class="s2">"residual=True"</span> <span class="k">if</span> <span class="n">settings</span><span class="o">.</span><span class="n">residual</span> <span class="k">else</span> <span class="s2">"an excitation by the base (imposed displacements)"</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"harmonic_analysis: </span><span class="si">{</span><span class="n">what</span><span class="si">}</span><span class="s2"> needs K invertible: the structure is not held; take "</span>
+                             <span class="sa">f</span><span class="s2">"residual=False without imposed displacements (its displacements leave rigid-body "</span>
+                             <span class="sa">f</span><span class="s2">"modes free, of zero frequency: they are superposed, their static correction does not "</span>
+                             <span class="sa">f</span><span class="s2">"exist): </span><span class="si">{</span><span class="n">unheld</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">kind</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="n">solve</span> <span class="o">=</span> <span class="n">_solver</span><span class="p">(</span><span class="n">settings</span><span class="p">,</span> <span class="n">n_free</span><span class="p">,</span> <span class="n">platform</span><span class="p">,</span> <span class="n">modal</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">n_in</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">names</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">chunk</span> <span class="o">=</span> <span class="n">_modal_chunk</span><span class="p">(</span><span class="n">settings</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">n_free</span><span class="p">,</span> <span class="n">n_in</span><span class="p">,</span> <span class="n">frequency</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="n">basis</span> <span class="o">=</span> <span class="n">_modal_basis_jit</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">modal</span><span class="p">,</span> <span class="n">lumped</span><span class="p">)</span>
+    <span class="n">diagonal</span> <span class="o">=</span> <span class="n">topology</span><span class="o">.</span><span class="n">damping</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">topology</span><span class="o">.</span><span class="n">damping_cells</span> <span class="ow">is</span> <span class="kc">None</span>      <span class="c1"># alpha I + beta Lambda, or none</span>
+    <span class="n">reach</span> <span class="o">=</span> <span class="n">_reach</span><span class="p">(</span><span class="n">frequency</span><span class="p">,</span> <span class="n">basis</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">reach</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">reach</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">reach</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
+        <span class="n">_log</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"harmonic_analysis: the path reaches </span><span class="si">%g</span><span class="s2"> Hz, above the last mode kept (modes=</span><span class="si">%d</span><span class="s2">, </span><span class="si">%g</span><span class="s2"> Hz): above it "</span>
+                     <span class="s2">"the modal response is wrong; take modes up to 1.5 to 2 times </span><span class="si">%g</span><span class="s2"> Hz (or fewer frequencies)"</span><span class="p">,</span>
+                     <span class="n">reach</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">n</span><span class="p">,</span> <span class="n">reach</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">reach</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+    <span class="k">if</span> <span class="n">_log</span><span class="o">.</span><span class="n">isEnabledFor</span><span class="p">(</span><span class="n">logging</span><span class="o">.</span><span class="n">INFO</span><span class="p">):</span>
+        <span class="n">_log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"harmonic analysis on the modes: </span><span class="si">%s%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">_modal_described</span><span class="p">(</span>
+            <span class="n">structure</span><span class="p">,</span> <span class="n">frequency</span><span class="p">,</span> <span class="n">basis</span><span class="p">,</span> <span class="n">settings</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="n">lumped</span><span class="p">,</span> <span class="n">chunk</span><span class="p">,</span> <span class="n">names</span><span class="p">,</span> <span class="n">choices</span><span class="p">,</span> <span class="n">diagonal</span><span class="p">),</span>
+            <span class="n">_devices</span><span class="o">.</span><span class="n">suffix</span><span class="p">(</span><span class="n">platform</span><span class="p">,</span> <span class="n">solve</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">_modal_jit</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span> <span class="n">basis</span><span class="p">,</span> <span class="n">frequency</span><span class="p">,</span> <span class="n">steps</span><span class="p">,</span> <span class="n">choices</span><span class="p">,</span> <span class="n">names</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="n">lumped</span><span class="p">,</span> <span class="n">chunk</span><span class="p">,</span>
+                      <span class="n">settings</span><span class="o">.</span><span class="n">residual</span><span class="p">,</span> <span class="n">diagonal</span><span class="p">)</span>
+
+
+<span class="nd">@eqx</span><span class="o">.</span><span class="n">filter_jit</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_modal_basis_jit</span><span class="p">(</span><span class="n">structure</span><span class="p">:</span> <span class="n">Structure</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">modal</span><span class="p">,</span> <span class="n">lumped</span><span class="p">:</span> <span class="nb">bool</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The modes of ``structure`` at ``params`` (`_modal_basis._modal_basis`), compiled once per structure."""</span>
+    <span class="k">return</span> <span class="n">_modal_basis</span><span class="o">.</span><span class="n">_modal_basis</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">modal</span><span class="p">,</span> <span class="n">lumped</span><span class="o">=</span><span class="n">lumped</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_modal_chunk</span><span class="p">(</span><span class="n">settings</span><span class="p">:</span> <span class="n">HarmonicSettings</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">n_free</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">n_in</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">n_f</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The frequencies of a batch of the modal response (`_batched`): ``settings.chunk``, else the most whose</span>
+<span class="sd">    dense modal systems and fields hold `DENSE_BYTES`: chunk x 16 x (n^2 + 8 n_free n_in) &lt;= 2^30 bytes (n the</span>
+<span class="sd">    modes; the 8 fields of complex numbers of every free dof alive in a batch), at least 1: an order of magnitude</span>
+<span class="sd">    (the reactions, the copy of the LU of the dense K and the cases of an outer ``jax.vmap`` are not counted)."""</span>
+    <span class="n">most</span> <span class="o">=</span> <span class="n">settings</span><span class="o">.</span><span class="n">chunk</span> <span class="ow">or</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">DENSE_BYTES</span> <span class="o">//</span> <span class="p">(</span><span class="mi">16</span> <span class="o">*</span> <span class="p">(</span><span class="n">n</span> <span class="o">*</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">8</span> <span class="o">*</span> <span class="n">n_free</span> <span class="o">*</span> <span class="n">n_in</span><span class="p">)))</span>
+    <span class="k">return</span> <span class="n">_equal</span><span class="p">(</span><span class="n">most</span><span class="p">,</span> <span class="n">n_f</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_reach</span><span class="p">(</span><span class="n">frequency</span><span class="p">,</span> <span class="n">basis</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""``(last, top)``: the frequency of the last mode kept and the highest of the path (Hz), None when either is</span>
+<span class="sd">    traced (under ``jax.jit`` or ``jax.vmap`` of the caller: no message there)."""</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">frequency</span><span class="p">,</span> <span class="n">jax</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">Tracer</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">basis</span><span class="o">.</span><span class="n">eigenvalues</span><span class="p">,</span> <span class="n">jax</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">Tracer</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="n">last</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">basis</span><span class="o">.</span><span class="n">eigenvalues</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]),</span> <span class="mf">0.0</span><span class="p">))</span> <span class="o">/</span> <span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">last</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">frequency</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_modal_described</span><span class="p">(</span><span class="n">structure</span><span class="p">:</span> <span class="n">Structure</span><span class="p">,</span> <span class="n">frequency</span><span class="p">,</span> <span class="n">basis</span><span class="p">,</span> <span class="n">settings</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="n">lumped</span><span class="p">,</span> <span class="n">chunk</span><span class="p">,</span> <span class="n">names</span><span class="p">,</span> <span class="n">choices</span><span class="p">,</span>
+                     <span class="n">diagonal</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The settings of one modal analysis in a few words, for its INFO message; the last mode kept is compared with</span>
+<span class="sd">    the highest frequency of the path when both are known (a path above it is a WARNING of `_modal_harmonic`)."""</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">settings</span><span class="o">.</span><span class="n">modes</span>
+    <span class="n">held</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">count_nonzero</span><span class="p">(</span><span class="n">structure</span><span class="o">.</span><span class="n">topology</span><span class="o">.</span><span class="n">prescribed</span><span class="p">))</span>
+    <span class="n">parts</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> modes of </span><span class="si">{</span><span class="n">structure</span><span class="o">.</span><span class="n">dofmap</span><span class="o">.</span><span class="n">n_free</span><span class="si">}</span><span class="s2"> free dofs (</span><span class="si">{</span><span class="n">held</span><span class="si">}</span><span class="s2"> prescribed)"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">frequency</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> "</span>
+             <span class="sa">f</span><span class="s2">"frequencies"</span><span class="p">,</span> <span class="s2">"damping"</span> <span class="k">if</span> <span class="n">structure</span><span class="o">.</span><span class="n">topology</span><span class="o">.</span><span class="n">damping</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="s2">"no damping"</span><span class="p">,</span>
+             <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'lumped'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">lumped</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'consistent'</span><span class="si">}</span><span class="s2"> mass"</span><span class="p">,</span>
+             <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'diagonal'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">diagonal</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'full'</span><span class="si">}</span><span class="s2"> modal damping"</span><span class="p">,</span>
+             <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">chunk</span><span class="si">}</span><span class="s2"> frequenc</span><span class="si">{</span><span class="s1">'y'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">chunk</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'ies'</span><span class="si">}</span><span class="s2"> at a time"</span><span class="p">]</span>
+    <span class="n">reach</span> <span class="o">=</span> <span class="n">_reach</span><span class="p">(</span><span class="n">frequency</span><span class="p">,</span> <span class="n">basis</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">reach</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"the last mode kept at </span><span class="si">{</span><span class="n">reach</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2"> Hz, the path to </span><span class="si">{</span><span class="n">reach</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2"> Hz"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">settings</span><span class="o">.</span><span class="n">residual</span><span class="p">:</span>
+        <span class="n">solve</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"factorization (</span><span class="si">{</span><span class="n">_label</span><span class="p">(</span><span class="n">backend</span><span class="p">,</span><span class="w"> </span><span class="n">settings</span><span class="o">.</span><span class="n">backend</span><span class="p">)</span><span class="si">}</span><span class="s2">)"</span> <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"factorization"</span> <span class="k">else</span> <span class="s2">"dense LU"</span>
+        <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"the static correction by </span><span class="si">{</span><span class="n">solve</span><span class="si">}</span><span class="s2"> of K"</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"no static correction"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">names</span><span class="p">:</span>
+        <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"inputs </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">names</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">choices</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"observe </span><span class="si">{</span><span class="p">[</span><span class="n">name</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">choices</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span>
+
+
+<span class="nd">@eqx</span><span class="o">.</span><span class="n">filter_jit</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_modal_jit</span><span class="p">(</span><span class="n">structure</span><span class="p">:</span> <span class="n">Structure</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span> <span class="n">basis</span><span class="p">,</span> <span class="n">frequency</span><span class="p">,</span> <span class="n">steps</span><span class="p">,</span> <span class="n">choices</span><span class="p">,</span> <span class="n">names</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="n">lumped</span><span class="p">,</span> <span class="n">chunk</span><span class="p">,</span>
+               <span class="n">residual</span><span class="p">,</span> <span class="n">diagonal</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">HarmonicResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The modal response once its inputs are checked: K factorized once (``kind``: None, nothing to solve), then</span>
+<span class="sd">    the frequencies by ``jax.lax.map`` of batches, each under ``jax.checkpoint``. Compiled once per structure, keys</span>
+<span class="sd">    and shapes, observations, inputs and settings."""</span>
+    <span class="n">solver</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"factorization"</span><span class="p">:</span>
+        <span class="n">solver</span> <span class="o">=</span> <span class="n">_factorize</span><span class="p">(</span><span class="n">basis</span><span class="o">.</span><span class="n">stiffness</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="n">definite</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"dense"</span><span class="p">:</span>
+        <span class="n">solver</span> <span class="o">=</span> <span class="n">_factorize_dense</span><span class="p">(</span><span class="n">basis</span><span class="o">.</span><span class="n">stiffness</span><span class="o">.</span><span class="n">todense</span><span class="p">())</span>
+    <span class="n">one</span> <span class="o">=</span> <span class="n">jax</span><span class="o">.</span><span class="n">checkpoint</span><span class="p">(</span><span class="n">partial</span><span class="p">(</span><span class="n">_modal_response</span><span class="p">,</span> <span class="n">choices</span><span class="o">=</span><span class="n">choices</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="n">names</span><span class="p">,</span> <span class="n">lumped</span><span class="o">=</span><span class="n">lumped</span><span class="p">,</span> <span class="n">residual</span><span class="o">=</span><span class="n">residual</span><span class="p">,</span>
+                                 <span class="n">diagonal</span><span class="o">=</span><span class="n">diagonal</span><span class="p">))</span>
+    <span class="n">fixed</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">steps</span> <span class="ow">and</span> <span class="n">structure</span><span class="o">.</span><span class="n">topology</span><span class="o">.</span><span class="n">lifted</span><span class="p">:</span>       <span class="c1"># u_p does not change with the frequency: u_qs made once</span>
+        <span class="n">fixed</span> <span class="o">=</span> <span class="n">_quasi_static</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span> <span class="n">solver</span><span class="p">,</span> <span class="n">lumped</span><span class="p">,</span> <span class="p">{},</span> <span class="n">names</span><span class="p">)</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">_batched</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">one</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span> <span class="n">basis</span><span class="p">,</span> <span class="n">solver</span><span class="p">,</span> <span class="n">fixed</span><span class="p">,</span> <span class="o">*</span><span class="n">x</span><span class="p">),</span> <span class="p">(</span><span class="n">frequency</span><span class="p">,</span> <span class="n">steps</span><span class="p">),</span> <span class="n">chunk</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">choices</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">HarmonicResult</span><span class="p">(</span><span class="n">frequency</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">out</span><span class="p">,</span> <span class="n">names</span><span class="p">,</span> <span class="p">{},</span> <span class="p">{})</span>
+    <span class="k">return</span> <span class="n">HarmonicResult</span><span class="p">(</span><span class="n">frequency</span><span class="p">,</span> <span class="o">*</span><span class="n">out</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">names</span><span class="p">,</span> <span class="p">{},</span> <span class="p">{})</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_solved</span><span class="p">(</span><span class="n">solve</span><span class="p">,</span> <span class="n">rhs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""``solve`` (a map of real columns [n, k]) applied to the complex rows ``rhs`` [m, n] (real and imaginary parts</span>
+<span class="sd">    as 2 m columns): the complex rows [m, n]."""</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">rhs</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">solve</span><span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">rhs</span><span class="o">.</span><span class="n">real</span><span class="p">,</span> <span class="n">rhs</span><span class="o">.</span><span class="n">imag</span><span class="p">])</span><span class="o">.</span><span class="n">T</span><span class="p">)</span><span class="o">.</span><span class="n">T</span>
+    <span class="k">return</span> <span class="n">_complex</span><span class="p">(</span><span class="n">out</span><span class="p">[:</span><span class="n">m</span><span class="p">],</span> <span class="n">out</span><span class="p">[</span><span class="n">m</span><span class="p">:])</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_quasi_static</span><span class="p">(</span><span class="n">structure</span><span class="p">:</span> <span class="n">Structure</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span> <span class="n">solver</span><span class="p">,</span> <span class="n">lumped</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span> <span class="n">step</span><span class="p">,</span> <span class="n">names</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""``(lifted, quasi)``: the imposed displacements u_p [n_in, n_nodes, d] (complex) and their quasi-static response</span>
+<span class="sd">    u_qs = -K_ff^-1 K_fp u_p on the free dofs [n_in, n_free] (the real and imaginary parts solved together), at the</span>
+<span class="sd">    values of ``step``."""</span>
+    <span class="n">_</span><span class="p">,</span> <span class="n">lifted</span> <span class="o">=</span> <span class="n">_loads</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span> <span class="n">step</span><span class="p">,</span> <span class="n">names</span><span class="p">)</span>
+    <span class="n">static</span> <span class="o">=</span> <span class="n">_dynamic</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">lumped</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="n">lifted</span><span class="p">)</span>                    <span class="c1"># K u_p</span>
+    <span class="k">return</span> <span class="n">lifted</span><span class="p">,</span> <span class="o">-</span><span class="n">_solved</span><span class="p">(</span><span class="n">solver</span><span class="o">.</span><span class="n">solve</span><span class="p">,</span> <span class="n">jax</span><span class="o">.</span><span class="n">vmap</span><span class="p">(</span><span class="n">structure</span><span class="o">.</span><span class="n">dofmap</span><span class="o">.</span><span class="n">_project</span><span class="p">)(</span><span class="n">static</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_modal_response</span><span class="p">(</span><span class="n">structure</span><span class="p">:</span> <span class="n">Structure</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span> <span class="n">basis</span><span class="p">,</span> <span class="n">solver</span><span class="p">,</span> <span class="n">fixed</span><span class="p">,</span> <span class="n">frequency</span><span class="p">,</span> <span class="n">step</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">choices</span><span class="p">,</span> <span class="n">names</span><span class="p">,</span> <span class="n">lumped</span><span class="p">,</span>
+                    <span class="n">residual</span><span class="p">,</span> <span class="n">diagonal</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The response at one frequency on the modes: u_f = u_qs + Phi q + [K^-1 - Phi Lambda^-1 Phi^T] g with</span>
+<span class="sd">    (Lambda - omega^2 I + i omega C_r) q = Phi^T g, g = f_f - [Z (u_qs + u_p)]_f without K (u_qs the quasi-static</span>
+<span class="sd">    response K_ff^-1 (-K_fp u_p) to the imposed displacements u_p, absent without them, made once in ``fixed`` when</span>
+<span class="sd">    u_p does not change with the frequency; the static correction only with ``residual``). The modal damping ratio</span>
+<span class="sd">    damps the modes only: not u_qs, nor the reactions. The fields of every dof as `_response`, or the observations</span>
+<span class="sd">    of ``choices``."""</span>
+    <span class="n">dofmap</span> <span class="o">=</span> <span class="n">structure</span><span class="o">.</span><span class="n">dofmap</span>
+    <span class="n">omega</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">frequency</span>
+    <span class="n">external</span><span class="p">,</span> <span class="n">lifted</span> <span class="o">=</span> <span class="n">_loads</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span> <span class="n">step</span><span class="p">,</span> <span class="n">names</span><span class="p">)</span>
+    <span class="n">damped</span> <span class="o">=</span> <span class="n">structure</span><span class="o">.</span><span class="n">topology</span><span class="o">.</span><span class="n">damping</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+    <span class="n">product</span> <span class="o">=</span> <span class="n">partial</span><span class="p">(</span><span class="n">_dynamic</span><span class="p">,</span> <span class="n">structure</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span> <span class="n">omega</span><span class="p">,</span> <span class="n">lumped</span><span class="p">,</span> <span class="n">damped</span><span class="p">)</span>
+    <span class="n">modes</span><span class="p">,</span> <span class="n">eigenvalues</span> <span class="o">=</span> <span class="n">basis</span><span class="o">.</span><span class="n">modes</span><span class="p">,</span> <span class="n">basis</span><span class="o">.</span><span class="n">eigenvalues</span>
+    <span class="n">project</span> <span class="o">=</span> <span class="n">jax</span><span class="o">.</span><span class="n">vmap</span><span class="p">(</span><span class="n">dofmap</span><span class="o">.</span><span class="n">_project</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">lifted</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">g</span> <span class="o">=</span> <span class="n">project</span><span class="p">(</span><span class="n">external</span><span class="p">)</span>                                                          <span class="c1"># [n_in, n_free]</span>
+    <span class="k">else</span><span class="p">:</span>                                                    <span class="c1"># relative motion: u = u_qs + u_p + w, K (u_qs + u_p) = 0</span>
+        <span class="n">lifted</span><span class="p">,</span> <span class="n">quasi</span> <span class="o">=</span> <span class="n">fixed</span> <span class="k">if</span> <span class="n">fixed</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">_quasi_static</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span> <span class="n">solver</span><span class="p">,</span> <span class="n">lumped</span><span class="p">,</span> <span class="n">step</span><span class="p">,</span> <span class="n">names</span><span class="p">)</span>
+        <span class="n">carried</span> <span class="o">=</span> <span class="n">jax</span><span class="o">.</span><span class="n">vmap</span><span class="p">(</span><span class="n">dofmap</span><span class="o">.</span><span class="n">expand</span><span class="p">)(</span><span class="n">quasi</span><span class="p">)</span> <span class="o">+</span> <span class="n">lifted</span>
+        <span class="n">g</span> <span class="o">=</span> <span class="n">project</span><span class="p">(</span><span class="n">external</span> <span class="o">-</span> <span class="n">_dynamic</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span> <span class="n">omega</span><span class="p">,</span> <span class="n">lumped</span><span class="p">,</span> <span class="n">damped</span><span class="p">,</span> <span class="n">carried</span><span class="p">,</span> <span class="n">stiffness</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+    <span class="n">b</span> <span class="o">=</span> <span class="n">g</span> <span class="o">@</span> <span class="n">modes</span>                                                                      <span class="c1"># Phi^T g [n_in, n]</span>
+    <span class="k">if</span> <span class="n">diagonal</span><span class="p">:</span>
+        <span class="n">rate</span> <span class="o">=</span> <span class="mf">0.0</span> <span class="k">if</span> <span class="n">basis</span><span class="o">.</span><span class="n">damping</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">jnp</span><span class="o">.</span><span class="n">diagonal</span><span class="p">(</span><span class="n">basis</span><span class="o">.</span><span class="n">damping</span><span class="p">)</span>
+        <span class="n">q</span> <span class="o">=</span> <span class="n">b</span> <span class="o">/</span> <span class="p">(</span><span class="n">eigenvalues</span> <span class="o">-</span> <span class="n">omega</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">omega</span> <span class="o">*</span> <span class="n">rate</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">system</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">eigenvalues</span> <span class="o">-</span> <span class="n">omega</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">omega</span> <span class="o">*</span> <span class="n">basis</span><span class="o">.</span><span class="n">damping</span>
+        <span class="n">q</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">system</span><span class="p">,</span> <span class="n">b</span><span class="o">.</span><span class="n">T</span><span class="p">)</span><span class="o">.</span><span class="n">T</span>
+    <span class="n">free</span> <span class="o">=</span> <span class="n">q</span> <span class="o">@</span> <span class="n">modes</span><span class="o">.</span><span class="n">T</span>
+    <span class="k">if</span> <span class="n">residual</span><span class="p">:</span>
+        <span class="n">free</span> <span class="o">=</span> <span class="n">free</span> <span class="o">+</span> <span class="n">_solved</span><span class="p">(</span><span class="k">lambda</span> <span class="n">f</span><span class="p">:</span> <span class="n">_modal_basis</span><span class="o">.</span><span class="n">_static_residual</span><span class="p">(</span><span class="n">solver</span><span class="p">,</span> <span class="n">modes</span><span class="p">,</span> <span class="n">eigenvalues</span><span class="p">,</span> <span class="n">f</span><span class="p">),</span> <span class="n">g</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">lifted</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">free</span> <span class="o">=</span> <span class="n">free</span> <span class="o">+</span> <span class="n">quasi</span>
+    <span class="n">u</span> <span class="o">=</span> <span class="n">jax</span><span class="o">.</span><span class="n">vmap</span><span class="p">(</span><span class="n">dofmap</span><span class="o">.</span><span class="n">expand</span><span class="p">)(</span><span class="n">free</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">lifted</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">u</span> <span class="o">=</span> <span class="n">u</span> <span class="o">+</span> <span class="n">lifted</span>
+    <span class="k">return</span> <span class="n">_fields</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="n">product</span><span class="p">,</span> <span class="n">frequency</span><span class="p">,</span> <span class="n">omega</span><span class="p">,</span> <span class="n">u</span><span class="p">,</span> <span class="n">external</span><span class="p">,</span> <span class="n">names</span><span class="p">,</span> <span class="n">choices</span><span class="p">)</span>
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Sacha Durain.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 19 Dec 2026.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

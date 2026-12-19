@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Complex eigenvalue analysis of the brake of Sadet et al.: FOM, ROM and ROM + homotopy &#8212; DynaJAX</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/dynajax.css?v=f5b3d650" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>window.MathJax = {"tex": {"macros": {"bm": ["\\boldsymbol{#1}", 1], "K": "\\mathbf{K}", "M": "\\mathbf{M}", "C": "\\mathbf{C}", "uu": "\\mathbf{u}", "ff": "\\mathbf{f}", "dd": "\\mathrm{d}", "grad": "\\nabla", "tr": "\\operatorname{tr}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'examples/CEA_homotopique';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://sdurain.github.io/dynajax/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://sdurain.github.io/dynajax/dev/examples/CEA_homotopique.html" />
+    <link rel="icon" href="../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Squeal of a pin-on-disc: complex eigenvalues against a reduced transient analysis" href="CEA_temporal_comparaison.html" />
+    <link rel="prev" title="Contact: penalty, Lagrange and augmented Lagrangian against Hertz" href="04_contact_hertz.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="dev" />
+    <meta name="docbuild:last-update" content="19 Dec 2026"/>
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs..."
+         aria-label="Search the docs..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo-light.svg" class="logo__image only-light" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+    <img src="../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+  
+  
+    <p class="title logo__title">DynaJAX</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="01_modal_plate.html">Modal analysis of a plate</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02_static_beam_3d.html">Statics of a beam in 3D elements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03_harmonic_beam_1d.html">Harmonic response of a beam in 1D elements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04_contact_hertz.html">Contact: penalty, Lagrange and augmented Lagrangian against Hertz</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Complex eigenvalue analysis of the brake of Sadet et al.: FOM, ROM and ROM + homotopy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CEA_temporal_comparaison.html">Squeal of a pin-on-disc: complex eigenvalues against a reduced transient analysis</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Examples</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Complex eigenvalue analysis of the brake of Sadet et al.: FOM, ROM and ROM + homotopy</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <!-- Written by tools/site/examples.py from examples/usecase/CEA_homotopique.ipynb (run 6b1d53db3094c9aa): edit the notebook. -->
+<section class="tex2jax_ignore mathjax_ignore" id="complex-eigenvalue-analysis-of-the-brake-of-sadet-et-al-fom-rom-and-rom-homotopy">
+<span id="complex-eigenvalue-analysis-of-the-brake-of-sadet-et-al-fom-rom-and-rom--homotopy"></span><h1>Complex eigenvalue analysis of the brake of Sadet et al.: FOM, ROM and ROM + homotopy<a class="headerlink" href="#complex-eigenvalue-analysis-of-the-brake-of-sadet-et-al-fom-rom-and-rom-homotopy" title="Link to this heading">#</a></h1>
+<p>The coarse brake of Sadet et al. (MSSP 153, 2021): a cast-iron disc, two pads (a steel back
+plate and an orthotropic sintered lining), 25 bar on the pad backs, the disc turning at
+8.17 rad/s. The mesh is <code class="docutils literal notranslate"><span class="pre">../geom_usecase/sadet_brake_coarse.msh</span></code> (gmsh); its node group
+<code class="docutils literal notranslate"><span class="pre">GROUND</span></code>, the nodes of the pad backs, carries a soft spring each to hold the pads along z.</p>
+<p>The complex eigenvalue analysis (CEA) is swept over 21 friction coefficients with three
+models: the full model (FOM, Arnoldi on the full tangent), and the tangent projected on two
+bases built once at the friction of the paper (mu = 0.6): the real modes of the system
+without friction (ROM), and these modes with the perturbed vectors of the homotopy, order 3
+(ROM + homotopy). The branches are then tracked by MAC and compared.</p>
+<p>Download the notebook: <a class="reference download internal" download="" href="../_downloads/4659a7d52664df3cae96db551a7bfaac/CEA_homotopique.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">examples/usecase/CEA_homotopique.ipynb</span></code></a>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="n">os</span><span class="o">.</span><span class="n">sched_setaffinity</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">cpu_count</span><span class="p">(),</span> <span class="mi">2</span><span class="p">))</span>  <span class="c1"># one socket, before jax</span>
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"JAX_PLATFORMS"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>                  <span class="c1"># JAX chooses the best device</span>
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"XLA_PYTHON_CLIENT_PREALLOCATE"</span><span class="p">,</span> <span class="s2">"false"</span><span class="p">)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">jax</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.optimize</span><span class="w"> </span><span class="kn">import</span> <span class="n">linear_sum_assignment</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">dyna_jax</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dj</span>
+<span class="n">logging</span><span class="o">.</span><span class="n">basicConfig</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="n">logging</span><span class="o">.</span><span class="n">INFO</span><span class="p">)</span>
+<span class="n">CPU</span> <span class="o">=</span> <span class="n">jax</span><span class="o">.</span><span class="n">devices</span><span class="p">(</span><span class="s2">"cpu"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">GPU</span> <span class="o">=</span> <span class="nb">next</span><span class="p">((</span><span class="n">d</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">jax</span><span class="o">.</span><span class="n">devices</span><span class="p">()</span> <span class="k">if</span> <span class="n">d</span><span class="o">.</span><span class="n">platform</span> <span class="o">==</span> <span class="s2">"gpu"</span><span class="p">),</span> <span class="n">CPU</span><span class="p">)</span>
+<span class="n">jax</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="s2">"jax_default_device"</span><span class="p">,</span> <span class="n">CPU</span><span class="p">)</span>    <span class="c1"># full model on the CPU (PARDISO)</span>
+
+<span class="n">MESH</span> <span class="o">=</span> <span class="s2">"../geom_usecase/sadet_brake_coarse.msh"</span>
+<span class="n">MU_REF</span> <span class="o">=</span> <span class="mf">0.6</span>                <span class="c1"># the friction of the paper, where the bases are built</span>
+<span class="n">OMEGA</span> <span class="o">=</span> <span class="mf">8.17</span>                <span class="c1"># the disc about z (rad/s)</span>
+<span class="n">ALPHA</span><span class="p">,</span> <span class="n">BETA</span> <span class="o">=</span> <span class="mf">25.0</span><span class="p">,</span> <span class="mf">5e-8</span>    <span class="c1"># Rayleigh's damping of the paper, table 2 (1/s, s)</span>
+<span class="n">PRESSURE</span> <span class="o">=</span> <span class="mf">25e5</span>             <span class="c1"># on the back plates (Pa): 25 bar</span>
+<span class="n">K_GROUND</span> <span class="o">=</span> <span class="mf">0.25879</span>          <span class="c1"># each spring to the ground (N/m): a pad (0.472 kg) at 1 Hz</span>
+<span class="n">MUS</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">,</span> <span class="mi">21</span><span class="p">)</span>   <span class="c1"># the frictions of the sweep</span>
+<span class="n">F_MAX</span> <span class="o">=</span> <span class="mf">20e3</span>                <span class="c1"># the band of the paper (Hz)</span>
+</pre></div>
+</div>
+<section id="the-model">
+<h2>The model<a class="headerlink" href="#the-model" title="Link to this heading">#</a></h2>
+<p>One declaration per line on the named groups of the mesh: three materials, the supports, the
+pressure, and a contact with friction between each pad and its face of the disc.</p>
+<ul class="simple">
+<li><p><strong>The contact</strong> is enforced by Lagrange multipliers: no penetration, no penalty stiffness to
+tune.</p></li>
+<li><p><strong>The rotation</strong> is in the contact (<code class="docutils literal notranslate"><span class="pre">drive=&quot;rotation&quot;</span></code>): the mesh does not turn, the disc
+slides under the pads at <span class="math notranslate nohighlight">\(\omega \times r\)</span>, which gives each friction force its direction.</p></li>
+<li><p><strong>The springs to the ground</strong>, 0.26 N/m a node, only remove the rigid motion of the pads
+along z: a pad alone on them would oscillate at 1 Hz, far below the band studied.</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">deck</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">exchange</span><span class="o">.</span><span class="n">read_deck</span><span class="p">(</span><span class="n">MESH</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s2">"m"</span><span class="p">)</span>
+<span class="n">mesh</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">Mesh</span><span class="o">.</span><span class="n">from_deck</span><span class="p">(</span><span class="n">deck</span><span class="p">)</span>
+<span class="n">ground</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">node_sets</span><span class="p">[</span><span class="s2">"GROUND"</span><span class="p">]</span>                       <span class="c1"># the nodes of the pad backs</span>
+<span class="n">mesh</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">with_cells</span><span class="p">(</span><span class="s2">"spring1"</span><span class="p">,</span> <span class="n">ground</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">],</span> <span class="n">element_set</span><span class="o">=</span><span class="s2">"GROUND"</span><span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">Setup</span><span class="p">(</span><span class="n">mesh</span><span class="p">)</span>
+<span class="c1"># the materials, with the Rayleigh damping of the paper (table 2) on each part</span>
+<span class="n">model</span><span class="o">.</span><span class="n">material</span><span class="p">(</span><span class="s2">"disc"</span><span class="p">,</span> <span class="n">E</span><span class="o">=</span><span class="mf">130e9</span><span class="p">,</span> <span class="n">nu</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">rho</span><span class="o">=</span><span class="mf">7200.0</span><span class="p">,</span>                  <span class="c1"># disc, cast iron</span>
+               <span class="n">damping_mass</span><span class="o">=</span><span class="n">ALPHA</span><span class="p">,</span> <span class="n">damping_stiffness</span><span class="o">=</span><span class="n">BETA</span><span class="p">)</span>
+<span class="n">model</span><span class="o">.</span><span class="n">material</span><span class="p">(</span><span class="s2">"plate"</span><span class="p">,</span> <span class="n">E</span><span class="o">=</span><span class="mf">170e9</span><span class="p">,</span> <span class="n">nu</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">rho</span><span class="o">=</span><span class="mf">7300.0</span><span class="p">,</span>                 <span class="c1"># plates, steel</span>
+               <span class="n">damping_mass</span><span class="o">=</span><span class="n">ALPHA</span><span class="p">,</span> <span class="n">damping_stiffness</span><span class="o">=</span><span class="n">BETA</span><span class="p">)</span>
+<span class="n">model</span><span class="o">.</span><span class="n">material</span><span class="p">(</span><span class="s2">"lining"</span><span class="p">,</span> <span class="n">law</span><span class="o">=</span><span class="s2">"orthotropic_elastic"</span><span class="p">,</span> <span class="n">rho</span><span class="o">=</span><span class="mf">2600.0</span><span class="p">,</span>      <span class="c1"># linings, sinter</span>
+               <span class="n">Ex</span><span class="o">=</span><span class="mf">6.5e9</span><span class="p">,</span> <span class="n">Ey</span><span class="o">=</span><span class="mf">6.5e9</span><span class="p">,</span> <span class="n">Ez</span><span class="o">=</span><span class="mf">3.5e9</span><span class="p">,</span> <span class="n">nu_xy</span><span class="o">=</span><span class="mf">0.15</span><span class="p">,</span> <span class="n">nu_yz</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">nu_xz</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span>
+               <span class="n">G_xy</span><span class="o">=</span><span class="mf">6.5e9</span> <span class="o">/</span> <span class="mf">2.3</span><span class="p">,</span> <span class="n">G_yz</span><span class="o">=</span><span class="mf">1e9</span><span class="p">,</span> <span class="n">G_xz</span><span class="o">=</span><span class="mf">1e9</span><span class="p">,</span>
+               <span class="n">damping_mass</span><span class="o">=</span><span class="n">ALPHA</span><span class="p">,</span> <span class="n">damping_stiffness</span><span class="o">=</span><span class="n">BETA</span><span class="p">)</span>
+<span class="n">model</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="s2">"disc"</span><span class="p">,</span> <span class="n">cells</span><span class="o">=</span><span class="s2">"DISC"</span><span class="p">)</span>
+<span class="n">model</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="s2">"plate"</span><span class="p">,</span> <span class="n">cells</span><span class="o">=</span><span class="s2">"PLATE"</span><span class="p">)</span>
+<span class="n">model</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="s2">"lining"</span><span class="p">,</span> <span class="n">cells</span><span class="o">=</span><span class="s2">"LINING"</span><span class="p">)</span>
+<span class="n">model</span><span class="o">.</span><span class="n">elements</span><span class="p">(</span><span class="s2">"ground"</span><span class="p">,</span> <span class="n">cells</span><span class="o">=</span><span class="s2">"GROUND"</span><span class="p">,</span> <span class="n">formulation</span><span class="o">=</span><span class="s2">"spring"</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="n">K_GROUND</span><span class="p">)</span>
+<span class="n">model</span><span class="o">.</span><span class="n">displacement</span><span class="p">(</span><span class="s2">"hub"</span><span class="p">,</span> <span class="n">nodes</span><span class="o">=</span><span class="s2">"HUB"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>          <span class="c1"># clamped hub</span>
+<span class="n">model</span><span class="o">.</span><span class="n">displacement</span><span class="p">(</span><span class="s2">"guide"</span><span class="p">,</span> <span class="n">nodes</span><span class="o">=</span><span class="s2">"GUIDE"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>             <span class="c1"># in the caliper</span>
+<span class="n">model</span><span class="o">.</span><span class="n">pressure</span><span class="p">(</span><span class="s2">"press"</span><span class="p">,</span> <span class="n">facets</span><span class="o">=</span><span class="s2">"BACK"</span><span class="p">,</span> <span class="n">p</span><span class="o">=</span><span class="n">PRESSURE</span><span class="p">)</span>                   <span class="c1"># on the backs</span>
+<span class="k">for</span> <span class="n">side</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"IN"</span><span class="p">,</span> <span class="s2">"OUT"</span><span class="p">):</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">contact</span><span class="p">(</span><span class="sa">f</span><span class="s2">"rub_</span><span class="si">{</span><span class="n">side</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">slave</span><span class="o">=</span><span class="sa">f</span><span class="s2">"CONTACT_</span><span class="si">{</span><span class="n">side</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                  <span class="n">master</span><span class="o">=</span><span class="sa">f</span><span class="s2">"TARGET_</span><span class="si">{</span><span class="n">side</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">friction</span><span class="o">=</span><span class="n">MU_REF</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"lagrange"</span><span class="p">,</span>
+                  <span class="n">drive</span><span class="o">=</span><span class="s2">"rotation"</span><span class="p">,</span> <span class="n">omega</span><span class="o">=</span><span class="n">OMEGA</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="s2">"z"</span><span class="p">)</span>
+<span class="n">structure</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">structure</span><span class="o">.</span><span class="n">dofmap</span><span class="o">.</span><span class="n">n_free</span><span class="si">}</span><span class="s2"> free dofs, "</span>
+      <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">structure</span><span class="o">.</span><span class="n">contact_nodes</span><span class="o">.</span><span class="n">size</span><span class="si">}</span><span class="s2"> contact pairs"</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="dj-output highlight-text notranslate"><div class="highlight"><pre><span></span>3240 free dofs, 144 contact pairs
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">scene</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">view</span><span class="o">.</span><span class="n">scene</span><span class="p">(</span><span class="n">structure</span><span class="p">)</span>        <span class="c1"># the model alone, without a result</span>
+<span class="n">dj</span><span class="o">.</span><span class="n">view</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">scene</span><span class="p">)</span>                      <span class="c1"># colored by material: disc, plate, lining</span>
+</pre></div>
+</div>
+<img alt="Complex eigenvalue analysis of the brake of Sadet et al.: FOM, ROM and ROM + homotopy, figure 1" src="../_images/CEA_homotopique_01.png" />
+</section>
+<section id="the-sliding-equilibrium">
+<h2>The sliding equilibrium<a class="headerlink" href="#the-sliding-equilibrium" title="Link to this heading">#</a></h2>
+<p>The pads are pressed, the disc slides: <code class="docutils literal notranslate"><span class="pre">static_analysis</span></code> solves the contact and the friction
+together. The first picture is the norm of the force on each contact node; the friction drags
+the pads, so it is not symmetric between the leading and the trailing edge. Everything below
+is linearized about this state. (In a notebook, <code class="docutils literal notranslate"><span class="pre">backend=&quot;html&quot;</span></code> gives a view to turn and
+zoom.)</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">res</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">static_analysis</span><span class="p">(</span><span class="n">structure</span><span class="p">)</span>
+<span class="n">scene</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">view</span><span class="o">.</span><span class="n">scene</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="n">res</span><span class="p">)</span>
+<span class="n">dj</span><span class="o">.</span><span class="n">view</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">scene</span><span class="p">,</span> <span class="n">field</span><span class="o">=</span><span class="s2">"contact_force"</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="p">[</span><span class="s2">"CONTACT_IN"</span><span class="p">,</span> <span class="s2">"CONTACT_OUT"</span><span class="p">],</span> <span class="n">warp</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+             <span class="n">backend</span><span class="o">=</span><span class="s2">"html"</span><span class="p">)</span>             <span class="c1"># the norm of the contact force</span>
+<span class="n">dj</span><span class="o">.</span><span class="n">view</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">scene</span><span class="p">,</span> <span class="n">field</span><span class="o">=</span><span class="s2">"displacement"</span><span class="p">,</span> <span class="n">warp</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s2">"html"</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="dj-figures docutils">
+<img alt="Complex eigenvalue analysis of the brake of Sadet et al.: FOM, ROM and ROM + homotopy, figure 2" src="../_images/CEA_homotopique_02.png" />
+<img alt="Complex eigenvalue analysis of the brake of Sadet et al.: FOM, ROM and ROM + homotopy, figure 3" src="../_images/CEA_homotopique_03.png" />
+</div>
+</section>
+<section id="the-real-modes-without-friction">
+<h2>The real modes, without friction<a class="headerlink" href="#the-real-modes-without-friction" title="Link to this heading">#</a></h2>
+<p>The tangent of the equilibrium without its friction terms is symmetric: its modes are real and
+orthogonal. They are the natural basis of a reduced model, and the starting point of the
+homotopy. The <code class="docutils literal notranslate"><span class="pre">cache=</span></code> file keeps them from one run to the next.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">bonded</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">linearize</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="n">res</span><span class="p">,</span> <span class="n">friction</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>  <span class="c1"># without friction</span>
+<span class="n">real</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">modal_analysis</span><span class="p">(</span><span class="n">bonded</span><span class="o">.</span><span class="n">stiffness</span><span class="p">,</span> <span class="n">bonded</span><span class="o">.</span><span class="n">mass</span><span class="p">,</span> <span class="mi">120</span><span class="p">,</span>
+                                  <span class="n">cache</span><span class="o">=</span><span class="s2">"results/sadet_real.npz"</span><span class="p">)</span>
+<span class="n">N</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">real</span><span class="o">.</span><span class="n">frequencies</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">F_MAX</span><span class="p">))</span>       <span class="c1"># real modes below 20 kHz</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"N = </span><span class="si">{</span><span class="n">N</span><span class="si">}</span><span class="s2"> real modes below </span><span class="si">{</span><span class="n">F_MAX</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1e3</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2"> kHz, at mu = </span><span class="si">{</span><span class="n">MU_REF</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="dj-output highlight-text notranslate"><div class="highlight"><pre><span></span>N = 52 real modes below 20 kHz, at mu = 0.6
+</pre></div>
+</div>
+</section>
+<section id="the-sweep-over-the-friction">
+<h2>The sweep over the friction<a class="headerlink" href="#the-sweep-over-the-friction" title="Link to this heading">#</a></h2>
+<p>The projection bases are built ONCE at <code class="docutils literal notranslate"><span class="pre">MU_REF</span></code> (from <code class="docutils literal notranslate"><span class="pre">res</span></code>, <code class="docutils literal notranslate"><span class="pre">bonded</span></code>, <code class="docutils literal notranslate"><span class="pre">real</span></code> and <code class="docutils literal notranslate"><span class="pre">N</span></code> above):</p>
+<ul class="simple">
+<li><p>ROM: the 2N first real modes of the system without friction;</p></li>
+<li><p>ROM + homotopy: these 2N real modes and the perturbed vectors of the homotopy, order 3;</p></li>
+</ul>
+<p>then reused at each friction: the tangent of the full model projected on them
+(<code class="docutils literal notranslate"><span class="pre">linearize(...,</span> <span class="pre">basis=V)</span></code>), solved by the dense method.</p>
+<p>With friction, the stiffness is no longer symmetric, and the eigenvalues
+<span class="math notranslate nohighlight">\(\lambda = \sigma + i\omega\)</span> of</p>
+<div class="math notranslate nohighlight">
+\[\left(\lambda^2 \mathbf M + \lambda \mathbf C + \mathbf K(\mu)\right) \boldsymbol\phi = 0\]</div>
+<p>are complex. A mode of <span class="math notranslate nohighlight">\(\sigma &gt; 0\)</span> grows: it is a candidate for squeal. The homotopy writes
+the passage from the system without friction to the system with friction as a series, and adds
+the terms of this series to the basis: the vectors that the friction creates, which no real
+mode holds.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">The code of this step (74 lines)</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">METHODS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"FOM"</span><span class="p">,</span> <span class="s2">"ROM"</span><span class="p">,</span> <span class="s2">"ROM + homotopy"</span><span class="p">)</span>
+<span class="n">basis_seconds</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"FOM"</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">}</span>                 <span class="c1"># the time to build each basis (once)</span>
+<span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+<span class="n">V</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"ROM"</span><span class="p">:</span> <span class="n">bonded</span><span class="o">.</span><span class="n">free_dofs</span><span class="p">(</span><span class="n">real</span><span class="o">.</span><span class="n">modes</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">2</span> <span class="o">*</span> <span class="n">N</span><span class="p">])}</span>   <span class="c1"># the real modes computed above</span>
+<span class="n">basis_seconds</span><span class="p">[</span><span class="s2">"ROM"</span><span class="p">]</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span>
+<span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+<span class="n">system</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">linearize</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="n">res</span><span class="p">)</span>   <span class="c1"># the tangent at MU_REF, with friction</span>
+<span class="n">T</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">reduction</span><span class="o">.</span><span class="n">homotopy_basis</span><span class="p">(</span><span class="n">system</span><span class="o">.</span><span class="n">stiffness</span><span class="p">,</span> <span class="n">system</span><span class="o">.</span><span class="n">mass</span><span class="p">,</span> <span class="n">N</span><span class="p">,</span> <span class="n">C</span><span class="o">=</span><span class="n">system</span><span class="o">.</span><span class="n">damping</span><span class="p">,</span>
+                                <span class="n">nominal</span><span class="o">=</span><span class="p">(</span><span class="n">bonded</span><span class="o">.</span><span class="n">stiffness</span><span class="p">,</span> <span class="n">bonded</span><span class="o">.</span><span class="n">mass</span><span class="p">),</span> <span class="n">order</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+                                <span class="n">real_modes</span><span class="o">=</span><span class="mi">2</span> <span class="o">*</span> <span class="n">N</span><span class="p">)</span>
+<span class="n">V</span><span class="p">[</span><span class="s2">"ROM + homotopy"</span><span class="p">]</span> <span class="o">=</span> <span class="n">system</span><span class="o">.</span><span class="n">free_dofs</span><span class="p">(</span><span class="n">T</span><span class="p">)</span>
+<span class="n">basis_seconds</span><span class="p">[</span><span class="s2">"ROM + homotopy"</span><span class="p">]</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span>
+<span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">V</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">V</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2"> vectors "</span>
+          <span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="n">V</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">structure</span><span class="o">.</span><span class="n">dofmap</span><span class="o">.</span><span class="n">n_free</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2"> of the dofs), "</span>
+          <span class="sa">f</span><span class="s2">"built in </span><span class="si">{</span><span class="n">basis_seconds</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> s"</span><span class="p">)</span>
+
+<span class="n">ARNOLDI</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">modal_settings</span><span class="p">(</span><span class="n">symmetric</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">DENSE</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">modal_settings</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"dense"</span><span class="p">,</span> <span class="n">symmetric</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">friction</span><span class="p">(</span><span class="n">mu</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"rub_in.friction"</span><span class="p">:</span> <span class="n">mu</span><span class="p">,</span> <span class="s2">"rub_out.friction"</span><span class="p">:</span> <span class="n">mu</span><span class="p">}</span>
+
+
+<span class="nd">@jax</span><span class="o">.</span><span class="n">jit</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">equilibrium</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="n">mu</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">dj</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">static_analysis</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="n">friction</span><span class="p">(</span><span class="n">mu</span><span class="p">))</span>
+
+
+<span class="nd">@jax</span><span class="o">.</span><span class="n">jit</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">full</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="n">static</span><span class="p">):</span>             <span class="c1"># FOM: Arnoldi on the full tangent</span>
+    <span class="n">system</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">linearize</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="n">static</span><span class="p">)</span>
+    <span class="n">modes</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">modal_analysis</span><span class="p">(</span><span class="n">system</span><span class="o">.</span><span class="n">stiffness</span><span class="p">,</span> <span class="n">system</span><span class="o">.</span><span class="n">mass</span><span class="p">,</span> <span class="n">N</span> <span class="o">+</span> <span class="mi">6</span><span class="p">,</span>
+                                       <span class="n">C</span><span class="o">=</span><span class="n">system</span><span class="o">.</span><span class="n">damping</span><span class="p">,</span> <span class="n">settings</span><span class="o">=</span><span class="n">ARNOLDI</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">modes</span><span class="o">.</span><span class="n">eigenvalues</span><span class="p">,</span> <span class="n">system</span><span class="o">.</span><span class="n">free_dofs</span><span class="p">(</span><span class="n">modes</span><span class="o">.</span><span class="n">modes</span><span class="p">)</span>
+
+
+<span class="nd">@jax</span><span class="o">.</span><span class="n">jit</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">reduced</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="n">static</span><span class="p">,</span> <span class="n">V</span><span class="p">):</span>       <span class="c1"># ROM: the tangent projected on V, dense</span>
+    <span class="n">small</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">linearize</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="n">static</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="n">V</span><span class="p">)</span>
+    <span class="n">modes</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">modal_analysis</span><span class="p">(</span><span class="n">small</span><span class="o">.</span><span class="n">stiffness</span><span class="p">,</span> <span class="n">small</span><span class="o">.</span><span class="n">mass</span><span class="p">,</span> <span class="n">N</span> <span class="o">+</span> <span class="mi">6</span><span class="p">,</span>
+                                       <span class="n">C</span><span class="o">=</span><span class="n">small</span><span class="o">.</span><span class="n">damping</span><span class="p">,</span> <span class="n">settings</span><span class="o">=</span><span class="n">DENSE</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">modes</span><span class="o">.</span><span class="n">eigenvalues</span><span class="p">,</span> <span class="n">small</span><span class="o">.</span><span class="n">free_dofs</span><span class="p">(</span><span class="n">modes</span><span class="o">.</span><span class="n">modes</span><span class="p">)</span>
+
+
+<span class="n">steps</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"FOM"</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">static</span><span class="p">:</span> <span class="n">full</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="n">static</span><span class="p">),</span>
+         <span class="s2">"ROM"</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">static</span><span class="p">:</span> <span class="n">reduced</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="n">static</span><span class="p">,</span> <span class="n">V</span><span class="p">[</span><span class="s2">"ROM"</span><span class="p">]),</span>
+         <span class="s2">"ROM + homotopy"</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">static</span><span class="p">:</span> <span class="n">reduced</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="n">static</span><span class="p">,</span>
+                                                  <span class="n">V</span><span class="p">[</span><span class="s2">"ROM + homotopy"</span><span class="p">])}</span>
+<span class="n">warm</span> <span class="o">=</span> <span class="n">equilibrium</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="n">MU_REF</span><span class="p">)</span>    <span class="c1"># compiles each step once: not counted</span>
+<span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="n">steps</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+    <span class="n">jax</span><span class="o">.</span><span class="n">block_until_ready</span><span class="p">(</span><span class="n">step</span><span class="p">(</span><span class="n">warm</span><span class="p">))</span>
+
+<span class="n">lam</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="p">[]</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">METHODS</span><span class="p">}</span>     <span class="c1"># eigenvalues, [n_mu, N]</span>
+<span class="n">phi</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="p">[]</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">METHODS</span><span class="p">}</span>     <span class="c1"># complex modes, free dofs, [n_mu, n_dofs, N]</span>
+<span class="n">seconds</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="mf">0.0</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">METHODS</span><span class="p">}</span>   <span class="c1"># linearize + modal_analysis, over the sweep</span>
+<span class="k">for</span> <span class="n">mu</span> <span class="ow">in</span> <span class="n">MUS</span><span class="p">:</span>
+    <span class="n">res_mu</span> <span class="o">=</span> <span class="n">equilibrium</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="n">mu</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">step</span> <span class="ow">in</span> <span class="n">steps</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+        <span class="n">values</span><span class="p">,</span> <span class="n">modes</span> <span class="o">=</span> <span class="n">jax</span><span class="o">.</span><span class="n">block_until_ready</span><span class="p">(</span><span class="n">step</span><span class="p">(</span><span class="n">res_mu</span><span class="p">))</span>
+        <span class="n">seconds</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">+=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span>
+        <span class="n">keep</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">values</span><span class="p">)</span><span class="o">.</span><span class="n">imag</span><span class="p">)[:</span><span class="n">N</span><span class="p">]</span>   <span class="c1"># the N lowest in frequency</span>
+        <span class="n">lam</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">values</span><span class="p">)[</span><span class="n">keep</span><span class="p">])</span>
+        <span class="n">phi</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">modes</span><span class="p">)[:,</span> <span class="n">keep</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"mu = </span><span class="si">{</span><span class="n">mu</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">: "</span> <span class="o">+</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">lam</span><span class="p">[</span><span class="n">n</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">real</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">))</span><span class="si">}</span><span class="s2"> unstable"</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">METHODS</span><span class="p">))</span>
+<span class="n">lam</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">lam</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+<span class="n">phi</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">phi</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"per friction: "</span>
+      <span class="o">+</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">seconds</span><span class="p">[</span><span class="n">n</span><span class="p">]</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">MUS</span><span class="o">.</span><span class="n">size</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s"</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">METHODS</span><span class="p">)</span>
+      <span class="o">+</span> <span class="s2">"; bases once: "</span> <span class="o">+</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">basis_seconds</span><span class="p">[</span><span class="n">n</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> s"</span>
+                                      <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"ROM"</span><span class="p">,</span> <span class="s2">"ROM + homotopy"</span><span class="p">)))</span>
+</pre></div>
+</div>
+</div>
+</details><div class="dj-output highlight-text notranslate"><div class="highlight"><pre><span></span>ROM: 104 vectors (3% of the dofs), built in 0.7 s
+ROM + homotopy: 653 vectors (20% of the dofs), built in 3.2 s
+mu = 0.00: FOM 0 unstable, ROM 0 unstable, ROM + homotopy 0 unstable
+mu = 0.04: FOM 1 unstable, ROM 1 unstable, ROM + homotopy 1 unstable
+mu = 0.08: FOM 2 unstable, ROM 2 unstable, ROM + homotopy 2 unstable
+mu = 0.12: FOM 2 unstable, ROM 2 unstable, ROM + homotopy 2 unstable
+mu = 0.16: FOM 2 unstable, ROM 2 unstable, ROM + homotopy 2 unstable
+mu = 0.20: FOM 3 unstable, ROM 3 unstable, ROM + homotopy 3 unstable
+mu = 0.24: FOM 3 unstable, ROM 3 unstable, ROM + homotopy 3 unstable
+mu = 0.28: FOM 3 unstable, ROM 3 unstable, ROM + homotopy 3 unstable
+mu = 0.32: FOM 4 unstable, ROM 4 unstable, ROM + homotopy 4 unstable
+mu = 0.36: FOM 4 unstable, ROM 4 unstable, ROM + homotopy 4 unstable
+mu = 0.40: FOM 4 unstable, ROM 4 unstable, ROM + homotopy 4 unstable
+mu = 0.44: FOM 4 unstable, ROM 4 unstable, ROM + homotopy 4 unstable
+mu = 0.48: FOM 5 unstable, ROM 5 unstable, ROM + homotopy 5 unstable
+mu = 0.52: FOM 6 unstable, ROM 5 unstable, ROM + homotopy 6 unstable
+mu = 0.56: FOM 6 unstable, ROM 6 unstable, ROM + homotopy 6 unstable
+mu = 0.60: FOM 6 unstable, ROM 6 unstable, ROM + homotopy 6 unstable
+mu = 0.64: FOM 6 unstable, ROM 6 unstable, ROM + homotopy 6 unstable
+mu = 0.68: FOM 6 unstable, ROM 6 unstable, ROM + homotopy 6 unstable
+mu = 0.72: FOM 6 unstable, ROM 6 unstable, ROM + homotopy 6 unstable
+mu = 0.76: FOM 6 unstable, ROM 6 unstable, ROM + homotopy 6 unstable
+mu = 0.80: FOM 6 unstable, ROM 6 unstable, ROM + homotopy 6 unstable
+per friction: FOM 4.32 s, ROM 0.13 s, ROM + homotopy 2.65 s; bases once: ROM 0.7 s, ROM + homotopy 3.2 s
+</pre></div>
+</div>
+</section>
+<section id="the-branches-tracked-by-mac">
+<h2>The branches tracked by MAC<a class="headerlink" href="#the-branches-tracked-by-mac" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p>The modes of the FOM tracked by sequential MAC: the modes of friction j + 1 matched to those
+of friction j (Hungarian assignment of scipy on 1 - MAC, the eigenvalue extrapolated from
+j - 1 and j breaking the ties between modes of close MAC, the doublets of the disc).</p></li>
+<li><p>ROM and ROM + homotopy matched to the tracked FOM at each friction, so that the three
+curves of a branch are the same mode.</p></li>
+<li><p>The branches where a method departs from the FOM, and the pair that coalesces where they
+depart the most.</p></li>
+</ol>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">The code of this step (94 lines)</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">D_SIGMA</span> <span class="o">=</span> <span class="mf">50.0</span>   <span class="c1"># a branch is shown if a reduced model departs from the FOM by 50 1/s</span>
+<span class="n">D_FREQ</span> <span class="o">=</span> <span class="mf">5e-3</span>    <span class="c1"># on sigma, or by 0.5 % in frequency, at one friction at least</span>
+<span class="n">W_LAMBDA</span> <span class="o">=</span> <span class="mf">10.0</span>  <span class="c1"># the weight of the continuity of lambda between modes of close MAC</span>
+<span class="n">COLORS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"FOM"</span><span class="p">:</span> <span class="s2">"#2a78d6"</span><span class="p">,</span> <span class="s2">"ROM"</span><span class="p">:</span> <span class="s2">"#3a9e5c"</span><span class="p">,</span> <span class="s2">"ROM + homotopy"</span><span class="p">:</span> <span class="s2">"#eb6834"</span><span class="p">}</span>
+<span class="n">LINES</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"FOM"</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(</span><span class="n">ls</span><span class="o">=</span><span class="s2">"-"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">2.0</span><span class="p">),</span>
+         <span class="s2">"ROM"</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(</span><span class="n">ls</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">"x"</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">5</span><span class="p">),</span>
+         <span class="s2">"ROM + homotopy"</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(</span><span class="n">ls</span><span class="o">=</span><span class="s2">":"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.2</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">"o"</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">mfc</span><span class="o">=</span><span class="s2">"none"</span><span class="p">)}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">matched</span><span class="p">(</span><span class="n">phi_a</span><span class="p">,</span> <span class="n">lam_a</span><span class="p">,</span> <span class="n">phi_b</span><span class="p">,</span> <span class="n">lam_b</span><span class="p">):</span>
+    <span class="c1"># the columns of b sorted on those of a: the assignment that maximises the MAC, the</span>
+    <span class="c1"># gap of the eigenvalues breaking the ties; with the MAC of each pair</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">dj</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">mac</span><span class="p">(</span><span class="n">phi_a</span><span class="p">,</span> <span class="n">phi_b</span><span class="p">))</span>
+    <span class="n">gap</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">lam_b</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:]</span> <span class="o">-</span> <span class="n">lam_a</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">])</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">lam_a</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">])</span>
+    <span class="n">rows</span><span class="p">,</span> <span class="n">cols</span> <span class="o">=</span> <span class="n">linear_sum_assignment</span><span class="p">((</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">m</span><span class="p">)</span> <span class="o">+</span> <span class="n">W_LAMBDA</span> <span class="o">*</span> <span class="n">gap</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">cols</span><span class="p">,</span> <span class="n">m</span><span class="p">[</span><span class="n">rows</span><span class="p">,</span> <span class="n">cols</span><span class="p">]</span>
+
+
+<span class="c1"># 1. the FOM tracked by sequential MAC (lambda expected: extrapolated from j - 1 and j)</span>
+<span class="n">order</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">MUS</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">N</span><span class="p">),</span> <span class="nb">int</span><span class="p">)</span>
+<span class="n">order</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">N</span><span class="p">)</span>
+<span class="n">seq</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">((</span><span class="n">MUS</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">N</span><span class="p">))</span>             <span class="c1"># MAC between the frictions j - 1 and j</span>
+<span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">MUS</span><span class="o">.</span><span class="n">size</span> <span class="o">-</span> <span class="mi">1</span><span class="p">):</span>
+    <span class="n">now</span> <span class="o">=</span> <span class="n">lam</span><span class="p">[</span><span class="s2">"FOM"</span><span class="p">][</span><span class="n">j</span><span class="p">][</span><span class="n">order</span><span class="p">[</span><span class="n">j</span><span class="p">]]</span>
+    <span class="n">guess</span> <span class="o">=</span> <span class="n">now</span> <span class="k">if</span> <span class="n">j</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">now</span> <span class="o">-</span> <span class="n">lam</span><span class="p">[</span><span class="s2">"FOM"</span><span class="p">][</span><span class="n">j</span> <span class="o">-</span> <span class="mi">1</span><span class="p">][</span><span class="n">order</span><span class="p">[</span><span class="n">j</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]]</span>
+    <span class="n">order</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">],</span> <span class="n">seq</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">matched</span><span class="p">(</span><span class="n">phi</span><span class="p">[</span><span class="s2">"FOM"</span><span class="p">][</span><span class="n">j</span><span class="p">][:,</span> <span class="n">order</span><span class="p">[</span><span class="n">j</span><span class="p">]],</span> <span class="n">guess</span><span class="p">,</span>
+                                       <span class="n">phi</span><span class="p">[</span><span class="s2">"FOM"</span><span class="p">][</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">],</span> <span class="n">lam</span><span class="p">[</span><span class="s2">"FOM"</span><span class="p">][</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">])</span>
+<span class="n">branch</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"FOM"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">take_along_axis</span><span class="p">(</span><span class="n">lam</span><span class="p">[</span><span class="s2">"FOM"</span><span class="p">],</span> <span class="n">order</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)}</span>   <span class="c1"># column k = branch k</span>
+<span class="c1"># 2. ROM and ROM + homotopy matched to the tracked FOM at each friction</span>
+<span class="n">cross</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"ROM"</span><span class="p">,</span> <span class="s2">"ROM + homotopy"</span><span class="p">):</span>
+    <span class="n">pick</span><span class="p">,</span> <span class="n">cross</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">MUS</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">N</span><span class="p">),</span> <span class="nb">int</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">MUS</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">N</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">MUS</span><span class="o">.</span><span class="n">size</span><span class="p">):</span>
+        <span class="n">pick</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="n">cross</span><span class="p">[</span><span class="n">name</span><span class="p">][</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">matched</span><span class="p">(</span><span class="n">phi</span><span class="p">[</span><span class="s2">"FOM"</span><span class="p">][</span><span class="n">j</span><span class="p">][:,</span> <span class="n">order</span><span class="p">[</span><span class="n">j</span><span class="p">]],</span> <span class="n">branch</span><span class="p">[</span><span class="s2">"FOM"</span><span class="p">][</span><span class="n">j</span><span class="p">],</span>
+                                          <span class="n">phi</span><span class="p">[</span><span class="n">name</span><span class="p">][</span><span class="n">j</span><span class="p">],</span> <span class="n">lam</span><span class="p">[</span><span class="n">name</span><span class="p">][</span><span class="n">j</span><span class="p">])</span>
+    <span class="n">branch</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">take_along_axis</span><span class="p">(</span><span class="n">lam</span><span class="p">[</span><span class="n">name</span><span class="p">],</span> <span class="n">pick</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"sequential MAC of the FOM: </span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">seq</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">0.8</span><span class="p">))</span><span class="si">}</span><span class="s2"> steps below 0.8 out of "</span>
+      <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">seq</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span><span class="o">.</span><span class="n">size</span><span class="si">}</span><span class="s2"> (nearly equal modes: the doublets of the disc)"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">cross</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"MAC </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> / FOM: min </span><span class="si">{</span><span class="n">cross</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="c1"># 3. the branches where a method departs from the FOM</span>
+<span class="n">f</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">v</span><span class="o">.</span><span class="n">imag</span> <span class="o">/</span> <span class="p">(</span><span class="mf">2e3</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">branch</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>     <span class="c1"># kHz</span>
+<span class="n">sigma</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">v</span><span class="o">.</span><span class="n">real</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">branch</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+<span class="n">gap_sigma</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">sigma</span><span class="p">[</span><span class="n">n</span><span class="p">]</span> <span class="o">-</span> <span class="n">sigma</span><span class="p">[</span><span class="s2">"FOM"</span><span class="p">])</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">cross</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+<span class="n">gap_freq</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="n">n</span><span class="p">]</span> <span class="o">-</span> <span class="n">f</span><span class="p">[</span><span class="s2">"FOM"</span><span class="p">])</span> <span class="o">/</span> <span class="n">f</span><span class="p">[</span><span class="s2">"FOM"</span><span class="p">]</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">cross</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+<span class="n">shown</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">((</span><span class="n">gap_sigma</span> <span class="o">&gt;</span> <span class="n">D_SIGMA</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span><span class="n">gap_freq</span> <span class="o">&gt;</span> <span class="n">D_FREQ</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">shown</span><span class="o">.</span><span class="n">size</span><span class="si">}</span><span class="s2"> branches out of </span><span class="si">{</span><span class="n">N</span><span class="si">}</span><span class="s2"> where a method departs from the FOM:"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">shown</span><span class="p">:</span>
+    <span class="n">worst</span> <span class="o">=</span> <span class="p">{</span><span class="n">n</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">sigma</span><span class="p">[</span><span class="n">n</span><span class="p">][:,</span> <span class="n">k</span><span class="p">]</span> <span class="o">-</span> <span class="n">sigma</span><span class="p">[</span><span class="s2">"FOM"</span><span class="p">][:,</span> <span class="n">k</span><span class="p">]))</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">cross</span><span class="p">}</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">f</span><span class="p">[</span><span class="s1">'FOM'</span><span class="p">][</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">]</span><span class="si">:</span><span class="s2">6.2f</span><span class="si">}</span><span class="s2"> kHz at mu = 0: "</span>
+          <span class="sa">f</span><span class="s2">"|d sigma| max ROM </span><span class="si">{</span><span class="n">worst</span><span class="p">[</span><span class="s1">'ROM'</span><span class="p">]</span><span class="si">:</span><span class="s2">6.1f</span><span class="si">}</span><span class="s2">, "</span>
+          <span class="sa">f</span><span class="s2">"ROM + homotopy </span><span class="si">{</span><span class="n">worst</span><span class="p">[</span><span class="s1">'ROM + homotopy'</span><span class="p">]</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2"> 1/s; "</span>
+          <span class="sa">f</span><span class="s2">"|df|/f max </span><span class="si">{</span><span class="n">gap_freq</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="c1"># 4. the branch that departs the most and its partner of coalescence (the closest</span>
+<span class="c1">#    branch in frequency at the friction of that gap): 2 modes x 3 methods = 6 curves</span>
+<span class="n">k</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">gap_sigma</span><span class="p">))</span>
+<span class="n">j</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">sigma</span><span class="p">[</span><span class="n">n</span><span class="p">][:,</span> <span class="n">k</span><span class="p">]</span> <span class="o">-</span> <span class="n">sigma</span><span class="p">[</span><span class="s2">"FOM"</span><span class="p">][:,</span> <span class="n">k</span><span class="p">])</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">cross</span><span class="p">],</span>
+                         <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)))</span>
+<span class="n">others</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="s2">"FOM"</span><span class="p">][</span><span class="n">j</span><span class="p">]</span> <span class="o">-</span> <span class="n">f</span><span class="p">[</span><span class="s2">"FOM"</span><span class="p">][</span><span class="n">j</span><span class="p">,</span> <span class="n">k</span><span class="p">])</span>
+<span class="n">others</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span>
+<span class="n">pair</span> <span class="o">=</span> <span class="p">[</span><span class="n">k</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">others</span><span class="p">))]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"the case shown: the branches of </span><span class="si">{</span><span class="n">f</span><span class="p">[</span><span class="s1">'FOM'</span><span class="p">][</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">pair</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> and "</span>
+      <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">f</span><span class="p">[</span><span class="s1">'FOM'</span><span class="p">][</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">pair</span><span class="p">[</span><span class="mi">1</span><span class="p">]]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> kHz at mu = 0, the largest gap at mu = </span><span class="si">{</span><span class="n">MUS</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">13</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">branch</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">pair</span><span class="p">):</span>
+        <span class="n">once</span> <span class="o">=</span> <span class="n">basis_seconds</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>              <span class="c1"># the basis, built once</span>
+        <span class="n">label</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">n</span> <span class="k">else</span> <span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">seconds</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">MUS</span><span class="o">.</span><span class="n">size</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s per friction"</span>
+                                <span class="o">+</span> <span class="p">(</span><span class="sa">f</span><span class="s2">" + </span><span class="si">{</span><span class="n">once</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> s once for its basis"</span>
+                                   <span class="k">if</span> <span class="n">once</span> <span class="k">else</span> <span class="s2">""</span><span class="p">))</span>
+        <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">MUS</span><span class="p">,</span> <span class="n">f</span><span class="p">[</span><span class="n">name</span><span class="p">][:,</span> <span class="n">b</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="n">COLORS</span><span class="p">[</span><span class="n">name</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="n">label</span><span class="p">,</span> <span class="o">**</span><span class="n">LINES</span><span class="p">[</span><span class="n">name</span><span class="p">])</span>
+        <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">MUS</span><span class="p">,</span> <span class="n">sigma</span><span class="p">[</span><span class="n">name</span><span class="p">][:,</span> <span class="n">b</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="n">COLORS</span><span class="p">[</span><span class="n">name</span><span class="p">],</span> <span class="o">**</span><span class="n">LINES</span><span class="p">[</span><span class="n">name</span><span class="p">])</span>
+<span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">pair</span><span class="p">:</span>                                   <span class="c1"># each mode: its frequency at mu = 0</span>
+    <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">f</span><span class="p">[</span><span class="s1">'FOM'</span><span class="p">][</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> kHz"</span><span class="p">,</span> <span class="p">(</span><span class="n">MUS</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">f</span><span class="p">[</span><span class="s2">"FOM"</span><span class="p">][</span><span class="mi">0</span><span class="p">,</span> <span class="n">b</span><span class="p">]),</span>
+                     <span class="n">xytext</span><span class="o">=</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="n">textcoords</span><span class="o">=</span><span class="s2">"offset points"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">ylabel</span><span class="o">=</span><span class="s2">"frequency (kHz)"</span><span class="p">,</span>
+            <span class="n">title</span><span class="o">=</span><span class="sa">f</span><span class="s2">"The pair </span><span class="si">{</span><span class="n">f</span><span class="p">[</span><span class="s1">'FOM'</span><span class="p">][</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">pair</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> / "</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">f</span><span class="p">[</span><span class="s1">'FOM'</span><span class="p">][</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">pair</span><span class="p">[</span><span class="mi">1</span><span class="p">]]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> kHz "</span>
+            <span class="s2">"(at mu = 0) that coalesces, where the methods depart the most"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">ylabel</span><span class="o">=</span><span class="s2">"growth rate sigma = Re lambda (1/s)"</span><span class="p">,</span>
+            <span class="n">xlabel</span><span class="o">=</span><span class="s2">"friction coefficient mu"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>                  <span class="c1"># above: unstable</span>
+<span class="k">for</span> <span class="n">ax</span> <span class="ow">in</span> <span class="n">axes</span><span class="p">:</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">MU_REF</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">":"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">"upper right"</span><span class="p">,</span>
+               <span class="n">title</span><span class="o">=</span><span class="s2">"the time of linearize + modal_analysis (the static apart)"</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="s2">"CEA of the brake of Sadet et al.: FOM, ROM and ROM + homotopy against "</span>
+             <span class="s2">"the friction"</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</details><div class="dj-output highlight-text notranslate"><div class="highlight"><pre><span></span>sequential MAC of the FOM: 24 steps below 0.8 out of 1040 (nearly equal modes: the doublets of the disc)
+MAC ROM / FOM: min 0.806
+MAC ROM + homotopy / FOM: min 1.000
+12 branches out of 52 where a method departs from the FOM:
+   11.79 kHz at mu = 0: |d sigma| max ROM    2.0, ROM + homotopy 2.2e-06 1/s; |df|/f max 6.8e-03
+   15.31 kHz at mu = 0: |d sigma| max ROM   69.5, ROM + homotopy 5.7e-04 1/s; |df|/f max 6.1e-04
+   15.61 kHz at mu = 0: |d sigma| max ROM    2.6, ROM + homotopy 6.7e-06 1/s; |df|/f max 6.3e-03
+   15.66 kHz at mu = 0: |d sigma| max ROM   70.0, ROM + homotopy 5.7e-04 1/s; |df|/f max 6.0e-04
+   15.73 kHz at mu = 0: |d sigma| max ROM  248.8, ROM + homotopy 8.8e-04 1/s; |df|/f max 2.4e-03
+   15.73 kHz at mu = 0: |d sigma| max ROM  301.1, ROM + homotopy 5.9e-03 1/s; |df|/f max 2.2e-03
+   15.77 kHz at mu = 0: |d sigma| max ROM  302.5, ROM + homotopy 5.9e-03 1/s; |df|/f max 2.2e-03
+   15.77 kHz at mu = 0: |d sigma| max ROM  251.2, ROM + homotopy 8.7e-04 1/s; |df|/f max 2.3e-03
+   18.87 kHz at mu = 0: |d sigma| max ROM  741.1, ROM + homotopy 3.4e-03 1/s; |df|/f max 4.7e-03
+   19.67 kHz at mu = 0: |d sigma| max ROM    9.0, ROM + homotopy 3.8e-05 1/s; |df|/f max 1.2e-02
+   19.67 kHz at mu = 0: |d sigma| max ROM  743.3, ROM + homotopy 3.3e-03 1/s; |df|/f max 5.1e-03
+   19.88 kHz at mu = 0: |d sigma| max ROM    4.2, ROM + homotopy 2.0e-04 1/s; |df|/f max 5.3e-03
+the case shown: the branches of 19.67 and 18.87 kHz at mu = 0, the largest gap at mu = 0.52
+</pre></div>
+</div>
+<img alt="Complex eigenvalue analysis of the brake of Sadet et al.: FOM, ROM and ROM + homotopy, figure 4" src="../_images/CEA_homotopique_04.png" />
+<p><strong>What the figure shows.</strong> Two modes, 19.67 and 18.87 kHz without friction, come closer as the
+friction grows, and merge near <span class="math notranslate nohighlight">\(\mu = 0.5\)</span>: from there one is damped more and more and the
+other one grows. This <em>coalescence</em> is the mechanism of squeal by mode coupling.</p>
+<ul class="simple">
+<li><p>ROM + homotopy stays on the full model over the whole sweep (the growth rate within
+0.01 1/s), with a basis built once, at <span class="math notranslate nohighlight">\(\mu = 0.6\)</span>.</p></li>
+<li><p>The ROM of real modes sees the coalescence too late: at <span class="math notranslate nohighlight">\(\mu = 0.52\)</span> it calls the brake
+stable on this pair while the full model has it unstable, a gap of 740 1/s.</p></li>
+<li><p>The ROM is the fastest by far. It is a good first look, not a criterion near a coalescence.</p></li>
+</ul>
+</section>
+<section id="the-shapes-mode-by-mode">
+<h2>The shapes, mode by mode<a class="headerlink" href="#the-shapes-mode-by-mode" title="Link to this heading">#</a></h2>
+<p>The <a class="reference external" href="https://en.wikipedia.org/wiki/Modal_assurance_criterion">MAC</a> compares two shapes, from 0
+(unrelated) to 1 (the same). The AutoMAC of the full model first: its terms off the diagonal
+are modes that look alike, the pairs that have merged. Then the full model against each
+reduced model: the closer to the AutoMAC, the better.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">j</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">MUS</span> <span class="o">-</span> <span class="n">MU_REF</span><span class="p">)))</span>                <span class="c1"># the friction of the paper</span>
+<span class="n">fom</span><span class="p">,</span> <span class="n">rom</span><span class="p">,</span> <span class="n">homotopy</span> <span class="o">=</span> <span class="p">(</span><span class="n">phi</span><span class="p">[</span><span class="n">name</span><span class="p">][</span><span class="n">j</span><span class="p">]</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">METHODS</span><span class="p">)</span>   <span class="c1"># modes [n_dofs, N] at MU_REF</span>
+<span class="k">for</span> <span class="n">other</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">path</span> <span class="ow">in</span> <span class="p">((</span><span class="n">fom</span><span class="p">,</span> <span class="s2">"FOM"</span><span class="p">,</span> <span class="s2">"automac_fom"</span><span class="p">),</span> <span class="p">(</span><span class="n">rom</span><span class="p">,</span> <span class="s2">"ROM"</span><span class="p">,</span> <span class="s2">"mac_fom_rom"</span><span class="p">),</span>
+                          <span class="p">(</span><span class="n">homotopy</span><span class="p">,</span> <span class="s2">"ROM + homotopy"</span><span class="p">,</span> <span class="s2">"mac_fom_homotopy"</span><span class="p">)):</span>
+    <span class="n">title</span> <span class="o">=</span> <span class="s2">"AutoMAC of the FOM"</span> <span class="k">if</span> <span class="n">other</span> <span class="ow">is</span> <span class="n">fom</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"MAC FOM / </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span>
+    <span class="n">display</span><span class="p">(</span><span class="n">dj</span><span class="o">.</span><span class="n">view</span><span class="o">.</span><span class="n">mac_figure</span><span class="p">(</span><span class="n">dj</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">mac</span><span class="p">(</span><span class="n">fom</span><span class="p">,</span> <span class="n">other</span><span class="p">),</span>
+                               <span class="n">title</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">title</span><span class="si">}</span><span class="s2">, mu = </span><span class="si">{</span><span class="n">MUS</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                               <span class="n">xlabel</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> mode"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"FOM mode"</span><span class="p">,</span> <span class="n">tick_size</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
+                               <span class="n">path</span><span class="o">=</span><span class="sa">f</span><span class="s2">"results/</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">.pdf"</span><span class="p">))</span>
+</pre></div>
+</div>
+<div class="dj-figures docutils">
+<img alt="Complex eigenvalue analysis of the brake of Sadet et al.: FOM, ROM and ROM + homotopy, figure 5" src="../_images/CEA_homotopique_05.png" />
+<img alt="Complex eigenvalue analysis of the brake of Sadet et al.: FOM, ROM and ROM + homotopy, figure 6" src="../_images/CEA_homotopique_06.png" />
+<img alt="Complex eigenvalue analysis of the brake of Sadet et al.: FOM, ROM and ROM + homotopy, figure 7" src="../_images/CEA_homotopique_07.png" />
+</div>
+</section>
+<section id="pairing-the-modes-by-their-eigenvalue-alone">
+<h2>Pairing the modes by their eigenvalue alone<a class="headerlink" href="#pairing-the-modes-by-their-eigenvalue-alone" title="Link to this heading">#</a></h2>
+<p>Without tracking, one would pair each mode with the one of the closest eigenvalue. The figure
+gives the MAC of these pairs: the worst of the 52 modes, and the most unstable one.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">exact</span> <span class="o">=</span> <span class="n">lam</span><span class="p">[</span><span class="s2">"FOM"</span><span class="p">]</span>                       <span class="c1"># the eigenvalues of the FOM, [n_mu, N]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">paired</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+    <span class="c1"># at each friction, the MAC of each mode of the FOM with the mode of the method</span>
+    <span class="c1"># of the closest eigenvalue, [n_mu, N]</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">MUS</span><span class="o">.</span><span class="n">size</span><span class="p">):</span>
+        <span class="n">near</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">lam</span><span class="p">[</span><span class="s2">"FOM"</span><span class="p">][</span><span class="n">j</span><span class="p">][:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">-</span> <span class="n">lam</span><span class="p">[</span><span class="n">name</span><span class="p">][</span><span class="n">j</span><span class="p">][</span><span class="kc">None</span><span class="p">,</span> <span class="p">:])</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">pairs</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">mac</span><span class="p">(</span><span class="n">phi</span><span class="p">[</span><span class="s2">"FOM"</span><span class="p">][</span><span class="n">j</span><span class="p">],</span> <span class="n">phi</span><span class="p">[</span><span class="n">name</span><span class="p">][</span><span class="n">j</span><span class="p">][:,</span> <span class="n">near</span><span class="p">])</span>
+        <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">pairs</span><span class="p">)))</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">out</span><span class="p">)</span>
+
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"ROM"</span><span class="p">,</span> <span class="s2">"ROM + homotopy"</span><span class="p">):</span>
+    <span class="n">values</span> <span class="o">=</span> <span class="n">paired</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+    <span class="n">color</span> <span class="o">=</span> <span class="n">COLORS</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">MUS</span><span class="p">,</span> <span class="n">values</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="s2">"o-"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: the worst mode"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">MUS</span><span class="p">,</span> <span class="n">values</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">MUS</span><span class="o">.</span><span class="n">size</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">exact</span><span class="o">.</span><span class="n">real</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)],</span> <span class="s2">"s--"</span><span class="p">,</span>
+            <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: the most unstable mode"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">"friction coefficient mu"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"MAC with the FOM"</span><span class="p">,</span>
+       <span class="n">title</span><span class="o">=</span><span class="s2">"The modes paired by eigenvalue"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">MU_REF</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">":"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+<img alt="Complex eigenvalue analysis of the brake of Sadet et al.: FOM, ROM and ROM + homotopy, figure 8" src="../_images/CEA_homotopique_08.png" />
+<p>With ROM + homotopy, the closest eigenvalue is always the right mode. With the ROM, the most
+unstable mode is right (its MAC stays near 1), but from <span class="math notranslate nohighlight">\(\mu = 0.08\)</span> at least one mode is
+paired with an unrelated neighbour (MAC 0): two modes cross in frequency and the small error
+of the ROM swaps them. This is why the branches above are tracked by their shapes.</p>
+</section>
+<section id="see-also">
+<h2>See also<a class="headerlink" href="#see-also" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="../howto/brake_squeal.html"><span class="doc">How to predict brake squeal (complex eigenvalue analysis)</span></a></p></li>
+<li><p><a class="reference internal" href="../howto/reduced_model.html"><span class="doc">How to build and use a reduced model</span></a></p></li>
+<li><p><a class="reference internal" href="../theory/eigenproblems.html"><span class="doc">Eigenproblems</span></a></p></li>
+<li><p><a class="reference internal" href="../theory/reduction.html"><span class="doc">Model reduction</span></a></p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="04_contact_hertz.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Contact: penalty, Lagrange and augmented Lagrangian against Hertz</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="CEA_temporal_comparaison.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Squeal of a pin-on-disc: complex eigenvalues against a reduced transient analysis</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-model">The model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-sliding-equilibrium">The sliding equilibrium</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-real-modes-without-friction">The real modes, without friction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-sweep-over-the-friction">The sweep over the friction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-branches-tracked-by-mac">The branches tracked by MAC</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-shapes-mode-by-mode">The shapes, mode by mode</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pairing-the-modes-by-their-eigenvalue-alone">Pairing the modes by their eigenvalue alone</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#see-also">See also</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Sacha Durain.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 19 Dec 2026.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Dynamics: modes, transient and harmonic analyses &#8212; DynaJAX</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/dynajax.css?v=f5b3d650" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/dynamics';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://sdurain.github.io/dynajax/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://sdurain.github.io/dynajax/dev/user_guide/dynamics.html" />
+    <link rel="icon" href="../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Contact and friction" href="contact.html" />
+    <link rel="prev" title="Static analysis" href="static.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="dev" />
+    <meta name="docbuild:last-update" content="19 Dec 2026"/>
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs..."
+         aria-label="Search the docs..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo-light.svg" class="logo__image only-light" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+    <img src="../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+  
+  
+    <p class="title logo__title">DynaJAX</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../api/index.html">API reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/model.html">Model: <code class="docutils literal notranslate"><span class="pre">dyna_jax.model</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.model.Assembly.html">Assembly</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.model.Boundary.html">Boundary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.model.ContactState.html">ContactState</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.model.MatrixModel.html">MatrixModel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.model.Mesh.html">Mesh</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.model.Part.html">Part</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.model.PartDefinition.html">PartDefinition</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.model.ProductTree.html">ProductTree</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.model.Setup.html">Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.model.StressState.html">StressState</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.model.Structure.html">Structure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.model.Zone.html">Zone</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/analysis.html">Analyses: <code class="docutils literal notranslate"><span class="pre">dyna_jax.analysis</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.analysis.harmonic_analysis.html">harmonic_analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.analysis.harmonic_settings.html">harmonic_settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.analysis.linearize.html">linearize</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.analysis.mac.html">mac</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.analysis.modal_analysis.html">modal_analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.analysis.modal_settings.html">modal_settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.analysis.operating_shapes.html">operating_shapes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.analysis.static_analysis.html">static_analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.analysis.transient_analysis.html">transient_analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.analysis.transient_settings.html">transient_settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.analysis.HarmonicResult.html">HarmonicResult</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.analysis.HarmonicSettings.html">HarmonicSettings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.analysis.LinearizedSystem.html">LinearizedSystem</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.analysis.ModalResult.html">ModalResult</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.analysis.StaticResult.html">StaticResult</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.analysis.TransientResult.html">TransientResult</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.analysis.TransientSettings.html">TransientSettings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.analysis.TransientState.html">TransientState</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/reduction.html">Reduction: <code class="docutils literal notranslate"><span class="pre">dyna_jax.reduction</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.reduction.concatenate_basis.html">concatenate_basis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.reduction.homotopy_basis.html">homotopy_basis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.reduction.reduce.html">reduce</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.reduction.static_basis.html">static_basis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.reduction.ReducedModel.html">ReducedModel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.reduction.StaticBasis.html">StaticBasis</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/linalg.html">Linear algebra: <code class="docutils literal notranslate"><span class="pre">dyna_jax.linalg</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.linalg.backend_names.html">backend_names</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.linalg.factorize.html">factorize</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.linalg.get_backend.html">get_backend</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.linalg.register_backend.html">register_backend</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.linalg.DenseFactorization.html">DenseFactorization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.linalg.Factorization.html">Factorization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.linalg.Pardiso.html">Pardiso</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.linalg.SparseMatrix.html">SparseMatrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.linalg.SparsePattern.html">SparsePattern</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.linalg.SuperLU.html">SuperLU</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.linalg.FactorizationEvictedError.html">FactorizationEvictedError</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.linalg.SingularMatrixError.html">SingularMatrixError</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/assembly.html">Assembly: <code class="docutils literal notranslate"><span class="pre">dyna_jax.assembly</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.assembly.Assembler.html">Assembler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.assembly.DofMap.html">DofMap</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/elements.html">Elements: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.elements.reference_element.html">reference_element</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.elements.ReferenceElement.html">ReferenceElement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/modules/dyna_jax.elements.beam.html"><code class="docutils literal notranslate"><span class="pre">beam</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.beam</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/modules/dyna_jax.elements.contact.html"><code class="docutils literal notranslate"><span class="pre">contact</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.contact</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/modules/dyna_jax.elements.discrete.html"><code class="docutils literal notranslate"><span class="pre">discrete</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.discrete</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/modules/dyna_jax.elements.hex20.html"><code class="docutils literal notranslate"><span class="pre">hex20</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.hex20</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/modules/dyna_jax.elements.hex8.html"><code class="docutils literal notranslate"><span class="pre">hex8</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.hex8</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/modules/dyna_jax.elements.materials.html"><code class="docutils literal notranslate"><span class="pre">materials</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.materials</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/modules/dyna_jax.elements.quad4.html"><code class="docutils literal notranslate"><span class="pre">quad4</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.quad4</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/modules/dyna_jax.elements.quad8.html"><code class="docutils literal notranslate"><span class="pre">quad8</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.quad8</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/modules/dyna_jax.elements.segment.html"><code class="docutils literal notranslate"><span class="pre">segment</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.segment</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/modules/dyna_jax.elements.shell.html"><code class="docutils literal notranslate"><span class="pre">shell</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.shell</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/modules/dyna_jax.elements.solid.html"><code class="docutils literal notranslate"><span class="pre">solid</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.solid</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/modules/dyna_jax.elements.surface.html"><code class="docutils literal notranslate"><span class="pre">surface</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.surface</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/modules/dyna_jax.elements.tet10.html"><code class="docutils literal notranslate"><span class="pre">tet10</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.tet10</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/modules/dyna_jax.elements.tet4.html"><code class="docutils literal notranslate"><span class="pre">tet4</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.tet4</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/modules/dyna_jax.elements.tri3.html"><code class="docutils literal notranslate"><span class="pre">tri3</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.tri3</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/modules/dyna_jax.elements.tri6.html"><code class="docutils literal notranslate"><span class="pre">tri6</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.tri6</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/exchange.html">Exchange (reading and writing files): <code class="docutils literal notranslate"><span class="pre">dyna_jax.exchange</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.exchange.read_deck.html">read_deck</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.exchange.read_scene.html">read_scene</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.exchange.write_deck.html">write_deck</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.exchange.write_scene.html">write_scene</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.exchange.DeckData.html">DeckData</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.exchange.ElementBlock.html">ElementBlock</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.exchange.Field.html">Field</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.exchange.Scene.html">Scene</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.exchange.UnsupportedCard.html">UnsupportedCard</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/doe.html">Design of experiments: <code class="docutils literal notranslate"><span class="pre">dyna_jax.doe</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.doe.export.html">export</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.doe.lhs.html">lhs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.doe.load.html">load</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.doe.run.html">run</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.doe.Design.html">Design</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.doe.LogNormal.html">LogNormal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.doe.Normal.html">Normal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.doe.Results.html">Results</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.doe.Select.html">Select</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.doe.Uniform.html">Uniform</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/view.html">Viewer: <code class="docutils literal notranslate"><span class="pre">dyna_jax.view</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.view.figure.html">figure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.view.film.html">film</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.view.mac_figure.html">mac_figure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.view.scene.html">scene</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.view.shot.html">shot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.view.show.html">show</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.view.Style.html">Style</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/integrators.html">Integrators (Diffrax): <code class="docutils literal notranslate"><span class="pre">dyna_jax.integrators</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.integrators.CentralDifference.html">CentralDifference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.integrators.GeneralizedAlpha.html">GeneralizedAlpha</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.integrators.PathSteps.html">PathSteps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.integrators.SecondOrderState.html">SecondOrderState</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.integrators.SecondOrderSystem.html">SecondOrderSystem</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.integrators.StepSolution.html">StepSolution</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/transformations.html">JAX transformations of the public entries</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">User guide</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="mesh.html">Meshes, sets and regions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="elements.html">Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="materials.html">Materials and damping</a></li>
+<li class="toctree-l2"><a class="reference internal" href="boundary_conditions.html">Boundary conditions, loads and relations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="assembly_and_solvers.html">Assembly and linear solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="static.html">Static analysis</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Dynamics: modes, transient and harmonic analyses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contact.html">Contact and friction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="differentiation.html">Differentiation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reduction.html">Reduced models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="design_of_experiments.html">Design of experiments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gpu.html">CPU or GPU</a></li>
+<li class="toctree-l2"><a class="reference internal" href="postprocessing.html">Post-processing and visualization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="files.html">Model files and saved setups</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/glossary.html">Glossary</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../reference/index.html" class="nav-link">Reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">User guide</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Dynamics: modes, transient and harmonic analyses</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="dynamics-modes-transient-and-harmonic-analyses">
+<h1>Dynamics: modes, transient and harmonic analyses<a class="headerlink" href="#dynamics-modes-transient-and-harmonic-analyses" title="Link to this heading">#</a></h1>
+<p>Three analyses cover structural dynamics. <a class="reference internal" href="../api/generated/dyna_jax.analysis.modal_analysis.html#dyna_jax.analysis.modal_analysis" title="dyna_jax.analysis.modal_analysis"><code class="xref py py-func docutils literal notranslate"><span class="pre">modal_analysis()</span></code></a>
+computes eigenmodes, real or complex. <a class="reference internal" href="../api/generated/dyna_jax.analysis.transient_analysis.html#dyna_jax.analysis.transient_analysis" title="dyna_jax.analysis.transient_analysis"><code class="xref py py-func docutils literal notranslate"><span class="pre">transient_analysis()</span></code></a>
+integrates the motion in time. <a class="reference internal" href="../api/generated/dyna_jax.analysis.harmonic_analysis.html#dyna_jax.analysis.harmonic_analysis" title="dyna_jax.analysis.harmonic_analysis"><code class="xref py py-func docutils literal notranslate"><span class="pre">harmonic_analysis()</span></code></a> gives the
+steady response to harmonic loads. The theory is in <a class="reference internal" href="../theory/eigenproblems.html"><span class="doc">Eigenproblems</span></a>,
+<a class="reference internal" href="../theory/time_integration.html"><span class="doc">Time integration</span></a> and <a class="reference internal" href="../theory/frequency_response.html"><span class="doc">Frequency response</span></a>.</p>
+<p>The examples use two models: a mass on a spring, whose answers are exact, and a
+cantilever of rectangular section (distinct frequencies).</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">jax</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">jax.numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jnp</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">dyna_jax</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dj</span>
+
+<span class="n">mesh</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">Mesh</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)),</span>
+                     <span class="p">{</span><span class="s2">"spring1"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">0</span><span class="p">]]),</span> <span class="s2">"mass"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">0</span><span class="p">]])},</span>
+                     <span class="n">element_sets</span><span class="o">=</span><span class="p">{</span><span class="s2">"SPRING"</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"MASS"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">]},</span>
+                     <span class="n">node_sets</span><span class="o">=</span><span class="p">{</span><span class="s2">"block"</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">]})</span>
+<span class="n">setup</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">Setup</span><span class="p">(</span><span class="n">mesh</span><span class="p">)</span>
+<span class="n">setup</span><span class="o">.</span><span class="n">elements</span><span class="p">(</span><span class="s2">"mount"</span><span class="p">,</span> <span class="n">cells</span><span class="o">=</span><span class="s2">"SPRING"</span><span class="p">,</span> <span class="n">formulation</span><span class="o">=</span><span class="s2">"spring"</span><span class="p">,</span>
+               <span class="n">x</span><span class="o">=</span><span class="mf">4e4</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mf">9e4</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="mf">1.6e5</span><span class="p">)</span>
+<span class="n">setup</span><span class="o">.</span><span class="n">elements</span><span class="p">(</span><span class="s2">"block"</span><span class="p">,</span> <span class="n">cells</span><span class="o">=</span><span class="s2">"MASS"</span><span class="p">,</span> <span class="n">formulation</span><span class="o">=</span><span class="s2">"point_mass"</span><span class="p">,</span> <span class="n">mass</span><span class="o">=</span><span class="mf">2.5</span><span class="p">)</span>
+<span class="n">setup</span><span class="o">.</span><span class="n">initial_velocity</span><span class="p">(</span><span class="s2">"kick"</span><span class="p">,</span> <span class="n">nodes</span><span class="o">=</span><span class="s2">"block"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
+<span class="n">setup</span><span class="o">.</span><span class="n">force</span><span class="p">(</span><span class="s2">"shake"</span><span class="p">,</span> <span class="n">nodes</span><span class="o">=</span><span class="s2">"block"</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+<span class="n">setup</span><span class="o">.</span><span class="n">damping</span><span class="p">(</span><span class="n">stiffness</span><span class="o">=</span><span class="mf">1e-4</span><span class="p">)</span>
+<span class="n">oscillator</span> <span class="o">=</span> <span class="n">setup</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+<span class="n">omega</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mf">4e4</span> <span class="o">/</span> <span class="mf">2.5</span><span class="p">)</span>                     <span class="c1"># rad/s, along x</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">box_mesh</span><span class="p">(</span><span class="n">nx</span><span class="p">,</span> <span class="n">ny</span><span class="p">,</span> <span class="n">nz</span><span class="p">,</span> <span class="n">lx</span><span class="p">,</span> <span class="n">ly</span><span class="p">,</span> <span class="n">lz</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""A box of hex8 cells, node (i, j, k) numbered i + (nx+1) (j + (ny+1) k)."""</span>
+    <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">((</span><span class="n">lx</span><span class="p">,</span> <span class="n">nx</span><span class="p">),</span> <span class="p">(</span><span class="n">ly</span><span class="p">,</span> <span class="n">ny</span><span class="p">),</span> <span class="p">(</span><span class="n">lz</span><span class="p">,</span> <span class="n">nz</span><span class="p">)))</span>
+    <span class="n">nodes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">indexing</span><span class="o">=</span><span class="s2">"ij"</span><span class="p">),</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">nodes</span> <span class="o">=</span> <span class="n">nodes</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+    <span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">k</span> <span class="o">=</span> <span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">nx</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">ny</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">nz</span><span class="p">),</span> <span class="n">indexing</span><span class="o">=</span><span class="s2">"ij"</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">n</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">k</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">i</span> <span class="o">+</span> <span class="p">(</span><span class="n">nx</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">j</span> <span class="o">+</span> <span class="p">(</span><span class="n">ny</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">k</span><span class="p">)</span>
+
+    <span class="n">corners</span> <span class="o">=</span> <span class="p">[</span><span class="n">n</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">k</span><span class="p">),</span> <span class="n">n</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">k</span><span class="p">),</span> <span class="n">n</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">k</span><span class="p">),</span> <span class="n">n</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">k</span><span class="p">),</span>
+               <span class="n">n</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span> <span class="n">n</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span> <span class="n">n</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span>
+               <span class="n">n</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)]</span>
+    <span class="k">return</span> <span class="n">dj</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">Mesh</span><span class="p">(</span><span class="n">nodes</span><span class="p">,</span> <span class="p">{</span><span class="s2">"hex8"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span><span class="n">corners</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)})</span>
+
+
+<span class="n">beam_mesh</span> <span class="o">=</span> <span class="n">box_mesh</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">)</span><span class="o">.</span><span class="n">with_degree</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">beam_mesh</span><span class="o">.</span><span class="n">nodes</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span>
+<span class="n">tip</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))</span>
+<span class="n">beam_mesh</span> <span class="o">=</span> <span class="n">beam_mesh</span><span class="o">.</span><span class="n">with_sets</span><span class="p">(</span><span class="n">node_sets</span><span class="o">=</span><span class="p">{</span>
+    <span class="s2">"root"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)),</span> <span class="s2">"tip"</span><span class="p">:</span> <span class="n">tip</span><span class="p">})</span>
+<span class="n">setup</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">Setup</span><span class="p">(</span><span class="n">beam_mesh</span><span class="p">)</span>
+<span class="n">setup</span><span class="o">.</span><span class="n">material</span><span class="p">(</span><span class="s2">"steel"</span><span class="p">,</span> <span class="n">E</span><span class="o">=</span><span class="mf">210e9</span><span class="p">,</span> <span class="n">nu</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">rho</span><span class="o">=</span><span class="mf">7850.0</span><span class="p">)</span>
+<span class="n">setup</span><span class="o">.</span><span class="n">displacement</span><span class="p">(</span><span class="s2">"clamp"</span><span class="p">,</span> <span class="n">nodes</span><span class="o">=</span><span class="s2">"root"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+<span class="n">setup</span><span class="o">.</span><span class="n">force</span><span class="p">(</span><span class="s2">"end"</span><span class="p">,</span> <span class="n">nodes</span><span class="o">=</span><span class="s2">"tip"</span><span class="p">,</span> <span class="n">z</span><span class="o">=-</span><span class="mf">1e3</span><span class="p">,</span> <span class="n">total</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">setup</span><span class="o">.</span><span class="n">damping</span><span class="p">(</span><span class="n">stiffness</span><span class="o">=</span><span class="mf">1e-5</span><span class="p">)</span>
+<span class="n">beam</span> <span class="o">=</span> <span class="n">setup</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+</pre></div>
+</div>
+<section id="modal-analysis">
+<h2>Modal analysis<a class="headerlink" href="#modal-analysis" title="Link to this heading">#</a></h2>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>modal_analysis(K, M, n_modes, *, C=None, settings=None, cache=None,
+               nominal=None) -&gt; ModalResult
+modal_settings(*, method=None, sigma=None, normalization="mass", tol=None,
+               max_iterations=None, lanczos_vectors=None, backend=None,
+               symmetric=True, homotopy_order=None, real_modes=None)
+</pre></div>
+</div>
+<p>It takes matrices: <code class="docutils literal notranslate"><span class="pre">structure.stiffness(values)</span></code>, <code class="docutils literal notranslate"><span class="pre">structure.mass(values)</span></code>, those of a
+<code class="docutils literal notranslate"><span class="pre">linearize</span></code> (<a class="reference internal" href="static.html"><span class="doc">Static analysis</span></a>) or of a reduced model. <code class="docutils literal notranslate"><span class="pre">n_modes</span></code> must be below the number of
+free dofs.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">method</span></code></p></th>
+<th class="head"><p>Algorithm</p></th>
+<th class="head"><p>Where</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>Lanczos on the CPU, LOBPCG on the GPU</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;lanczos&quot;</span></code></p></td>
+<td><p>shift-invert Lanczos (ARPACK <a class="footnote-reference brackets" href="#footcite-lehoucq1998" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>) about <code class="docutils literal notranslate"><span class="pre">sigma</span></code></p></td>
+<td><p>host</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;lobpcg&quot;</span></code></p></td>
+<td><p>LOBPCG <a class="footnote-reference brackets" href="#footcite-knyazev2001" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a> with a Jacobi preconditioner, written in JAX</p></td>
+<td><p>device</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;dense&quot;</span></code></p></td>
+<td><p>LAPACK on dense matrices, up to <code class="docutils literal notranslate"><span class="pre">DENSE_LIMIT</span></code> = 6000 free dofs</p></td>
+<td><p>device</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">normalization=&quot;mass&quot;</span></code> (default) scales the modes to phi^T M phi = 1, <code class="docutils literal notranslate"><span class="pre">&quot;max&quot;</span></code> to a
+largest component of 1. <code class="docutils literal notranslate"><span class="pre">ModalResult</span></code> holds <code class="docutils literal notranslate"><span class="pre">eigenvalues</span></code> (omega^2), <code class="docutils literal notranslate"><span class="pre">modes</span></code>
+<code class="docutils literal notranslate"><span class="pre">[n_free,</span> <span class="pre">n_modes]</span></code>, <code class="docutils literal notranslate"><span class="pre">frequencies</span></code> (Hz), <code class="docutils literal notranslate"><span class="pre">spectrum_scale</span></code> and <code class="docutils literal notranslate"><span class="pre">left_modes</span></code> (complex
+non-symmetric problems). <code class="docutils literal notranslate"><span class="pre">cache=</span></code> keeps the modes in a file keyed by the matrices
+(<a class="reference internal" href="reduction.html"><span class="doc">Reduced models</span></a>).</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">K</span><span class="p">,</span> <span class="n">M</span> <span class="o">=</span> <span class="n">beam</span><span class="o">.</span><span class="n">stiffness</span><span class="p">(),</span> <span class="n">beam</span><span class="o">.</span><span class="n">mass</span><span class="p">()</span>
+<span class="n">modes</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">modal_analysis</span><span class="p">(</span><span class="n">K</span><span class="p">,</span> <span class="n">M</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<span class="n">EI</span><span class="p">,</span> <span class="n">rho_A</span> <span class="o">=</span> <span class="mf">210e9</span> <span class="o">*</span> <span class="mf">0.1</span> <span class="o">*</span> <span class="mf">0.05</span><span class="o">**</span><span class="mi">3</span> <span class="o">/</span> <span class="mi">12</span><span class="p">,</span> <span class="mf">7850.0</span> <span class="o">*</span> <span class="mf">0.1</span> <span class="o">*</span> <span class="mf">0.05</span>
+<span class="n">euler</span> <span class="o">=</span> <span class="mf">1.8751</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">EI</span> <span class="o">/</span> <span class="n">rho_A</span><span class="p">)</span>          <span class="c1"># first bending, Hz</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">modes</span><span class="o">.</span><span class="n">frequencies</span><span class="p">,</span> <span class="n">euler</span><span class="p">)</span>
+<span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">modes</span><span class="o">.</span><span class="n">frequencies</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">/</span> <span class="n">euler</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">3e-2</span>     <span class="c1"># 3D, shear: 1.7 %</span>
+
+<span class="n">lobpcg</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">modal_analysis</span><span class="p">(</span>
+    <span class="n">K</span><span class="p">,</span> <span class="n">M</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">settings</span><span class="o">=</span><span class="n">dj</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">modal_settings</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"lobpcg"</span><span class="p">))</span>
+<span class="n">error</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">lobpcg</span><span class="o">.</span><span class="n">frequencies</span> <span class="o">/</span> <span class="n">modes</span><span class="o">.</span><span class="n">frequencies</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
+<span class="k">assert</span> <span class="n">error</span> <span class="o">&lt;</span> <span class="mf">1e-8</span>                                            <span class="c1"># measured 1e-10</span>
+</pre></div>
+</div>
+<section id="complex-modes">
+<h3>Complex modes<a class="headerlink" href="#complex-modes" title="Link to this heading">#</a></h3>
+<p>With <code class="docutils literal notranslate"><span class="pre">C=</span></code> (a damping matrix) or <code class="docutils literal notranslate"><span class="pre">symmetric=False</span></code> (a nonsymmetric K, as the friction of
+a sliding contact gives), the analysis solves the quadratic eigenproblem
+(lambda^2 M + lambda C + K) phi = 0 on its state form, by Arnoldi (<code class="docutils literal notranslate"><span class="pre">&quot;arnoldi&quot;</span></code>, host)
+or dense (<code class="docutils literal notranslate"><span class="pre">&quot;dense&quot;</span></code>), or projects it by the homotopy perturbation (<code class="docutils literal notranslate"><span class="pre">&quot;homotopy&quot;</span></code>, below).
+Its eigenvalues are complex, lambda = -zeta omega + i omega_d; a positive real part is an
+unstable mode (flutter, brake squeal). For Rayleigh damping beta K the damping ratio of
+a mode is beta omega / 2:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">complex_modes</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">modal_analysis</span><span class="p">(</span><span class="n">K</span><span class="p">,</span> <span class="n">M</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">C</span><span class="o">=</span><span class="n">beam</span><span class="o">.</span><span class="n">damping</span><span class="p">())</span>
+<span class="n">ratio</span> <span class="o">=</span> <span class="o">-</span><span class="n">complex_modes</span><span class="o">.</span><span class="n">eigenvalues</span><span class="o">.</span><span class="n">real</span> <span class="o">/</span> <span class="n">jnp</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">complex_modes</span><span class="o">.</span><span class="n">eigenvalues</span><span class="p">)</span>
+<span class="n">expected</span> <span class="o">=</span> <span class="mf">1e-5</span> <span class="o">*</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">modes</span><span class="o">.</span><span class="n">frequencies</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span> <span class="o">/</span> <span class="mi">2</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">complex_modes</span><span class="o">.</span><span class="n">eigenvalues</span><span class="p">,</span> <span class="n">ratio</span><span class="p">,</span> <span class="n">expected</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">ratio</span><span class="p">,</span> <span class="n">expected</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-6</span><span class="p">)</span>                 <span class="c1"># measured 3e-10</span>
+</pre></div>
+</div>
+<p>The complex eigenvalue analysis of a brake (CEA) is <code class="docutils literal notranslate"><span class="pre">linearize</span></code> of a sliding static
+equilibrium, then <code class="docutils literal notranslate"><span class="pre">modal_analysis(lin.stiffness,</span> <span class="pre">lin.mass,</span> <span class="pre">n,</span> <span class="pre">C=lin.damping,</span> <span class="pre">settings=modal_settings(symmetric=False))</span></code>: see <a class="reference internal" href="contact.html"><span class="doc">Contact and friction</span></a>.</p>
+<p>For a large model, <code class="docutils literal notranslate"><span class="pre">method=&quot;homotopy&quot;</span></code> projects the problem on the real modes of a
+symmetric nominal problem and on their perturbed modes (Sadet et al. 2021,
+<a class="reference internal" href="../theory/eigenproblems.html"><span class="doc">Eigenproblems</span></a>): <code class="docutils literal notranslate"><span class="pre">homotopy_order</span></code> (default 3) and <code class="docutils literal notranslate"><span class="pre">real_modes</span></code> (default
+twice the modes asked) set its accuracy, which its INFO lines report:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>bonded = dj.analysis.linearize(structure, pressed, friction=False)    # the nominal
+modes = dj.analysis.modal_analysis(
+    lin.stiffness, lin.mass, 20, C=lin.damping,
+    nominal=(bonded.stiffness, bonded.mass),
+    settings=dj.analysis.modal_settings(method="homotopy", symmetric=False))
+</pre></div>
+</div>
+</section>
+</section>
+<section id="transient-analysis">
+<h2>Transient analysis<a class="headerlink" href="#transient-analysis" title="Link to this heading">#</a></h2>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>transient_analysis(structure, values, path, start=None, *, settings=None,
+                   correction=None, observe=None) -&gt; TransientResult
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">path</span></code> holds <code class="docutils literal notranslate"><span class="pre">&quot;time&quot;</span></code>, the instants <code class="docutils literal notranslate"><span class="pre">[n_t]</span></code>, and any named value given per instant, or
+as a <strong>function of time</strong> for loads and imposed displacements (<a class="reference internal" href="boundary_conditions.html"><span class="doc">Boundary conditions, loads and relations</span></a>).
+<code class="docutils literal notranslate"><span class="pre">start</span></code> is a <code class="docutils literal notranslate"><span class="pre">StaticResult</span></code>, a <code class="docutils literal notranslate"><span class="pre">TransientState</span></code> (<code class="docutils literal notranslate"><span class="pre">result.state</span></code>, to continue a previous
+window) or <code class="docutils literal notranslate"><span class="pre">{&quot;displacement&quot;,</span> <span class="pre">&quot;velocity&quot;}</span></code>; by default the structure starts at rest with
+its declared initial velocities. <code class="docutils literal notranslate"><span class="pre">observe</span></code> is a dict of functions of the result of one
+instant: only their values are kept, <code class="docutils literal notranslate"><span class="pre">result.observed[name]</span></code> <code class="docutils literal notranslate"><span class="pre">[n_t]</span></code>, so the memory
+does not grow with the model. <code class="docutils literal notranslate"><span class="pre">correction(t,</span> <span class="pre">u,</span> <span class="pre">v)</span></code> adds a force (a learned force of a
+hybrid model), held through each step.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">transient_settings</span></code> keyword</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">scheme</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;generalized-alpha&quot;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;generalized-alpha&quot;</span></code> (implicit), <code class="docutils literal notranslate"><span class="pre">&quot;central-difference&quot;</span></code> (explicit), or a Diffrax solver name (<code class="docutils literal notranslate"><span class="pre">&quot;Tsit5&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;Dopri8&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;Kvaerno5&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;Euler&quot;</span></code>…) or instance</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rho_inf</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.5</span></code></p></td>
+<td><p>spectral radius at infinity of generalized-alpha <a class="footnote-reference brackets" href="#footcite-chung1993" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a>: 1 is energy conserving, below damps the high frequencies</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">substeps</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>steps per interval of the path</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mass</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;consistent&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;lumped&quot;</span></code>; <code class="docutils literal notranslate"><span class="pre">None</span></code>: consistent for implicit, lumped for central differences</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">derivatives</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;reverse&quot;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;reverse&quot;</span></code> (<code class="docutils literal notranslate"><span class="pre">jax.grad</span></code>), <code class="docutils literal notranslate"><span class="pre">&quot;forward&quot;</span></code> (<code class="docutils literal notranslate"><span class="pre">jax.jvp</span></code>, <code class="docutils literal notranslate"><span class="pre">jax.jacfwd</span></code>), <code class="docutils literal notranslate"><span class="pre">&quot;both&quot;</span></code> (second derivatives, slower)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">checkpoints</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>checkpoints of the reverse mode: memory against time</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tol</span></code>, <code class="docutils literal notranslate"><span class="pre">max_steps</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1e-10</span></code>, <code class="docutils literal notranslate"><span class="pre">50</span></code></p></td>
+<td><p>Newton of an implicit step with contact</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rtol</span></code>, <code class="docutils literal notranslate"><span class="pre">atol</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>tolerances of an adaptive Diffrax solver</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">preconditioner</span></code>, <code class="docutils literal notranslate"><span class="pre">backend</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>linear solves of an implicit step (<a class="reference internal" href="assembly_and_solvers.html"><span class="doc">Assembly and linear solvers</span></a>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">contact_tol</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1e-4</span></code></p></td>
+<td><p>augmented Lagrangian tolerance (<a class="reference internal" href="contact.html"><span class="doc">Contact and friction</span></a>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">throw</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
+<td><p>raise on a failed step; <code class="docutils literal notranslate"><span class="pre">False</span></code> keeps NaN and a status per case</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">modes</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>integrate on the n lowest modes, the modal damping ratio included (<a class="reference internal" href="materials.html"><span class="doc">Materials and damping</span></a>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">residual</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>with <code class="docutils literal notranslate"><span class="pre">modes</span></code>: the static correction of the modes left out (mode acceleration), on by default</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">modal</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>with <code class="docutils literal notranslate"><span class="pre">modes</span></code>: the <code class="docutils literal notranslate"><span class="pre">modal_settings</span></code> of their computation</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">TransientResult</span></code> holds <code class="docutils literal notranslate"><span class="pre">time</span></code>, <code class="docutils literal notranslate"><span class="pre">displacement</span></code>, <code class="docutils literal notranslate"><span class="pre">velocity</span></code>, <code class="docutils literal notranslate"><span class="pre">acceleration</span></code> and
+<code class="docutils literal notranslate"><span class="pre">reactions</span></code> <code class="docutils literal notranslate"><span class="pre">[n_t,</span> <span class="pre">n_nodes,</span> <span class="pre">d]</span></code>, <code class="docutils literal notranslate"><span class="pre">contact</span></code>, <code class="docutils literal notranslate"><span class="pre">energy</span></code> (a dict: <code class="docutils literal notranslate"><span class="pre">kinetic</span></code>, <code class="docutils literal notranslate"><span class="pre">strain</span></code>,
+<code class="docutils literal notranslate"><span class="pre">external</span></code>, <code class="docutils literal notranslate"><span class="pre">damping</span></code>, <code class="docutils literal notranslate"><span class="pre">numerical</span></code>), <code class="docutils literal notranslate"><span class="pre">observed</span></code>, <code class="docutils literal notranslate"><span class="pre">iterations</span></code>, <code class="docutils literal notranslate"><span class="pre">steps</span></code>, <code class="docutils literal notranslate"><span class="pre">status</span></code>,
+<code class="docutils literal notranslate"><span class="pre">state</span></code> (the end state, to restart), <code class="docutils literal notranslate"><span class="pre">ok</span></code> and <code class="docutils literal notranslate"><span class="pre">message</span></code>.</p>
+<p>A kicked oscillator, undamped (<code class="docutils literal notranslate"><span class="pre">rho_inf=1</span></code>), against u = v0 / omega sin(omega t):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">t</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mi">401</span><span class="p">)</span>                            <span class="c1"># omega h = 0.032</span>
+<span class="n">undamped</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"damping.stiffness"</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span> <span class="s2">"shake.z"</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">}</span>
+<span class="n">exact</span> <span class="o">=</span> <span class="mf">0.1</span> <span class="o">/</span> <span class="n">omega</span> <span class="o">*</span> <span class="n">jnp</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">omega</span> <span class="o">*</span> <span class="n">t</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">scheme</span><span class="p">,</span> <span class="n">extra</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"generalized-alpha"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"rho_inf"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">}),</span>
+                      <span class="p">(</span><span class="s2">"central-difference"</span><span class="p">,</span> <span class="p">{}),</span>
+                      <span class="p">(</span><span class="s2">"Tsit5"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"rtol"</span><span class="p">:</span> <span class="mf">1e-10</span><span class="p">,</span> <span class="s2">"atol"</span><span class="p">:</span> <span class="mf">1e-12</span><span class="p">})):</span>
+    <span class="n">settings</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">transient_settings</span><span class="p">(</span><span class="n">scheme</span><span class="o">=</span><span class="n">scheme</span><span class="p">,</span> <span class="o">**</span><span class="n">extra</span><span class="p">)</span>
+    <span class="n">motion</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">transient_analysis</span><span class="p">(</span><span class="n">oscillator</span><span class="p">,</span> <span class="n">undamped</span><span class="p">,</span> <span class="p">{</span><span class="s2">"time"</span><span class="p">:</span> <span class="n">t</span><span class="p">},</span>
+                                            <span class="n">settings</span><span class="o">=</span><span class="n">settings</span><span class="p">)</span>
+    <span class="n">error</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">motion</span><span class="o">.</span><span class="n">displacement</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">exact</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">*</span> <span class="n">omega</span> <span class="o">/</span> <span class="mf">0.1</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">scheme</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">error</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2"> of the amplitude"</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">error</span> <span class="o">&lt;</span> <span class="mf">2e-3</span>        <span class="c1"># second order (1e-3, 5e-4), adaptive Tsit5 2e-11</span>
+</pre></div>
+</div>
+<p>The cantilever under a load applied suddenly, observed at its tip, on every dof and on
+six modes with the static correction:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">t</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mi">201</span><span class="p">)</span>
+<span class="n">observe</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"tip"</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">r</span><span class="p">:</span> <span class="n">r</span><span class="o">.</span><span class="n">displacement</span><span class="p">[</span><span class="n">tip</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()}</span>
+<span class="n">full</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">transient_analysis</span><span class="p">(</span><span class="n">beam</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="p">{</span><span class="s2">"time"</span><span class="p">:</span> <span class="n">t</span><span class="p">},</span> <span class="n">observe</span><span class="o">=</span><span class="n">observe</span><span class="p">)</span>
+<span class="n">on_modes</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">transient_analysis</span><span class="p">(</span>
+    <span class="n">beam</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="p">{</span><span class="s2">"time"</span><span class="p">:</span> <span class="n">t</span><span class="p">},</span> <span class="n">observe</span><span class="o">=</span><span class="n">observe</span><span class="p">,</span>
+    <span class="n">settings</span><span class="o">=</span><span class="n">dj</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">transient_settings</span><span class="p">(</span><span class="n">modes</span><span class="o">=</span><span class="mi">6</span><span class="p">))</span>
+<span class="n">static</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">dj</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">static_analysis</span><span class="p">(</span><span class="n">beam</span><span class="p">)</span><span class="o">.</span><span class="n">displacement</span><span class="p">[</span><span class="n">tip</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+<span class="n">peak</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">full</span><span class="o">.</span><span class="n">observed</span><span class="p">[</span><span class="s2">"tip"</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">())</span>
+<span class="n">gap</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">on_modes</span><span class="o">.</span><span class="n">observed</span><span class="p">[</span><span class="s2">"tip"</span><span class="p">]</span> <span class="o">-</span> <span class="n">full</span><span class="o">.</span><span class="n">observed</span><span class="p">[</span><span class="s2">"tip"</span><span class="p">])</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">/</span> <span class="o">-</span><span class="n">peak</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"peak </span><span class="si">{</span><span class="n">peak</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">static</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> times the static deflection; modes </span><span class="si">{</span><span class="n">gap</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="k">assert</span> <span class="mf">1.8</span> <span class="o">&lt;</span> <span class="n">peak</span> <span class="o">/</span> <span class="n">static</span> <span class="o">&lt;</span> <span class="mf">2.0</span>       <span class="c1"># a sudden load, lightly damped: 1.95</span>
+<span class="k">assert</span> <span class="n">gap</span> <span class="o">&lt;</span> <span class="mf">1e-2</span>                      <span class="c1"># 6 modes and the correction: measured 7e-4</span>
+</pre></div>
+</div>
+<p>Central differences are explicit: no solve per step, a stable step bounded by the
+highest frequency of the lumped mass (<code class="docutils literal notranslate"><span class="pre">substeps</span></code> is then a floor). They take the linear
+cells only (hex8, tet4, quad4, tri3), no beams and no shells. The Diffrax solvers
+integrate the first-order form; on a full model they are limited by the stability of
+the highest mode, and they take no contact history.</p>
+</section>
+<section id="harmonic-analysis">
+<h2>Harmonic analysis<a class="headerlink" href="#harmonic-analysis" title="Link to this heading">#</a></h2>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>harmonic_analysis(structure, values, path, *, inputs=None, settings=None,
+                  observe=None) -&gt; HarmonicResult
+harmonic_settings(*, method="direct", solver="auto", backend=None, mass=None,
+                  chunk=None, modes=None, residual=None, modal=None)
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">path</span></code> holds <code class="docutils literal notranslate"><span class="pre">&quot;frequency&quot;</span></code> (Hz) <code class="docutils literal notranslate"><span class="pre">[n_f]</span></code>. Loads and imposed displacements carry their
+<code class="docutils literal notranslate"><span class="pre">phase</span></code> (<a class="reference internal" href="boundary_conditions.html"><span class="doc">Boundary conditions, loads and relations</span></a>). The direct method solves
+(K - omega^2 M + i omega C) u = f at each frequency, by a complex sparse factorization
+(<code class="docutils literal notranslate"><span class="pre">solver=&quot;factorization&quot;</span></code>) or dense (<code class="docutils literal notranslate"><span class="pre">&quot;dense&quot;</span></code>); <code class="docutils literal notranslate"><span class="pre">chunk</span></code> bounds the frequencies solved
+at once. <code class="docutils literal notranslate"><span class="pre">method=&quot;modal&quot;</span></code> projects on <code class="docutils literal notranslate"><span class="pre">modes</span></code> modes with the static correction
+(<code class="docutils literal notranslate"><span class="pre">residual</span></code>). <code class="docutils literal notranslate"><span class="pre">HarmonicResult</span></code> holds <code class="docutils literal notranslate"><span class="pre">frequency</span></code>, complex <code class="docutils literal notranslate"><span class="pre">displacement</span></code>, <code class="docutils literal notranslate"><span class="pre">velocity</span></code>,
+<code class="docutils literal notranslate"><span class="pre">acceleration</span></code> and <code class="docutils literal notranslate"><span class="pre">reactions</span></code> <code class="docutils literal notranslate"><span class="pre">[n_f,</span> <span class="pre">n_nodes,</span> <span class="pre">d]</span></code>, <code class="docutils literal notranslate"><span class="pre">observed</span></code>, <code class="docutils literal notranslate"><span class="pre">inputs</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">frequency</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">10.0</span><span class="p">,</span> <span class="mf">30.0</span><span class="p">,</span> <span class="mf">50.0</span><span class="p">])</span>
+<span class="n">response</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">harmonic_analysis</span><span class="p">(</span><span class="n">oscillator</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="p">{</span><span class="s2">"frequency"</span><span class="p">:</span> <span class="n">frequency</span><span class="p">})</span>
+<span class="n">w</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">frequency</span>
+<span class="n">exact</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="p">(</span><span class="mf">1.6e5</span> <span class="o">-</span> <span class="n">w</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="mf">2.5</span> <span class="o">+</span> <span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">w</span> <span class="o">*</span> <span class="mf">1e-4</span> <span class="o">*</span> <span class="mf">1.6e5</span><span class="p">)</span>     <span class="c1"># along z</span>
+<span class="n">error</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">displacement</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span> <span class="o">/</span> <span class="n">exact</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
+<span class="k">assert</span> <span class="n">error</span> <span class="o">&lt;</span> <span class="mf">1e-12</span>                                           <span class="c1"># measured 2e-16</span>
+
+<span class="n">frequency</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">5.0</span><span class="p">,</span> <span class="mf">30.0</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
+<span class="n">direct</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">harmonic_analysis</span><span class="p">(</span><span class="n">beam</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="p">{</span><span class="s2">"frequency"</span><span class="p">:</span> <span class="n">frequency</span><span class="p">})</span>
+<span class="n">modal</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">harmonic_analysis</span><span class="p">(</span>
+    <span class="n">beam</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="p">{</span><span class="s2">"frequency"</span><span class="p">:</span> <span class="n">frequency</span><span class="p">},</span>
+    <span class="n">settings</span><span class="o">=</span><span class="n">dj</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">harmonic_settings</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"modal"</span><span class="p">,</span> <span class="n">modes</span><span class="o">=</span><span class="mi">6</span><span class="p">))</span>
+<span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">displacement</span><span class="p">[:,</span> <span class="n">tip</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="p">(</span><span class="n">direct</span><span class="p">,</span> <span class="n">modal</span><span class="p">))</span>
+<span class="n">error</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">b</span> <span class="o">/</span> <span class="n">a</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"modal against direct below the first mode: </span><span class="si">{</span><span class="n">error</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">error</span> <span class="o">&lt;</span> <span class="mf">1e-4</span>                                            <span class="c1"># measured 2e-6</span>
+</pre></div>
+</div>
+</section>
+<section id="damping-in-dynamics">
+<h2>Damping in dynamics<a class="headerlink" href="#damping-in-dynamics" title="Link to this heading">#</a></h2>
+<p>Rayleigh damping per component and for the whole structure, and the modal damping ratio
+of the transient on modes, are declared on <a class="reference internal" href="materials.html"><span class="doc">Materials and damping</span></a>. With a strong stiffness
+term beta K there is a cluster of real eigenvalues near -1/beta; a complex shift
+<code class="docutils literal notranslate"><span class="pre">sigma=</span></code> moves Arnoldi away from it.</p>
+<div class="dj-differentiable admonition">
+<p class="admonition-title">Differentiability</p>
+<ul class="simple">
+<li><p><strong>Modes</strong>: eigenvalues and modes are differentiable (<code class="docutils literal notranslate"><span class="pre">jax.grad</span></code>, <code class="docutils literal notranslate"><span class="pre">jax.jvp</span></code>) while the
+eigenvalues are simple. For a <strong>repeated eigenvalue</strong> (a square section, a symmetric
+part), the mode derivatives do not exist: Lanczos raises <code class="docutils literal notranslate"><span class="pre">SingularMatrixError</span></code> (its
+message blames the supports, which is misleading), dense and LOBPCG return meaningless
+values with a warning, and frequency gradients warn. Break the symmetry, or derive a
+quantity that does not depend on the basis of the pair.</p></li>
+<li><p><strong>Transient</strong>: <code class="docutils literal notranslate"><span class="pre">jax.grad</span></code> by default (<code class="docutils literal notranslate"><span class="pre">derivatives=&quot;reverse&quot;</span></code>); <code class="docutils literal notranslate"><span class="pre">jax.jvp</span></code> and
+<code class="docutils literal notranslate"><span class="pre">jax.jacfwd</span></code> need <code class="docutils literal notranslate"><span class="pre">derivatives=&quot;forward&quot;</span></code> (<code class="docutils literal notranslate"><span class="pre">jax.jacfwd</span></code> with the default raises), and
+second derivatives <code class="docutils literal notranslate"><span class="pre">derivatives=&quot;both&quot;</span></code>. <code class="docutils literal notranslate"><span class="pre">jax.vmap</span></code> maps the values, the path and the
+start. Functions of time compile once; amplitudes they close over are differentiated.</p></li>
+<li><p><strong>Harmonic</strong>: complex outputs; take <code class="docutils literal notranslate"><span class="pre">jnp.abs</span></code> or real parts for <code class="docutils literal notranslate"><span class="pre">jax.grad</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">jax.jacfwd</span></code>.</p></li>
+</ul>
+</div>
+</section>
+<section id="limits">
+<h2>Limits<a class="headerlink" href="#limits" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Eigenvector derivatives need simple eigenvalues; ARPACK may miss copies of exactly
+repeated ones.</p></li>
+<li><p>LOBPCG iterations grow as about 1/h with the Jacobi preconditioner; on thin shells on
+the GPU it is slow.</p></li>
+<li><p>At <code class="docutils literal notranslate"><span class="pre">rho_inf=1</span></code> with a support moving on samples, an oscillation of period 2h stays in
+the accelerations and the reactions: give the motion as a function of time.</p></li>
+<li><p>Explicit: linear cells only, first-order reactions on a moving support, penalty
+contact only, stiffness damping recommended.</p></li>
+<li><p>K, M and the modes keep the prescribed dofs at zero; the transient lifts imposed
+motions at each instant.</p></li>
+</ul>
+<p>.. rubric:: References</p>
+<div class="docutils container" id="id4">
+</div>
+</section>
+</section>
+<hr class="footnotes docutils" />
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="footcite-lehoucq1998" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
+<p>R. B. Lehoucq, D. C. Sorensen, and C. Yang. <em>ARPACK Users’ Guide: Solution of Large-Scale Eigenvalue Problems with Implicitly Restarted Arnoldi Methods</em>. SIAM, Philadelphia, 1998.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-knyazev2001" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">2</a><span class="fn-bracket">]</span></span>
+<p>Andrew V. Knyazev. Toward the optimal preconditioned eigensolver: locally optimal block preconditioned conjugate gradient method. <em>SIAM Journal on Scientific Computing</em>, 23(2):517–541, 2001.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-chung1993" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id3">3</a><span class="fn-bracket">]</span></span>
+<p>J. Chung and G. M. Hulbert. A time integration algorithm for structural dynamics with improved numerical dissipation: the generalized-α method. <em>Journal of Applied Mechanics</em>, 60(2):371–375, 1993. <a class="reference external" href="https://doi.org/10.1115/1.2900803">doi:10.1115/1.2900803</a>.</p>
+</aside>
+</aside>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="static.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Static analysis</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="contact.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Contact and friction</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modal-analysis">Modal analysis</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#complex-modes">Complex modes</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#transient-analysis">Transient analysis</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#harmonic-analysis">Harmonic analysis</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#damping-in-dynamics">Damping in dynamics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#limits">Limits</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Sacha Durain.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 19 Dec 2026.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>dyna_jax.assembly.dofs &#8212; DynaJAX</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/dynajax.css?v=f5b3d650" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/dyna_jax/assembly/dofs';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://sdurain.github.io/dynajax/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://sdurain.github.io/dynajax/dev/_modules/dyna_jax/assembly/dofs.html" />
+    <link rel="icon" href="../../../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="dev" />
+    <meta name="docbuild:last-update" content="19 Dec 2026"/>
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs..."
+         aria-label="Search the docs..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo-light.svg" class="logo__image only-light" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+    <img src="../../../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+  
+  
+    <p class="title logo__title">DynaJAX</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">dyna_jax.assembly.dofs</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for dyna_jax.assembly.dofs</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Degrees of freedom, Dirichlet conditions by elimination, and linear relations between dofs.</span>
+
+<span class="sd">Global numbering is node-major: dof ``d * node + component``, with ``d = dofs_per_node``: the dimension of</span>
+<span class="sd">the cells (3 for solids, components 0, 1, 2 for x, y, z; 2 for planar cells, x, y, which are r, z in</span>
+<span class="sd">axisymmetry), or 6 for a model with rotations (task T04.3, decision ``docs/decisions/2026-12-11-rotational-dofs.md``:</span>
+<span class="sd">the components x, y, z, rx, ry, rz; the rotations of the nodes that no cell turns are absent: fixed, no unknown, no</span>
+<span class="sd">reaction). ``DofMap.dimension`` is the number of translations (2 or 3), what the geometry reads. Fixed dofs (their</span>
+<span class="sd">displacement imposed: prescribed, or on a node of no cell) are removed from the system; the remaining "free" dofs</span>
+<span class="sd">are numbered 0..n_free-1 in increasing global order. Every matrix and vector of an analysis lives on free dofs.</span>
+
+<span class="sd">**Linear relations** (``Setup.constraint``, decision ``docs/decisions/2026-12-03-linear-constraints.md``): the</span>
+<span class="sd">equations C u = v, one dependent (slave) dof per equation, are eliminated master-slave (Felippa, *Introduction to</span>
+<span class="sd">Finite Element Methods*, ch. 8-9). With the slaves S, the fixed dofs P and the retained ones F (the free dofs, the</span>
+<span class="sd">unknowns q), C = [C_S, C_F, C_P] and</span>
+
+<span class="sd">    u_S = T_S u_F + B_S u_P + V_S v,   T_S = -C_S^-1 C_F,  B_S = -C_S^-1 C_P,  V_S = C_S^-1,</span>
+
+<span class="sd">so that u = T q + u_0, T = [I ; T_S] on F and S (zero on P), u_0 the lifting (u_P on P, B_S u_P + V_S v on S). The</span>
+<span class="sd">slaves are removed from the free dofs too (``index`` -1, ``_dependent`` True); `expand` gives T q, `_project` the</span>
+<span class="sd">transpose T^T f (a force or a cotangent on every dof to the free dofs). T_S, B_S and V_S are computed once on the</span>
+<span class="sd">host (`_Dependent`) and are constants of the compiled programs, as the other arrays of a `DofMap`; without relation</span>
+<span class="sd">every method computes as before, bit for bit.</span>
+<span class="sd">"""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">jax.numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jnp</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">scipy.sparse</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.sparse.csgraph</span><span class="w"> </span><span class="kn">import</span> <span class="n">connected_components</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.sparse.linalg</span><span class="w"> </span><span class="kn">import</span> <span class="n">splu</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sequence</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">jax</span>
+
+<span class="c1">#: Component names accepted in boundary conditions and sensors (the first ``dofs_per_node`` of them): the</span>
+<span class="c1">#: translations, then the small rotations about the global axes (task T04.3), in the order of the dofs of a node.</span>
+<span class="n">COMPONENTS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"x"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"z"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"rx"</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">"ry"</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="s2">"rz"</span><span class="p">:</span> <span class="mi">5</span><span class="p">}</span>
+<span class="c1">#: Columns of C_S^-1 solved at once by the factorization of C_S (a cycle of slaves: `_cycle_inverse`).</span>
+<span class="n">_CHUNK</span> <span class="o">=</span> <span class="mi">512</span>
+<span class="c1">#: The condition number of C_S (1-norm, its rows then its columns scaled to a largest entry of 1) above which</span>
+<span class="c1">#: `_cycle_inverse` takes it as singular to round-off.</span>
+<span class="n">_CONDITION</span> <span class="o">=</span> <span class="mf">1e12</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_components</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="n">dofs_per_node</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""The sorted components of ``spec``: letters (``"xyz"``) or a tuple of names (``("x", "rz")``); the rotations</span>
+<span class="sd">    (``"rx"``, ``"ry"``, ``"rz"``) only with 6 dofs per node."""</span>
+    <span class="n">given</span> <span class="o">=</span> <span class="p">(</span><span class="n">spec</span><span class="p">,)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">spec</span> <span class="ow">in</span> <span class="n">COMPONENTS</span> <span class="k">else</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">dofs_per_node</span> <span class="o">==</span> <span class="mi">6</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">c</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">COMPONENTS</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">given</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"components must be names among </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">COMPONENTS</span><span class="p">)</span><span class="si">!r}</span><span class="s2"> (letters or a tuple), got </span><span class="si">{</span><span class="n">spec</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">letters</span> <span class="o">=</span> <span class="s2">"xyz"</span><span class="p">[:</span><span class="n">dofs_per_node</span><span class="p">]</span>
+        <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">c</span> <span class="ow">not</span> <span class="ow">in</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">letters</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">given</span><span class="p">):</span>
+            <span class="n">planar</span> <span class="o">=</span> <span class="s2">" (planar cells: x, y; r, z in axisymmetry)"</span> <span class="k">if</span> <span class="n">dofs_per_node</span> <span class="o">==</span> <span class="mi">2</span> <span class="k">else</span> <span class="s2">""</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"components must be letters among </span><span class="si">{</span><span class="n">letters</span><span class="si">!r}{</span><span class="n">planar</span><span class="si">}</span><span class="s2">, got </span><span class="si">{</span><span class="n">spec</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">sorted</span><span class="p">({</span><span class="n">COMPONENTS</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">given</span><span class="p">})</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_SingularRelations</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The slaves of the relations are not determined by them: C_S singular (dependent equations, or a cycle of</span>
+<span class="sd">    slaves); ``equations`` the equations whose slaves are involved (their positions)."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">message</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">equations</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">equations</span> <span class="o">=</span> <span class="n">equations</span>
+
+
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">eq</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">_Dependent</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The slave dofs of the linear relations C u = v and their elimination (host, NumPy; see the module).</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    slaves : int [s], the global dof of the slave of each equation (in the order of the equations)</span>
+<span class="sd">    rows, cols, vals : T_S [s, n_free] by entries (the slave position, the free index of a master, the weight),</span>
+<span class="sd">        sorted by row</span>
+<span class="sd">    held_rows, held_cols, held_vals : B_S [s, n_dofs] by entries (the slave position, a fixed global dof, the weight)</span>
+<span class="sd">    value_rows, value_cols, value_vals : V_S = C_S^-1 [s, m] by entries (the slave position, an equation)</span>
+<span class="sd">    """</span>
+
+    <span class="n">slaves</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">rows</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">cols</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">vals</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">held_rows</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">held_cols</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">held_vals</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">value_rows</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">value_cols</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">value_vals</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">size</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">slaves</span><span class="o">.</span><span class="n">size</span>
+
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">solved</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">C</span><span class="p">:</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">,</span> <span class="n">slaves</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">fixed</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">index</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"_Dependent"</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The elimination of ``C`` [m, n_dofs] (one equation per row), ``slaves`` [m] the global dof of the slave of</span>
+<span class="sd">        each row (distinct, none fixed), ``fixed`` bool [n_dofs], ``index`` the free index of each global dof (-1 for</span>
+<span class="sd">        the fixed and the slaves). Raises `_SingularRelations` when C_S is singular."""</span>
+        <span class="n">C</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">(</span><span class="n">C</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>                  <span class="c1"># packed in place below: not the caller's</span>
+        <span class="n">C</span><span class="o">.</span><span class="n">sum_duplicates</span><span class="p">()</span>
+        <span class="n">m</span> <span class="o">=</span> <span class="n">C</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">C</span><span class="o">.</span><span class="n">eliminate_zeros</span><span class="p">()</span>
+        <span class="n">C_S</span> <span class="o">=</span> <span class="n">C</span><span class="p">[:,</span> <span class="n">slaves</span><span class="p">]</span><span class="o">.</span><span class="n">tocsc</span><span class="p">()</span>
+        <span class="n">C_S</span><span class="o">.</span><span class="n">sort_indices</span><span class="p">()</span>
+        <span class="n">coo</span> <span class="o">=</span> <span class="n">C</span><span class="o">.</span><span class="n">tocoo</span><span class="p">()</span>
+        <span class="n">is_slave</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">C</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+        <span class="n">is_slave</span><span class="p">[</span><span class="n">slaves</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="n">other</span> <span class="o">=</span> <span class="o">~</span><span class="n">is_slave</span><span class="p">[</span><span class="n">coo</span><span class="o">.</span><span class="n">col</span><span class="p">]</span>                                         <span class="c1"># C_F and C_P together</span>
+        <span class="n">rest</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">coo_matrix</span><span class="p">((</span><span class="n">coo</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="n">other</span><span class="p">],</span> <span class="p">(</span><span class="n">coo</span><span class="o">.</span><span class="n">row</span><span class="p">[</span><span class="n">other</span><span class="p">],</span> <span class="n">coo</span><span class="o">.</span><span class="n">col</span><span class="p">[</span><span class="n">other</span><span class="p">])),</span> <span class="n">shape</span><span class="o">=</span><span class="n">C</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+        <span class="n">diagonal</span> <span class="o">=</span> <span class="n">C_S</span><span class="o">.</span><span class="n">nnz</span> <span class="o">==</span> <span class="n">m</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span><span class="n">C_S</span><span class="o">.</span><span class="n">indptr</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">m</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span> <span class="ow">and</span> \
+            <span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span><span class="n">C_S</span><span class="o">.</span><span class="n">indices</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">m</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">diagonal</span><span class="p">:</span>
+            <span class="n">pivots</span> <span class="o">=</span> <span class="n">C_S</span><span class="o">.</span><span class="n">data</span>
+            <span class="n">inverse</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">diags</span><span class="p">(</span><span class="mf">1.0</span> <span class="o">/</span> <span class="n">pivots</span><span class="p">)</span><span class="o">.</span><span class="n">tocsr</span><span class="p">()</span>
+            <span class="n">solved</span> <span class="o">=</span> <span class="o">-</span><span class="n">sp</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">((</span><span class="n">rest</span><span class="o">.</span><span class="n">data</span> <span class="o">/</span> <span class="n">pivots</span><span class="p">[</span><span class="n">rest</span><span class="o">.</span><span class="n">row</span><span class="p">],</span> <span class="p">(</span><span class="n">rest</span><span class="o">.</span><span class="n">row</span><span class="p">,</span> <span class="n">rest</span><span class="o">.</span><span class="n">col</span><span class="p">)),</span> <span class="n">shape</span><span class="o">=</span><span class="n">rest</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">inverse</span> <span class="o">=</span> <span class="n">_chained_inverse</span><span class="p">(</span><span class="n">C_S</span><span class="p">)</span> <span class="k">if</span> <span class="n">_acyclic</span><span class="p">(</span><span class="n">C_S</span><span class="p">)</span> <span class="k">else</span> <span class="n">_cycle_inverse</span><span class="p">(</span><span class="n">C_S</span><span class="p">)</span>
+            <span class="n">solved</span> <span class="o">=</span> <span class="o">-</span><span class="p">(</span><span class="n">inverse</span> <span class="o">@</span> <span class="n">rest</span><span class="o">.</span><span class="n">tocsc</span><span class="p">())</span><span class="o">.</span><span class="n">tocsr</span><span class="p">()</span>
+        <span class="n">solved</span> <span class="o">=</span> <span class="n">solved</span><span class="o">.</span><span class="n">tocoo</span><span class="p">()</span>
+        <span class="n">is_fixed</span> <span class="o">=</span> <span class="n">fixed</span><span class="p">[</span><span class="n">solved</span><span class="o">.</span><span class="n">col</span><span class="p">]</span>
+        <span class="n">free</span> <span class="o">=</span> <span class="o">~</span><span class="n">is_fixed</span>
+        <span class="n">T</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">((</span><span class="n">solved</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="n">free</span><span class="p">],</span> <span class="p">(</span><span class="n">solved</span><span class="o">.</span><span class="n">row</span><span class="p">[</span><span class="n">free</span><span class="p">],</span> <span class="n">index</span><span class="p">[</span><span class="n">solved</span><span class="o">.</span><span class="n">col</span><span class="p">[</span><span class="n">free</span><span class="p">]])),</span>
+                          <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="nb">int</span><span class="p">((</span><span class="n">index</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())))</span>
+        <span class="n">T</span><span class="o">.</span><span class="n">sort_indices</span><span class="p">()</span>
+        <span class="n">T</span> <span class="o">=</span> <span class="n">T</span><span class="o">.</span><span class="n">tocoo</span><span class="p">()</span>
+        <span class="n">B</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">coo_matrix</span><span class="p">((</span><span class="n">solved</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="n">is_fixed</span><span class="p">],</span> <span class="p">(</span><span class="n">solved</span><span class="o">.</span><span class="n">row</span><span class="p">[</span><span class="n">is_fixed</span><span class="p">],</span> <span class="n">solved</span><span class="o">.</span><span class="n">col</span><span class="p">[</span><span class="n">is_fixed</span><span class="p">])),</span> <span class="n">shape</span><span class="o">=</span><span class="n">rest</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+        <span class="n">V</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">coo_matrix</span><span class="p">(</span><span class="n">inverse</span><span class="p">)</span>
+        <span class="n">V</span><span class="o">.</span><span class="n">eliminate_zeros</span><span class="p">()</span>
+        <span class="n">order</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">lexsort</span><span class="p">((</span><span class="n">T</span><span class="o">.</span><span class="n">col</span><span class="p">,</span> <span class="n">T</span><span class="o">.</span><span class="n">row</span><span class="p">))</span>
+        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">slaves</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">),</span> <span class="n">T</span><span class="o">.</span><span class="n">row</span><span class="p">[</span><span class="n">order</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">),</span>
+                   <span class="n">T</span><span class="o">.</span><span class="n">col</span><span class="p">[</span><span class="n">order</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">),</span> <span class="n">T</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="n">order</span><span class="p">],</span>
+                   <span class="n">B</span><span class="o">.</span><span class="n">row</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">),</span> <span class="n">B</span><span class="o">.</span><span class="n">col</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">),</span> <span class="n">B</span><span class="o">.</span><span class="n">data</span><span class="p">,</span>
+                   <span class="n">V</span><span class="o">.</span><span class="n">row</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">),</span> <span class="n">V</span><span class="o">.</span><span class="n">col</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">),</span> <span class="n">V</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_acyclic</span><span class="p">(</span><span class="n">C_S</span><span class="p">:</span> <span class="n">sp</span><span class="o">.</span><span class="n">csc_matrix</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Whether no slave is, through the other equations, its own master: the directed graph of the entries of C_S off</span>
+<span class="sd">    its diagonal (equation i -&gt; the slave of equation j that it names) has no cycle, its strongly connected components</span>
+<span class="sd">    are single equations."""</span>
+    <span class="n">coo</span> <span class="o">=</span> <span class="n">C_S</span><span class="o">.</span><span class="n">tocoo</span><span class="p">()</span>
+    <span class="n">off</span> <span class="o">=</span> <span class="n">coo</span><span class="o">.</span><span class="n">row</span> <span class="o">!=</span> <span class="n">coo</span><span class="o">.</span><span class="n">col</span>
+    <span class="n">graph</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">((</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">off</span><span class="o">.</span><span class="n">sum</span><span class="p">())),</span> <span class="p">(</span><span class="n">coo</span><span class="o">.</span><span class="n">row</span><span class="p">[</span><span class="n">off</span><span class="p">],</span> <span class="n">coo</span><span class="o">.</span><span class="n">col</span><span class="p">[</span><span class="n">off</span><span class="p">])),</span> <span class="n">shape</span><span class="o">=</span><span class="n">C_S</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">connected_components</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="n">directed</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">connection</span><span class="o">=</span><span class="s2">"strong"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">C_S</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_involved</span><span class="p">(</span><span class="n">C_S</span><span class="p">:</span> <span class="n">sp</span><span class="o">.</span><span class="n">csc_matrix</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The equations of C_S that name the slave of another (those of the chains and the cycles)."""</span>
+    <span class="n">coo</span> <span class="o">=</span> <span class="n">C_S</span><span class="o">.</span><span class="n">tocoo</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">coo</span><span class="o">.</span><span class="n">row</span><span class="p">[</span><span class="n">coo</span><span class="o">.</span><span class="n">row</span> <span class="o">!=</span> <span class="n">coo</span><span class="o">.</span><span class="n">col</span><span class="p">])</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_chained_inverse</span><span class="p">(</span><span class="n">C_S</span><span class="p">:</span> <span class="n">sp</span><span class="o">.</span><span class="n">csc_matrix</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""C_S^-1 of chains of slaves without cycle (`_acyclic`: a slave whose master is the slave of another equation):</span>
+<span class="sd">    C_S = D (I - A), D its diagonal, A = -D^-1 (C_S - D) nilpotent, so that C_S^-1 = (sum_k A^k) D^-1, the sum</span>
+<span class="sd">    stopping at the depth of the chains, whatever it is (sparse products: the entries of C_S^-1 alone, none of a dense</span>
+<span class="sd">    block; C_S is triangular in the order of the chains, its pivots the nonzero coefficients of the slaves). Raises</span>
+<span class="sd">    `_SingularRelations` when the sum overflows (coefficients of the slaves tiny against those of their masters)."""</span>
+    <span class="n">pivots</span> <span class="o">=</span> <span class="n">C_S</span><span class="o">.</span><span class="n">diagonal</span><span class="p">()</span>
+    <span class="n">scale</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">diags</span><span class="p">(</span><span class="mf">1.0</span> <span class="o">/</span> <span class="n">pivots</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"csr"</span><span class="p">)</span>
+    <span class="n">A</span> <span class="o">=</span> <span class="p">(</span><span class="o">-</span><span class="p">(</span><span class="n">scale</span> <span class="o">@</span> <span class="p">(</span><span class="n">C_S</span> <span class="o">-</span> <span class="n">sp</span><span class="o">.</span><span class="n">diags</span><span class="p">(</span><span class="n">pivots</span><span class="p">))))</span><span class="o">.</span><span class="n">tocsr</span><span class="p">()</span>
+    <span class="n">A</span><span class="o">.</span><span class="n">eliminate_zeros</span><span class="p">()</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="n">term</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">identity</span><span class="p">(</span><span class="n">pivots</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"csr"</span><span class="p">)</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>                                          <span class="c1"># A^k = 0 for k above the depth of the chains (no cycle)</span>
+        <span class="n">term</span> <span class="o">=</span> <span class="p">(</span><span class="n">A</span> <span class="o">@</span> <span class="n">term</span><span class="p">)</span><span class="o">.</span><span class="n">tocsr</span><span class="p">()</span>
+        <span class="n">term</span><span class="o">.</span><span class="n">eliminate_zeros</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">term</span><span class="o">.</span><span class="n">nnz</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">break</span>
+        <span class="n">total</span> <span class="o">=</span> <span class="n">total</span> <span class="o">+</span> <span class="n">term</span>
+    <span class="n">inverse</span> <span class="o">=</span> <span class="p">(</span><span class="n">total</span> <span class="o">@</span> <span class="n">scale</span><span class="p">)</span><span class="o">.</span><span class="n">tocsr</span><span class="p">()</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">inverse</span><span class="o">.</span><span class="n">data</span><span class="p">)):</span>
+        <span class="k">raise</span> <span class="n">_SingularRelations</span><span class="p">(</span><span class="s2">"the relations do not determine their slave dofs in floating point: along a chain "</span>
+                                 <span class="s2">"of slaves (a slave whose master is the slave of another equation) the products of "</span>
+                                 <span class="s2">"their coefficients overflow"</span><span class="p">,</span> <span class="n">_involved</span><span class="p">(</span><span class="n">C_S</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">inverse</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_cycle_inverse</span><span class="p">(</span><span class="n">C_S</span><span class="p">:</span> <span class="n">sp</span><span class="o">.</span><span class="n">csc_matrix</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""C_S^-1 by the LU of C_S (SuperLU, natural order), by blocks of `_CHUNK` columns, the exact zeros dropped: a cycle</span>
+<span class="sd">    of slaves. Above `_CHUNK` equations, those that share no slave are solved in one column (`_apart`: the equations of</span>
+<span class="sd">    each node held in a frame, by thousands, name its dofs alone). Raises `_SingularRelations` when C_S is singular, to</span>
+<span class="sd">    round-off too: the condition number in the 1-norm of C_S scaled (its rows, then its columns, to a largest entry of</span>
+<span class="sd">    1: the units of the dofs and of the equations aside) above `_CONDITION`."""</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">C_S</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">involved</span> <span class="o">=</span> <span class="n">_involved</span><span class="p">(</span><span class="n">C_S</span><span class="p">)</span>
+    <span class="n">why</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"the relations do not determine their slave dofs: C_S, the coefficients of the slaves in the equations, is "</span>
+           <span class="s2">"singular</span><span class="si">{}</span><span class="s2"> (dependent equations, or a cycle of slaves: a slave that is, through other equations, its own "</span>
+           <span class="s2">"master)"</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">lu</span> <span class="o">=</span> <span class="n">splu</span><span class="p">(</span><span class="n">C_S</span><span class="p">,</span> <span class="n">permc_spec</span><span class="o">=</span><span class="s2">"NATURAL"</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">RuntimeError</span><span class="p">:</span>                                                   <span class="c1"># "Factor is exactly singular"</span>
+        <span class="k">raise</span> <span class="n">_SingularRelations</span><span class="p">(</span><span class="n">why</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s2">""</span><span class="p">),</span> <span class="n">involved</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
+    <span class="n">of</span><span class="p">,</span> <span class="n">place</span> <span class="o">=</span> <span class="n">_apart</span><span class="p">(</span><span class="n">C_S</span><span class="p">)</span> <span class="k">if</span> <span class="n">m</span> <span class="o">&gt;</span> <span class="n">_CHUNK</span> <span class="k">else</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">m</span><span class="p">))</span>
+    <span class="n">count</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">place</span><span class="o">.</span><span class="n">max</span><span class="p">())</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="n">equation</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="nb">int</span><span class="p">(</span><span class="n">of</span><span class="o">.</span><span class="n">max</span><span class="p">())</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">count</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>            <span class="c1"># the one at each place of each component</span>
+    <span class="n">equation</span><span class="p">[</span><span class="n">of</span><span class="p">,</span> <span class="n">place</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">start</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">count</span><span class="p">,</span> <span class="n">_CHUNK</span><span class="p">):</span>
+        <span class="n">mine</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">((</span><span class="n">place</span> <span class="o">&gt;=</span> <span class="n">start</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">place</span> <span class="o">&lt;</span> <span class="n">start</span> <span class="o">+</span> <span class="n">_CHUNK</span><span class="p">))</span>
+        <span class="n">columns</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">m</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">_CHUNK</span><span class="p">,</span> <span class="n">count</span> <span class="o">-</span> <span class="n">start</span><span class="p">)))</span>
+        <span class="n">columns</span><span class="p">[</span><span class="n">mine</span><span class="p">,</span> <span class="n">place</span><span class="p">[</span><span class="n">mine</span><span class="p">]</span> <span class="o">-</span> <span class="n">start</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span>
+        <span class="n">solved</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">coo_matrix</span><span class="p">(</span><span class="n">lu</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">columns</span><span class="p">))</span>
+        <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">solved</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">solved</span><span class="o">.</span><span class="n">row</span><span class="p">,</span> <span class="n">equation</span><span class="p">[</span><span class="n">of</span><span class="p">[</span><span class="n">solved</span><span class="o">.</span><span class="n">row</span><span class="p">],</span> <span class="n">start</span> <span class="o">+</span> <span class="n">solved</span><span class="o">.</span><span class="n">col</span><span class="p">]))</span>
+    <span class="n">inverse</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">((</span><span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="o">*</span><span class="n">_</span> <span class="ow">in</span> <span class="n">out</span><span class="p">]),</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span>
+        <span class="o">*</span><span class="p">((</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">out</span><span class="p">)))),</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">m</span><span class="p">))</span>
+    <span class="n">inverse</span><span class="o">.</span><span class="n">eliminate_zeros</span><span class="p">()</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="nb">abs</span><span class="p">(</span><span class="n">C_S</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">toarray</span><span class="p">()</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+    <span class="n">scaled</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">diags</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span> <span class="o">@</span> <span class="n">C_S</span>
+    <span class="n">columns</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="nb">abs</span><span class="p">(</span><span class="n">scaled</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">toarray</span><span class="p">()</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+    <span class="n">scaled</span> <span class="o">=</span> <span class="n">scaled</span> <span class="o">@</span> <span class="n">sp</span><span class="o">.</span><span class="n">diags</span><span class="p">(</span><span class="n">columns</span><span class="p">)</span>
+    <span class="n">scaled_inverse</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">diags</span><span class="p">(</span><span class="mf">1.0</span> <span class="o">/</span> <span class="n">columns</span><span class="p">)</span> <span class="o">@</span> <span class="n">inverse</span> <span class="o">@</span> <span class="n">sp</span><span class="o">.</span><span class="n">diags</span><span class="p">(</span><span class="mf">1.0</span> <span class="o">/</span> <span class="n">rows</span><span class="p">)</span>        <span class="c1"># (D_r C_S D_c)^-1</span>
+    <span class="n">condition</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">scaled</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">*</span> <span class="nb">abs</span><span class="p">(</span><span class="n">scaled_inverse</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">inverse</span><span class="o">.</span><span class="n">data</span><span class="p">))</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">condition</span> <span class="o">&lt;</span> <span class="n">_CONDITION</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">_SingularRelations</span><span class="p">(</span><span class="n">why</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="sa">f</span><span class="s2">" to round-off (its condition number, scaled, </span><span class="si">{</span><span class="n">condition</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2">)"</span><span class="p">),</span>
+                                 <span class="n">involved</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">inverse</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_apart</span><span class="p">(</span><span class="n">C_S</span><span class="p">:</span> <span class="n">sp</span><span class="o">.</span><span class="n">csc_matrix</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""``(of, place)`` [m], for each equation: its connected component in C_S (the equations linked by the slaves that</span>
+<span class="sd">    they name) and its place in it."""</span>
+    <span class="n">of</span> <span class="o">=</span> <span class="n">connected_components</span><span class="p">(</span><span class="n">C_S</span><span class="p">,</span> <span class="n">directed</span><span class="o">=</span><span class="kc">False</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">order</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">of</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"stable"</span><span class="p">)</span>
+    <span class="n">first</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">of</span><span class="p">[</span><span class="n">order</span><span class="p">],</span> <span class="n">of</span><span class="p">[</span><span class="n">order</span><span class="p">])</span>
+    <span class="n">place</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">of</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+    <span class="n">place</span><span class="p">[</span><span class="n">order</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">of</span><span class="o">.</span><span class="n">size</span><span class="p">)</span> <span class="o">-</span> <span class="n">first</span>
+    <span class="k">return</span> <span class="n">of</span><span class="p">,</span> <span class="n">place</span>
+
+
+<div class="viewcode-block" id="DofMap">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.assembly.DofMap.html#dyna_jax.assembly.DofMap">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">eq</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">DofMap</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Numbering of the free dofs of a mesh (static data, compared by identity).</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    n_nodes : int</span>
+<span class="sd">    fixed : bool [n_dofs], True for an eliminated dof whose displacement is imposed (prescribed, or on a node of no</span>
+<span class="sd">        cell); the slaves of the relations are not fixed (see ``_dependent``)</span>
+<span class="sd">    free : int [n_free], global index of each free dof</span>
+<span class="sd">    index : int [n_dofs], free index of each global dof, -1 when fixed or dependent</span>
+<span class="sd">    dofs_per_node : int, 3 (solids), 2 (planar cells) or 6 (a model with rotations, `dimension` 3)</span>
+<span class="sd">    _relations : `_Dependent` of the linear relations (private), None without relation</span>
+<span class="sd">    """</span>
+
+    <span class="n">n_nodes</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">fixed</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">free</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">index</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">dofs_per_node</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span>
+    <span class="n">_relations</span><span class="p">:</span> <span class="n">_Dependent</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">_cache</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">dict</span><span class="p">,</span> <span class="nb">repr</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+<div class="viewcode-block" id="DofMap.build">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.assembly.DofMap.html#dyna_jax.assembly.DofMap.build">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">n_nodes</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">fixed</span><span class="p">:</span> <span class="n">Sequence</span> <span class="o">=</span> <span class="p">(),</span> <span class="n">dofs_per_node</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span>
+              <span class="n">relations</span><span class="p">:</span> <span class="nb">tuple</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"DofMap"</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Number ``n_nodes`` nodes, with zero displacements imposed on ``fixed``.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        n_nodes : int</span>
+<span class="sd">            Number of nodes.</span>
+<span class="sd">        fixed : sequence of tuple, default ()</span>
+<span class="sd">            Pairs ``(node_indices, "xyz")`` of the components held (letters among ``"xy"`` when ``dofs_per_node`` is 2),</span>
+<span class="sd">            or ``(nodes, ("x", "rz"))``; rotations ``"rx"``, ``"ry"``, ``"rz"`` need ``dofs_per_node`` 6.</span>
+<span class="sd">        dofs_per_node : int, default 3</span>
+<span class="sd">            2, 3 or 6.</span>
+<span class="sd">        relations : tuple, optional</span>
+<span class="sd">            Private (`Setup.constraint`): ``(C, slaves)``, eliminated master-slave.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">dofs_per_node</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">6</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"dofs_per_node must be 2 (planar cells), 3 (solids) or 6 (with rotations), "</span>
+                             <span class="sa">f</span><span class="s2">"got </span><span class="si">{</span><span class="n">dofs_per_node</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">mask</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n_nodes</span> <span class="o">*</span> <span class="n">dofs_per_node</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">nodes</span><span class="p">,</span> <span class="n">spec</span> <span class="ow">in</span> <span class="n">fixed</span><span class="p">:</span>
+            <span class="n">nodes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">nodes</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">nodes</span><span class="o">.</span><span class="n">size</span> <span class="ow">and</span> <span class="p">(</span><span class="n">nodes</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">nodes</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">&gt;=</span> <span class="n">n_nodes</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"fixed nodes outside [0, n_nodes)"</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">_components</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="n">dofs_per_node</span><span class="p">):</span>
+                <span class="n">mask</span><span class="p">[</span><span class="n">dofs_per_node</span> <span class="o">*</span> <span class="n">nodes</span> <span class="o">+</span> <span class="n">c</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="n">dependent</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">mask</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">relations</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">C</span><span class="p">,</span> <span class="n">slaves</span> <span class="o">=</span> <span class="n">relations</span>
+            <span class="n">slaves</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">slaves</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">slaves</span><span class="p">)</span><span class="o">.</span><span class="n">size</span> <span class="o">!=</span> <span class="n">slaves</span><span class="o">.</span><span class="n">size</span> <span class="ow">or</span> <span class="n">mask</span><span class="p">[</span><span class="n">slaves</span><span class="p">]</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"the slaves of the relations are distinct dofs, none of them fixed"</span><span class="p">)</span>
+            <span class="n">dependent</span><span class="p">[</span><span class="n">slaves</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="n">free</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="o">~</span><span class="n">mask</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">dependent</span><span class="p">)</span>
+        <span class="n">index</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">mask</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+        <span class="n">index</span><span class="p">[</span><span class="n">free</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">free</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
+        <span class="n">solved</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">relations</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">slaves</span><span class="o">.</span><span class="n">size</span><span class="p">:</span>
+            <span class="n">solved</span> <span class="o">=</span> <span class="n">_Dependent</span><span class="o">.</span><span class="n">solved</span><span class="p">(</span><span class="n">C</span><span class="p">,</span> <span class="n">slaves</span><span class="p">,</span> <span class="n">mask</span><span class="p">,</span> <span class="n">index</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">n_nodes</span><span class="p">,</span> <span class="n">mask</span><span class="p">,</span> <span class="n">free</span><span class="p">,</span> <span class="n">index</span><span class="p">,</span> <span class="n">dofs_per_node</span><span class="p">,</span> <span class="n">solved</span><span class="p">)</span></div>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">dimension</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the number of translations of a node, 2 or 3 (3 for the 6 dofs of a model with rotations).</span>
+
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="nb">min</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dofs_per_node</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">n_dofs</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The number of dofs of the mesh, the fixed and the eliminated ones included."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_nodes</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">dofs_per_node</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">n_free</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The number of free dofs: the unknowns of the solves."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">free</span><span class="o">.</span><span class="n">size</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_dependent</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""bool [n_dofs], True for the slave of a relation (eliminated: it follows its masters, `expand`)."""</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_dofs</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_relations</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">out</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_relations</span><span class="o">.</span><span class="n">slaves</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">return</span> <span class="n">out</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_global_dofs</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nodes</span><span class="p">,</span> <span class="n">component</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Global dof indices of ``nodes`` along one component: a letter, or a name of `COMPONENTS` (``"rx"``)."""</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">component</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">component</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">component</span> <span class="ow">in</span> <span class="n">COMPONENTS</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"one component letter expected, got </span><span class="si">{</span><span class="n">component</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">c</span><span class="p">,</span> <span class="o">=</span> <span class="n">_components</span><span class="p">((</span><span class="n">component</span><span class="p">,),</span> <span class="bp">self</span><span class="o">.</span><span class="n">dofs_per_node</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">dofs_per_node</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">nodes</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span> <span class="o">+</span> <span class="n">c</span>
+
+<div class="viewcode-block" id="DofMap.free_dofs">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.assembly.DofMap.html#dyna_jax.assembly.DofMap.free_dofs">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">free_dofs</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nodes</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">,</span> <span class="n">component</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the free dof indices of ``nodes`` along ``component``.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        nodes : array of int</span>
+<span class="sd">            Node indices.</span>
+<span class="sd">        component : str</span>
+<span class="sd">            A letter, or ``"rx"``, ... with rotations. Raises if a dof is fixed or the slave of a relation.</span>
+<span class="sd">        """</span>
+        <span class="n">idx</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_global_dofs</span><span class="p">(</span><span class="n">nodes</span><span class="p">,</span> <span class="n">component</span><span class="p">)]</span>
+        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">idx</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"some of these dofs are fixed or slaves of a relation: </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">nodes</span><span class="p">)[</span><span class="n">idx</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">][:</span><span class="mi">5</span><span class="p">]</span><span class="si">}</span><span class="s2"> "</span>
+                             <span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="n">component</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">idx</span></div>
+
+
+<div class="viewcode-block" id="DofMap.expand">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.assembly.DofMap.html#dyna_jax.assembly.DofMap.expand">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">expand</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">u_free</span><span class="p">:</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Expand free-dof vectors into nodal fields, zero on the fixed dofs.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        u_free : array [..., n_free]</span>
+<span class="sd">            Values on the free dofs. The slaves of relations follow their masters.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        jax.Array</span>
+<span class="sd">            [..., n_nodes, dofs_per_node].</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_expand</span><span class="p">(</span><span class="n">u_free</span><span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_expand</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">u_free</span><span class="p">,</span> <span class="n">absolute</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""`expand`, with ``absolute`` |T| u_free on the slaves (a bound: `analysis.static`)."""</span>
+        <span class="n">u_free</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">u_free</span><span class="p">)</span>
+        <span class="c1"># the free dofs are distinct (and ascending): said, so that the derivative of the scatter is a scatter again;</span>
+        <span class="c1"># without it JAX counts the writes by a scatter-add of constants that XLA folds at the compilation (MD3)</span>
+        <span class="n">full</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">u_free</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_dofs</span><span class="p">,),</span> <span class="n">u_free</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span><span class="o">.</span><span class="n">at</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">free</span><span class="p">]</span><span class="o">.</span><span class="n">set</span><span class="p">(</span>
+            <span class="n">u_free</span><span class="p">,</span> <span class="n">unique_indices</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">indices_are_sorted</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">r</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_relations</span>
+        <span class="k">if</span> <span class="n">r</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">weights</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">vals</span><span class="p">)</span> <span class="k">if</span> <span class="n">absolute</span> <span class="k">else</span> <span class="n">r</span><span class="o">.</span><span class="n">vals</span>
+            <span class="n">slaves</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">u_free</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">size</span><span class="p">,),</span> <span class="n">u_free</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span><span class="o">.</span><span class="n">at</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">rows</span><span class="p">]</span><span class="o">.</span><span class="n">add</span><span class="p">(</span>
+                <span class="n">u_free</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">cols</span><span class="p">]</span> <span class="o">*</span> <span class="n">weights</span><span class="p">)</span>
+            <span class="n">full</span> <span class="o">=</span> <span class="n">full</span><span class="o">.</span><span class="n">at</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">slaves</span><span class="p">]</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">slaves</span><span class="p">,</span> <span class="n">unique_indices</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">full</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">u_free</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_nodes</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">dofs_per_node</span><span class="p">))</span>
+
+<div class="viewcode-block" id="DofMap.restrict">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.assembly.DofMap.html#dyna_jax.assembly.DofMap.restrict">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">restrict</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">field</span><span class="p">:</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Restrict a nodal field to the free dofs.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        field : array [n_nodes, dofs_per_node] or [n_dofs]</span>
+<span class="sd">            A displacement-like field.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        jax.Array</span>
+<span class="sd">            [n_free].</span>
+<span class="sd">        """</span>
+        <span class="n">field</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">field</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">field</span><span class="o">.</span><span class="n">size</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_dofs</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"a nodal field [</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">n_nodes</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">dofs_per_node</span><span class="si">}</span><span class="s2">] or [</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">n_dofs</span><span class="si">}</span><span class="s2">] expected, "</span>
+                             <span class="sa">f</span><span class="s2">"got shape </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">field</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">jnp</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,))[</span><span class="bp">self</span><span class="o">.</span><span class="n">free</span><span class="p">]</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_project</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">field</span><span class="p">,</span> <span class="n">absolute</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""T^T f: a force (or a cotangent) on every dof, a nodal field [n_nodes, d] or [n_dofs], to the free dofs</span>
+<span class="sd">        [n_free]: its free entries plus T_S^T of its entries on the slaves (the force of a slave goes to its masters,</span>
+<span class="sd">        by their weights); with ``absolute`` |T|^T f (a bound). Without relation, `restrict`."""</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">restrict</span><span class="p">(</span><span class="n">field</span><span class="p">)</span>
+        <span class="n">r</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_relations</span>
+        <span class="k">if</span> <span class="n">r</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">out</span>
+        <span class="n">flat</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">field</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,))</span>
+        <span class="n">weights</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">vals</span><span class="p">)</span> <span class="k">if</span> <span class="n">absolute</span> <span class="k">else</span> <span class="n">r</span><span class="o">.</span><span class="n">vals</span>
+        <span class="k">return</span> <span class="n">out</span><span class="o">.</span><span class="n">at</span><span class="p">[</span><span class="n">r</span><span class="o">.</span><span class="n">cols</span><span class="p">]</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">weights</span> <span class="o">*</span> <span class="n">flat</span><span class="p">[</span><span class="n">r</span><span class="o">.</span><span class="n">slaves</span><span class="p">][</span><span class="n">r</span><span class="o">.</span><span class="n">rows</span><span class="p">])</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_reacted</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">r</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""The reactions of the fixed dofs [n_dofs] from the residual ``r`` on every dof (the internal and contact</span>
+<span class="sd">        forces minus the external ones, [n_nodes, d] or [n_dofs], the shape kept): r_P + B_S^T r_S on the fixed dofs</span>
+<span class="sd">        (the relations bring the forces of their slaves to the fixed dofs of their equations), the rest unchanged;</span>
+<span class="sd">        without relation ``r`` itself."""</span>
+        <span class="n">rel</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_relations</span>
+        <span class="k">if</span> <span class="n">rel</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">rel</span><span class="o">.</span><span class="n">held_rows</span><span class="o">.</span><span class="n">size</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">r</span>
+        <span class="n">shape</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">shape</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
+        <span class="n">flat</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">r</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,))</span>
+        <span class="n">flat</span> <span class="o">=</span> <span class="n">flat</span><span class="o">.</span><span class="n">at</span><span class="p">[</span><span class="n">rel</span><span class="o">.</span><span class="n">held_cols</span><span class="p">]</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">rel</span><span class="o">.</span><span class="n">held_vals</span> <span class="o">*</span> <span class="n">flat</span><span class="p">[</span><span class="n">rel</span><span class="o">.</span><span class="n">slaves</span><span class="p">][</span><span class="n">rel</span><span class="o">.</span><span class="n">held_rows</span><span class="p">])</span>
+        <span class="k">return</span> <span class="n">flat</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_relation_forces</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">r</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""The force of each equation lambda [m] (its multiplier) from the residual ``r`` on every dof at an</span>
+<span class="sd">        equilibrium: r_S + C_S^T lambda = 0, so lambda = -V_S^T r_S; zero-sized without relation."""</span>
+        <span class="n">rel</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_relations</span>
+        <span class="k">if</span> <span class="n">rel</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">jnp</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">flat</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">r</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,))</span>
+        <span class="n">forces</span> <span class="o">=</span> <span class="o">-</span><span class="n">rel</span><span class="o">.</span><span class="n">value_vals</span> <span class="o">*</span> <span class="n">flat</span><span class="p">[</span><span class="n">rel</span><span class="o">.</span><span class="n">slaves</span><span class="p">][</span><span class="n">rel</span><span class="o">.</span><span class="n">value_rows</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">jnp</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">rel</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">flat</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span><span class="o">.</span><span class="n">at</span><span class="p">[</span><span class="n">rel</span><span class="o">.</span><span class="n">value_cols</span><span class="p">]</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">forces</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_transform</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""T [n_dofs, n_free] (host, SciPy CSR): the identity on the free dofs, T_S on the slaves, zero rows on the</span>
+<span class="sd">        fixed dofs; u = T q + u_0."""</span>
+        <span class="n">cache</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cache</span>
+        <span class="k">if</span> <span class="s2">"T"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">cache</span><span class="p">:</span>
+            <span class="n">rows</span> <span class="o">=</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">free</span><span class="p">]</span>
+            <span class="n">cols</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_free</span><span class="p">)]</span>
+            <span class="n">vals</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_free</span><span class="p">)]</span>
+            <span class="n">r</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_relations</span>
+            <span class="k">if</span> <span class="n">r</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">slaves</span><span class="p">[</span><span class="n">r</span><span class="o">.</span><span class="n">rows</span><span class="p">])</span>
+                <span class="n">cols</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">cols</span><span class="p">)</span>
+                <span class="n">vals</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">vals</span><span class="p">)</span>
+            <span class="n">T</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">((</span><span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">vals</span><span class="p">),</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">rows</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">cols</span><span class="p">))),</span>
+                              <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_dofs</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_free</span><span class="p">))</span>
+            <span class="n">T</span><span class="o">.</span><span class="n">sort_indices</span><span class="p">()</span>
+            <span class="n">cache</span><span class="p">[</span><span class="s2">"T"</span><span class="p">]</span> <span class="o">=</span> <span class="n">T</span>
+        <span class="k">return</span> <span class="n">cache</span><span class="p">[</span><span class="s2">"T"</span><span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_reached</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">global_dofs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The free dofs (sorted, unique) that the global dofs ``global_dofs`` reach through T: a free dof itself, a</span>
+<span class="sd">        slave its masters, a fixed dof none (host)."""</span>
+        <span class="n">global_dofs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">global_dofs</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_relations</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">free</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="n">global_dofs</span><span class="p">]</span>
+            <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">free</span><span class="p">[</span><span class="n">free</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">])</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_transform</span><span class="p">()[</span><span class="n">global_dofs</span><span class="p">]</span><span class="o">.</span><span class="n">indices</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_related</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""bool [n_dofs], True for the dofs of the equations of the relations once solved: their slaves, the free</span>
+<span class="sd">        dofs of T_S and the fixed dofs of B_S (host; all False without relation)."""</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_dofs</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+        <span class="n">r</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_relations</span>
+        <span class="k">if</span> <span class="n">r</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">out</span><span class="p">[</span><span class="n">r</span><span class="o">.</span><span class="n">slaves</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="n">out</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">free</span><span class="p">[</span><span class="n">r</span><span class="o">.</span><span class="n">cols</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="n">out</span><span class="p">[</span><span class="n">r</span><span class="o">.</span><span class="n">held_cols</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">return</span> <span class="n">out</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_diagonal_lumping</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Whether T^T M T is diagonal for every diagonal M (a lumped mass): no slave has two masters (host)."""</span>
+        <span class="n">r</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_relations</span>
+        <span class="k">return</span> <span class="n">r</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">rows</span><span class="p">)</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="n">r</span><span class="o">.</span><span class="n">rows</span><span class="o">.</span><span class="n">size</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Sacha Durain.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 19 Dec 2026.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

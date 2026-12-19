@@ -1,0 +1,70 @@
+.. _api-exchange:
+
+Exchange (reading and writing files): ``dyna_jax.exchange``
+===========================================================
+
+.. automodule:: dyna_jax.exchange
+   :no-members:
+
+.. currentmodule:: dyna_jax.exchange
+
+Functions
+---------
+
+.. autosummary::
+   :toctree: generated
+   :template: autosummary/dj_function.rst
+   :nosignatures:
+
+   read_deck
+   read_scene
+   write_deck
+   write_scene
+
+Classes and results
+-------------------
+
+.. autosummary::
+   :toctree: generated
+   :template: autosummary/dj_class.rst
+   :nosignatures:
+
+   DeckData
+   ElementBlock
+   Field
+   Scene
+   UnsupportedCard
+
+Constants
+---------
+
+.. py:data:: ELEMENT_TYPES
+   :value: {'mass': 1, 'spring1': 1, 'damper1': 1, 'bush1': 1, 'spring': 2, 'damper': 2, 'bush': 2, 'gap': 2, 'bar2': 2, 'beam2': 2, 'beam3': 3, 'tri3': 3, 'tri6': 6, 'quad4': 4, 'quad8': 8, 'tet4': 4, 'tet10':  ...
+
+   Neutral type -> number of nodes per element. ``spring1``, ``damper1``, ``bush1``: to ground (Nastran CELAS1, CDAMP1, single-node CBUSH; the ground is not a node).
+
+.. py:data:: EXTENSIONS
+   :value: mappingproxy({'.bdf': 'nastran', '.dat': 'nastran', '.nas': 'nastran', '.fem': 'nastran', '.inp': 'abaqus', '.cdb': 'ansys', '.unv': 'unv', '.msh': 'meshio', '.med': 'meshio', '.vtk': 'meshio', '.vtu' ...
+
+   File extension (lower case, with its dot) -> format that `read_deck` chooses for it; read-only.
+
+.. py:data:: FACES
+   :value: {'tet4': ((0, 1, 3), (1, 2, 3), (2, 0, 3), (0, 2, 1)), 'tet10': ((0, 1, 3), (1, 2, 3), (2, 0, 3), (0, 2, 1)), 'hex8': ((0, 4, 7, 3), (1, 2, 6, 5), (0, 1, 5, 4), (3, 7, 6, 2), (0, 3, 2, 1), (4, 5, 6, 7 ...
+
+   Faces (edges for a planar element) of each type, as local indices of the corner nodes, in meshio order (wedge included, see the module): outward normal. A quadratic element has the faces of its linear parent.
+
+.. py:data:: SCHEMA
+   :value: 'dyna_jax-scene/2'
+
+   The schema of the scenes written and read here; any other is refused by `read_scene`.
+
+.. py:data:: SETUP_SCHEMA
+   :value: 'dyna_jax-deck-setup/1'
+
+   The schema of ``DeckData.setup``, which ``dyna_jax.model.Setup.from_deck`` reads.
+
+.. py:data:: UNIT_KEYS
+   :value: frozenset({'time', 'temperature', 'mass', 'length', 'force'})
+
+   The keys of the units of a deck (`DeckData.units`): the ones a file may give, none converted.
+

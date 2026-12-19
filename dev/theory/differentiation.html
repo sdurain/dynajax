@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Differentiation &#8212; DynaJAX</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/dynajax.css?v=f5b3d650" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>window.MathJax = {"tex": {"macros": {"bm": ["\\boldsymbol{#1}", 1], "K": "\\mathbf{K}", "M": "\\mathbf{M}", "C": "\\mathbf{C}", "uu": "\\mathbf{u}", "ff": "\\mathbf{f}", "dd": "\\mathrm{d}", "grad": "\\nabla", "tr": "\\operatorname{tr}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'theory/differentiation';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://sdurain.github.io/dynajax/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://sdurain.github.io/dynajax/dev/theory/differentiation.html" />
+    <link rel="icon" href="../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Inverse problems and designs of experiments" href="inverse_problems.html" />
+    <link rel="prev" title="Model reduction" href="reduction.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="dev" />
+    <meta name="docbuild:last-update" content="19 Dec 2026"/>
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs..."
+         aria-label="Search the docs..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo-light.svg" class="logo__image only-light" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+    <img src="../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+  
+  
+    <p class="title logo__title">DynaJAX</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/why_differentiable.html">Why a differentiable solver?</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Theory manual</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="finite_elements.html">Finite elements of the continuum</a></li>
+<li class="toctree-l2"><a class="reference internal" href="structural_elements.html">Structural elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="constitutive_laws.html">Constitutive laws</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nonlinear_solvers.html">Solvers of the static equilibrium</a></li>
+<li class="toctree-l2"><a class="reference internal" href="linear_algebra.html">Sparse linear algebra</a></li>
+<li class="toctree-l2"><a class="reference internal" href="eigenproblems.html">Eigenproblems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="time_integration.html">Time integration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frequency_response.html">Frequency response</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contact.html">Contact and friction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reduction.html">Model reduction</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Differentiation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="inverse_problems.html">Inverse problems and designs of experiments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bibliography.html">Bibliography</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../verification/index.html">Verification, validation and benchmarks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../verification/verification.html">Verification: does DynaJAX solve its equations right?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verification/gradients.html">Verification of the gradients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verification/validation.html">Validation: does the model describe the real structure?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verification/performance.html">Performance: measured computing times</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../verification/checks/index.html">Checks run at each build</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../verification/checks/plot_01_spatial_convergence.html">Convergence in space: Lamé’s cylinder and the patch test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../verification/checks/plot_02_temporal_convergence.html">Convergence in time: generalized-alpha and central differences</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../verification/checks/plot_03_gradient_checks.html">Gradient checks: every analysis against finite differences</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../verification/checks/plot_04_compile_and_run_times.html">Compile and run times</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../background/index.html" class="nav-link">Background</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Theory manual</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Differentiation</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="differentiation">
+<h1>Differentiation<a class="headerlink" href="#differentiation" title="Link to this heading">#</a></h1>
+<p>Every analysis of DynaJAX is a function of the named values of the model (moduli, densities, loads, penalties,
+friction coefficients, fields per cell, node coordinates) that JAX can differentiate: <code class="docutils literal notranslate"><span class="pre">jax.grad</span></code>, <code class="docutils literal notranslate"><span class="pre">jax.jvp</span></code>,
+<code class="docutils literal notranslate"><span class="pre">jax.jacfwd</span></code>, <code class="docutils literal notranslate"><span class="pre">jax.jacrev</span></code>, <code class="docutils literal notranslate"><span class="pre">jax.hessian</span></code>, under <code class="docutils literal notranslate"><span class="pre">jax.jit</span></code> and <code class="docutils literal notranslate"><span class="pre">jax.vmap</span></code>. This page states <strong>what</strong> is
+differentiated (the discrete solution the solvers return), <strong>how</strong> (one rule per mathematical object, never the
+iterations of a solver), <strong>where the derivatives stop being defined</strong> (contact statuses, repeated eigenvalues, step
+counts) and how they are verified. The notation is that of <a class="reference internal" href="index.html#th-notation"><span class="std std-ref">Notation</span></a>: <span class="math notranslate nohighlight">\(\boldsymbol\theta\)</span> the values,
+<span class="math notranslate nohighlight">\(\dot{(\cdot)}\)</span> a tangent (forward mode), <span class="math notranslate nohighlight">\(\bar{(\cdot)}\)</span> a cotangent (reverse mode).</p>
+<section id="th-ad-principles">
+<span id="principles"></span><h2>Principles<a class="headerlink" href="#th-ad-principles" title="Link to this heading">#</a></h2>
+<p><strong>Discretize, then differentiate.</strong> The object differentiated is the solution of the discrete equations (the
+finite-element system, the time-stepping scheme, the discrete eigenproblem), not the continuous problem. A derivative
+is exact for that discrete solution up to the tolerances of the solvers (Newton, Krylov, Uzawa): it is the derivative
+a finite difference converges to as its step shrinks, and the derivative an optimizer needs for the discrete
+objective it minimizes <a class="footnote-reference brackets" href="#footcite-griewank2008" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>.</p>
+<ol class="arabic simple">
+<li><p><strong>Values are leaves, topology is static.</strong> Each number given to a declaration of
+<a class="reference internal" href="../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup" title="dyna_jax.model.Setup"><code class="xref py py-class docutils literal notranslate"><span class="pre">Setup</span></code></a> becomes a value <code class="docutils literal notranslate"><span class="pre">&quot;&lt;declaration&gt;.&lt;keyword&gt;&quot;</span></code> of the structure, a JAX array (a
+scalar, or a field of one entry per cell or per node). The mesh, its regions, the prescribed components, the laws,
+the formulations, the contact pairs and the shapes of the values are fixed when the model is built: a change
+builds again; a new value of the same shape compiles nothing again.</p></li>
+<li><p><strong>No solver is differentiated through its iterations.</strong> A linear solve is differentiated from its linear equation,
+a nonlinear root by the implicit function theorem, an eigenpair by its own derivative rule, a time integration by
+the adjoints of Diffrax <a class="footnote-reference brackets" href="#footcite-kidger2021" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>. The number of iterations, the preconditioner and the factorization
+carry no derivative.</p></li>
+<li><p><strong>Host code is never differentiated.</strong> SuperLU, PARDISO, ARPACK, the contact search and the messages run on the host
+through <code class="docutils literal notranslate"><span class="pre">jax.pure_callback</span></code> (or a buffer callback); their inputs pass through <code class="docutils literal notranslate"><span class="pre">jax.lax.stop_gradient</span></code>, and a rule
+written in JAX supplies the derivative. Callbacks accept <code class="docutils literal notranslate"><span class="pre">jax.jit</span></code> and <code class="docutils literal notranslate"><span class="pre">jax.vmap</span></code> (one host call per batch).</p></li>
+<li><p><strong>One derivative rule per object</strong> (<a class="reference internal" href="../developer/architecture.html"><span class="doc">Architecture</span></a>): the eigenpairs in
+<code class="docutils literal notranslate"><span class="pre">dyna_jax/linalg/eigen.py</span></code>, the complex modes in <code class="docutils literal notranslate"><span class="pre">dyna_jax/linalg/eigen_complex.py</span></code>, the linear solves in
+<code class="docutils literal notranslate"><span class="pre">dyna_jax/linalg/factorization.py</span></code>. Every analysis reaches them; none writes its own.</p></li>
+<li><p><strong>float64.</strong> <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">dyna_jax</span></code> enables <code class="docutils literal notranslate"><span class="pre">jax_enable_x64</span></code> for the process (structural matrices span many orders of
+magnitude); the solves accept float64 and complex128 only, and every tolerance of the library assumes it.</p></li>
+</ol>
+</section>
+<section id="th-ad-modes">
+<span id="forward-and-reverse-modes"></span><h2>Forward and reverse modes<a class="headerlink" href="#th-ad-modes" title="Link to this heading">#</a></h2>
+<p>For an output <span class="math notranslate nohighlight">\(\mathbf y = \mathbf F(\boldsymbol\theta)\)</span> with Jacobian <span class="math notranslate nohighlight">\(\mathbf J = \partial\mathbf F/\partial
+\boldsymbol\theta\)</span>, the forward mode propagates a tangent and the reverse mode a cotangent <a class="footnote-reference brackets" href="#footcite-griewank2008" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>:</p>
+<div class="math notranslate nohighlight" id="equation-eq-ad-modes">
+<span class="eqno">(1)<a class="headerlink" href="#equation-eq-ad-modes" title="Link to this equation">#</a></span>\[\dot{\mathbf y} = \mathbf J\,\dot{\boldsymbol\theta}\quad(\texttt{jax.jvp}),\qquad
+\bar{\boldsymbol\theta} = \mathbf J^{\mathsf T}\,\bar{\mathbf y}\quad(\texttt{jax.vjp},\ \texttt{jax.grad}) .\]</div>
+<p>One forward pass gives one column of <span class="math notranslate nohighlight">\(\mathbf J\)</span>, one reverse pass one row: <code class="docutils literal notranslate"><span class="pre">jax.grad</span></code> of a scalar objective costs a
+small multiple of the analysis whatever the number of values (a field of moduli per cell), <code class="docutils literal notranslate"><span class="pre">jax.jacfwd</span></code> is cheaper
+when there are few values and many outputs. <strong>Second derivatives</strong> compose the two: the Hessian-vector product
+<span class="math notranslate nohighlight">\(\mathbf H\mathbf v\)</span> is a forward pass over the reverse pass (<code class="docutils literal notranslate"><span class="pre">jax.jvp</span></code> of <code class="docutils literal notranslate"><span class="pre">jax.grad</span></code>, which is what <code class="docutils literal notranslate"><span class="pre">jax.hessian</span></code>
+does). Forward over reverse is the recipe that works for every analysis that has second derivatives
+(<a class="reference internal" href="#th-ad-second"><span class="std std-ref">Second derivatives</span></a>).</p>
+</section>
+<section id="th-ad-linear">
+<span id="linear-solves"></span><h2>Linear solves<a class="headerlink" href="#th-ad-linear" title="Link to this heading">#</a></h2>
+<p>The solution of <span class="math notranslate nohighlight">\(\mathbf A\mathbf x = \mathbf b\)</span>, <span class="math notranslate nohighlight">\(\mathbf A\)</span> sparse with fixed pattern and values <span class="math notranslate nohighlight">\(\mathbf a\)</span>,
+differentiates as</p>
+<div class="math notranslate nohighlight" id="equation-eq-ad-linear">
+<span class="eqno">(2)<a class="headerlink" href="#equation-eq-ad-linear" title="Link to this equation">#</a></span>\[\dot{\mathbf x} = \mathbf A^{-1}\left(\dot{\mathbf b} - \dot{\mathbf A}\,\mathbf x\right),\qquad
+\boldsymbol\lambda = \mathbf A^{-\mathsf T}\bar{\mathbf x},\quad \bar{\mathbf b} = \boldsymbol\lambda,\quad
+\bar a_{(ij)} = -\lambda_i x_j ,\]</div>
+<p>the last one on the stored entries <span class="math notranslate nohighlight">\((ij)\)</span> of the pattern only. <a class="reference internal" href="../api/generated/dyna_jax.linalg.factorize.html#dyna_jax.linalg.factorize" title="dyna_jax.linalg.factorize"><code class="xref py py-func docutils literal notranslate"><span class="pre">factorize()</span></code></a> factorizes
+<code class="docutils literal notranslate"><span class="pre">stop_gradient</span></code> of the values once on the host (or in JAX for a dense matrix, or with cuDSS on the GPU) and returns
+a <a class="reference internal" href="../api/generated/dyna_jax.linalg.Factorization.html#dyna_jax.linalg.Factorization" title="dyna_jax.linalg.Factorization"><code class="xref py py-class docutils literal notranslate"><span class="pre">Factorization</span></code></a> whose <code class="docutils literal notranslate"><span class="pre">solve</span></code> is</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>jax.lax.custom_linear_solve(matvec = lambda x: A @ x,  b,  solve = factors.solve("N"),
+                            transpose_solve = factors.solve("T"))
+</pre></div>
+</div>
+<p>JAX derives <a class="reference internal" href="#equation-eq-ad-linear">(2)</a> from this linear equation: <span class="math notranslate nohighlight">\(\dot{\mathbf A}\mathbf x\)</span> comes from differentiating the
+product written in JAX, the reverse mode solves with <span class="math notranslate nohighlight">\(\mathbf A^{\mathsf T}\)</span> on the <strong>same factors</strong>, and higher
+orders differentiate the same rule again. Properties:</p>
+<ul class="simple">
+<li><p><strong>Complex systems</strong> (the dynamic stiffness of <a class="reference internal" href="frequency_response.html"><span class="doc">Frequency response</span></a>): JAX transposes linear maps without
+conjugating, so the reverse solve is with <span class="math notranslate nohighlight">\(\mathbf A^{\mathsf T}\)</span>, never <span class="math notranslate nohighlight">\(\mathbf A^{\mathsf H}\)</span>; the gradient of a
+real objective of complex responses then follows JAX’s convention for complex numbers.</p></li>
+<li><p><strong>Cost.</strong> A linear static equilibrium on the CPU makes one factorization and two host solves, its
+<code class="docutils literal notranslate"><span class="pre">jax.value_and_grad</span></code> one more solve: three (<code class="docutils literal notranslate"><span class="pre">tests/test_static_analysis.py::test_a_linear_equilibrium_makes_two_host_</span> <span class="pre">solves_and_its_gradient_three</span></code>, which counts the host calls).</p></li>
+<li><p><strong>Memory of the factors.</strong> The factors live in a store (<a class="reference internal" href="../api/linalg.html#dyna_jax.linalg.STORE" title="dyna_jax.linalg.STORE"><code class="xref py py-data docutils literal notranslate"><span class="pre">STORE</span></code></a>, 64 factorizations or
+16 GB by default); a batch or a reverse pass that needs more raises
+<a class="reference internal" href="../api/generated/dyna_jax.linalg.FactorizationEvictedError.html#dyna_jax.linalg.FactorizationEvictedError" title="dyna_jax.linalg.FactorizationEvictedError"><code class="xref py py-class docutils literal notranslate"><span class="pre">FactorizationEvictedError</span></code></a> (<a class="reference internal" href="linear_algebra.html"><span class="doc">Sparse linear algebra</span></a>).</p></li>
+</ul>
+</section>
+<section id="th-ad-implicit">
+<span id="static-equilibria-the-implicit-function-theorem"></span><h2>Static equilibria: the implicit function theorem<a class="headerlink" href="#th-ad-implicit" title="Link to this heading">#</a></h2>
+<p>A static equilibrium is the root of the residual <span class="math notranslate nohighlight">\(\mathbf R(\mathbf u, \boldsymbol\theta) = \mathbf 0\)</span> on the free
+dofs (<a class="reference internal" href="nonlinear_solvers.html"><span class="doc">Solvers of the static equilibrium</span></a>). If the tangent <span class="math notranslate nohighlight">\(\mathbf J = \partial\mathbf R/\partial\mathbf u\)</span> is regular at the
+root, the implicit function theorem gives</p>
+<div class="math notranslate nohighlight" id="equation-eq-ad-ift">
+<span class="eqno">(3)<a class="headerlink" href="#equation-eq-ad-ift" title="Link to this equation">#</a></span>\[\dot{\mathbf u} = -\mathbf J^{-1}\frac{\partial\mathbf R}{\partial\boldsymbol\theta}\dot{\boldsymbol\theta},\qquad
+\mathbf J^{\mathsf T}\boldsymbol\lambda = \bar{\mathbf u},\quad \bar{\boldsymbol\theta} = -\left(\frac{\partial\mathbf
+R}{\partial\boldsymbol\theta}\right)^{\mathsf T}\boldsymbol\lambda ,\]</div>
+<p>one linear solve with the tangent (forward) or its transpose (reverse) per derivative, whatever the number of Newton
+iterations <a class="footnote-reference brackets" href="#footcite-blondel2022" id="id4" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a>. The products <span class="math notranslate nohighlight">\(\mathbf J\mathbf v\)</span> and <span class="math notranslate nohighlight">\(\mathbf J^{\mathsf T}\mathbf w\)</span> come from
+<code class="docutils literal notranslate"><span class="pre">jax.linearize</span></code> and <code class="docutils literal notranslate"><span class="pre">jax.linear_transpose</span></code> of the residual; the tangent is never assembled for this purpose. The
+mechanism depends on the solver:</p>
+<div class="pst-scrollable-table-container"><table class="table" id="id10">
+<caption><span class="caption-text">The implicit derivatives of the static solvers</span><a class="headerlink" href="#id10" title="Link to this table">#</a></caption>
+<colgroup>
+<col style="width: 28.0%" />
+<col style="width: 36.0%" />
+<col style="width: 36.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Solver</p></th>
+<th class="head"><p>Mechanism</p></th>
+<th class="head"><p>Linear solve of <a class="reference internal" href="#equation-eq-ad-ift">(3)</a></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Newton (without contact, penalty contact, friction)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">optx.root_find(optx.Newton)</span></code> with <code class="docutils literal notranslate"><span class="pre">optx.ImplicitAdjoint</span></code></p></td>
+<td><p>the same preconditioned solver as the Newton steps (exact factorization, conjugate gradient, BiCGStab, Woodbury)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Lagrange multipliers (semi-smooth Newton)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">jax.lax.custom_root</span></code></p></td>
+<td><p>the bordered matrix of <span class="math notranslate nohighlight">\((\mathbf u, \mathbf w, \boldsymbol\lambda)\)</span> factorized on the host, its transpose in reverse</p></td>
+</tr>
+<tr class="row-even"><td><p>augmented Lagrangian (Uzawa with Anderson mixing)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">optx.fixed_point</span></code> with <code class="docutils literal notranslate"><span class="pre">optx.ImplicitAdjoint</span></code></p></td>
+<td><p>the fixed point <span class="math notranslate nohighlight">\(\boldsymbol\lambda = \boldsymbol\Phi(\boldsymbol\lambda, \boldsymbol\theta)\)</span>, each product an
+inner implicit solve of the equilibrium</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>The root is differentiated as converged.</strong> <a class="reference internal" href="#equation-eq-ad-ift">(3)</a> holds at the exact root; at a root converged to a
+tolerance <span class="math notranslate nohighlight">\(\varepsilon\)</span> the derivative carries an error of the order of <span class="math notranslate nohighlight">\(\varepsilon\)</span> relative to the derivative. This
+matters most for the augmented Lagrangian, whose outer loop stops at <code class="docutils literal notranslate"><span class="pre">contact_tol</span></code> (default <span class="math notranslate nohighlight">\(10^{-4}\)</span> relative to the
+contact forces): in the documentation audit of 2026-12-15 (CPU, the pressed block of the contact tests), the identity
+<span class="math notranslate nohighlight">\(E\,\partial P/\partial E = P\)</span> held to <span class="math notranslate nohighlight">\(2.6\times10^{-5}\)</span> at the default and to <span class="math notranslate nohighlight">\(3.9\times10^{-12}\)</span> with
+<code class="docutils literal notranslate"><span class="pre">contact_tol=1e-10</span></code>; the derivative in the penalty, zero for an exact contact, was <span class="math notranslate nohighlight">\(2.7\times10^{-4}\)</span> and then
+<span class="math notranslate nohighlight">\(3.9\times10^{-11}\)</span>. For derivative studies with <code class="docutils literal notranslate"><span class="pre">method=&quot;augmented&quot;</span></code>, give a small <code class="docutils literal notranslate"><span class="pre">contact_tol</span></code> (the tests use
+<span class="math notranslate nohighlight">\(10^{-9}\)</span> to <span class="math notranslate nohighlight">\(10^{-10}\)</span>) or take <code class="docutils literal notranslate"><span class="pre">method=&quot;lagrange&quot;</span></code>, which is exact.</p>
+</section>
+<section id="th-ad-paths">
+<span id="load-paths-and-histories"></span><h2>Load paths and histories<a class="headerlink" href="#th-ad-paths" title="Link to this heading">#</a></h2>
+<p>A load path is a <code class="docutils literal notranslate"><span class="pre">jax.lax.scan</span></code> of increments, each the root of <a class="reference internal" href="#equation-eq-ad-ift">(3)</a>, and the state at the start of an
+increment (the slips of friction, the contact points of large sliding, the multipliers) is passed <strong>in
+the arguments</strong> of the root find, never only through its start value: the implicit adjoint then differentiates the
+whole history, increment after increment, as a chain of implicit functions <span class="math notranslate nohighlight">\(\mathbf u_n = \mathbf u_n(\mathbf
+u_{n-1}, \mathbf q_{n-1}, \boldsymbol\theta)\)</span>. Each increment is rematerialized by <code class="docutils literal notranslate"><span class="pre">jax.checkpoint</span></code>: the reverse
+mode keeps the carry alone and solves the increment again. The stiffness, its absolute values and the preconditioner
+are built once, outside the scan, under <code class="docutils literal notranslate"><span class="pre">stop_gradient</span></code>, so that neither the store nor the reverse memory grows with
+the increments; the values of <span class="math notranslate nohighlight">\(\mathbf K\)</span> (moduli, element values) are therefore refused on a path. Measured on 4192
+free dofs (docstring of <code class="docutils literal notranslate"><span class="pre">_equilibrium</span></code> in <code class="docutils literal notranslate"><span class="pre">dyna_jax/analysis/static.py</span></code>): 37 bytes per increment and free dof instead of
+470, and a gradient in 2.4 times the analysis instead of 1.55; without the checkpoint, JAX’s reverse mode of the scan
+lost the custom rule of the implicit root at second order.</p>
+</section>
+<section id="th-ad-eigen">
+<span id="eigenproblems"></span><h2>Eigenproblems<a class="headerlink" href="#th-ad-eigen" title="Link to this heading">#</a></h2>
+<p>The derivative rules of <a class="reference internal" href="eigenproblems.html"><span class="doc">Eigenproblems</span></a> are written once: for a simple real eigenpair,
+<span class="math notranslate nohighlight">\(\mathrm d\lambda = \boldsymbol\varphi^{\mathsf T}(\mathrm d\mathbf K - \lambda\,\mathrm d\mathbf M)
+\boldsymbol\varphi\)</span> and the bordered system <a class="reference internal" href="eigenproblems.html#equation-eq-ep-bordered">(4)</a> for the mode <a class="footnote-reference brackets" href="#footcite-nelson1976" id="id5" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a>; for a simple
+complex eigenvalue, <span class="math notranslate nohighlight">\(\mathrm d\lambda = -\boldsymbol\psi^{\mathsf T}\mathrm d\mathbf T\,\boldsymbol\varphi\)</span> and
+<a class="reference internal" href="eigenproblems.html#equation-eq-ep-complex-derivative">(7)</a> <a class="footnote-reference brackets" href="#footcite-andrew1993" id="id6" role="doc-noteref"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></a>. Their properties:</p>
+<ul class="simple">
+<li><p>the forward solvers (ARPACK, LAPACK, LOBPCG) are never differentiated; the rule is a <code class="docutils literal notranslate"><span class="pre">jax.custom_jvp</span></code> that JAX
+transposes for the reverse mode and differentiates again for second derivatives;</p></li>
+<li><p>the bordered factorizations sit inside the solve of a <code class="docutils literal notranslate"><span class="pre">custom_linear_solve</span></code>, so that a frequency gradient makes
+none (<code class="docutils literal notranslate"><span class="pre">tests/test_modal.py::test_frequency_gradient_uses_no_eigenvector_factorizations</span></code>); with Lanczos, the <span class="math notranslate nohighlight">\(k\)</span>
+bordered systems are solved together, so that reading one mode pays all <span class="math notranslate nohighlight">\(k\)</span> factorizations;</p></li>
+<li><p><strong>repeated eigenvalues</strong>: the eigenvector derivatives are undefined. A differentiated call warns when two computed
+eigenvalues are closer than <span class="math notranslate nohighlight">\(10^{-8}\)</span> (relative). The audit of 2026-12-15 measured, on the square cantilever of the
+getting-started guide (a pair of bending modes): eigenvalue derivatives right (the derivative in the density to
+<span class="math notranslate nohighlight">\(10^{-16}\)</span>, a perturbation that keeps the symmetry), but <code class="docutils literal notranslate"><span class="pre">&quot;lanczos&quot;</span></code> raising <code class="docutils literal notranslate"><span class="pre">SingularMatrixError</span></code> for a mode
+derivative, also of the simple mode beside the pair (its message blames the boundary conditions, while the
+singular matrix is the bordered system), and <code class="docutils literal notranslate"><span class="pre">&quot;dense&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;lobpcg&quot;</span></code> returning finite numbers with no meaning.</p></li>
+</ul>
+</section>
+<section id="th-ad-transient">
+<span id="time-integration"></span><h2>Time integration<a class="headerlink" href="#th-ad-transient" title="Link to this heading">#</a></h2>
+<p>The transient analysis is a <code class="docutils literal notranslate"><span class="pre">diffrax.diffeqsolve</span></code> whose solver is the scheme of <a class="reference internal" href="time_integration.html"><span class="doc">Time integration</span></a>; Diffrax
+owns the loop, the saves and the adjoints. <code class="docutils literal notranslate"><span class="pre">transient_settings(derivatives=...)</span></code>
+(<a class="reference internal" href="../api/analysis.html#dyna_jax.analysis.DERIVATIVES" title="dyna_jax.analysis.DERIVATIVES"><code class="xref py py-data docutils literal notranslate"><span class="pre">DERIVATIVES</span></code></a>) chooses the adjoint:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 14.0%" />
+<col style="width: 30.0%" />
+<col style="width: 56.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">derivatives</span></code></p></th>
+<th class="head"><p>Diffrax adjoint</p></th>
+<th class="head"><p>Use and cost</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;reverse&quot;</span></code> (default)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">RecursiveCheckpointAdjoint(checkpoints)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">jax.grad</span></code>. Binomial checkpointing <a class="footnote-reference brackets" href="#footcite-griewank2008" id="id7" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>: <span class="math notranslate nohighlight">\(\lfloor\sqrt{2n}\rfloor\)</span> checkpoints for <span class="math notranslate nohighlight">\(n\)</span> steps
+known before the solve, 447 when unknown (central differences, adaptive solvers), capped so that they hold at most
+1 GiB (<code class="docutils literal notranslate"><span class="pre">CHECKPOINT_BYTES</span></code>); the memory is bounded and the steps are recomputed</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;forward&quot;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ForwardMode</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">jax.jvp</span></code>, <code class="docutils literal notranslate"><span class="pre">jax.jacfwd</span></code>, <a class="reference internal" href="../api/generated/dyna_jax.doe.run.html#dyna_jax.doe.run" title="dyna_jax.doe.run"><code class="xref py py-func docutils literal notranslate"><span class="pre">run()</span></code></a> with <code class="docutils literal notranslate"><span class="pre">gradients=True</span></code>; a forward derivative of the reverse
+adjoint is refused by JAX (a <code class="docutils literal notranslate"><span class="pre">custom_vjp</span></code> under <code class="docutils literal notranslate"><span class="pre">jvp</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;both&quot;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DirectAdjoint</span></code></p></td>
+<td><p>second derivatives (<code class="docutils literal notranslate"><span class="pre">jax.jacfwd(jax.grad(...))</span></code>); needs the number of steps before the solve: refused with central
+differences and adaptive solvers</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">BacksolveAdjoint</span></code> (the continuous adjoint) is refused: the structural schemes have no adjoint equation of their own,
+and the state holds the forces of the step. The derivative is that of the discrete trajectory, the “discretize, then
+differentiate” adjoint <a class="footnote-reference brackets" href="#footcite-giles2008" id="id8" role="doc-noteref"><span class="fn-bracket">[</span>6<span class="fn-bracket">]</span></a>. Inside a step, the step matrix is factorized without gradient once per
+step size and the step solves the matrix built again from the leaves, so that <a class="reference internal" href="#equation-eq-ad-linear">(2)</a> applies; with
+contact, each implicit step is a static equilibrium differentiated by <a class="reference internal" href="#equation-eq-ad-ift">(3)</a> inside the checkpointed
+adjoint. The step of central differences (Irons’ bound) and the step sizes of adaptive solvers are under
+<code class="docutils literal notranslate"><span class="pre">stop_gradient</span></code>: the <strong>number of steps carries no derivative</strong>.</p>
+<p>The memory of the default checkpoints is bounded whatever the window: XLA’s memory analysis gives 11.7 MiB of
+temporaries for the gradient over <span class="math notranslate nohighlight">\(10^3\)</span> and over <span class="math notranslate nohighlight">\(10^4\)</span> explicit steps with 447 checkpoints, 1.3 MiB with 10, and
+28.6 MiB over <span class="math notranslate nohighlight">\(10^4\)</span> generalized-alpha steps with <span class="math notranslate nohighlight">\(\lfloor\sqrt{2\cdot10^4}\rfloor = 141\)</span>
+(<code class="docutils literal notranslate"><span class="pre">tests/test_transient_batches.py::test_the_memory_of_the_gradient_is_bounded_by_the_checkpoints</span></code>). Through impacts
+and friction, the gradient of a generalized-alpha window of 100 steps through the first impact of a thrown block
+agrees with central differences of the analysis to <span class="math notranslate nohighlight">\(3.1\times10^{-6}\)</span> (modulus), <span class="math notranslate nohighlight">\(5.8\times10^{-9}\)</span> (friction
+coefficient) and <span class="math notranslate nohighlight">\(2.3\times10^{-6}\)</span> (weights of a neural network correcting the model), within tolerances
+<span class="math notranslate nohighlight">\(10^{-5}\)</span>, <span class="math notranslate nohighlight">\(10^{-8}\)</span>, <span class="math notranslate nohighlight">\(5\times10^{-5}\)</span>
+(<code class="docutils literal notranslate"><span class="pre">tests/test_transient_batches.py::test_the_gradients_through_impacts_and_friction_in_implicit</span></code>).</p>
+<p><strong>The frequency response</strong> (<a class="reference internal" href="frequency_response.html"><span class="doc">Frequency response</span></a>) maps the frequencies by <code class="docutils literal notranslate"><span class="pre">jax.lax.map</span></code> with <code class="docutils literal notranslate"><span class="pre">jax.checkpoint</span></code>
+around each one: the reverse mode factorizes each frequency again rather than keep every factorization (two
+factorizations and two solves per frequency in reverse, one and two in forward).</p>
+</section>
+<section id="th-ad-nonsmooth">
+<span id="non-smooth-points"></span><h2>Non-smooth points<a class="headerlink" href="#th-ad-nonsmooth" title="Link to this heading">#</a></h2>
+<p>The discrete solution is only piecewise smooth where the model switches: a contact pair opens or closes, a pair
+sticks or slides. The derivative returned is the derivative of the <strong>final active set</strong>
+(the statuses of the converged solution), a one-sided derivative at a switch:</p>
+<div class="math notranslate nohighlight" id="equation-eq-ad-active-set">
+<span class="eqno">(4)<a class="headerlink" href="#equation-eq-ad-active-set" title="Link to this equation">#</a></span>\[\frac{\partial\mathbf u}{\partial\boldsymbol\theta}\bigg|_{\mathcal A} = -\mathbf J_{\mathcal A}^{-1}
+\frac{\partial\mathbf R_{\mathcal A}}{\partial\boldsymbol\theta},\]</div>
+<p><span class="math notranslate nohighlight">\(\mathcal A\)</span> the set of closed (stuck, sliding) pairs at the root. A pair exactly at <span class="math notranslate nohighlight">\(g = 0\)</span>
+counts as open (zero force, zero stiffness); a pair exactly on Coulomb’s disc counts as sliding; statuses are
+integers without derivative. In the documentation audit of 2026-12-15 (pressed block, penalty), <span class="math notranslate nohighlight">\(\partial P/\partial
+z\)</span> was <span class="math notranslate nohighlight">\(-1.017\times10^6\)</span> at an approach of <span class="math notranslate nohighlight">\(10^{-9}\)</span> and <span class="math notranslate nohighlight">\(0\)</span> at a separation of <span class="math notranslate nohighlight">\(10^{-9}\)</span>: the kink is seen from one
+side at a time. Finite-difference checks therefore keep both ends of the difference in one active set. Other
+non-smooth points: <code class="docutils literal notranslate"><span class="pre">principal</span></code> stresses are differentiable only where the three values are distinct; the von Mises
+stress has a safe square root (a finite gradient everywhere, a kink at a hydrostatic stress); the eigenvector
+derivatives at repeated eigenvalues
+(<a class="reference internal" href="#th-ad-eigen"><span class="std std-ref">Eigenproblems</span></a>).</p>
+</section>
+<section id="th-ad-shape">
+<span id="shape-derivatives"></span><h2>Shape derivatives<a class="headerlink" href="#th-ad-shape" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../api/generated/dyna_jax.model.Structure.html#dyna_jax.model.Structure.with_nodes" title="dyna_jax.model.Structure.with_nodes"><code class="xref py py-meth docutils literal notranslate"><span class="pre">with_nodes()</span></code></a> returns the same structure on new node coordinates <span class="math notranslate nohighlight">\(\mathbf X\)</span>
+(<code class="docutils literal notranslate"><span class="pre">[n_nodes,</span> <span class="pre">3]</span></code>, or <code class="docutils literal notranslate"><span class="pre">[n_nodes,</span> <span class="pre">2]</span></code> for planar models), recomputing in JAX the gradients of the shape functions and the
+volume weights of every cell, the radii of axisymmetry, the contact geometry (gaps, normals, weights), the load
+geometry (facet areas and normals, nodal volumes) and the lumped masses. Every analysis then differentiates in
+<span class="math notranslate nohighlight">\(\mathbf X\)</span>, the discrete form of a shape derivative with the mesh moving with the boundary. What stays fixed: the
+contact pairs and their parent coordinates, the arms and weights of connections, the weights and offsets of bonds, the
+directions of cylindrical frames (moved nodes of these are refused when concrete, said at WARNING level when traced),
+and a gap given explicitly (its shape derivative is zero).</p>
+</section>
+<section id="th-ad-static">
+<span id="what-is-not-differentiated"></span><h2>What is not differentiated<a class="headerlink" href="#th-ad-static" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 66.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Input or step</p></th>
+<th class="head"><p>Why, and what to do instead</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>the mesh, the regions, <code class="docutils literal notranslate"><span class="pre">Setup.build</span></code>, <code class="docutils literal notranslate"><span class="pre">exchange.read_deck</span></code>, the viewer</p></td>
+<td><p>host NumPy: topology is static; a change builds again</p></td>
+</tr>
+<tr class="row-odd"><td><p>integers and choices: <code class="docutils literal notranslate"><span class="pre">n_modes</span></code>, <code class="docutils literal notranslate"><span class="pre">steps</span></code>, <code class="docutils literal notranslate"><span class="pre">substeps</span></code>, <code class="docutils literal notranslate"><span class="pre">checkpoints</span></code>, <code class="docutils literal notranslate"><span class="pre">max_steps</span></code>, <code class="docutils literal notranslate"><span class="pre">chunk</span></code>, methods, backends</p></td>
+<td><p>static arguments; a traced value raises JAX’s own error</p></td>
+</tr>
+<tr class="row-even"><td><p>factorizations, preconditioners, <span class="math notranslate nohighlight">\(|\mathbf K|\)</span>, the default modal shift, the stable step, adaptive step sizes,
+the candidate search of large sliding</p></td>
+<td><p>under <code class="docutils literal notranslate"><span class="pre">stop_gradient</span></code> by construction: only the solves and the roots carry derivatives</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/dyna_jax.reduction.static_basis.html#dyna_jax.reduction.static_basis" title="dyna_jax.reduction.static_basis"><code class="xref py py-func docutils literal notranslate"><span class="pre">static_basis()</span></code></a>, <a class="reference internal" href="../api/generated/dyna_jax.reduction.concatenate_basis.html#dyna_jax.reduction.concatenate_basis" title="dyna_jax.reduction.concatenate_basis"><code class="xref py py-func docutils literal notranslate"><span class="pre">concatenate_basis()</span></code></a>,
+<a class="reference internal" href="../api/generated/dyna_jax.reduction.reduce.html#dyna_jax.reduction.reduce" title="dyna_jax.reduction.reduce"><code class="xref py py-func docutils literal notranslate"><span class="pre">reduce()</span></code></a> of a structure, <code class="docutils literal notranslate"><span class="pre">modal_analysis(cache=...)</span></code></p></td>
+<td><p>host steps (NumPy, SciPy): they <strong>raise under a trace</strong> (<code class="docutils literal notranslate"><span class="pre">jax.jit</span></code>, <code class="docutils literal notranslate"><span class="pre">jax.vmap</span></code>, <code class="docutils literal notranslate"><span class="pre">jax.grad</span></code>). The basis carries no
+derivative, and a reduced model freezes the values of its materials, elements and damping
+(<code class="docutils literal notranslate"><span class="pre">dyna_jax.reduction.reduced.FROZEN</span></code>). Its live values (loads, friction, gap, penalty, drive) stay
+differentiable; to differentiate in a modulus, project differentiable matrices,
+<code class="docutils literal notranslate"><span class="pre">jax.jacfwd(lambda</span> <span class="pre">E:</span> <span class="pre">reduce(basis,</span> <span class="pre">structure.stiffness({&quot;steel.E&quot;:</span> <span class="pre">E})))</span></code> (<a class="reference internal" href="reduction.html"><span class="doc">Model reduction</span></a>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="th-ad-second">
+<span id="second-derivatives"></span><h2>Second derivatives<a class="headerlink" href="#th-ad-second" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 30.0%" />
+<col style="width: 30.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Analysis</p></th>
+<th class="head"><p>forward over reverse (<code class="docutils literal notranslate"><span class="pre">jax.hessian</span></code>)</p></th>
+<th class="head"><p>reverse over reverse</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>linear static and load paths without history; Lagrange contact, even with friction along a path</p></td>
+<td><p>yes</p></td>
+<td><p>yes (tested)</p></td>
+</tr>
+<tr class="row-odd"><td><p>a load path with friction (penalty or augmented)</p></td>
+<td><p>yes</p></td>
+<td><p>fails in JAX’s partial evaluation of the scan</p></td>
+</tr>
+<tr class="row-even"><td><p>eigenvalues, modes (simple), complex modes, harmonic responses</p></td>
+<td><p>yes (tested)</p></td>
+<td><p>not tested</p></td>
+</tr>
+<tr class="row-odd"><td><p>transient, generalized-alpha</p></td>
+<td><p>with <code class="docutils literal notranslate"><span class="pre">derivatives=&quot;both&quot;</span></code> only</p></td>
+<td><p>not tested</p></td>
+</tr>
+<tr class="row-even"><td><p>transient, central differences or adaptive Diffrax solvers</p></td>
+<td><p>no (<code class="docutils literal notranslate"><span class="pre">&quot;both&quot;</span></code> refused)</p></td>
+<td><p>no</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">doe.run(gradients=True)</span></code></p></td>
+<td><p>first order only (<code class="docutils literal notranslate"><span class="pre">jax.jacfwd</span></code>)</p></td>
+<td><p>no</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The safe recipe is <code class="docutils literal notranslate"><span class="pre">jax.jacfwd(jax.grad(f))</span></code>, with <code class="docutils literal notranslate"><span class="pre">derivatives=&quot;both&quot;</span></code> for a transient.</p>
+<div class="dj-differentiable admonition">
+<p class="admonition-title">Differentiability</p>
+<p>The per-entry summary of <code class="docutils literal notranslate"><span class="pre">jax.jit</span></code>, <code class="docutils literal notranslate"><span class="pre">jax.vmap</span></code>, <code class="docutils literal notranslate"><span class="pre">jax.grad</span></code>, <code class="docutils literal notranslate"><span class="pre">jax.jvp</span></code> and second derivatives of every public function
+is the table of <a class="reference internal" href="../api/transformations.html"><span class="doc">JAX transformations of the public entries</span></a>. A failed transient case with <code class="docutils literal notranslate"><span class="pre">throw=False</span></code> gives NaN values and NaN
+derivatives with its status; with the default <code class="docutils literal notranslate"><span class="pre">throw=True</span></code> it raises.</p>
+</div>
+</section>
+<section id="th-ad-verification">
+<span id="how-derivatives-are-verified"></span><h2>How derivatives are verified<a class="headerlink" href="#th-ad-verification" title="Link to this heading">#</a></h2>
+<p>Three kinds of checks, each stating its tolerance and measured figure in its docstring:</p>
+<ol class="arabic simple">
+<li><p><strong>Closed-form identities</strong>, exact for the discrete model: homogeneity <span class="math notranslate nohighlight">\(E\,\partial\mathbf u/\partial E = -\mathbf
+u\)</span> of linear elasticity; <span class="math notranslate nohighlight">\(\partial\lambda/\partial\rho = -\lambda/\rho\)</span>; <span class="math notranslate nohighlight">\(E\,\partial P/\partial E = P\)</span> for penalty
+contact (the penalty scales with <span class="math notranslate nohighlight">\(E\)</span>); <span class="math notranslate nohighlight">\(\sum_c E_c\,\partial w/\partial E_c = -w\)</span> for a field of moduli; full
+sliding <span class="math notranslate nohighlight">\(\partial(Q/P)/\partial\mu = 1\)</span>. They hold to <span class="math notranslate nohighlight">\(10^{-11}\)</span>-<span class="math notranslate nohighlight">\(10^{-16}\)</span>.</p></li>
+<li><p><strong>Forward against reverse</strong> (<code class="docutils literal notranslate"><span class="pre">jax.jvp</span></code> against <code class="docutils literal notranslate"><span class="pre">jax.grad</span></code>, <code class="docutils literal notranslate"><span class="pre">jax.jacfwd</span></code> against <code class="docutils literal notranslate"><span class="pre">jax.jacrev</span></code>): the two
+transpositions of the same rule agree to round-off.</p></li>
+<li><p><strong>Central finite differences</strong> of the whole analysis, step <span class="math notranslate nohighlight">\(h\)</span> relative. Their error is bounded by
+<div class="math notranslate nohighlight">
+\[\left|\frac{F(\theta + h) - F(\theta - h)}{2h} - F'(\theta)\right| \lesssim \frac{h^2}{6}|F'''| +
+\frac{\varepsilon_{\text{solver}}\,|F|}{h},\]</div>
+ (eq-ad-fd)
+the second term the tolerance of the solver over the step: at <code class="docutils literal notranslate"><span class="pre">tol=1e-10</span></code> and <span class="math notranslate nohighlight">\(h = 10^{-4}\)</span> to <span class="math notranslate nohighlight">\(10^{-6}\)</span> the
+agreement cannot pass <span class="math notranslate nohighlight">\(10^{-6}\)</span> to <span class="math notranslate nohighlight">\(10^{-4}\)</span> of the derivative, so the tests tighten <code class="docutils literal notranslate"><span class="pre">tol</span></code> to <span class="math notranslate nohighlight">\(10^{-12}\)</span> or
+<span class="math notranslate nohighlight">\(10^{-13}\)</span> and keep both ends in one active set.</p></li>
+</ol>
+<p>The verification pages (<a class="reference internal" href="../verification/gradients.html"><span class="doc">Verification of the gradients</span></a>) collect these checks per analysis.</p>
+</section>
+<section id="limits">
+<h2>Limits<a class="headerlink" href="#limits" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>The derivatives are those of the discrete solution at the converged tolerance: a loose tolerance (Newton <code class="docutils literal notranslate"><span class="pre">tol</span></code>,
+<code class="docutils literal notranslate"><span class="pre">contact_tol</span></code>) is a loose derivative.</p></li>
+<li><p>Non-smooth points give the derivative of the final active set; there is no generalized (Clarke) derivative and no
+smoothing of the contact laws.</p></li>
+<li><p>Eigenvector derivatives need simple eigenvalues; mode derivatives with Lanczos raise when the computed set holds a
+repeated pair.</p></li>
+<li><p>No derivative crosses a reduction (the basis is a host step), the topology, an integer or a step count.</p></li>
+<li><p>Reverse over reverse along a path with friction (penalty, augmented) fails; second derivatives of a transient
+need <code class="docutils literal notranslate"><span class="pre">derivatives=&quot;both&quot;</span></code>.</p></li>
+</ul>
+</section>
+<section id="implementation-and-examples">
+<h2>Implementation and examples<a class="headerlink" href="#implementation-and-examples" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Files: <code class="docutils literal notranslate"><span class="pre">dyna_jax/linalg/factorization.py</span></code>, <code class="docutils literal notranslate"><span class="pre">dyna_jax/linalg/dense.py</span></code> (solves), <code class="docutils literal notranslate"><span class="pre">dyna_jax/analysis/static.py</span></code>
+(<code class="docutils literal notranslate"><span class="pre">_equilibrium</span></code>, <code class="docutils literal notranslate"><span class="pre">_balanced</span></code>, the path), <code class="docutils literal notranslate"><span class="pre">dyna_jax/linalg/eigen.py</span></code>,
+<code class="docutils literal notranslate"><span class="pre">dyna_jax/linalg/eigen_complex.py</span></code>, <code class="docutils literal notranslate"><span class="pre">dyna_jax/analysis/transient.py</span></code> (<code class="docutils literal notranslate"><span class="pre">_adjoint</span></code>),
+<code class="docutils literal notranslate"><span class="pre">dyna_jax/integrators/_system.py</span></code>, <code class="docutils literal notranslate"><span class="pre">dyna_jax/model/structure.py</span></code> (<code class="docutils literal notranslate"><span class="pre">with_nodes</span></code>), <code class="docutils literal notranslate"><span class="pre">dyna_jax/linalg/_devices.py</span></code>
+(host callbacks).</p></li>
+<li><p>Public entries: <a class="reference internal" href="../api/generated/dyna_jax.analysis.static_analysis.html#dyna_jax.analysis.static_analysis" title="dyna_jax.analysis.static_analysis"><code class="xref py py-func docutils literal notranslate"><span class="pre">static_analysis()</span></code></a>, <a class="reference internal" href="../api/generated/dyna_jax.analysis.transient_settings.html#dyna_jax.analysis.transient_settings" title="dyna_jax.analysis.transient_settings"><code class="xref py py-func docutils literal notranslate"><span class="pre">transient_settings()</span></code></a>
+(<a class="reference internal" href="../api/analysis.html#dyna_jax.analysis.DERIVATIVES" title="dyna_jax.analysis.DERIVATIVES"><code class="xref py py-data docutils literal notranslate"><span class="pre">DERIVATIVES</span></code></a>), <a class="reference internal" href="../api/generated/dyna_jax.analysis.modal_analysis.html#dyna_jax.analysis.modal_analysis" title="dyna_jax.analysis.modal_analysis"><code class="xref py py-func docutils literal notranslate"><span class="pre">modal_analysis()</span></code></a>,
+<a class="reference internal" href="../api/generated/dyna_jax.linalg.factorize.html#dyna_jax.linalg.factorize" title="dyna_jax.linalg.factorize"><code class="xref py py-func docutils literal notranslate"><span class="pre">factorize()</span></code></a>, <a class="reference internal" href="../api/generated/dyna_jax.model.Structure.html#dyna_jax.model.Structure.with_nodes" title="dyna_jax.model.Structure.with_nodes"><code class="xref py py-meth docutils literal notranslate"><span class="pre">with_nodes()</span></code></a>,
+<a class="reference internal" href="../api/generated/dyna_jax.doe.run.html#dyna_jax.doe.run" title="dyna_jax.doe.run"><code class="xref py py-func docutils literal notranslate"><span class="pre">run()</span></code></a>.</p></li>
+<li><p>Examples and guides: <a class="reference internal" href="../getting_started/why_differentiable.html"><span class="doc">Why a differentiable solver?</span></a>,
+<a class="reference internal" href="../getting_started/first_steps/plot_03_first_gradient.html"><span class="doc">Your first gradient</span></a>,
+<a class="reference internal" href="../learn/plot_10_automatic_differentiation.html"><span class="doc">Automatic differentiation: JAX for the mechanician</span></a>, <a class="reference internal" href="../learn/plot_11_sensitivity_analysis.html"><span class="doc">Sensitivity analysis: where a cantilever is sensitive</span></a>,
+<a class="reference internal" href="../user_guide/differentiation.html"><span class="doc">Differentiation</span></a>, <a class="reference internal" href="../developer/gradients.html"><span class="doc">Implementing gradients</span></a>, <a class="reference internal" href="../verification/gradients.html"><span class="doc">Verification of the gradients</span></a>.</p></li>
+</ul>
+<p>.. rubric:: References</p>
+<div class="docutils container" id="id9">
+</div>
+</section>
+</section>
+<hr class="footnotes docutils" />
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="footcite-griewank2008" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id1">1</a>,<a role="doc-backlink" href="#id3">2</a>,<a role="doc-backlink" href="#id7">3</a>)</span>
+<p>Andreas Griewank and Andrea Walther. <em>Evaluating Derivatives: Principles and Techniques of Algorithmic Differentiation</em>. SIAM, Philadelphia, 2 edition, 2008.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-kidger2021" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">2</a><span class="fn-bracket">]</span></span>
+<p>Patrick Kidger. <em>On Neural Differential Equations</em>. PhD thesis, University of Oxford, 2021.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-blondel2022" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id4">3</a><span class="fn-bracket">]</span></span>
+<p>Mathieu Blondel, Quentin Berthet, Marco Cuturi, Roy Frostig, Stephan Hoyer, Felipe Llinares-López, Fabian Pedregosa, and Jean-Philippe Vert. Efficient and modular implicit differentiation. In <em>Advances in Neural Information Processing Systems</em>, volume 35. 2022.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-nelson1976" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id5">4</a><span class="fn-bracket">]</span></span>
+<p>Richard B. Nelson. Simplified calculation of eigenvector derivatives. <em>AIAA Journal</em>, 14(9):1201–1205, 1976.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-andrew1993" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id6">5</a><span class="fn-bracket">]</span></span>
+<p>Alan L. Andrew, King-Wah Eric Chu, and Peter Lancaster. Derivatives of eigenvalues and eigenvectors of matrix functions. <em>SIAM Journal on Matrix Analysis and Applications</em>, 1993.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-giles2008" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id8">6</a><span class="fn-bracket">]</span></span>
+<p>Mike B. Giles. Collected matrix derivative results for forward and reverse mode algorithmic differentiation. In <em>Advances in Automatic Differentiation</em>, volume 64 of Lecture Notes in Computational Science and Engineering, pages 35–44. Springer, Berlin, 2008.</p>
+</aside>
+</aside>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="reduction.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Model reduction</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="inverse_problems.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Inverse problems and designs of experiments</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-ad-principles">Principles</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-ad-modes">Forward and reverse modes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-ad-linear">Linear solves</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-ad-implicit">Static equilibria: the implicit function theorem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-ad-paths">Load paths and histories</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-ad-eigen">Eigenproblems</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-ad-transient">Time integration</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-ad-nonsmooth">Non-smooth points</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-ad-shape">Shape derivatives</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-ad-static">What is not differentiated</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-ad-second">Second derivatives</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-ad-verification">How derivatives are verified</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#limits">Limits</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#implementation-and-examples">Implementation and examples</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Sacha Durain.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 19 Dec 2026.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

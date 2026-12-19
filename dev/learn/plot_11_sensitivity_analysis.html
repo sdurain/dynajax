@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Sensitivity analysis: where a cantilever is sensitive &#8212; DynaJAX</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/dynajax.css?v=f5b3d650" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>window.MathJax = {"tex": {"macros": {"bm": ["\\boldsymbol{#1}", 1], "K": "\\mathbf{K}", "M": "\\mathbf{M}", "C": "\\mathbf{C}", "uu": "\\mathbf{u}", "ff": "\\mathbf{f}", "dd": "\\mathrm{d}", "grad": "\\nabla", "tr": "\\operatorname{tr}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/plot_11_sensitivity_analysis';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://sdurain.github.io/dynajax/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://sdurain.github.io/dynajax/dev/learn/plot_11_sensitivity_analysis.html" />
+    <link rel="icon" href="../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="A first inverse problem: the modulus and the density of a cantilever" href="plot_12_first_inverse_problem.html" />
+    <link rel="prev" title="Automatic differentiation: JAX for the mechanician" href="plot_10_automatic_differentiation.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="dev" />
+    <meta name="docbuild:last-update" content="19 Dec 2026"/>
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs..."
+         aria-label="Search the docs..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo-light.svg" class="logo__image only-light" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+    <img src="../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+  
+  
+    <p class="title logo__title">DynaJAX</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">DynaJAX 101</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="plot_01_fem_in_one_dimension.html">1. The finite element method in one dimension</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_02_meshes_and_elements.html">2. Meshes and elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_03_shape_functions_and_quadrature.html">3. Shape functions and quadrature</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_04_materials_as_energies.html">4. Materials as energies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_05_boundary_conditions_and_loads.html">5. Boundary conditions and loads</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_06_assembly.html">6. Assembly: the stiffness and mass matrices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_07_static_analysis.html">Static analysis: a cantilever, its convergence and its reactions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_08_modal_analysis.html">Modal analysis: the free vibrations of a cantilever</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_09_structural_dynamics.html">Structural dynamics: a step load, damping, time steps and a frequency response</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_10_automatic_differentiation.html">Automatic differentiation: JAX for the mechanician</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Sensitivity analysis: where a cantilever is sensitive</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_12_first_inverse_problem.html">A first inverse problem: the modulus and the density of a cantilever</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/guide.html">The whole API on one model</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../tutorials/index.html" class="nav-link">Tutorials</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">DynaJAX 101</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Sensitivity analysis: where a cantilever is sensitive</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <div class="sphx-glr-download-link-note admonition note">
+<p class="admonition-title">Note</p>
+<p><a class="reference internal" href="#sphx-glr-download-learn-plot-11-sensitivity-analysis-py"><span class="std std-ref">Go to the end</span></a>
+to download the full example code.</p>
+</div>
+<section class="sphx-glr-example-title" id="sensitivity-analysis-where-a-cantilever-is-sensitive">
+<span id="sphx-glr-learn-plot-11-sensitivity-analysis-py"></span><h1>Sensitivity analysis: where a cantilever is sensitive<a class="headerlink" href="#sensitivity-analysis-where-a-cantilever-is-sensitive" title="Link to this heading">#</a></h1>
+<p class="dj-meta"><span class="dj-badge dj-level-intermediate">Intermediate</span> <span class="dj-badge dj-domain">Sensitivity analysis</span> <span class="dj-badge dj-domain">Linear elasticity</span> <span class="dj-badge dj-domain">Modal analysis</span> <span class="dj-badge dj-feature">jax.grad</span> <span class="dj-badge dj-runtime">CPU time about 15 s</span></p>
+<p>The derivatives of a static deflection and of the first natural frequency of a cantilever with respect to a
+Young’s modulus and a density <em>per cell</em>: maps of sensitivity from one reverse pass each, checked by the identities
+of homogeneity (<span class="math notranslate nohighlight">\(\sum_c E_c\,\partial J/\partial E_c = -J\)</span>, <span class="math notranslate nohighlight">\(\partial f/\partial\rho = -f/(2\rho)\)</span>),
+by finite differences, and against the energy distributions of beam theory; and what they cost.</p>
+<section id="learning-objectives">
+<h2>Learning objectives<a class="headerlink" href="#learning-objectives" title="Link to this heading">#</a></h2>
+<p>After this chapter you can</p>
+<ul class="simple">
+<li><p>give a named value as a field, one value per cell, and differentiate an analysis with respect to every
+entry of it;</p></li>
+<li><p>compute the sensitivity map of a static response and of a natural frequency with <code class="docutils literal notranslate"><span class="pre">jax.grad</span></code>;</p></li>
+<li><p>check a sensitivity map by an exact identity, by finite differences, and against a closed form;</p></li>
+<li><p>read a sensitivity map physically (strain energy, modal strain energy, modal kinetic energy);</p></li>
+<li><p>compare the cost of one reverse pass with that of finite differences cell by cell.</p></li>
+</ul>
+</section>
+<section id="prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading">#</a></h2>
+<p>Chapters 1 to 6 (<a class="reference internal" href="plot_01_fem_in_one_dimension.html"><span class="doc">1. The finite element method in one dimension</span></a> to <a class="reference internal" href="plot_06_assembly.html"><span class="doc">6. Assembly: the stiffness and mass matrices</span></a>) for the model,
+<a class="reference internal" href="plot_07_static_analysis.html"><span class="doc">Static analysis: a cantilever, its convergence and its reactions</span></a> and <a class="reference internal" href="plot_08_modal_analysis.html"><span class="doc">Modal analysis: the free vibrations of a cantilever</span></a> for the two analyses, and
+<a class="reference internal" href="plot_10_automatic_differentiation.html"><span class="doc">Automatic differentiation: JAX for the mechanician</span></a> for <code class="docutils literal notranslate"><span class="pre">jax.grad</span></code>, the adjoint and the cost of the two modes.</p>
+</section>
+<section id="physical-problem">
+<h2>Physical problem<a class="headerlink" href="#physical-problem" title="Link to this heading">#</a></h2>
+<p>The steel cantilever of chapters 8 to 10 (<span class="math notranslate nohighlight">\(1 \times 0.05 \times 0.025\)</span> m, clamped, 1 kN at the tip). If
+the steel were a little stiffer, or a little lighter, in one small region, how would its tip deflection and its
+first natural frequency change? The answer, a number per region, tells a designer where to add or remove
+material, and an analyst which parameters a measurement can identify.</p>
+</section>
+<section id="mathematical-formulation">
+<h2>Mathematical formulation<a class="headerlink" href="#mathematical-formulation" title="Link to this heading">#</a></h2>
+<p>Give each cell <span class="math notranslate nohighlight">\(c\)</span> its own modulus <span class="math notranslate nohighlight">\(E_c\)</span> and density <span class="math notranslate nohighlight">\(\rho_c\)</span>: the stiffness and the mass are
+sums of cell matrices proportional to them, <span class="math notranslate nohighlight">\(\mathbf K = \sum_c E_c\,\mathbf K_c^{(1)}\)</span> and
+<span class="math notranslate nohighlight">\(\mathbf M = \sum_c \rho_c\,\mathbf M_c^{(1)}\)</span>.</p>
+<p><strong>The deflection</strong> <span class="math notranslate nohighlight">\(J = \mathbf a^{\mathsf T}\mathbf u\)</span> under the tip load <span class="math notranslate nohighlight">\(\mathbf f = P\mathbf a\)</span>.
+By the adjoint formula of chapter 10, with <span class="math notranslate nohighlight">\(\boldsymbol\lambda = \mathbf u/P\)</span> (the load reads the output),</p>
+<div class="math notranslate nohighlight">
+\[\frac{\partial J}{\partial E_c} = -\boldsymbol\lambda^{\mathsf T}\frac{\partial\mathbf K}{\partial E_c}
+\mathbf u = -\frac{2\,U_c}{P\,E_c}, \qquad \sum_c E_c\frac{\partial J}{\partial E_c} = -J,\]</div>
+<p>with <span class="math notranslate nohighlight">\(U_c\)</span> the strain energy of cell <span class="math notranslate nohighlight">\(c\)</span>: the map is the distribution of strain energy, and the sum
+is Euler’s identity for <span class="math notranslate nohighlight">\(J\)</span>, homogeneous of degree <span class="math notranslate nohighlight">\(-1\)</span> in the moduli.</p>
+<p><strong>The frequency</strong> <span class="math notranslate nohighlight">\(f = \sqrt\lambda/(2\pi)\)</span> of a mass-normalized mode <span class="math notranslate nohighlight">\(\boldsymbol\varphi\)</span>
+<a class="footnote-reference brackets" href="#footcite-fox1968" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>:</p>
+<div class="math notranslate nohighlight">
+\[\frac{\partial\lambda}{\partial E_c} = \boldsymbol\varphi^{\mathsf T}\frac{\partial\mathbf K}{\partial E_c}
+\boldsymbol\varphi, \qquad
+\frac{\partial\lambda}{\partial\rho_c} = -\lambda\,\boldsymbol\varphi^{\mathsf T}
+\frac{\partial\mathbf M}{\partial\rho_c}\boldsymbol\varphi, \qquad
+\sum_c E_c\frac{\partial f}{\partial E_c} = \frac f2, \quad
+\sum_c \rho_c\frac{\partial f}{\partial\rho_c} = -\frac f2,\]</div>
+<p>the modal strain energy and the modal kinetic energy of each cell; for a uniform density
+<span class="math notranslate nohighlight">\(\mathrm df/\mathrm d\rho = -f/(2\rho)\)</span>. These formulas hold for a simple eigenvalue: a repeated one (a
+square section) has no derivative of its modes, which is why the section is rectangular.</p>
+<p><strong>Beam theory</strong> gives the distributions along the axis: the strain energy per unit length of a Timoshenko
+beam under a tip load, <span class="math notranslate nohighlight">\(P^2 (L - x)^2/(2EI) + P^2/(2\kappa G A)\)</span>; and for the first mode of an
+Euler-Bernoulli beam, a modal strain energy proportional to <span class="math notranslate nohighlight">\(\varphi''(x)^2\)</span> and a modal kinetic energy
+to <span class="math notranslate nohighlight">\(\varphi(x)^2\)</span> (chapter 8 gives <span class="math notranslate nohighlight">\(\varphi\)</span>).</p>
+</section>
+<section id="model-description">
+<h2>Model description<a class="headerlink" href="#model-description" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Geometry and material: <span class="math notranslate nohighlight">\(1 \times 0.05 \times 0.025\)</span> m, steel (<span class="math notranslate nohighlight">\(E = 210\)</span> GPa, <span class="math notranslate nohighlight">\(\nu = 0.3\)</span>,
+<span class="math notranslate nohighlight">\(\rho = 7850\)</span> kg/m<sup>3</sup>), clamped at <span class="math notranslate nohighlight">\(x = 0\)</span>, <span class="math notranslate nohighlight">\(P = 1\)</span> kN at <span class="math notranslate nohighlight">\(x = L\)</span>.</p></li>
+<li><p>Mesh: 40 x 1 x 4 hex20 cells, four layers through the height so that the map shows the fibres.</p></li>
+<li><p>Parameters: <code class="docutils literal notranslate"><span class="pre">&quot;steel.E&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;steel.rho&quot;</span></code> given as fields of 160 values, one per cell.</p></li>
+<li><p>Outputs: the mean tip deflection <span class="math notranslate nohighlight">\(J\)</span> and the first frequency <span class="math notranslate nohighlight">\(f_1\)</span> (bending in <span class="math notranslate nohighlight">\(z\)</span>).</p></li>
+</ul>
+</section>
+<section id="step-by-step-implementation">
+<h2>Step-by-step implementation<a class="headerlink" href="#step-by-step-implementation" title="Link to this heading">#</a></h2>
+<section id="the-model">
+<h3>The model<a class="headerlink" href="#the-model" title="Link to this heading">#</a></h3>
+<p>The NumPy box of the previous chapters, four cells through the height.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">time</span><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">jax</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">jax</span><span class="nn">.</span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jnp</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">dyna_jax</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dj</span><span class="w">
+</span><span class="w">
+</span><span class="n">L</span><span class="p">,</span> <span class="n">B</span><span class="p">,</span> <span class="n">H</span><span class="p">,</span> <span class="n">P</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.025</span><span class="p">,</span> <span class="mf">1e3</span>               <span class="c1"># m, N</span><span class="w">
+</span><span class="n">E</span><span class="p">,</span> <span class="n">nu</span><span class="p">,</span> <span class="n">rho</span> <span class="o">=</span> <span class="mf">210e9</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">7850.0</span>                  <span class="c1"># Pa, -, kg/m^3</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">box_mesh</span><span class="p">(</span><span class="n">nx</span><span class="p">,</span> <span class="n">ny</span><span class="p">,</span> <span class="n">nz</span><span class="p">,</span> <span class="n">lx</span><span class="p">,</span> <span class="n">ly</span><span class="p">,</span> <span class="n">lz</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;A box of hex8 cells, node (i, j, k) numbered i + (nx+1) (j + (ny+1) k).&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">(</span><span class="p">(</span><span class="n">lx</span><span class="p">,</span> <span class="n">nx</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="n">ly</span><span class="p">,</span> <span class="n">ny</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="n">lz</span><span class="p">,</span> <span class="n">nz</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="n">nodes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">indexing</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">ij</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="w">
+</span>    <span class="n">nodes</span> <span class="o">=</span> <span class="n">nodes</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span><span class="w">
+</span>    <span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">k</span> <span class="o">=</span> <span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">ravel</span><span class="p">(</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="w">
+</span>        <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">nx</span><span class="p">)</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">ny</span><span class="p">)</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">nz</span><span class="p">)</span><span class="p">,</span> <span class="n">indexing</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">ij</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="k">def</span><span class="w"> </span><span class="nf">n</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="k">return</span> <span class="n">i</span> <span class="o">+</span> <span class="p">(</span><span class="n">nx</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">j</span> <span class="o">+</span> <span class="p">(</span><span class="n">ny</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">k</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">corners</span> <span class="o">=</span> <span class="p">[</span><span class="n">n</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span><span class="p">,</span> <span class="n">n</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span><span class="p">,</span> <span class="n">n</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span><span class="p">,</span> <span class="n">n</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>               <span class="n">n</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span><span class="p">,</span> <span class="n">n</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span><span class="p">,</span> <span class="n">n</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>               <span class="n">n</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span>    <span class="k">return</span> <a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-class reference internal" href="../api/generated/dyna_jax.model.Mesh.html#dyna_jax.model.Mesh" title="dyna_jax.model.Mesh"><span class="n">dj</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">Mesh</span></a><span class="p">(</span><span class="n">nodes</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">hex8</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span><span class="n">corners</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="n">nx</span><span class="p">,</span> <span class="n">nz</span> <span class="o">=</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">4</span><span class="w">
+</span><a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/dyna_jax.model.Mesh.html#dyna_jax.model.Mesh" title="dyna_jax.model.Mesh"><span class="n">mesh</span></a> <span class="o">=</span> <span class="n">box_mesh</span><span class="p">(</span><span class="n">nx</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">nz</span><span class="p">,</span> <span class="n">L</span><span class="p">,</span> <span class="n">B</span><span class="p">,</span> <span class="n">H</span><span class="p">)</span><span class="o">.</span><span class="n">with_degree</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w">
+</span><span class="n">x</span> <span class="o">=</span> <a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/dyna_jax.model.Mesh.html#dyna_jax.model.Mesh" title="dyna_jax.model.Mesh"><span class="n">mesh</span></a><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="w">
+</span><span class="n">tip</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">L</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/dyna_jax.model.Mesh.html#dyna_jax.model.Mesh" title="dyna_jax.model.Mesh"><span class="n">mesh</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-method reference internal" href="../api/generated/dyna_jax.model.Mesh.html#dyna_jax.model.Mesh.with_sets" title="dyna_jax.model.Mesh.with_sets"><span class="n">mesh</span><span class="o">.</span><span class="n">with_sets</span></a><span class="p">(</span><span class="n">node_sets</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;</span><span class="s2">root</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>                                 <span class="s2">&quot;</span><span class="s2">tip</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">tip</span><span class="p">)</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup" title="dyna_jax.model.Setup"><span class="n">setup</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-class reference internal" href="../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup" title="dyna_jax.model.Setup"><span class="n">dj</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">Setup</span></a><span class="p">(</span><a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/dyna_jax.model.Mesh.html#dyna_jax.model.Mesh" title="dyna_jax.model.Mesh"><span class="n">mesh</span></a><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-method reference internal" href="../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup.material" title="dyna_jax.model.Setup.material"><span class="n">setup</span><span class="o">.</span><span class="n">material</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">steel</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">E</span><span class="o">=</span><span class="n">E</span><span class="p">,</span> <span class="n">nu</span><span class="o">=</span><span class="n">nu</span><span class="p">,</span> <span class="n">rho</span><span class="o">=</span><span class="n">rho</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-method reference internal" href="../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup.displacement" title="dyna_jax.model.Setup.displacement"><span class="n">setup</span><span class="o">.</span><span class="n">displacement</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">clamp</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">nodes</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">root</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-method reference internal" href="../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup.force" title="dyna_jax.model.Setup.force"><span class="n">setup</span><span class="o">.</span><span class="n">force</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">end</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">nodes</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">tip</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="o">-</span><span class="n">P</span><span class="p">,</span> <span class="n">total</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/dyna_jax.model.Structure.html#dyna_jax.model.Structure" title="dyna_jax.model.Structure"><span class="n">structure</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-method reference internal" href="../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup.build" title="dyna_jax.model.Setup.build"><span class="n">setup</span><span class="o">.</span><span class="n">build</span></a><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">n_cells</span> <span class="o">=</span> <a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-property reference internal" href="../api/generated/dyna_jax.model.Structure.html#dyna_jax.model.Structure.n_cells" title="dyna_jax.model.Structure.n_cells"><span class="n">structure</span><span class="o">.</span><span class="n">n_cells</span></a><span class="w">
+</span><span class="n">centres</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-method reference internal" href="../api/generated/dyna_jax.model.Mesh.html#dyna_jax.model.Mesh.cell_centers" title="dyna_jax.model.Mesh.cell_centers"><span class="n">mesh</span><span class="o">.</span><span class="n">cell_centers</span></a><span class="p">(</span><span class="p">)</span><span class="p">)</span>        <span class="c1"># [n_cells, 3]</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="n">n_cells</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">cells,</span><span class="s2">&quot;</span><span class="p">,</span> <span class="mi">3</span> <span class="o">*</span> <a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-property reference internal" href="../api/generated/dyna_jax.model.Mesh.html#dyna_jax.model.Mesh.n_nodes" title="dyna_jax.model.Mesh.n_nodes"><span class="n">mesh</span><span class="o">.</span><span class="n">n_nodes</span></a><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">dofs</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>160 cells, 4029 dofs
+</pre></div>
+</div>
+</section>
+<section id="a-field-of-moduli-and-the-sensitivity-of-the-deflection">
+<h3>A field of moduli and the sensitivity of the deflection<a class="headerlink" href="#a-field-of-moduli-and-the-sensitivity-of-the-deflection" title="Link to this heading">#</a></h3>
+<p>A named value takes a number or a field of the size of the mesh: <code class="docutils literal notranslate"><span class="pre">{&quot;steel.E&quot;:</span> <span class="pre">moduli}</span></code> with <code class="docutils literal notranslate"><span class="pre">moduli</span></code> of
+shape [n_cells] gives each cell its modulus. The function below maps the field to the deflection; one
+<code class="docutils literal notranslate"><span class="pre">jax.value_and_grad</span></code> returns the deflection and its 160 derivatives (one adjoint solve).</p>
+<p>This beam is slender and its cells are thin (6 mm through the height for 25 mm along the axis): the round-off
+of its displacements, about 1e-16 times the condition number of <span class="math notranslate nohighlight">\(\mathbf K\)</span>, is above the default
+tolerance of the Newton iteration of <a class="reference internal" href="../api/generated/dyna_jax.analysis.static_analysis.html#dyna_jax.analysis.static_analysis" title="dyna_jax.analysis.static_analysis"><code class="xref py py-func docutils literal notranslate"><span class="pre">static_analysis()</span></code></a> (<code class="docutils literal notranslate"><span class="pre">tol=1e-10</span></code>), which then
+stops with “no equilibrium within max_steps”: <code class="docutils literal notranslate"><span class="pre">tol=1e-9</span></code> is the remedy that its message gives.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">deflection</span><span class="p">(</span><a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/dyna_jax.model.Structure.html#dyna_jax.model.Structure" title="dyna_jax.model.Structure"><span class="n">structure</span></a><span class="p">,</span> <span class="n">moduli</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">result</span> <span class="o">=</span> <a class="sphx-glr-backref-module-dyna_jax-analysis sphx-glr-backref-type-py-function reference internal" href="../api/generated/dyna_jax.analysis.static_analysis.html#dyna_jax.analysis.static_analysis" title="dyna_jax.analysis.static_analysis"><span class="n">dj</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">static_analysis</span></a><span class="p">(</span><a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/dyna_jax.model.Structure.html#dyna_jax.model.Structure" title="dyna_jax.model.Structure"><span class="n">structure</span></a><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">steel.E</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">moduli</span><span class="p">}</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="mf">1e-9</span><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <span class="o">-</span><span class="n">result</span><span class="o">.</span><span class="n">displacement</span><span class="p">[</span><span class="n">tip</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="n">moduli</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">n_cells</span><span class="p">,</span> <span class="n">E</span><span class="p">)</span><span class="w">
+</span><span class="n">sensitivity</span> <span class="o">=</span> <span class="n">jax</span><span class="o">.</span><span class="n">jit</span><span class="p">(</span><span class="n">jax</span><span class="o">.</span><span class="n">value_and_grad</span><span class="p">(</span><span class="n">deflection</span><span class="p">,</span> <span class="n">argnums</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">J</span><span class="p">,</span> <span class="n">dJ_dE</span> <span class="o">=</span> <span class="n">jax</span><span class="o">.</span><span class="n">block_until_ready</span><span class="p">(</span><span class="n">sensitivity</span><span class="p">(</span><a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/dyna_jax.model.Structure.html#dyna_jax.model.Structure" title="dyna_jax.model.Structure"><span class="n">structure</span></a><span class="p">,</span> <span class="n">moduli</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">first</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">(</span><span class="p">)</span> <span class="o">-</span> <span class="n">start</span><span class="w">
+</span><span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">jax</span><span class="o">.</span><span class="n">block_until_ready</span><span class="p">(</span><span class="n">sensitivity</span><span class="p">(</span><a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/dyna_jax.model.Structure.html#dyna_jax.model.Structure" title="dyna_jax.model.Structure"><span class="n">structure</span></a><span class="p">,</span> <span class="n">moduli</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">reverse_time</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">(</span><span class="p">)</span> <span class="o">-</span> <span class="n">start</span><span class="w">
+</span><span class="n">J</span><span class="p">,</span> <span class="n">dJ_dE</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">J</span><span class="p">)</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">dJ_dE</span><span class="p">)</span><span class="w">
+</span><span class="n">euler</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">moduli</span><span class="p">)</span> <span class="o">*</span> <span class="n">dJ_dE</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">J = </span><span class="si">{</span><span class="n">J</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1e3</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> mm; dJ/dE: </span><span class="si">{</span><span class="n">dJ_dE</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">, from </span><span class="si">{</span><span class="n">dJ_dE</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="p">)</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2"> to </span><span class="s2">&quot;</span><span class="w">
+</span>      <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">dJ_dE</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="p">)</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2"> m/Pa</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">sum E_c dJ/dE_c = </span><span class="si">{</span><span class="n">euler</span><span class="si">:</span><span class="s2">.6e</span><span class="si">}</span><span class="s2"> m, -J = </span><span class="si">{</span><span class="o">-</span><span class="n">J</span><span class="si">:</span><span class="s2">.6e</span><span class="si">}</span><span class="s2"> m (</span><span class="si">{</span><span class="n">euler</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="o">-</span><span class="n">J</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="si">:</span><span class="s2">+.1e</span><span class="si">}</span><span class="s2">)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">value and gradient: first call </span><span class="si">{</span><span class="n">first</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s, compiled </span><span class="si">{</span><span class="n">reverse_time</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">euler</span> <span class="o">/</span> <span class="o">-</span><span class="n">J</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-7</span>                <span class="c1"># Euler's identity, measured 2e-9</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>J = 24.2659 mm; dJ/dE: (160,), from -3.50e-15 to -9.10e-19 m/Pa
+sum E_c dJ/dE_c = -2.426595e-02 m, -J = -2.426595e-02 m (+3.2e-09)
+value and gradient: first call 1.45 s, compiled 0.04 s
+</pre></div>
+</div>
+</section>
+<section id="finite-differences-cell-by-cell">
+<h3>Finite differences, cell by cell<a class="headerlink" href="#finite-differences-cell-by-cell" title="Link to this heading">#</a></h3>
+<p>A check of three entries (the most sensitive cells) by central differences of relative step 1e-3 on one cell
+at a time: each entry costs two analyses. The compiled analysis is timed to estimate the cost of the whole map.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">analysis</span> <span class="o">=</span> <span class="n">jax</span><span class="o">.</span><span class="n">jit</span><span class="p">(</span><span class="n">deflection</span><span class="p">)</span><span class="w">
+</span><span class="n">jax</span><span class="o">.</span><span class="n">block_until_ready</span><span class="p">(</span><span class="n">analysis</span><span class="p">(</span><a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/dyna_jax.model.Structure.html#dyna_jax.model.Structure" title="dyna_jax.model.Structure"><span class="n">structure</span></a><span class="p">,</span> <span class="n">moduli</span><span class="p">)</span><span class="p">)</span>          <span class="c1"># compiled once</span><span class="w">
+</span><span class="n">checked</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">dJ_dE</span><span class="p">)</span><span class="p">[</span><span class="p">:</span><span class="mi">3</span><span class="p">]</span><span class="w">
+</span><span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">checked</span><span class="p">:</span><span class="w">
+</span>    <span class="n">h</span> <span class="o">=</span> <span class="mf">1e-3</span> <span class="o">*</span> <span class="n">E</span><span class="w">
+</span>    <span class="n">plus</span> <span class="o">=</span> <span class="n">analysis</span><span class="p">(</span><a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/dyna_jax.model.Structure.html#dyna_jax.model.Structure" title="dyna_jax.model.Structure"><span class="n">structure</span></a><span class="p">,</span> <span class="n">moduli</span><span class="o">.</span><span class="n">at</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">h</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="n">minus</span> <span class="o">=</span> <span class="n">analysis</span><span class="p">(</span><a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/dyna_jax.model.Structure.html#dyna_jax.model.Structure" title="dyna_jax.model.Structure"><span class="n">structure</span></a><span class="p">,</span> <span class="n">moduli</span><span class="o">.</span><span class="n">at</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="o">-</span><span class="n">h</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="n">fd</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">plus</span> <span class="o">-</span> <span class="n">minus</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">h</span><span class="p">)</span><span class="w">
+</span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">cell </span><span class="si">{</span><span class="n">c</span><span class="si">:</span><span class="s2">3d</span><span class="si">}</span><span class="s2"> at x = </span><span class="si">{</span><span class="n">centres</span><span class="p">[</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> m, z = </span><span class="si">{</span><span class="n">centres</span><span class="p">[</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">]</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2"> m: </span><span class="s2">&quot;</span><span class="w">
+</span>          <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">grad </span><span class="si">{</span><span class="n">dJ_dE</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="si">:</span><span class="s2">.6e</span><span class="si">}</span><span class="s2">, differences </span><span class="si">{</span><span class="n">fd</span><span class="si">:</span><span class="s2">.6e</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">fd</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">dJ_dE</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="si">:</span><span class="s2">+.1e</span><span class="si">}</span><span class="s2">)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">fd</span> <span class="o">/</span> <span class="n">dJ_dE</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-3</span>          <span class="c1"># FD noise: measured 2e-5 to 1e-4</span><span class="w">
+</span><span class="n">per_entry</span> <span class="o">=</span> <span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">(</span><span class="p">)</span> <span class="o">-</span> <span class="n">start</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">checked</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">finite differences: </span><span class="si">{</span><span class="n">per_entry</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s per cell, </span><span class="s2">&quot;</span><span class="w">
+</span>      <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">about </span><span class="si">{</span><span class="n">per_entry</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">n_cells</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> s for the </span><span class="si">{</span><span class="n">n_cells</span><span class="si">}</span><span class="s2"> cells; </span><span class="s2">&quot;</span><span class="w">
+</span>      <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">one reverse pass: </span><span class="si">{</span><span class="n">reverse_time</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>cell   4 at x = 0.0375 m, z = 0.00313 m: grad -3.497110e-15, differences -3.497802e-15 (+2.0e-04)
+cell   7 at x = 0.0375 m, z = 0.02187 m: grad -3.497110e-15, differences -3.497313e-15 (+5.8e-05)
+cell   0 at x = 0.0125 m, z = 0.00313 m: grad -3.464354e-15, differences -3.465017e-15 (+1.9e-04)
+finite differences: 0.08 s per cell, about 14 s for the 160 cells; one reverse pass: 0.04 s
+</pre></div>
+</div>
+</section>
+<section id="the-sensitivities-of-the-first-frequency">
+<h3>The sensitivities of the first frequency<a class="headerlink" href="#the-sensitivities-of-the-first-frequency" title="Link to this heading">#</a></h3>
+<p>The first frequency as a function of both fields: the gradient is a dict with the structure of the values, one
+map for the moduli and one for the densities. A frequency derivative needs no derivative of the mode, so it
+costs no more than the modal analysis.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">first_frequency</span><span class="p">(</span><a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/dyna_jax.model.Structure.html#dyna_jax.model.Structure" title="dyna_jax.model.Structure"><span class="n">structure</span></a><span class="p">,</span> <span class="n">values</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">K</span><span class="p">,</span> <span class="n">M</span> <span class="o">=</span> <a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-method reference internal" href="../api/generated/dyna_jax.model.Structure.html#dyna_jax.model.Structure.stiffness" title="dyna_jax.model.Structure.stiffness"><span class="n">structure</span><span class="o">.</span><span class="n">stiffness</span></a><span class="p">(</span><span class="n">values</span><span class="p">)</span><span class="p">,</span> <a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-method reference internal" href="../api/generated/dyna_jax.model.Structure.html#dyna_jax.model.Structure.mass" title="dyna_jax.model.Structure.mass"><span class="n">structure</span><span class="o">.</span><span class="n">mass</span></a><span class="p">(</span><span class="n">values</span><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <a class="sphx-glr-backref-module-dyna_jax-analysis sphx-glr-backref-type-py-function reference internal" href="../api/generated/dyna_jax.analysis.modal_analysis.html#dyna_jax.analysis.modal_analysis" title="dyna_jax.analysis.modal_analysis"><span class="n">dj</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">modal_analysis</span></a><span class="p">(</span><span class="n">K</span><span class="p">,</span> <span class="n">M</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">frequencies</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="n">fields</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">steel.E</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">moduli</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">steel.rho</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">jnp</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">n_cells</span><span class="p">,</span> <span class="n">rho</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span><span class="n">f1</span><span class="p">,</span> <span class="n">df</span> <span class="o">=</span> <span class="n">jax</span><span class="o">.</span><span class="n">jit</span><span class="p">(</span><span class="n">jax</span><span class="o">.</span><span class="n">value_and_grad</span><span class="p">(</span><span class="n">first_frequency</span><span class="p">,</span> <span class="n">argnums</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="p">)</span><span class="p">(</span><a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/dyna_jax.model.Structure.html#dyna_jax.model.Structure" title="dyna_jax.model.Structure"><span class="n">structure</span></a><span class="p">,</span> <span class="n">fields</span><span class="p">)</span><span class="w">
+</span><span class="n">f1</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">f1</span><span class="p">)</span><span class="w">
+</span><span class="n">df_dE</span><span class="p">,</span> <span class="n">df_drho</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">steel.E</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">steel.rho</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">sum_E</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">E</span> <span class="o">*</span> <span class="n">df_dE</span><span class="p">)</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">f1</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span><span class="w">
+</span><span class="n">sum_rho</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">rho</span> <span class="o">*</span> <span class="n">df_drho</span><span class="p">)</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="o">-</span><span class="n">f1</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">f1 = </span><span class="si">{</span><span class="n">f1</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> Hz</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">sum E_c df/dE_c / (f/2) - 1 = </span><span class="si">{</span><span class="n">sum_E</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="si">:</span><span class="s2">+.1e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">sum rho_c df/drho_c / (-f/2) - 1 = </span><span class="si">{</span><span class="n">sum_rho</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="si">:</span><span class="s2">+.1e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">sum_E</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-7</span> <span class="ow">and</span> <span class="nb">abs</span><span class="p">(</span><span class="n">sum_rho</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-7</span>    <span class="c1"># measured 1e-9, 1e-15</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>f1 = 20.9500 Hz
+sum E_c df/dE_c / (f/2) - 1 = +5.0e-09
+sum rho_c df/drho_c / (-f/2) - 1 = -2.0e-15
+</pre></div>
+</div>
+<p>With one density for the whole beam, a scalar named value, the derivative is
+<span class="math notranslate nohighlight">\(-f/(2\rho)\)</span>: the frequency scales as <span class="math notranslate nohighlight">\(1/\sqrt\rho\)</span>.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">df_drho_uniform</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="w">
+</span>    <span class="n">jax</span><span class="o">.</span><span class="n">grad</span><span class="p">(</span><span class="k">lambda</span> <span class="n">r</span><span class="p">:</span> <span class="n">first_frequency</span><span class="p">(</span><a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/dyna_jax.model.Structure.html#dyna_jax.model.Structure" title="dyna_jax.model.Structure"><span class="n">structure</span></a><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">steel.rho</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">r</span><span class="p">}</span><span class="p">)</span><span class="p">)</span><span class="p">(</span><span class="n">rho</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">df/drho = </span><span class="si">{</span><span class="n">df_drho_uniform</span><span class="si">:</span><span class="s2">.6e</span><span class="si">}</span><span class="s2"> Hz m^3/kg, -f/(2 rho) = </span><span class="si">{</span><span class="o">-</span><span class="n">f1</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">rho</span><span class="p">)</span><span class="si">:</span><span class="s2">.6e</span><span class="si">}</span><span class="s2"> </span><span class="s2">&quot;</span><span class="w">
+</span>      <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">(</span><span class="si">{</span><span class="n">df_drho_uniform</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="o">-</span><span class="n">f1</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">rho</span><span class="p">)</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="si">:</span><span class="s2">+.1e</span><span class="si">}</span><span class="s2">)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">df_drho_uniform</span> <span class="o">/</span> <span class="p">(</span><span class="o">-</span><span class="n">f1</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">rho</span><span class="p">)</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-7</span>  <span class="c1"># measured 2e-9</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>df/drho = -1.334397e-03 Hz m^3/kg, -f/(2 rho) = -1.334397e-03 (-2.1e-15)
+</pre></div>
+</div>
+</section>
+<section id="against-beam-theory-slice-by-slice">
+<h3>Against beam theory, slice by slice<a class="headerlink" href="#against-beam-theory-slice-by-slice" title="Link to this heading">#</a></h3>
+<p>Summing each map over the four cells of a slice of the beam gives a distribution along the axis. The deflection
+map is compared with the Timoshenko strain energy integrated over each slice (its formula above, exactly); the
+frequency maps, as shares of their sums, with the integrals of <span class="math notranslate nohighlight">\(\varphi''^2\)</span> and <span class="math notranslate nohighlight">\(\varphi^2\)</span> of the
+first Euler-Bernoulli mode. They agree to half a percent of the largest share everywhere but in the clamped slice,
+where the solid is stiffer than the beam (the clamp holds the Poisson contraction, chapter 7) and stores less of
+the modal strain energy than beam theory says.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">edges</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">L</span><span class="p">,</span> <span class="n">nx</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span><span class="w">
+</span><span class="n">slice_of</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">edges</span><span class="p">,</span> <span class="n">centres</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">nx</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">by_slice</span><span class="p">(</span><span class="n">values</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span><span class="n">slice_of</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="n">values</span><span class="p">,</span> <span class="n">minlength</span><span class="o">=</span><span class="n">nx</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="n">I</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">G</span> <span class="o">=</span> <span class="n">B</span> <span class="o">*</span> <span class="n">H</span><span class="o">*</span><span class="o">*</span><span class="mi">3</span> <span class="o">/</span> <span class="mi">12</span><span class="p">,</span> <span class="n">B</span> <span class="o">*</span> <span class="n">H</span><span class="p">,</span> <span class="n">E</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">nu</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">bending</span> <span class="o">=</span> <span class="p">(</span><span class="p">(</span><span class="n">L</span> <span class="o">-</span> <span class="n">edges</span><span class="p">[</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="p">)</span> <span class="o">*</span><span class="o">*</span> <span class="mi">3</span> <span class="o">-</span> <span class="p">(</span><span class="n">L</span> <span class="o">-</span> <span class="n">edges</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="p">]</span><span class="p">)</span> <span class="o">*</span><span class="o">*</span> <span class="mi">3</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">3</span> <span class="o">*</span> <span class="n">E</span> <span class="o">*</span> <span class="n">I</span><span class="p">)</span><span class="w">
+</span><span class="n">shear</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">edges</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">5</span> <span class="o">/</span> <span class="mi">6</span> <span class="o">*</span> <span class="n">G</span> <span class="o">*</span> <span class="n">A</span><span class="p">)</span><span class="w">
+</span><span class="n">beam_dJ</span> <span class="o">=</span> <span class="o">-</span><span class="p">(</span><span class="n">P</span> <span class="o">/</span> <span class="n">E</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">bending</span> <span class="o">+</span> <span class="n">shear</span><span class="p">)</span>            <span class="c1"># -2 U_slice / (P E)</span><span class="w">
+</span><span class="n">ratio</span> <span class="o">=</span> <span class="n">by_slice</span><span class="p">(</span><span class="n">dJ_dE</span><span class="p">)</span> <span class="o">/</span> <span class="n">beam_dJ</span><span class="w">
+</span><span class="n">inner</span> <span class="o">=</span> <span class="p">(</span><span class="n">edges</span><span class="p">[</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mf">0.075</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">edges</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mf">0.9</span><span class="p">)</span>  <span class="c1"># away from the clamp and the load</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">deflection map against Timoshenko, 0.075 &lt; x &lt; 0.9: </span><span class="s2">&quot;</span><span class="w">
+</span>      <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">ratio</span><span class="p">[</span><span class="n">inner</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="p">)</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">ratio</span><span class="p">[</span><span class="n">inner</span><span class="p">]</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">2e-3</span>      <span class="c1"># measured 8e-4</span><span class="w">
+</span><span class="w">
+</span><span class="n">beta</span> <span class="o">=</span> <span class="mf">1.875104</span> <span class="o">/</span> <span class="n">L</span><span class="w">
+</span><span class="n">s1</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">cosh</span><span class="p">(</span><span class="mf">1.875104</span><span class="p">)</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mf">1.875104</span><span class="p">)</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sinh</span><span class="p">(</span><span class="mf">1.875104</span><span class="p">)</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mf">1.875104</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">xs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">L</span><span class="p">,</span> <span class="mi">4001</span><span class="p">)</span><span class="w">
+</span><span class="n">bx</span> <span class="o">=</span> <span class="n">beta</span> <span class="o">*</span> <span class="n">xs</span><span class="w">
+</span><span class="n">phi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cosh</span><span class="p">(</span><span class="n">bx</span><span class="p">)</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">bx</span><span class="p">)</span> <span class="o">-</span> <span class="n">s1</span> <span class="o">*</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sinh</span><span class="p">(</span><span class="n">bx</span><span class="p">)</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">bx</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">curvature</span> <span class="o">=</span> <span class="n">beta</span><span class="o">*</span><span class="o">*</span><span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">cosh</span><span class="p">(</span><span class="n">bx</span><span class="p">)</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">bx</span><span class="p">)</span> <span class="o">-</span> <span class="n">s1</span> <span class="o">*</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sinh</span><span class="p">(</span><span class="n">bx</span><span class="p">)</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">bx</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">integral_by_slice</span><span class="p">(</span><span class="n">density</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;The integral of a density sampled on xs over each slice (trapezoids).&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">trapezoids</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">xs</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">density</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="p">]</span> <span class="o">+</span> <span class="n">density</span><span class="p">[</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="w">
+</span>    <span class="n">cumulative</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="p">[</span><span class="p">[</span><span class="mf">0.0</span><span class="p">]</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">trapezoids</span><span class="p">)</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">interp</span><span class="p">(</span><span class="n">edges</span><span class="p">,</span> <span class="n">xs</span><span class="p">,</span> <span class="n">cumulative</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="n">strain_share</span> <span class="o">=</span> <span class="n">integral_by_slice</span><span class="p">(</span><span class="n">curvature</span><span class="o">*</span><span class="o">*</span><span class="mi">2</span><span class="p">)</span><span class="w">
+</span><span class="n">kinetic_share</span> <span class="o">=</span> <span class="n">integral_by_slice</span><span class="p">(</span><span class="n">phi</span><span class="o">*</span><span class="o">*</span><span class="mi">2</span><span class="p">)</span><span class="w">
+</span><span class="n">strain_share</span> <span class="o">/</span><span class="o">=</span> <span class="n">strain_share</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">kinetic_share</span> <span class="o">/</span><span class="o">=</span> <span class="n">kinetic_share</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">share_E</span> <span class="o">=</span> <span class="n">by_slice</span><span class="p">(</span><span class="n">df_dE</span><span class="p">)</span> <span class="o">/</span> <span class="n">df_dE</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">share_rho</span> <span class="o">=</span> <span class="n">by_slice</span><span class="p">(</span><span class="n">df_drho</span><span class="p">)</span> <span class="o">/</span> <span class="n">df_drho</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">beyond</span> <span class="o">=</span> <span class="n">edges</span><span class="p">[</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mf">0.0</span>                         <span class="c1"># all slices but the clamped one</span><span class="w">
+</span><span class="n">gap_E</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">share_E</span> <span class="o">-</span> <span class="n">strain_share</span><span class="p">)</span><span class="p">[</span><span class="n">beyond</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="p">)</span> <span class="o">/</span> <span class="n">strain_share</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">gap_rho</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">share_rho</span> <span class="o">-</span> <span class="n">kinetic_share</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="p">)</span> <span class="o">/</span> <span class="n">kinetic_share</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">frequency maps against Euler-Bernoulli (largest gap / largest share): </span><span class="s2">&quot;</span><span class="w">
+</span>      <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">E </span><span class="si">{</span><span class="n">gap_E</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2"> beyond the first slice, rho </span><span class="si">{</span><span class="n">gap_rho</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">clamped slice: E share </span><span class="si">{</span><span class="n">share_E</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">, beam </span><span class="si">{</span><span class="n">strain_share</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="k">assert</span> <span class="n">gap_E</span> <span class="o">&lt;</span> <span class="mf">1e-2</span> <span class="ow">and</span> <span class="n">gap_rho</span> <span class="o">&lt;</span> <span class="mf">1e-2</span>           <span class="c1"># measured 5.1e-3 and 1.2e-3</span><span class="w">
+</span><span class="k">assert</span> <span class="n">share_E</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">strain_share</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>              <span class="c1"># measured 0.0913 &lt; 0.0966</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>deflection map against Timoshenko, 0.075 &lt; x &lt; 0.9: 5.3e-04
+frequency maps against Euler-Bernoulli (largest gap / largest share): E 5.1e-03 beyond the first slice, rho 1.2e-03
+clamped slice: E share 0.0913, beam 0.0966
+</pre></div>
+</div>
+</section>
+</section>
+<section id="results-and-visualization">
+<h2>Results and visualization<a class="headerlink" href="#results-and-visualization" title="Link to this heading">#</a></h2>
+<p>The sensitivity of the deflection near the clamp, as a field of the cells of the scene (<code class="docutils literal notranslate"><span class="pre">cell_data=</span></code> of
+<a class="reference internal" href="../api/generated/dyna_jax.view.scene.html#dyna_jax.view.scene" title="dyna_jax.view.scene"><code class="xref py py-func docutils literal notranslate"><span class="pre">scene()</span></code></a>), normalized as <span class="math notranslate nohighlight">\(E_c\,\partial J/\partial E_c / J\)</span> (the shares sum to -1).
+The top and bottom layers, where the bending strain is largest, matter most.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-dyna_jax-exchange sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/dyna_jax.exchange.Scene.html#dyna_jax.exchange.Scene" title="dyna_jax.exchange.Scene"><span class="n">scene</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-dyna_jax-view sphx-glr-backref-type-py-function reference internal" href="../api/generated/dyna_jax.view.scene.html#dyna_jax.view.scene" title="dyna_jax.view.scene"><span class="n">dj</span><span class="o">.</span><span class="n">view</span><span class="o">.</span><span class="n">scene</span></a><span class="p">(</span><a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/dyna_jax.model.Structure.html#dyna_jax.model.Structure" title="dyna_jax.model.Structure"><span class="n">structure</span></a><span class="p">,</span> <span class="n">cell_data</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;</span><span class="s2">deflection_share</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">dJ_dE</span> <span class="o">*</span> <span class="n">E</span> <span class="o">/</span> <span class="n">J</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span><span class="n">fig</span> <span class="o">=</span> <a class="sphx-glr-backref-module-dyna_jax-view sphx-glr-backref-type-py-function reference internal" href="../api/generated/dyna_jax.view.figure.html#dyna_jax.view.figure" title="dyna_jax.view.figure"><span class="n">dj</span><span class="o">.</span><span class="n">view</span><span class="o">.</span><span class="n">figure</span></a><span class="p">(</span><a class="sphx-glr-backref-module-dyna_jax-exchange sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/dyna_jax.exchange.Scene.html#dyna_jax.exchange.Scene" title="dyna_jax.exchange.Scene"><span class="n">scene</span></a><span class="p">,</span> <span class="n">field</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">deflection_share</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">camera</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;</span><span class="s2">view</span><span class="s2">&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="s2">xz</span><span class="s2">&quot;</span><span class="p">}</span><span class="p">,</span><span class="w">
+</span>                     <span class="n">bounds</span><span class="o">=</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">B</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">H</span><span class="p">)</span><span class="p">,</span> <span class="n">annotate</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>                     <span class="n">title</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">E_c dJ/dE_c / J near the clamp (-)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../_images/sphx_glr_plot_11_sensitivity_analysis_001.png" srcset="../_images/sphx_glr_plot_11_sensitivity_analysis_001.png" alt="plot 11 sensitivity analysis" class = "sphx-glr-single-img"/><p>The three maps over the whole beam (the cells in the plane <span class="math notranslate nohighlight">\(x, z\)</span>, the height magnified), each normalized
+by its output.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">i_of</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">centres</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">/</span> <span class="p">(</span><span class="n">L</span> <span class="o">/</span> <span class="n">nx</span><span class="p">)</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">nx</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span><span class="w">
+</span><span class="n">k_of</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">centres</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span> <span class="o">/</span> <span class="p">(</span><span class="n">H</span> <span class="o">/</span> <span class="n">nz</span><span class="p">)</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">nz</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span><span class="w">
+</span><span class="n">maps</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">deflection: E dJ/dE / J</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">dJ_dE</span> <span class="o">*</span> <span class="n">E</span> <span class="o">/</span> <span class="n">J</span><span class="p">,</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">frequency: E df/dE / f</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">df_dE</span> <span class="o">*</span> <span class="n">E</span> <span class="o">/</span> <span class="n">f1</span><span class="p">,</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">frequency: rho df/drho / f</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">df_drho</span> <span class="o">*</span> <span class="n">rho</span> <span class="o">/</span> <span class="n">f1</span><span class="p">}</span><span class="w">
+</span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">6.4</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">)</span><span class="p">,</span> <span class="n">layout</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">constrained</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">values</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="p">,</span> <span class="n">maps</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">grid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="p">(</span><span class="n">nz</span><span class="p">,</span> <span class="n">nx</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="n">grid</span><span class="p">[</span><span class="n">k_of</span><span class="p">,</span> <span class="n">i_of</span><span class="p">]</span> <span class="o">=</span> <span class="n">values</span><span class="w">
+</span>    <span class="n">heights</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">H</span><span class="p">,</span> <span class="n">nz</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="mf">1e3</span><span class="w">
+</span>    <span class="n">image</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">pcolormesh</span><span class="p">(</span><span class="n">edges</span><span class="p">,</span> <span class="n">heights</span><span class="p">,</span> <span class="n">grid</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">viridis</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">share per cell (-)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">z (mm)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="w">
+</span><span class="n">axes</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">x (m)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../_images/sphx_glr_plot_11_sensitivity_analysis_002.png" srcset="../_images/sphx_glr_plot_11_sensitivity_analysis_002.png" alt="deflection: E dJ/dE / J, frequency: E df/dE / f, frequency: rho df/drho / f" class = "sphx-glr-single-img"/><p>The maps summed over each slice, against beam theory: the strain energy of Timoshenko’s beam for the deflection,
+the modal strain and kinetic energies of the first Euler-Bernoulli mode for the frequency (shares of their
+sums).</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">mid</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">edges</span><span class="p">[</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">edges</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">6.4</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">)</span><span class="p">,</span> <span class="n">layout</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">constrained</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">mid</span><span class="p">,</span> <span class="n">by_slice</span><span class="p">(</span><span class="n">dJ_dE</span><span class="p">)</span> <span class="o">/</span> <span class="n">dJ_dE</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">o</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">deflection, E</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">mid</span><span class="p">,</span> <span class="n">beam_dJ</span> <span class="o">/</span> <span class="n">beam_dJ</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">C0</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="w">
+</span>        <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Timoshenko strain energy</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">mid</span><span class="p">,</span> <span class="n">share_E</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">frequency, E</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">mid</span><span class="p">,</span> <span class="n">strain_share</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">C1</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">modal strain energy (beam)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">mid</span><span class="p">,</span> <span class="n">share_rho</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">^</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">frequency, rho</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">mid</span><span class="p">,</span> <span class="n">kinetic_share</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">C2</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">modal kinetic energy (beam)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">x (m)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">share of the slice in the sensitivity (-)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Sensitivity maps summed over the slices of the beam</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../_images/sphx_glr_plot_11_sensitivity_analysis_003.png" srcset="../_images/sphx_glr_plot_11_sensitivity_analysis_003.png" alt="Sensitivity maps summed over the slices of the beam" class = "sphx-glr-single-img"/></section>
+<section id="physical-interpretation">
+<h2>Physical interpretation<a class="headerlink" href="#physical-interpretation" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>The deflection is decided at the root.</strong> The sensitivity to <span class="math notranslate nohighlight">\(E\)</span> follows the strain energy, which is
+largest where the moment is largest (at the clamp) and in the outer fibres: stiffening the top and bottom of the
+root section reduces the deflection most, stiffening the neutral axis near the tip hardly at all. Near the tip
+the shear energy, uniform along the beam, is all that remains: there the map follows Timoshenko and not
+Euler-Bernoulli.</p></li>
+<li><p><strong>The frequency is a balance.</strong> Its sensitivity to the modulus is the modal strain energy (root, outer
+fibres); its sensitivity to the density is minus the modal kinetic energy (tip, whole section). To raise the
+first frequency, stiffen the root and lighten the tip: the classic shape of a tapered beam.</p></li>
+<li><p><strong>The identities are global; the maps are local.</strong> <span class="math notranslate nohighlight">\(\sum_c E_c\partial J/\partial E_c = -J\)</span> checks every
+entry together to round-off; finite differences check a few entries to a few digits; beam theory checks the
+distribution, away from the clamp and the load where the solid is not a beam.</p></li>
+<li><p><strong>Cost.</strong> The whole map costs one reverse pass, of the order of one analysis. Finite differences would take two
+analyses per cell: the estimate printed above, which grows with the mesh while the reverse pass does not.</p></li>
+</ul>
+</section>
+<section id="common-mistakes">
+<h2>Common mistakes<a class="headerlink" href="#common-mistakes" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>A field of the wrong size.</strong> A field has one value per cell of the mesh (<code class="docutils literal notranslate"><span class="pre">structure.n_cells</span></code>), in the
+order of the cells; only the entries of the region of the declaration count.</p></li>
+<li><p><strong>Differentiating the modes of a symmetric section.</strong> With <span class="math notranslate nohighlight">\(B = H\)</span> the first frequency is double:
+its derivative warns and is right only along changes that keep the symmetry (a uniform <span class="math notranslate nohighlight">\(E\)</span>, not a field
+of cells), and the derivative of a mode is undefined (with Lanczos it fails). Break the symmetry, as here
+(<span class="math notranslate nohighlight">\(B \ne H\)</span>), or differentiate a quantity invariant within the pair, such as the sum of the two.</p></li>
+<li><p><strong>Comparing raw sensitivities of different units.</strong> <span class="math notranslate nohighlight">\(\partial J/\partial E_c\)</span> (m/Pa) and
+<span class="math notranslate nohighlight">\(\partial J/\partial\rho_c\)</span> cannot be compared; normalize as <span class="math notranslate nohighlight">\(\theta\,\partial J/\partial\theta/J\)</span>
+(the shares of these maps), or by the uncertainty of each parameter.</p></li>
+<li><p><strong>Finite differences on a slender model.</strong> Their noise is that of the solver (<code class="docutils literal notranslate"><span class="pre">tol</span></code>) over the step: a check
+to 1e-4 is a success there, not a failure of the gradient.</p></li>
+<li><p><strong>The default tolerance on a slender, finely meshed model.</strong> When the Newton iteration stops above <code class="docutils literal notranslate"><span class="pre">tol</span></code>
+by round-off, raise <code class="docutils literal notranslate"><span class="pre">tol</span></code> (here 1e-9), as its message says.</p></li>
+</ul>
+</section>
+<section id="exercises">
+<h2>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p>Compute the map of the second bending frequency in <span class="math notranslate nohighlight">\(z\)</span> (mode 3, check its shape) and explain its two
+regions of high sensitivity to <span class="math notranslate nohighlight">\(E\)</span>.</p></li>
+<li><p>Replace the tip load by the weight of the beam (<code class="docutils literal notranslate"><span class="pre">Setup.gravity</span></code>) and compare the deflection map: does the
+sensitivity to <span class="math notranslate nohighlight">\(\rho_c\)</span> vanish now?</p></li>
+<li><p>Use the map to remove 20 % of the material where it matters least (scale <span class="math notranslate nohighlight">\(E_c\)</span> and <span class="math notranslate nohighlight">\(\rho_c\)</span> by
+0.8 in the least sensitive cells) and measure the change of <span class="math notranslate nohighlight">\(J\)</span> and <span class="math notranslate nohighlight">\(f_1\)</span>: compare with the
+first-order prediction <span class="math notranslate nohighlight">\(\sum_c \partial J/\partial E_c\,\Delta E_c\)</span>.</p></li>
+<li><p>Differentiate <span class="math notranslate nohighlight">\(J\)</span> with respect to the coordinates of the nodes (<code class="docutils literal notranslate"><span class="pre">structure.with_nodes(x)</span></code>): a shape
+sensitivity.</p></li>
+</ol>
+</section>
+<section id="related-api-and-theory">
+<h2>Related API and theory<a class="headerlink" href="#related-api-and-theory" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>API: <a class="reference internal" href="../api/generated/dyna_jax.analysis.static_analysis.html#dyna_jax.analysis.static_analysis" title="dyna_jax.analysis.static_analysis"><code class="xref py py-func docutils literal notranslate"><span class="pre">static_analysis()</span></code></a>, <a class="reference internal" href="../api/generated/dyna_jax.analysis.modal_analysis.html#dyna_jax.analysis.modal_analysis" title="dyna_jax.analysis.modal_analysis"><code class="xref py py-func docutils literal notranslate"><span class="pre">modal_analysis()</span></code></a>,
+<a class="reference internal" href="../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup" title="dyna_jax.model.Setup"><code class="xref py py-class docutils literal notranslate"><span class="pre">Setup</span></code></a> (named values as fields), <a class="reference internal" href="../api/generated/dyna_jax.view.scene.html#dyna_jax.view.scene" title="dyna_jax.view.scene"><code class="xref py py-func docutils literal notranslate"><span class="pre">scene()</span></code></a> (<code class="docutils literal notranslate"><span class="pre">cell_data=</span></code>),
+<a class="reference internal" href="../api/generated/dyna_jax.view.figure.html#dyna_jax.view.figure" title="dyna_jax.view.figure"><code class="xref py py-func docutils literal notranslate"><span class="pre">figure()</span></code></a>; <a class="reference internal" href="../api/transformations.html"><span class="doc">JAX transformations of the public entries</span></a>.</p></li>
+<li><p>User guide: <a class="reference internal" href="../user_guide/differentiation.html"><span class="doc">Differentiation</span></a>. Theory: <a class="reference internal" href="../theory/differentiation.html"><span class="doc">Differentiation</span></a>,
+<a class="reference internal" href="../theory/eigenproblems.html"><span class="doc">Eigenproblems</span></a>.</p></li>
+<li><p>Next chapter: <a class="reference internal" href="plot_12_first_inverse_problem.html"><span class="doc">A first inverse problem: the modulus and the density of a cantilever</span></a>, gradients put to work.</p></li>
+</ul>
+</section>
+<section id="references">
+<h2>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h2>
+<p>Derivatives of eigenvalues and eigenvectors: <a class="footnote-reference brackets" href="#footcite-fox1968" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>, <a class="footnote-reference brackets" href="#footcite-nelson1976" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>; algorithmic
+differentiation: <a class="footnote-reference brackets" href="#footcite-griewank2008" id="id4" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a>; beam theory: <a class="footnote-reference brackets" href="#footcite-timoshenko1970" id="id5" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a>, <a class="footnote-reference brackets" href="#footcite-geradin2015" id="id6" role="doc-noteref"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></a>.</p>
+<p class="rubric">References</p>
+<div class="docutils container" id="id7">
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="footcite-fox1968" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id1">1</a>,<a role="doc-backlink" href="#id2">2</a>)</span>
+<p>R. L. Fox and M. P. Kapoor. Rates of change of eigenvalues and eigenvectors. <em>AIAA Journal</em>, 6(12):2426–2429, 1968.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-nelson1976" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id3">2</a><span class="fn-bracket">]</span></span>
+<p>Richard B. Nelson. Simplified calculation of eigenvector derivatives. <em>AIAA Journal</em>, 14(9):1201–1205, 1976.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-griewank2008" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id4">3</a><span class="fn-bracket">]</span></span>
+<p>Andreas Griewank and Andrea Walther. <em>Evaluating Derivatives: Principles and Techniques of Algorithmic Differentiation</em>. SIAM, Philadelphia, 2 edition, 2008.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-timoshenko1970" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id5">4</a><span class="fn-bracket">]</span></span>
+<p>S. P. Timoshenko and J. N. Goodier. <em>Theory of Elasticity</em>. McGraw-Hill, New York, 3 edition, 1970.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-geradin2015" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id6">5</a><span class="fn-bracket">]</span></span>
+<p>Michel Géradin and Daniel J. Rixen. <em>Mechanical Vibrations: Theory and Application to Structural Dynamics</em>. Wiley, Chichester, 3 edition, 2015.</p>
+</aside>
+</aside>
+</div>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 6.720 seconds)</p>
+<div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-learn-plot-11-sensitivity-analysis-py">
+<div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
+<p><a class="reference download internal" download="" href="../_downloads/4b843ff58dda4fc82339a1397ed68bf4/plot_11_sensitivity_analysis.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_11_sensitivity_analysis.ipynb</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-python docutils container">
+<p><a class="reference download internal" download="" href="../_downloads/85102503febf77b2f1a6b619551e9111/plot_11_sensitivity_analysis.py"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Python</span> <span class="pre">source</span> <span class="pre">code:</span> <span class="pre">plot_11_sensitivity_analysis.py</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-zip docutils container">
+<p><a class="reference download internal" download="" href="../_downloads/d6aeb75746584172781da087b77db970/plot_11_sensitivity_analysis.zip"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">zipped:</span> <span class="pre">plot_11_sensitivity_analysis.zip</span></code></a></p>
+</div>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="plot_10_automatic_differentiation.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Automatic differentiation: JAX for the mechanician</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="plot_12_first_inverse_problem.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">A first inverse problem: the modulus and the density of a cantilever</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#learning-objectives">Learning objectives</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prerequisites">Prerequisites</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physical-problem">Physical problem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mathematical-formulation">Mathematical formulation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#model-description">Model description</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-by-step-implementation">Step-by-step implementation</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-model">The model</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-field-of-moduli-and-the-sensitivity-of-the-deflection">A field of moduli and the sensitivity of the deflection</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#finite-differences-cell-by-cell">Finite differences, cell by cell</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-sensitivities-of-the-first-frequency">The sensitivities of the first frequency</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#against-beam-theory-slice-by-slice">Against beam theory, slice by slice</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#results-and-visualization">Results and visualization</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physical-interpretation">Physical interpretation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#common-mistakes">Common mistakes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#related-api-and-theory">Related API and theory</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+
+  <div class="sphx-glr-sidebar-component">
+    
+      
+        <div class="sphx-glr-sidebar-item sphx-glr-download-python-sidebar" title="plot_11_sensitivity_analysis.py">
+          <a download href="../_downloads/85102503febf77b2f1a6b619551e9111/plot_11_sensitivity_analysis.py">
+            <i class="fa-solid fa-download"></i>
+            Download source code
+          </a>
+        </div>
+      
+    
+      
+        <div class="sphx-glr-sidebar-item sphx-glr-download-jupyter-sidebar" title="plot_11_sensitivity_analysis.ipynb">
+          <a download href="../_downloads/4b843ff58dda4fc82339a1397ed68bf4/plot_11_sensitivity_analysis.ipynb">
+            <i class="fa-solid fa-download"></i>
+            Download Jupyter notebook
+          </a>
+        </div>
+      
+    
+      
+        <div class="sphx-glr-sidebar-item sphx-glr-download-zip-sidebar" title="plot_11_sensitivity_analysis.zip">
+          <a download href="../_downloads/d6aeb75746584172781da087b77db970/plot_11_sensitivity_analysis.zip">
+            <i class="fa-solid fa-download"></i>
+            Download zipped
+          </a>
+        </div>
+      
+    
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Sacha Durain.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 19 Dec 2026.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

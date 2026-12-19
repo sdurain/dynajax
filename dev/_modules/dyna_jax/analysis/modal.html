@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>dyna_jax.analysis.modal &#8212; DynaJAX</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/dynajax.css?v=f5b3d650" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/dyna_jax/analysis/modal';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://sdurain.github.io/dynajax/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://sdurain.github.io/dynajax/dev/_modules/dyna_jax/analysis/modal.html" />
+    <link rel="icon" href="../../../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="dev" />
+    <meta name="docbuild:last-update" content="19 Dec 2026"/>
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs..."
+         aria-label="Search the docs..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo-light.svg" class="logo__image only-light" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+    <img src="../../../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+  
+  
+    <p class="title logo__title">DynaJAX</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">dyna_jax.analysis.modal</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for dyna_jax.analysis.modal</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Modal analysis: lowest eigenpairs of K phi = omega^2 M phi, on sparse matrices (a structure) or dense ones (a</span>
+<span class="sd">reduced model); with a damping C or unsymmetric matrices, the complex modes of (lambda^2 M + lambda C + K) phi = 0.</span>
+
+<span class="sd">    modes = modal_analysis(K, M, 6)                                   # the default settings</span>
+<span class="sd">    settings = modal_settings(method="dense", normalization="max")   # checked, before any matrix</span>
+<span class="sd">    modes = modal_analysis(K, M, 6, settings=settings)</span>
+<span class="sd">    modes.frequencies, modes.eigenvalues, modes.modes, modes.spectrum_scale</span>
+<span class="sd">    damped = modal_analysis(K, M, 6, C=structure.damping())          # complex: lambda = sigma + i omega</span>
+<span class="sd">    damped.eigenvalues.real, damped.frequencies, damped.left_modes</span>
+<span class="sd">    homotopy = modal_settings(method="homotopy", symmetric=False, homotopy_order=3, real_modes=40)</span>
+<span class="sd">    cea = modal_analysis(K_T, M_T, 20, C=C_T, nominal=(K0, M0), settings=homotopy)   # a CEA by few real modes</span>
+<span class="sd">    modes = modal_analysis(K, M, 50, cache="results/modes.npz")      # read again while K and M are the same</span>
+
+<span class="sd">`modal_analysis` writes its settings at INFO level to the logger ``dyna_jax.analysis.modal`` when it runs</span>
+<span class="sd">in Python (once per trace under ``jit``), the device last (the default method of sparse matrices follows it:</span>
+<span class="sd">`linalg._devices`), and on the GPU a WARNING when the complex modes of sparse matrices fall back to the host (ARPACK);</span>
+<span class="sd">the solve itself writes at every execution (``dyna_jax.linalg.eigen``; ``dyna_jax.linalg.eigen_complex`` for the</span>
+<span class="sd">complex modes, ``dyna_jax.linalg._homotopy`` for those of the homotopy).</span>
+<span class="sd">"""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">asdict</span><span class="p">,</span> <span class="n">astuple</span><span class="p">,</span> <span class="n">dataclass</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">NamedTuple</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">jax</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">jax.numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jnp</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">dyna_jax.linalg</span><span class="w"> </span><span class="kn">import</span> <span class="n">_devices</span><span class="p">,</span> <span class="n">_lobpcg</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dyna_jax.linalg.backends</span><span class="w"> </span><span class="kn">import</span> <span class="n">_host</span><span class="p">,</span> <span class="n">_label</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dyna_jax.linalg.eigen</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="n">_ARPACK_SETTINGS</span><span class="p">,</span> <span class="n">DENSE_LIMIT</span><span class="p">,</span> <span class="n">Options</span><span class="p">,</span> <span class="n">_diagonal</span><span class="p">,</span> <span class="n">_eigsh</span><span class="p">,</span> <span class="n">_frequencies</span><span class="p">,</span>
+                                   <span class="n">_is_dense</span><span class="p">,</span> <span class="n">_method</span><span class="p">,</span> <span class="n">_modes</span><span class="p">,</span> <span class="n">_options</span><span class="p">,</span> <span class="n">_scale</span><span class="p">,</span> <span class="n">_size</span><span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dyna_jax.linalg.eigen_complex</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="n">COMPLEX_DENSE_LIMIT</span><span class="p">,</span> <span class="n">ComplexOptions</span><span class="p">,</span> <span class="n">_complex_method</span><span class="p">,</span> <span class="n">_complex_modes</span><span class="p">,</span>
+                                           <span class="n">_shift_backend</span><span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dyna_jax.linalg._homotopy</span><span class="w"> </span><span class="kn">import</span> <span class="n">_defaults</span> <span class="k">as</span> <span class="n">_homotopy_defaults</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dyna_jax.reduction</span><span class="w"> </span><span class="kn">import</span> <span class="n">_cache</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">dyna_jax.linalg.sparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">SparseMatrix</span>
+
+
+<span class="n">_log</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+
+<span class="c1">#: Normalisations of the modes: ``"mass"`` (phi^T M phi = 1), ``"max"`` (largest |component| = 1).</span>
+<span class="n">NORMALIZATIONS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"mass"</span><span class="p">,</span> <span class="s2">"max"</span><span class="p">)</span>
+<span class="c1">#: Relative closeness under which two |components| of a mode count as the same maximum (``"max"``).</span>
+<span class="n">TIE</span> <span class="o">=</span> <span class="mf">1e-12</span>
+<span class="c1">#: The source files whose code computes the modes from K, M and C (the key of ``cache=``, `reduction._cache`): the</span>
+<span class="c1">#: eigensolvers and their factorizations, and this module.</span>
+<span class="n">CODE</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"linalg"</span><span class="p">,</span> <span class="s2">"analysis/modal.py"</span><span class="p">,</span> <span class="s2">"reduction/_cache.py"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_divide_by_max</span><span class="p">(</span><span class="n">phi</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">phi</span> <span class="o">/</span> <span class="n">jnp</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">phi</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_warn_ties</span><span class="p">(</span><span class="n">phi</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""RuntimeWarning when the largest |component| of a mode is reached at several dofs."""</span>
+    <span class="n">size</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">phi</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">((</span><span class="n">size</span> <span class="o">&gt;=</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">TIE</span><span class="p">)</span> <span class="o">*</span> <span class="n">size</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=-</span><span class="mi">2</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=-</span><span class="mi">2</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">"normalization='max': the largest |component| of a mode is reached at several dofs "</span>
+                      <span class="s2">"(symmetric structure); its derivative is not defined there, differentiate "</span>
+                      <span class="s2">"mass-normalised modes"</span><span class="p">,</span> <span class="ne">RuntimeWarning</span><span class="p">)</span>
+
+
+<span class="nd">@jax</span><span class="o">.</span><span class="n">custom_jvp</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_scale_to_max</span><span class="p">(</span><span class="n">phi</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Modes divided by their largest |component|; differentiating warns at a tie (no derivative there)."""</span>
+    <span class="k">return</span> <span class="n">_divide_by_max</span><span class="p">(</span><span class="n">phi</span><span class="p">)</span>
+
+
+<span class="nd">@_scale_to_max</span><span class="o">.</span><span class="n">defjvp</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_scale_to_max_jvp</span><span class="p">(</span><span class="n">primals</span><span class="p">,</span> <span class="n">tangents</span><span class="p">):</span>
+    <span class="n">_devices</span><span class="o">.</span><span class="n">host</span><span class="p">(</span><span class="s2">"the check of the ties of the modes normalized by their largest component"</span><span class="p">)</span>
+    <span class="n">jax</span><span class="o">.</span><span class="n">debug</span><span class="o">.</span><span class="n">callback</span><span class="p">(</span><span class="n">_warn_ties</span><span class="p">,</span> <span class="n">primals</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">jax</span><span class="o">.</span><span class="n">jvp</span><span class="p">(</span><span class="n">_divide_by_max</span><span class="p">,</span> <span class="n">primals</span><span class="p">,</span> <span class="n">tangents</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="ModalResult">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.analysis.ModalResult.html#dyna_jax.analysis.ModalResult">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ModalResult</span><span class="p">(</span><span class="n">NamedTuple</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Eigenvalues omega^2 [k] (rad^2/s^2), modes [n, k] (normalised as asked), frequencies [k] (Hz) and the scale</span>
+<span class="sd">    of the spectrum ``spectrum_scale``, ``max(diag K / diag M)`` over the dofs with a positive mass (rad^2/s^2).</span>
+
+<span class="sd">    The scale is at most the largest eigenvalue (each ratio is the Rayleigh quotient of one dof), and of its order on</span>
+<span class="sd">    finite-element matrices: the default shift is ``-linalg.eigen.SHIFT_FRACTION`` times it. Compare the eigenvalues</span>
+<span class="sd">    to it rather than to an absolute value, which depends on the units: an eigenvalue many decades below it is zero</span>
+<span class="sd">    up to round-off (a rigid-body mode). A scalar (one per case under ``jax.vmap``), computed in JAX with the modes;</span>
+<span class="sd">    None in a ``ModalResult`` built by hand.</span>
+
+<span class="sd">    **Complex modes** (`modal_analysis` with ``C=`` or ``modal_settings(symmetric=False)``): ``eigenvalues`` [k]</span>
+<span class="sd">    complex128, lambda = sigma + i omega in rad/s, ``Re lambda`` the growth rate (1/s; unstable when positive, the</span>
+<span class="sd">    squeal of a brake) and ``-Re lambda / |lambda|`` the damping ratio; ``modes`` [n, k] complex128, the right modes</span>
+<span class="sd">    phi; ``frequencies`` [k] real, ``max(Im lambda, 0) / 2 pi`` (Hz; 0 for an overdamped, real, root);</span>
+<span class="sd">    ``left_modes`` [n, k] complex128, the left modes psi (psi^T T(lambda) = 0), normalized by</span>
+<span class="sd">    psi^T (2 lambda M + C) phi = 1, also when K, C and M are symmetric (psi = phi / (phi^T T' phi) then).</span>
+<span class="sd">    ``left_modes`` is None for the real problem. Example::</span>
+
+<span class="sd">        damped = modal_analysis(K, M, 6, C=structure.damping())</span>
+<span class="sd">        unstable = damped.eigenvalues.real &gt; 0                 # one bool per mode</span>
+<span class="sd">    """</span>
+
+    <span class="n">eigenvalues</span><span class="p">:</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span>
+    <span class="n">modes</span><span class="p">:</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span>
+    <span class="n">frequencies</span><span class="p">:</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span>
+    <span class="n">spectrum_scale</span><span class="p">:</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">left_modes</span><span class="p">:</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span></div>
+
+
+
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ModalSettings</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The settings of `modal_analysis`, checked and normalised: what `modal_settings` returns, and what</span>
+<span class="sd">    ``modal_analysis(..., settings=)`` takes. Build them by `modal_settings` (`modal_analysis` checks them again).</span>
+
+<span class="sd">    Fields (``dataclasses.asdict(settings)`` gives them by name): ``method``, ``sigma``, ``normalization``, ``tol``,</span>
+<span class="sd">    ``max_iterations``, ``lanczos_vectors``, ``backend``, ``symmetric``, ``homotopy_order``, ``real_modes``, as Python</span>
+<span class="sd">    values (``float`` sigma and tol, ``complex`` a complex sigma, ``int`` max_iterations, lanczos_vectors,</span>
+<span class="sd">    homotopy_order and real_modes, ``bool`` symmetric), None where the default applies (``method=None``: for sparse</span>
+<span class="sd">    matrices Lanczos on the CPU and LOBPCG on the GPU, dense for dense ones; for complex modes Arnoldi for sparse</span>
+<span class="sd">    matrices on the CPU). Frozen and compared by value."""</span>
+
+    <span class="n">method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">sigma</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">complex</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">normalization</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">tol</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">max_iterations</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">lanczos_vectors</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">backend</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">symmetric</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">homotopy_order</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">real_modes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_options</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Options</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The eigenvalue settings of `linalg.eigen` (without the normalization)."""</span>
+        <span class="k">return</span> <span class="n">Options</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">method</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">sigma</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">tol</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_iterations</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">lanczos_vectors</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">backend</span><span class="p">,</span>
+                       <span class="n">homotopy_order</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">homotopy_order</span><span class="p">,</span> <span class="n">real_modes</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">real_modes</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="modal_settings">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.analysis.modal_settings.html#dyna_jax.analysis.modal_settings">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">modal_settings</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">sigma</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">complex</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">normalization</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"mass"</span><span class="p">,</span>
+                   <span class="n">tol</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">max_iterations</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">lanczos_vectors</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                   <span class="n">backend</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">symmetric</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">homotopy_order</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                   <span class="n">real_modes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ModalSettings</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Check and gather the settings of `modal_analysis`.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    method : str, optional</span>
+<span class="sd">        Real modes: ``"lanczos"`` (ARPACK, CPU default), ``"lobpcg"`` (JAX, GPU default), ``"dense"``. Complex modes:</span>
+<span class="sd">        ``"arnoldi"`` (CPU default), ``"dense"``, or ``"homotopy"`` (a projection on few real modes and their perturbed</span>
+<span class="sd">        modes, an approximation). Default None: by device and matrices.</span>
+<span class="sd">    sigma : float or complex, optional</span>
+<span class="sd">        Shift (rad2/s2; for complex modes rad/s): the modes closest to it. Default: a small negative shift that gives</span>
+<span class="sd">        the lowest modes.</span>
+<span class="sd">    normalization : {"mass", "max"}, default "mass"</span>
+<span class="sd">        ``phi^T M phi = 1``, or the largest component equal to 1.</span>
+<span class="sd">    tol : float, optional</span>
+<span class="sd">        Relative accuracy. LOBPCG: in (0, 1), default 1e-10. ARPACK: default machine precision.</span>
+<span class="sd">    max_iterations : int, optional</span>
+<span class="sd">        ARPACK update iterations, or LOBPCG iterations (default 2000).</span>
+<span class="sd">    lanczos_vectors : int, optional</span>
+<span class="sd">        Size of the Lanczos (or Arnoldi) basis, ``n_modes &lt; lanczos_vectors &lt;= n``.</span>
+<span class="sd">    backend : str, optional</span>
+<span class="sd">        Sparse solver of the shift-invert (`linalg.backend_names`, host only).</span>
+<span class="sd">    symmetric : bool, default True</span>
+<span class="sd">        K, C and M symmetric with M positive definite. False: any matrices (a sliding contact); the problem is complex.</span>
+<span class="sd">    homotopy_order : int, optional</span>
+<span class="sd">        ``"homotopy"``: the order d of the perturbed modes, 0 for the real modes alone. Default 3.</span>
+<span class="sd">    real_modes : int, optional</span>
+<span class="sd">        ``"homotopy"``: the real modes of the nominal problem in the basis, n_modes to n - 1. Default twice n_modes.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    ModalSettings</span>
+<span class="sd">        Raises ``ValueError`` on a wrong or incompatible choice (ARPACK settings with ``"dense"``, ``sigma`` with</span>
+<span class="sd">        LOBPCG).</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    What each method accepts and the choice of the shift: ``docs/guide/spectral-analyses.md#modal_settings``.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; settings = dj.analysis.modal_settings(sigma=2j * jnp.pi * 3000.0, symmetric=False)</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">_settings</span><span class="p">(</span><span class="n">method</span><span class="p">,</span> <span class="n">sigma</span><span class="p">,</span> <span class="n">normalization</span><span class="p">,</span> <span class="n">tol</span><span class="p">,</span> <span class="n">max_iterations</span><span class="p">,</span> <span class="n">lanczos_vectors</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="n">symmetric</span><span class="p">,</span>
+                     <span class="n">homotopy_order</span><span class="p">,</span> <span class="n">real_modes</span><span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_settings</span><span class="p">(</span><span class="n">method</span><span class="p">,</span> <span class="n">sigma</span><span class="p">,</span> <span class="n">normalization</span><span class="p">,</span> <span class="n">tol</span><span class="p">,</span> <span class="n">max_iterations</span><span class="p">,</span> <span class="n">lanczos_vectors</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span>
+              <span class="n">symmetric</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">homotopy_order</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">real_modes</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ModalSettings</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The one check of the settings: the normalization here (it is applied here), the eigenvalue settings and</span>
+<span class="sd">    ``symmetric`` by `linalg.eigen._options`."""</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">normalization</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">or</span> <span class="n">normalization</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">NORMALIZATIONS</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"normalization=</span><span class="si">{</span><span class="n">normalization</span><span class="si">!r}</span><span class="s2"> unknown; choose among </span><span class="si">{</span><span class="n">NORMALIZATIONS</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">o</span> <span class="o">=</span> <span class="n">_options</span><span class="p">(</span><span class="n">Options</span><span class="p">(</span><span class="n">method</span><span class="p">,</span> <span class="n">sigma</span><span class="p">,</span> <span class="n">tol</span><span class="p">,</span> <span class="n">max_iterations</span><span class="p">,</span> <span class="n">lanczos_vectors</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span>
+                         <span class="n">homotopy_order</span><span class="o">=</span><span class="n">homotopy_order</span><span class="p">,</span> <span class="n">real_modes</span><span class="o">=</span><span class="n">real_modes</span><span class="p">),</span> <span class="n">symmetric</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">ModalSettings</span><span class="p">(</span><span class="n">o</span><span class="o">.</span><span class="n">method</span><span class="p">,</span> <span class="n">o</span><span class="o">.</span><span class="n">sigma</span><span class="p">,</span> <span class="n">normalization</span><span class="p">,</span> <span class="n">o</span><span class="o">.</span><span class="n">tol</span><span class="p">,</span> <span class="n">o</span><span class="o">.</span><span class="n">max_iterations</span><span class="p">,</span> <span class="n">o</span><span class="o">.</span><span class="n">lanczos_vectors</span><span class="p">,</span> <span class="n">o</span><span class="o">.</span><span class="n">backend</span><span class="p">,</span>
+                         <span class="nb">bool</span><span class="p">(</span><span class="n">symmetric</span><span class="p">),</span> <span class="n">o</span><span class="o">.</span><span class="n">homotopy_order</span><span class="p">,</span> <span class="n">o</span><span class="o">.</span><span class="n">real_modes</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="modal_analysis">
+<a class="viewcode-back" href="../../../api/generated/dyna_jax.analysis.modal_analysis.html#dyna_jax.analysis.modal_analysis">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">modal_analysis</span><span class="p">(</span><span class="n">K</span><span class="p">:</span> <span class="n">SparseMatrix</span> <span class="o">|</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span><span class="p">,</span> <span class="n">M</span><span class="p">:</span> <span class="n">SparseMatrix</span> <span class="o">|</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span><span class="p">,</span> <span class="n">n_modes</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span>
+                   <span class="n">C</span><span class="p">:</span> <span class="n">SparseMatrix</span> <span class="o">|</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">settings</span><span class="p">:</span> <span class="n">ModalSettings</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                   <span class="n">cache</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                   <span class="n">nominal</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">SparseMatrix</span> <span class="o">|</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span><span class="p">,</span> <span class="n">SparseMatrix</span> <span class="o">|</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ModalResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Compute the ``n_modes`` eigenpairs of ``K`` and ``M`` closest to the shift, in ascending order.</span>
+
+<span class="sd">    With a damping ``C`` or ``modal_settings(symmetric=False)``, the modes are complex.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    K, M : SparseMatrix or array [n, n]</span>
+<span class="sd">        Stiffness and mass: both sparse on one pattern (a structure on its free dofs), or both dense.</span>
+<span class="sd">    n_modes : int</span>
+<span class="sd">        Number of modes, ``1 &lt;= n_modes &lt; n``.</span>
+<span class="sd">    C : SparseMatrix or array [n, n], optional</span>
+<span class="sd">        Damping: the quadratic problem ``(lambda^2 M + lambda C + K) phi = 0``, complex modes. Default None: the real</span>
+<span class="sd">        problem. An undamped structure takes ``C=K * 0.0`` for complex modes.</span>
+<span class="sd">    settings : ModalSettings, optional</span>
+<span class="sd">        From `modal_settings`. Default: Lanczos on the CPU, LOBPCG on the GPU, dense for dense matrices.</span>
+<span class="sd">    cache : str or Path, optional</span>
+<span class="sd">        A file read back when it holds these matrices and settings, written otherwise. Outside ``jit``, ``vmap``,</span>
+<span class="sd">        ``grad``.</span>
+<span class="sd">    nominal : (SparseMatrix, SparseMatrix) or (array, array), optional</span>
+<span class="sd">        ``"homotopy"``: the symmetric nominal problem (K0, M0) on the pattern of K, ``linearize(..., friction=False)``</span>
+<span class="sd">        for a sliding contact. Default: (K + K^T) / 2 and (M + M^T) / 2.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    ModalResult</span>
+<span class="sd">        ``eigenvalues``, ``modes``, ``frequencies`` (Hz), ``spectrum_scale``, and ``left_modes`` for complex modes</span>
+<span class="sd">        (growth rate ``Re lambda``). Differentiable in K, M and C.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    Independent cases: ``jax.vmap`` on one sparse pattern. See ``docs/guide/spectral-analyses.md#modal_analysis``.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; modes = dj.analysis.modal_analysis(structure.stiffness(), structure.mass(), 5)</span>
+<span class="sd">    &gt;&gt;&gt; shapes = structure.dofmap.expand(modes.modes.T)</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">settings</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">settings</span> <span class="o">=</span> <span class="n">modal_settings</span><span class="p">()</span>
+    <span class="k">elif</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">settings</span><span class="p">,</span> <span class="n">ModalSettings</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"settings= takes what dj.analysis.modal_settings(...) returns, got </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">settings</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">settings</span> <span class="o">=</span> <span class="n">_settings</span><span class="p">(</span><span class="o">*</span><span class="n">astuple</span><span class="p">(</span><span class="n">settings</span><span class="p">))</span>                    <span class="c1"># the one check, again: a hand-made one too</span>
+    <span class="k">if</span> <span class="n">C</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">settings</span><span class="o">.</span><span class="n">symmetric</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">cache</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">_cached</span><span class="p">(</span><span class="n">K</span><span class="p">,</span> <span class="n">M</span><span class="p">,</span> <span class="n">n_modes</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">settings</span><span class="p">,</span> <span class="n">cache</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">method</span><span class="p">,</span> <span class="n">nominal</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">_complex_analysis</span><span class="p">(</span><span class="n">K</span><span class="p">,</span> <span class="n">M</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">n_modes</span><span class="p">,</span> <span class="n">settings</span><span class="p">,</span> <span class="n">nominal</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">settings</span><span class="o">.</span><span class="n">method</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"arnoldi"</span><span class="p">,</span> <span class="s2">"homotopy"</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"modal_analysis: method=</span><span class="si">{</span><span class="n">settings</span><span class="o">.</span><span class="n">method</span><span class="si">!r}</span><span class="s2"> is a method of complex modes: give C= (a "</span>
+                         <span class="s2">"damping) or modal_settings(symmetric=False); the real symmetric problem takes 'lanczos', "</span>
+                         <span class="s2">"'lobpcg' or 'dense'"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">nominal</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"modal_analysis: nominal= is the starting problem of method='homotopy', a method of complex "</span>
+                         <span class="s2">"modes (C= or modal_settings(symmetric=False)); the real problem takes none"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">sigma</span><span class="p">,</span> <span class="nb">complex</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"modal_analysis: a complex sigma (</span><span class="si">{</span><span class="n">settings</span><span class="o">.</span><span class="n">sigma</span><span class="si">!r}</span><span class="s2">) shifts complex modes: give C= (a "</span>
+                         <span class="s2">"damping) or modal_settings(symmetric=False); the real problem K phi = omega^2 M phi takes a "</span>
+                         <span class="s2">"real shift of omega^2"</span><span class="p">)</span>
+    <span class="n">platform</span> <span class="o">=</span> <span class="n">_devices</span><span class="o">.</span><span class="n">platform</span><span class="p">((</span><span class="n">K</span><span class="p">,</span> <span class="n">M</span><span class="p">))</span>
+    <span class="c1"># dense matrices take the dense method alone; on sparse ones the default (None) follows the device: Lanczos on the</span>
+    <span class="c1"># CPU, LOBPCG on the GPU (both have a path there), fitted to the model: on too few dofs for the block of LOBPCG,</span>
+    <span class="c1"># dense up to DENSE_LIMIT, Lanczos on the host above (the one fallback to the host, with its WARNING)</span>
+    <span class="n">options</span> <span class="o">=</span> <span class="n">_method</span><span class="p">(</span><span class="n">K</span><span class="p">,</span> <span class="n">M</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">_options</span><span class="p">,</span> <span class="n">platform</span><span class="p">,</span> <span class="n">n_modes</span><span class="p">)</span>   <span class="c1"># first: the Lanczos settings of dense matrices</span>
+    <span class="k">if</span> <span class="n">cache</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>                                       <span class="c1"># the key holds the method taken and its solver</span>
+        <span class="k">return</span> <span class="n">_cached</span><span class="p">(</span><span class="n">K</span><span class="p">,</span> <span class="n">M</span><span class="p">,</span> <span class="n">n_modes</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">settings</span><span class="p">,</span> <span class="n">cache</span><span class="p">,</span> <span class="n">options</span><span class="o">.</span><span class="n">method</span><span class="p">)</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="n">_modes</span><span class="p">(</span><span class="n">n_modes</span><span class="p">,</span> <span class="n">options</span><span class="p">)</span>
+    <span class="n">normalization</span> <span class="o">=</span> <span class="n">settings</span><span class="o">.</span><span class="n">normalization</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="n">_devices</span><span class="o">.</span><span class="n">resolved</span><span class="p">(</span><span class="s2">"modal_analysis.method"</span><span class="p">,</span> <span class="n">options</span><span class="o">.</span><span class="n">method</span><span class="p">,</span> <span class="n">platform</span><span class="p">,</span> <span class="n">entry</span><span class="o">=</span><span class="s2">"modal_analysis"</span><span class="p">)</span>
+    <span class="n">default</span> <span class="o">=</span> <span class="n">_devices</span><span class="o">.</span><span class="n">resolved</span><span class="p">(</span><span class="s2">"modal_analysis.method"</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">platform</span><span class="p">,</span> <span class="n">entry</span><span class="o">=</span><span class="s2">"modal_analysis"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">settings</span><span class="o">.</span><span class="n">method</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">default</span><span class="o">.</span><span class="n">where</span> <span class="o">==</span> <span class="s2">"device"</span> <span class="ow">and</span> <span class="n">path</span><span class="o">.</span><span class="n">where</span> <span class="o">==</span> <span class="s2">"host"</span><span class="p">:</span>
+        <span class="n">path</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">_replace</span><span class="p">(</span><span class="n">fallback</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">announce</span><span class="p">():</span>                                             <span class="c1"># after the checks: a refused call writes nothing</span>
+        <span class="k">if</span> <span class="n">path</span><span class="o">.</span><span class="n">fallback</span><span class="p">:</span>
+            <span class="n">_log</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="n">_devices</span><span class="o">.</span><span class="n">fallback_message</span><span class="p">(</span>
+                <span class="s2">"modal_analysis"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2"> modes of </span><span class="si">{</span><span class="n">_size</span><span class="p">(</span><span class="n">K</span><span class="p">)</span><span class="si">}</span><span class="s2"> dofs (too many for the block of LOBPCG, 3 (</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2"> + "</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_lobpcg</span><span class="o">.</span><span class="n">block</span><span class="p">(</span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">k</span><span class="si">}</span><span class="s2">) &gt;= n, and above DENSE_LIMIT = </span><span class="si">{</span><span class="n">DENSE_LIMIT</span><span class="si">}</span><span class="s2"> for the dense method)"</span><span class="p">,</span>
+                <span class="s2">"ARPACK and the factorization of K - sigma M run on the host (K and M go to the host, the modes come "</span>
+                <span class="s2">"back)"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"keep it, ask fewer modes, or run on the CPU (</span><span class="si">{</span><span class="n">_TO_THE_CPU</span><span class="si">}</span><span class="s2">)"</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">_log</span><span class="o">.</span><span class="n">isEnabledFor</span><span class="p">(</span><span class="n">logging</span><span class="o">.</span><span class="n">INFO</span><span class="p">):</span>
+            <span class="n">_log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"modal analysis: </span><span class="si">%s%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">_described</span><span class="p">(</span><span class="n">_size</span><span class="p">(</span><span class="n">K</span><span class="p">),</span> <span class="n">k</span><span class="p">,</span> <span class="n">normalization</span><span class="p">,</span> <span class="n">options</span><span class="p">),</span>
+                      <span class="n">_devices</span><span class="o">.</span><span class="n">suffix</span><span class="p">(</span><span class="n">platform</span><span class="p">,</span> <span class="n">path</span><span class="p">))</span>
+
+    <span class="n">lam</span><span class="p">,</span> <span class="n">phi</span> <span class="o">=</span> <span class="n">_eigsh</span><span class="p">(</span><span class="n">K</span><span class="p">,</span> <span class="n">M</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">options</span><span class="p">,</span> <span class="n">announce</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">normalization</span> <span class="o">==</span> <span class="s2">"max"</span><span class="p">:</span>
+        <span class="n">phi</span> <span class="o">=</span> <span class="n">_scale_to_max</span><span class="p">(</span><span class="n">phi</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">ModalResult</span><span class="p">(</span><span class="n">lam</span><span class="p">,</span> <span class="n">phi</span><span class="p">,</span> <span class="n">_frequencies</span><span class="p">(</span><span class="n">lam</span><span class="p">,</span> <span class="n">jnp</span><span class="p">),</span> <span class="n">_scale</span><span class="p">(</span><span class="n">_diagonal</span><span class="p">(</span><span class="n">K</span><span class="p">),</span> <span class="n">_diagonal</span><span class="p">(</span><span class="n">M</span><span class="p">),</span> <span class="n">jnp</span><span class="p">))</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_cached</span><span class="p">(</span><span class="n">K</span><span class="p">,</span> <span class="n">M</span><span class="p">,</span> <span class="n">n_modes</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">settings</span><span class="p">:</span> <span class="n">ModalSettings</span><span class="p">,</span> <span class="n">cache</span><span class="p">,</span> <span class="n">method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">nominal</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ModalResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""`modal_analysis` with ``cache=``: the result read from the file when its key is that of these matrices and</span>
+<span class="sd">    settings, else computed and written (`reduction._cache`). ``method``: the one taken (`linalg.eigen._method`, the</span>
+<span class="sd">    real problem), or that of the settings (complex modes, None: Arnoldi on the CPU)."""</span>
+    <span class="n">began</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+    <span class="n">_cache</span><span class="o">.</span><span class="n">concrete</span><span class="p">((</span><span class="n">K</span><span class="p">,</span> <span class="n">M</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">nominal</span><span class="p">),</span> <span class="s2">"modal_analysis"</span><span class="p">)</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="n">_cache</span><span class="o">.</span><span class="n">path_of</span><span class="p">(</span><span class="n">cache</span><span class="p">,</span> <span class="s2">"modal_analysis"</span><span class="p">)</span>
+    <span class="c1"># what the defaults resolve to: the device (the method of method=None follows it) and the solver of ARPACK, for</span>
+    <span class="c1"># the methods of ARPACK only (an invalid DYNA_JAX_SOLVER does not matter to LOBPCG nor to the dense method)</span>
+    <span class="n">solver</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">_is_dense</span><span class="p">(</span><span class="n">K</span><span class="p">)</span> <span class="ow">or</span> <span class="n">method</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"dense"</span><span class="p">,</span> <span class="s2">"lobpcg"</span><span class="p">)</span> <span class="k">else</span> <span class="n">_host</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">backend</span><span class="p">,</span> <span class="n">_size</span><span class="p">(</span><span class="n">K</span><span class="p">))</span><span class="o">.</span><span class="n">name</span>
+    <span class="n">inputs</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"the stiffness K"</span><span class="p">:</span> <span class="n">K</span><span class="p">,</span> <span class="s2">"the mass M"</span><span class="p">:</span> <span class="n">M</span><span class="p">,</span> <span class="s2">"the damping C"</span><span class="p">:</span> <span class="n">C</span><span class="p">}</span>
+    <span class="k">if</span> <span class="n">nominal</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>                                     <span class="c1"># the key of the other methods unchanged</span>
+        <span class="n">inputs</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">"the nominal stiffness K0"</span><span class="p">:</span> <span class="n">nominal</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"the nominal mass M0"</span><span class="p">:</span> <span class="n">nominal</span><span class="p">[</span><span class="mi">1</span><span class="p">]})</span>
+    <span class="n">key</span> <span class="o">=</span> <span class="n">_cache</span><span class="o">.</span><span class="n">key</span><span class="p">(</span><span class="n">_cache</span><span class="o">.</span><span class="n">code</span><span class="p">(</span><span class="n">CODE</span><span class="p">),</span> <span class="n">inputs</span><span class="p">,</span>
+                     <span class="p">{</span><span class="s2">"n_modes"</span><span class="p">:</span> <span class="n">n_modes</span><span class="p">,</span> <span class="s2">"the settings"</span><span class="p">:</span> <span class="n">asdict</span><span class="p">(</span><span class="n">settings</span><span class="p">),</span> <span class="s2">"the device"</span><span class="p">:</span> <span class="n">_devices</span><span class="o">.</span><span class="n">platform</span><span class="p">((</span><span class="n">K</span><span class="p">,</span> <span class="n">M</span><span class="p">)),</span>
+                      <span class="s2">"the solver"</span><span class="p">:</span> <span class="n">solver</span><span class="p">})</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">manifest</span><span class="p">,</span> <span class="n">arrays</span> <span class="o">=</span> <span class="n">_cache</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s2">"modal"</span><span class="p">,</span> <span class="n">key</span><span class="p">)</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">ModalResult</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">arrays</span><span class="p">[</span><span class="n">name</span><span class="p">])</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">arrays</span> <span class="k">else</span> <span class="kc">None</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">ModalResult</span><span class="o">.</span><span class="n">_fields</span><span class="p">))</span>
+    <span class="k">except</span> <span class="n">_cache</span><span class="o">.</span><span class="n">Mismatch</span> <span class="k">as</span> <span class="n">why</span><span class="p">:</span>
+        <span class="n">_log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"modal analysis: </span><span class="si">%s</span><span class="s2">: the modes are computed, then written there"</span><span class="p">,</span> <span class="n">why</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">_log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"modal analysis: read from </span><span class="si">%s</span><span class="s2"> (</span><span class="si">%.3g</span><span class="s2"> MB; computed in </span><span class="si">%.3g</span><span class="s2"> s, </span><span class="si">%s</span><span class="s2">) in </span><span class="si">%.3g</span><span class="s2"> s: </span><span class="si">%d</span><span class="s2"> modes"</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span>
+                  <span class="n">path</span><span class="o">.</span><span class="n">stat</span><span class="p">()</span><span class="o">.</span><span class="n">st_size</span> <span class="o">/</span> <span class="mf">1e6</span><span class="p">,</span> <span class="n">manifest</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"seconds"</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"nan"</span><span class="p">)),</span> <span class="n">manifest</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"date"</span><span class="p">),</span>
+                  <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">began</span><span class="p">,</span> <span class="n">result</span><span class="o">.</span><span class="n">eigenvalues</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="k">return</span> <span class="n">result</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">modal_analysis</span><span class="p">(</span><span class="n">K</span><span class="p">,</span> <span class="n">M</span><span class="p">,</span> <span class="n">n_modes</span><span class="p">,</span> <span class="n">C</span><span class="o">=</span><span class="n">C</span><span class="p">,</span> <span class="n">settings</span><span class="o">=</span><span class="n">settings</span><span class="p">,</span> <span class="n">nominal</span><span class="o">=</span><span class="n">nominal</span><span class="p">)</span>
+    <span class="n">seconds</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">began</span>
+    <span class="n">began</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+    <span class="n">arrays</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">result</span><span class="o">.</span><span class="n">_asdict</span><span class="p">()</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">}</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">size</span> <span class="o">=</span> <span class="n">_cache</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s2">"modal"</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">arrays</span><span class="p">,</span> <span class="p">{</span><span class="s2">"seconds"</span><span class="p">:</span> <span class="n">seconds</span><span class="p">})</span>
+    <span class="k">except</span> <span class="ne">OSError</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+        <span class="n">_log</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"modal analysis: the modes could not be written to </span><span class="si">%s</span><span class="s2"> (</span><span class="si">%s</span><span class="s2">): returned, not kept"</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">err</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">_log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"modal analysis: written to </span><span class="si">%s</span><span class="s2"> (</span><span class="si">%.3g</span><span class="s2"> MB) in </span><span class="si">%.3g</span><span class="s2"> s"</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">size</span> <span class="o">/</span> <span class="mf">1e6</span><span class="p">,</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">began</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">result</span>
+
+
+<span class="c1">#: How to run a computation on the CPU, in the WARNING of a fallback to the host.</span>
+<span class="n">_TO_THE_CPU</span> <span class="o">=</span> <span class="s2">"jax.default_device(jax.devices('cpu')[0])"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_complex_analysis</span><span class="p">(</span><span class="n">K</span><span class="p">,</span> <span class="n">M</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">n_modes</span><span class="p">,</span> <span class="n">settings</span><span class="p">:</span> <span class="n">ModalSettings</span><span class="p">,</span> <span class="n">nominal</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ModalResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The complex modes of `modal_analysis` (C given, or ``symmetric=False``): the method of the matrices and of the</span>
+<span class="sd">    device (`linalg._devices`, its line ``"modal_analysis.complex_method"``), the kernel of `linalg.eigen_complex`."""</span>
+    <span class="n">options</span> <span class="o">=</span> <span class="n">_complex_method</span><span class="p">(</span><span class="n">K</span><span class="p">,</span> <span class="n">M</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">_options</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">symmetric</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">normalization</span><span class="p">)</span>
+    <span class="n">dense</span> <span class="o">=</span> <span class="n">_is_dense</span><span class="p">(</span><span class="n">K</span><span class="p">)</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">_size</span><span class="p">(</span><span class="n">K</span><span class="p">)</span>
+    <span class="n">platform</span> <span class="o">=</span> <span class="n">_devices</span><span class="o">.</span><span class="n">platform</span><span class="p">((</span><span class="n">K</span><span class="p">,</span> <span class="n">M</span><span class="p">,</span> <span class="n">C</span><span class="p">))</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="n">_devices</span><span class="o">.</span><span class="n">resolved</span><span class="p">(</span><span class="s2">"modal_analysis.complex_method"</span><span class="p">,</span> <span class="n">options</span><span class="o">.</span><span class="n">method</span><span class="p">,</span> <span class="n">platform</span><span class="p">,</span> <span class="n">entry</span><span class="o">=</span><span class="s2">"modal_analysis"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">dense</span> <span class="ow">and</span> <span class="n">options</span><span class="o">.</span><span class="n">method</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">path</span><span class="o">.</span><span class="n">choice</span> <span class="o">==</span> <span class="s2">"dense"</span><span class="p">:</span>        <span class="c1"># "auto" on the GPU</span>
+        <span class="k">if</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="n">COMPLEX_DENSE_LIMIT</span><span class="p">:</span>
+            <span class="n">path</span> <span class="o">=</span> <span class="n">_devices</span><span class="o">.</span><span class="n">Resolved</span><span class="p">(</span><span class="s2">"arnoldi"</span><span class="p">,</span> <span class="s2">"host"</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">given</span> <span class="o">=</span> <span class="p">[</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">_ARPACK_SETTINGS</span> <span class="k">if</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">options</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">given</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"modal_analysis: </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">given</span><span class="p">)</span><span class="si">}</span><span class="s2">: settings of method='arnoldi', but the "</span>
+                                 <span class="sa">f</span><span class="s2">"computation runs on </span><span class="si">{</span><span class="n">platform</span><span class="si">}</span><span class="s2">, where method=None takes 'dense' for complex modes "</span>
+                                 <span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> dofs &lt;= DENSE_LIMIT // 2 = </span><span class="si">{</span><span class="n">COMPLEX_DENSE_LIMIT</span><span class="si">}</span><span class="s2">); give method='arnoldi', or "</span>
+                                 <span class="s2">"none of them"</span><span class="p">)</span>
+    <span class="n">options</span> <span class="o">=</span> <span class="n">options</span><span class="o">.</span><span class="n">_replace</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="n">path</span><span class="o">.</span><span class="n">choice</span><span class="p">)</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="n">n_modes</span>
+    <span class="k">if</span> <span class="n">options</span><span class="o">.</span><span class="n">method</span> <span class="o">==</span> <span class="s2">"homotopy"</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">and</span> <span class="n">k</span> <span class="o">&gt;=</span> <span class="mi">1</span><span class="p">:</span>     <span class="c1"># its defaults, for the message</span>
+        <span class="n">options</span> <span class="o">=</span> <span class="n">_homotopy_defaults</span><span class="p">(</span><span class="n">options</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">announce</span><span class="p">():</span>                                             <span class="c1"># after the checks: a refused call writes nothing</span>
+        <span class="k">if</span> <span class="n">path</span><span class="o">.</span><span class="n">fallback</span><span class="p">:</span>
+            <span class="n">_log</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="n">_devices</span><span class="o">.</span><span class="n">fallback_message</span><span class="p">(</span>
+                <span class="s2">"modal_analysis"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"the complex modes of </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> dofs (above DENSE_LIMIT // 2 = </span><span class="si">{</span><span class="n">COMPLEX_DENSE_LIMIT</span><span class="si">}</span><span class="s2">, the "</span>
+                <span class="s2">"dense state form of the GPU)"</span><span class="p">,</span> <span class="s2">"ARPACK and the factorization of K + sigma C + sigma^2 M run on the "</span>
+                <span class="s2">"host (K, M and C go to the host, the modes come back)"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"keep it, or run on the CPU (</span><span class="si">{</span><span class="n">_TO_THE_CPU</span><span class="si">}</span><span class="s2">)"</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">_log</span><span class="o">.</span><span class="n">isEnabledFor</span><span class="p">(</span><span class="n">logging</span><span class="o">.</span><span class="n">INFO</span><span class="p">):</span>
+            <span class="n">_log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"modal analysis: </span><span class="si">%s%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">_described_complex</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">C</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">,</span> <span class="n">options</span><span class="p">),</span>
+                      <span class="n">_devices</span><span class="o">.</span><span class="n">suffix</span><span class="p">(</span><span class="n">platform</span><span class="p">,</span> <span class="n">path</span><span class="p">))</span>
+
+    <span class="n">lam</span><span class="p">,</span> <span class="n">phi</span><span class="p">,</span> <span class="n">psi</span> <span class="o">=</span> <span class="n">_complex_modes</span><span class="p">(</span><span class="n">K</span><span class="p">,</span> <span class="n">M</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">options</span><span class="p">,</span> <span class="n">announce</span><span class="p">,</span> <span class="n">nominal</span><span class="p">)</span>
+    <span class="c1"># a real root kept with a round-off Im lambda below zero: the frequency 0 (the real path clamps omega^2 so)</span>
+    <span class="k">return</span> <span class="n">ModalResult</span><span class="p">(</span><span class="n">lam</span><span class="p">,</span> <span class="n">phi</span><span class="p">,</span> <span class="n">jnp</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">lam</span><span class="o">.</span><span class="n">imag</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">jnp</span><span class="o">.</span><span class="n">pi</span><span class="p">),</span> <span class="n">_scale</span><span class="p">(</span><span class="n">_diagonal</span><span class="p">(</span><span class="n">K</span><span class="p">),</span> <span class="n">_diagonal</span><span class="p">(</span><span class="n">M</span><span class="p">),</span> <span class="n">jnp</span><span class="p">),</span>
+                       <span class="n">psi</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_described_complex</span><span class="p">(</span><span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">k</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">damped</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span> <span class="n">options</span><span class="p">:</span> <span class="n">ComplexOptions</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The settings of one analysis of complex modes in a few words, for its INFO message."""</span>
+    <span class="n">method</span> <span class="o">=</span> <span class="n">options</span><span class="o">.</span><span class="n">method</span>
+    <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"arnoldi"</span><span class="p">:</span>
+        <span class="n">method</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"arnoldi (</span><span class="si">{</span><span class="n">_label</span><span class="p">(</span><span class="n">_shift_backend</span><span class="p">(</span><span class="n">options</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">options</span><span class="o">.</span><span class="n">backend</span><span class="p">)</span><span class="si">}</span><span class="s2">)"</span>
+    <span class="k">elif</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"homotopy"</span><span class="p">:</span>
+        <span class="n">method</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"homotopy (order </span><span class="si">{</span><span class="n">options</span><span class="o">.</span><span class="n">homotopy_order</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">options</span><span class="o">.</span><span class="n">real_modes</span><span class="si">}</span><span class="s2"> real modes)"</span>
+    <span class="n">given</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">value</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"tol"</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s2">"</span>
+             <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"tol"</span><span class="p">,</span> <span class="s2">"max_iterations"</span><span class="p">,</span> <span class="s2">"lanczos_vectors"</span><span class="p">)</span>
+             <span class="k">if</span> <span class="p">(</span><span class="n">value</span> <span class="o">:=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">options</span><span class="p">,</span> <span class="n">name</span><span class="p">))</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">]</span>
+    <span class="n">shift</span> <span class="o">=</span> <span class="s2">"auto"</span> <span class="k">if</span> <span class="n">options</span><span class="o">.</span><span class="n">sigma</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">options</span><span class="o">.</span><span class="n">sigma</span><span class="si">:</span><span class="s2">.6g</span><span class="si">}</span><span class="s2">"</span>
+    <span class="k">return</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2"> complex modes"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> dofs"</span><span class="p">,</span> <span class="s2">"damped"</span> <span class="k">if</span> <span class="n">damped</span> <span class="k">else</span> <span class="s2">"undamped"</span><span class="p">,</span>
+                      <span class="s2">"symmetric"</span> <span class="k">if</span> <span class="n">options</span><span class="o">.</span><span class="n">symmetric</span> <span class="k">else</span> <span class="s2">"unsymmetric"</span><span class="p">,</span> <span class="n">method</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"shift </span><span class="si">{</span><span class="n">shift</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                      <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">options</span><span class="o">.</span><span class="n">normalization</span><span class="si">}</span><span class="s2"> normalization"</span><span class="p">,</span> <span class="o">*</span><span class="n">given</span><span class="p">])</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_described</span><span class="p">(</span><span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">k</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">normalization</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">options</span><span class="p">:</span> <span class="n">Options</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The settings of one analysis in a few words, for its INFO message: the backend by its name (the</span>
+<span class="sd">    default resolved), LOBPCG's preconditioner and block, the shift and the Lanczos settings when given."""</span>
+    <span class="n">method</span> <span class="o">=</span> <span class="n">options</span><span class="o">.</span><span class="n">method</span>
+    <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"lanczos"</span><span class="p">:</span>
+        <span class="n">method</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"lanczos (</span><span class="si">{</span><span class="n">_label</span><span class="p">(</span><span class="n">_host</span><span class="p">(</span><span class="n">options</span><span class="o">.</span><span class="n">backend</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">options</span><span class="o">.</span><span class="n">backend</span><span class="p">)</span><span class="si">}</span><span class="s2">)"</span>
+    <span class="k">elif</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"lobpcg"</span><span class="p">:</span>
+        <span class="n">method</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"lobpcg (jacobi preconditioner, block </span><span class="si">{</span><span class="n">_lobpcg</span><span class="o">.</span><span class="n">block</span><span class="p">(</span><span class="n">k</span><span class="p">)</span><span class="si">}</span><span class="s2">)"</span>
+    <span class="n">given</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">value</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"tol"</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s2">"</span>     <span class="c1"># the integers exactly</span>
+             <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"tol"</span><span class="p">,</span> <span class="s2">"max_iterations"</span><span class="p">,</span> <span class="s2">"lanczos_vectors"</span><span class="p">)</span>
+             <span class="k">if</span> <span class="p">(</span><span class="n">value</span> <span class="o">:=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">options</span><span class="p">,</span> <span class="n">name</span><span class="p">))</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">]</span>
+    <span class="n">shift</span> <span class="o">=</span> <span class="s2">"auto"</span> <span class="k">if</span> <span class="n">options</span><span class="o">.</span><span class="n">sigma</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">options</span><span class="o">.</span><span class="n">sigma</span><span class="si">:</span><span class="s2">.6g</span><span class="si">}</span><span class="s2">"</span>
+    <span class="k">return</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2"> modes"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> dofs"</span><span class="p">,</span> <span class="n">method</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"shift </span><span class="si">{</span><span class="n">shift</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">normalization</span><span class="si">}</span><span class="s2"> normalization"</span><span class="p">,</span>
+                      <span class="o">*</span><span class="n">given</span><span class="p">])</span>
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Sacha Durain.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 19 Dec 2026.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

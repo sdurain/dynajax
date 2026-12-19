@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Structural elements &#8212; DynaJAX</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/dynajax.css?v=f5b3d650" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>window.MathJax = {"tex": {"macros": {"bm": ["\\boldsymbol{#1}", 1], "K": "\\mathbf{K}", "M": "\\mathbf{M}", "C": "\\mathbf{C}", "uu": "\\mathbf{u}", "ff": "\\mathbf{f}", "dd": "\\mathrm{d}", "grad": "\\nabla", "tr": "\\operatorname{tr}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'theory/structural_elements';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://sdurain.github.io/dynajax/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://sdurain.github.io/dynajax/dev/theory/structural_elements.html" />
+    <link rel="icon" href="../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Constitutive laws" href="constitutive_laws.html" />
+    <link rel="prev" title="Finite elements of the continuum" href="finite_elements.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="dev" />
+    <meta name="docbuild:last-update" content="19 Dec 2026"/>
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs..."
+         aria-label="Search the docs..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo-light.svg" class="logo__image only-light" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+    <img src="../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+  
+  
+    <p class="title logo__title">DynaJAX</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/why_differentiable.html">Why a differentiable solver?</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Theory manual</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="finite_elements.html">Finite elements of the continuum</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Structural elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="constitutive_laws.html">Constitutive laws</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nonlinear_solvers.html">Solvers of the static equilibrium</a></li>
+<li class="toctree-l2"><a class="reference internal" href="linear_algebra.html">Sparse linear algebra</a></li>
+<li class="toctree-l2"><a class="reference internal" href="eigenproblems.html">Eigenproblems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="time_integration.html">Time integration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frequency_response.html">Frequency response</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contact.html">Contact and friction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reduction.html">Model reduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="differentiation.html">Differentiation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="inverse_problems.html">Inverse problems and designs of experiments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bibliography.html">Bibliography</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../verification/index.html">Verification, validation and benchmarks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../verification/verification.html">Verification: does DynaJAX solve its equations right?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verification/gradients.html">Verification of the gradients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verification/validation.html">Validation: does the model describe the real structure?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verification/performance.html">Performance: measured computing times</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../verification/checks/index.html">Checks run at each build</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../verification/checks/plot_01_spatial_convergence.html">Convergence in space: Lamé’s cylinder and the patch test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../verification/checks/plot_02_temporal_convergence.html">Convergence in time: generalized-alpha and central differences</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../verification/checks/plot_03_gradient_checks.html">Gradient checks: every analysis against finite differences</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../verification/checks/plot_04_compile_and_run_times.html">Compile and run times</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../background/index.html" class="nav-link">Background</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Theory manual</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Structural elements</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="structural-elements">
+<h1>Structural elements<a class="headerlink" href="#structural-elements" title="Link to this heading">#</a></h1>
+<p>Beside the continuum cells of <a class="reference internal" href="finite_elements.html"><span class="doc">Finite elements of the continuum</span></a>, DynaJAX computes the elements of structural theories: trusses,
+three-dimensional Timoshenko beams, Reissner-Mindlin shells (flat facets and curved cells), springs and point
+masses. They carry rotational degrees of freedom, have no isoparametric reference of the solid kind, and are each
+written as one function of one cell, in pure JAX, mapped over the cells of a block by <code class="docutils literal notranslate"><span class="pre">jax.vmap</span></code>. The notation is that
+of <a class="reference internal" href="index.html#th-notation"><span class="std std-ref">Notation</span></a>; generalized strains are Voigt vectors defined below.</p>
+<p>All these elements are declared by <a class="reference internal" href="../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup.elements" title="dyna_jax.model.Setup.elements"><code class="xref py py-meth docutils literal notranslate"><span class="pre">elements()</span></code></a> with a <code class="docutils literal notranslate"><span class="pre">formulation=</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;truss&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;beam&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;shell&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;spring&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;point_mass&quot;</span></code>) on the cells of a 3D model, with an isotropic material.</p>
+<section id="th-se-dofs">
+<span id="rotational-degrees-of-freedom"></span><h2>Rotational degrees of freedom<a class="headerlink" href="#th-se-dofs" title="Link to this heading">#</a></h2>
+<p>A node has 3 translations, and 3 small rotations <span class="math notranslate nohighlight">\((r_x, r_y, r_z)\)</span> about the global axes only if a cell turns it (a
+beam, a shell, a rotational spring, a rotary inertia); the rotations that no cell turns are absent from the dof
+numbering, and a free rotation without any stiffness is refused when the model is built. The rotations are small
+(infinitesimal) in every element of this page: the elements are linear.</p>
+</section>
+<section id="th-se-truss">
+<span id="trusses"></span><h2>Trusses<a class="headerlink" href="#th-se-truss" title="Link to this heading">#</a></h2>
+<p><strong>Hypotheses.</strong> A straight bar of section <span class="math notranslate nohighlight">\(A\)</span> that carries a uniform axial force, pinned at its two nodes. With
+<span class="math notranslate nohighlight">\(\boldsymbol n = (\boldsymbol x_b - \boldsymbol x_a)/L\)</span>:</p>
+<div class="math notranslate nohighlight" id="equation-eq-se-truss">
+<span class="eqno">(1)<a class="headerlink" href="#equation-eq-se-truss" title="Link to this equation">#</a></span>\[\begin{split}\mathbf K = \frac{EA}{L}\begin{bmatrix}1 &amp; -1\\ -1 &amp; 1\end{bmatrix}\otimes\boldsymbol n\boldsymbol n^{\mathsf T},
+\qquad
+\mathbf M = \frac{\rho AL}{6}\begin{bmatrix}2 &amp; 1\\ 1 &amp; 2\end{bmatrix}\otimes\mathbf I_3,
+\qquad
+N = \frac{EA}{L}\,\boldsymbol n\cdot(\boldsymbol u_b - \boldsymbol u_a),\end{split}\]</div>
+<p>the lumped mass <span class="math notranslate nohighlight">\(\rho AL/2\)</span> on each translation, <span class="math notranslate nohighlight">\(N &gt; 0\)</span> in tension. The truss moves its translations only.</p>
+</section>
+<section id="th-se-beam">
+<span id="three-dimensional-timoshenko-beams"></span><h2>Three-dimensional Timoshenko beams<a class="headerlink" href="#th-se-beam" title="Link to this heading">#</a></h2>
+<p><strong>Physical problem.</strong> A slender straight member in tension, torsion and bending in two planes, with the shear
+deformation of its section (Timoshenko) or without it (Euler-Bernoulli) <a class="footnote-reference brackets" href="#footcite-przemieniecki1968" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>.</p>
+<p><strong>Hypotheses.</strong> Two nodes, six dofs per node, small displacements and rotations; constant section described in its
+principal axes (no product of inertia, no offset): area <span class="math notranslate nohighlight">\(A\)</span>, second moments <span class="math notranslate nohighlight">\(I_y = \int z^2\,\mathrm dA\)</span> and
+<span class="math notranslate nohighlight">\(I_z = \int y^2\,\mathrm dA\)</span>, Saint-Venant torsion constant <span class="math notranslate nohighlight">\(J\)</span> (<code class="docutils literal notranslate"><span class="pre">torsion</span></code>, not the polar moment), shear factors
+<span class="math notranslate nohighlight">\(k_y, k_z\)</span> (<code class="docutils literal notranslate"><span class="pre">shear_y</span></code>, <code class="docutils literal notranslate"><span class="pre">shear_z</span></code>; omitted, the beam is rigid in shear: Euler-Bernoulli). <span class="math notranslate nohighlight">\(G = E/(2(1+\nu))\)</span>.</p>
+<p><strong>Local frame.</strong> <span class="math notranslate nohighlight">\(\boldsymbol e_1 = (\boldsymbol x_b - \boldsymbol x_a)/L\)</span>; <span class="math notranslate nohighlight">\(\boldsymbol e_2\)</span> the part of the
+<code class="docutils literal notranslate"><span class="pre">orientation</span></code> vector <span class="math notranslate nohighlight">\(\boldsymbol v\)</span> orthogonal to <span class="math notranslate nohighlight">\(\boldsymbol e_1\)</span>, normalized (Gram-Schmidt); <span class="math notranslate nohighlight">\(\boldsymbol e_3 =
+\boldsymbol e_1\times\boldsymbol e_2\)</span>. A vector <span class="math notranslate nohighlight">\(\boldsymbol v\)</span> within <code class="docutils literal notranslate"><span class="pre">PARALLEL</span></code> = <span class="math notranslate nohighlight">\(10^{-8}|\boldsymbol v|\)</span> of the
+axis is refused. The rotation <span class="math notranslate nohighlight">\(\mathbf R\)</span> has the rows <span class="math notranslate nohighlight">\((\boldsymbol e_1, \boldsymbol e_2, \boldsymbol e_3)\)</span> and the
+global stiffness is <span class="math notranslate nohighlight">\(\mathbf K_g = \mathbf T^{\mathsf T}\mathbf K_l\mathbf T\)</span>, <span class="math notranslate nohighlight">\(\mathbf T = \operatorname{blockdiag}
+(\mathbf R, \mathbf R, \mathbf R, \mathbf R)\)</span>.</p>
+<p><strong>Governing equations and discretization.</strong> The axial and torsion parts are linear interpolations: <span class="math notranslate nohighlight">\(EA/L\)</span> and
+<span class="math notranslate nohighlight">\(GJ/L\)</span> times <span class="math notranslate nohighlight">\(\begin{bmatrix}1 &amp; -1\\ -1 &amp; 1\end{bmatrix}\)</span>. In each bending plane, the deflection and the section
+rotation are interpolated by the <strong>interdependent shape functions of Friedman and Kosmatka</strong> <a class="footnote-reference brackets" href="#footcite-friedman1993" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>:
+cubic for the deflection and quadratic for the rotation, coupled through the shear parameter so that they solve the
+homogeneous Timoshenko equations exactly. The element is therefore <strong>exact in statics for a constant section loaded
+at its nodes</strong>, and free of shear locking at any slenderness. With</p>
+<div class="math notranslate nohighlight" id="equation-eq-se-beam-bending">
+<span class="eqno">(2)<a class="headerlink" href="#equation-eq-se-beam-bending" title="Link to this equation">#</a></span>\[\begin{split}\phi = \frac{12EI}{kGAL^2},\qquad a = \frac{EI}{(1+\phi)L^3},\qquad
+\mathbf K_b = a\begin{bmatrix}
+12 &amp; 6L &amp; -12 &amp; 6L\\
+6L &amp; (4+\phi)L^2 &amp; -6L &amp; (2-\phi)L^2\\
+-12 &amp; -6L &amp; 12 &amp; -6L\\
+6L &amp; (2-\phi)L^2 &amp; -6L &amp; (4+\phi)L^2
+\end{bmatrix}\end{split}\]</div>
+<p>on <span class="math notranslate nohighlight">\((v_1, r_{z1}, v_2, r_{z2})\)</span> with <span class="math notranslate nohighlight">\(I_z\)</span>, <span class="math notranslate nohighlight">\(k_y\)</span>, and on <span class="math notranslate nohighlight">\((w_1, r_{y1}, w_2, r_{y2})\)</span> with <span class="math notranslate nohighlight">\(I_y\)</span>, <span class="math notranslate nohighlight">\(k_z\)</span> and the
+signs <span class="math notranslate nohighlight">\(\operatorname{diag}(1, -1, 1, -1)\)</span>, because in the plane <span class="math notranslate nohighlight">\((x, z)\)</span> the rotation is <span class="math notranslate nohighlight">\(r_y = -\mathrm dw/\mathrm dx\)</span>.
+<span class="math notranslate nohighlight">\(\phi = 0\)</span> (no shear factor) gives the Euler-Bernoulli stiffness.</p>
+<p><strong>Mass.</strong> Consistent: <span class="math notranslate nohighlight">\(\frac{\rho AL}{6}\begin{bmatrix}2&amp;1\\1&amp;2\end{bmatrix}\)</span> in tension, <span class="math notranslate nohighlight">\(\frac{\rho(I_y+I_z)L}{6}
+\begin{bmatrix}2&amp;1\\1&amp;2\end{bmatrix}\)</span> in torsion (polar moment <span class="math notranslate nohighlight">\(J_0 = I_y + I_z\)</span>), and in each bending plane
+<span class="math notranslate nohighlight">\(\int_0^L(\rho A\,\mathbf N^{\mathsf T}\mathbf N + \rho I\,\mathbf T^{\mathsf T}\mathbf T)\,\mathrm dx\)</span> with the
+interdependent deflection and rotation functions <span class="math notranslate nohighlight">\(\mathbf N\)</span>, <span class="math notranslate nohighlight">\(\mathbf T\)</span>, integrated by a 4-point Gauss-Legendre
+rule, exact for these degree-6 integrands (<span class="math notranslate nohighlight">\(\phi = 0\)</span>: Euler-Bernoulli with rotary inertia). <strong>Lumped</strong> (a choice of
+this library): <span class="math notranslate nohighlight">\(\rho AL/2\)</span> on each translation, and on the rotations of each node the diagonal of
+<span class="math notranslate nohighlight">\(\mathbf R^{\mathsf T}\operatorname{diag}(\rho J_0L/2,\ \rho I_yL/2,\ \rho I_zL/2)\,\mathbf R\)</span>: each rotation receives
+a share of the inertia of the section, never of the mass of the bending (exact for a beam along a global axis).</p>
+<p><strong>Section forces.</strong> <span class="math notranslate nohighlight">\(\mathbf f = \mathbf K_l\mathbf u_l\)</span> at both ends, exact without distributed load:
+<span class="math notranslate nohighlight">\((N, V_2, V_3, T, M_2, M_3)\)</span> in the local axes, the action of the part beyond a cut on the part before it.</p>
+<p><strong>Properties.</strong> <span class="math notranslate nohighlight">\(\mathbf K_l\)</span> is symmetric positive semi-definite with the six rigid motions as kernel; the mass is
+symmetric positive definite for <span class="math notranslate nohighlight">\(\rho &gt; 0\)</span>.</p>
+</section>
+<section id="th-se-shells">
+<span id="shells-reissner-mindlin-theory"></span><h2>Shells: Reissner-Mindlin theory<a class="headerlink" href="#th-se-shells" title="Link to this heading">#</a></h2>
+<p><strong>Physical problem.</strong> Thin and moderately thick curved structures in membrane, bending and transverse shear.</p>
+<p><strong>Hypotheses</strong> (both families). The theory of Reissner and Mindlin: straight fibres through the thickness <span class="math notranslate nohighlight">\(t\)</span> that
+rotate independently of the middle surface; small displacements and rotations; no offset; an isotropic material,
+with the plane-stress tangent <span class="math notranslate nohighlight">\(\mathbf C\)</span> of the law (<a class="reference internal" href="constitutive_laws.html"><span class="doc">Constitutive laws</span></a>) and its transverse shear modulus
+<span class="math notranslate nohighlight">\(\mathbf G\)</span>; for a homogeneous linear law the section is integrated exactly,</p>
+<div class="math notranslate nohighlight" id="equation-eq-se-section">
+<span class="eqno">(3)<a class="headerlink" href="#equation-eq-se-section" title="Link to this equation">#</a></span>\[\mathbf N = t\,\mathbf C\boldsymbol\varepsilon_m,\qquad \mathbf M = \frac{t^3}{12}\,\mathbf C\boldsymbol\kappa,\qquad
+\mathbf Q = k\,t\,\mathbf G\boldsymbol\gamma,\qquad k = \tfrac56\ (\texttt{SHEAR\_FACTOR}) .\]</div>
+<p><strong>Weak form.</strong> The stationarity of the strain energy of the middle surface <span class="math notranslate nohighlight">\(S\)</span>,</p>
+<div class="math notranslate nohighlight" id="equation-eq-se-shell-energy">
+<span class="eqno">(4)<a class="headerlink" href="#equation-eq-se-shell-energy" title="Link to this equation">#</a></span>\[\Pi_{\text{int}} = \frac12\int_S\left(\boldsymbol\varepsilon_m^{\mathsf T}t\mathbf C\boldsymbol\varepsilon_m
++ \boldsymbol\kappa^{\mathsf T}\frac{t^3}{12}\mathbf C\boldsymbol\kappa
++ \boldsymbol\gamma^{\mathsf T}kt\mathbf G\boldsymbol\gamma\right)\mathrm dA
++ \Pi_{\text{drill}},\]</div>
+<p>plus the drilling penalty below, gives
+<span class="math notranslate nohighlight">\(\mathbf K = \int(\mathbf B_m^{\mathsf T}t\mathbf C\mathbf B_m + \mathbf B_b^{\mathsf T}\tfrac{t^3}{12}\mathbf C
+\mathbf B_b + \mathbf B_s^{\mathsf T}kt\mathbf G\mathbf B_s)\,\mathrm dA\)</span> + penalty. The difficulty is <strong>locking</strong>:
+interpolated naively, the transverse shear (and, on curved cells, the membrane strain) cannot vanish in pure bending
+of a thin shell, and the element becomes far too stiff. Each element below removes it by an <em>assumed strain</em> field.</p>
+<section id="flat-facets-quad4-and-tri3">
+<h3>Flat facets: quad4 and tri3<a class="headerlink" href="#flat-facets-quad4-and-tri3" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>Frame.</strong> Newell’s normal <span class="math notranslate nohighlight">\(\boldsymbol n = \boldsymbol S/|\boldsymbol S|\)</span>, $\boldsymbol S = \sum_a(\boldsymbol x_a</p>
+<ul>
+<li><p>\boldsymbol c)\times(\boldsymbol x_{a+1} - \boldsymbol c)<span class="math notranslate nohighlight">\(; axis 1 the global \)</span>x<span class="math notranslate nohighlight">\( projected (the first edge when
+\)</span>x<span class="math notranslate nohighlight">\( is within `PARALLEL` = \)</span>10^{-3}<span class="math notranslate nohighlight">\( of the normal), axis 2 \)</span>= \boldsymbol n\times\boldsymbol e_1$.</p></li>
+</ul>
+</li>
+<li><p><strong>Kinematics.</strong> At the height <span class="math notranslate nohighlight">\(z\)</span>: <span class="math notranslate nohighlight">\((u + z\,t_y,\ v - z\,t_x,\ w)\)</span> in the frame; generalized strains
+<span class="math notranslate nohighlight">\(\boldsymbol\varepsilon_m = (u_{,x};\ v_{,y};\ u_{,y} + v_{,x})\)</span>, <span class="math notranslate nohighlight">\(\boldsymbol\kappa = (t_{y,x};\ -t_{x,y};\
+t_{y,y} - t_{x,x})\)</span>, <span class="math notranslate nohighlight">\(\boldsymbol\gamma = (w_{,x} + t_y;\ w_{,y} - t_x)\)</span>; stiffness points: 2 x 2 Gauss (quad4), the
+centroid (tri3).</p></li>
+<li><p><strong>Warped quad4.</strong> Computed on its mean plane, its projected corners tied to the nodes by rigid arms along
+<span class="math notranslate nohighlight">\(\boldsymbol n\)</span> (a corner at height <span class="math notranslate nohighlight">\(-h\)</span> moves by <span class="math notranslate nohighlight">\(\boldsymbol u - h\,\boldsymbol r\times\boldsymbol n\)</span>), so that the
+six rigid motions strain no cell; a WARNING is written beyond 5 % of warping.</p></li>
+<li><p><strong>Transverse shear of the quad4: MITC4</strong> <a class="footnote-reference brackets" href="#footcite-dvorkin1984" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a>. The covariant transverse shear strains are sampled
+at the four edge midpoints, interpolated linearly along the other direction, and pushed to the frame by the inverse
+Jacobian.</p></li>
+<li><p><strong>Transverse shear of the tri3: DSG3</strong> <a class="footnote-reference brackets" href="#footcite-bletzinger2000" id="id4" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a> (discrete shear gaps), <strong>averaged over the three
+cyclic orders of the nodes</strong> (so that it does not depend on the first node), with <strong>Krysl’s relaxed shear factor</strong>
+<a class="footnote-reference brackets" href="#footcite-krysl2022" id="id5" role="doc-noteref"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></a>
+<div class="math notranslate nohighlight">
+\[k = \frac56\,\frac{t^2}{t^2 + \alpha h^2},\qquad h^2 = 2A,\qquad \alpha = \frac{5/6}{3} .\]</div>
+ (eq-se-krysl)</p></li>
+<li><p><strong>Drilling rotation.</strong> A flat shell has no stiffness about its normal: a penalty ties <span class="math notranslate nohighlight">\(t_z\)</span> to the rotation of the
+membrane at each node, after Hughes and Brezzi <a class="footnote-reference brackets" href="#footcite-hughes1989" id="id6" role="doc-noteref"><span class="fn-bracket">[</span>6<span class="fn-bracket">]</span></a> (simplified),
+<div class="math notranslate nohighlight">
+\[\Pi_{\text{drill}} = \frac12\,\texttt{drilling}\cdot t\,\frac{G_{11} + G_{22}}{2}\cdot\frac{A}{n}\sum_{a=1}^{n}
+\left(t_{z,a} - \tfrac12(v_{,x} - u_{,y})_a\right)^2,\qquad \texttt{drilling} = 10^{-2}\ \text{by default}.\]</div>
+ (eq-se-drilling)
+Too weak a penalty lets twisted surfaces deform too much; too strong, it stiffens coarse curved meshes; the
+docstring of <code class="docutils literal notranslate"><span class="pre">dyna_jax/elements/shell.py</span></code> gives the sensitivity measured on the twisted beam and the pinched
+hemisphere of MacNeal and Harder <a class="footnote-reference brackets" href="#footcite-macneal1985" id="id7" role="doc-noteref"><span class="fn-bracket">[</span>7<span class="fn-bracket">]</span></a>.</p></li>
+<li><p><strong>Rank.</strong> With <code class="docutils literal notranslate"><span class="pre">drilling</span></code> &gt; 0 the stiffness has rank 18 on a quad4 (kernel: the 6 rigid motions) and 11 on a tri3,
+whose constant shear leaves one more zero-energy motion inside a cell, which does not propagate to its neighbours.</p></li>
+<li><p><strong>Mass.</strong> <span class="math notranslate nohighlight">\(\rho t\)</span> on the translations, <span class="math notranslate nohighlight">\(\rho t^3/12\)</span> on the two fibre rotations, and <code class="docutils literal notranslate"><span class="pre">drilling</span></code> <span class="math notranslate nohighlight">\(\cdot\rho t^3/12\)</span>
+(clipped to <span class="math notranslate nohighlight">\([10^{-6}, 1]\)</span>) on the normal rotation, i.e. <span class="math notranslate nohighlight">\(\frac{\rho t^3}{12}(\mathbf I - (1 - d)\boldsymbol n
+\boldsymbol n^{\mathsf T})\)</span>: the inertia of the drilling motion keeps the modes of the penalty alone near
+<span class="math notranslate nohighlight">\(\omega^2 = 12G/(\rho t^2)\)</span>, above those of the plate. Lumped: the shares <span class="math notranslate nohighlight">\(\int N_a\,\mathrm dA\)</span>.</p></li>
+</ul>
+</section>
+<section id="curved-cells-quad8-and-tri6">
+<h3>Curved cells: quad8 and tri6<a class="headerlink" href="#curved-cells-quad8-and-tri6" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>Degenerated solid</strong> <a class="footnote-reference brackets" href="#footcite-ahmad1970" id="id8" role="doc-noteref"><span class="fn-bracket">[</span>8<span class="fn-bracket">]</span></a>: <span class="math notranslate nohighlight">\(\boldsymbol x = \sum_a N_a(\boldsymbol x_a + z\,\boldsymbol d_a)\)</span>,
+<span class="math notranslate nohighlight">\(\boldsymbol u = \sum_a N_a(\boldsymbol u_a + z\,\boldsymbol r_a\times\boldsymbol d_a)\)</span>, <span class="math notranslate nohighlight">\(z\in[-t/2, t/2]\)</span>, the
+director <span class="math notranslate nohighlight">\(\boldsymbol d_a\)</span> the unit normal of the cell’s own surface at node <span class="math notranslate nohighlight">\(a\)</span> (no averaging between cells, so each
+cell stays a function of its own nodes); the six rigid motions strain no cell, whatever its shape.</p></li>
+<li><p><strong>In-plane strains assumed against membrane locking.</strong> The covariant components are sampled on lines where they can
+vanish (the idea of MITC8 and MITC6 <a class="footnote-reference brackets" href="#footcite-bucalem1993" id="id9" role="doc-noteref"><span class="fn-bracket">[</span>9<span class="fn-bracket">]</span></a><a class="footnote-reference brackets" href="#footcite-lee2004" id="id10" role="doc-noteref"><span class="fn-bracket">[</span>10<span class="fn-bracket">]</span></a>), at every height of the fibre, carried as
+tensors to the points of the rule; the mean over the cell equals the compatible mean at each height, which the
+membrane and bending patch tests need on distorted meshes. The quad8 keeps the <span class="math notranslate nohighlight">\(\eta^2\)</span> part of
+<span class="math notranslate nohighlight">\(\varepsilon_{\xi\xi}\)</span> and drops the <span class="math notranslate nohighlight">\(\xi\eta^2\)</span> part. <strong>Neither element is MITC8 nor MITC6.</strong></p></li>
+<li><p><strong>Transverse shear.</strong> Quad8: sampled at the points of MITC8 <a class="footnote-reference brackets" href="#footcite-bathe1986" id="id11" role="doc-noteref"><span class="fn-bracket">[</span>11<span class="fn-bracket">]</span></a>, except at the centre, where the
+mean of two Gauss points replaces the centre value. Tri6: the shear of the plate element MITC7 of Brezzi, Bathe and
+Fortin <a class="footnote-reference brackets" href="#footcite-brezzi1989" id="id12" role="doc-noteref"><span class="fn-bracket">[</span>12<span class="fn-bracket">]</span></a> (tangential values on the edges and cell means), with a rotation bubble that vanishes on
+the edges and is <strong>condensed statically</strong> in the cell.</p></li>
+<li><p><strong>Thickness.</strong> Two Gauss heights <span class="math notranslate nohighlight">\(z/t = \pm 1/(2\sqrt3)\)</span>, each with its own metric, so that the curvature of the
+section counts; a thickness of twice the radius of curvature or more is refused. Stiffness rules: 3 x 3 Gauss
+(quad8), Radon’s 7 points (tri6); the reduced 2 x 2 rule of the quad8 (8 zero-energy motions) is refused.</p></li>
+<li><p><strong>Drilling</strong> as above with <span class="math notranslate nohighlight">\(\boldsymbol r\cdot\boldsymbol d - \tfrac12\boldsymbol d\cdot\operatorname{curl}
+\boldsymbol u\)</span>; a curved cell carries the out-of-plane moments by itself and depends little on <code class="docutils literal notranslate"><span class="pre">drilling</span></code>.</p></li>
+<li><p><strong>Mass</strong> <span class="math notranslate nohighlight">\(\rho t\)</span> and <span class="math notranslate nohighlight">\(\rho t^3/12\)</span> about the directors; lumped by the shares <span class="math notranslate nohighlight">\(\int N_a^2\,\mathrm dA\)</span> of Hinton,
+Rock and Zienkiewicz <a class="footnote-reference brackets" href="#footcite-hinton1976" id="id13" role="doc-noteref"><span class="fn-bracket">[</span>13<span class="fn-bracket">]</span></a>, positive at each node.</p></li>
+</ul>
+<p><strong>Stresses.</strong> Three layers (<span class="math notranslate nohighlight">\(z = -t/2, 0, t/2\)</span>): in-plane strain <span class="math notranslate nohighlight">\(\boldsymbol\varepsilon_m + z\boldsymbol\kappa\)</span>,
+<span class="math notranslate nohighlight">\(\sigma_{33} = 0\)</span>, transverse shear parabolic, <span class="math notranslate nohighlight">\(\tfrac32\,\mathbf Q/t\,(1 - (2z/t)^2)\)</span>; resultants
+<span class="math notranslate nohighlight">\((N_{11}, N_{22}, N_{12}, M_{11}, M_{22}, M_{12}, Q_1, Q_2)\)</span>; the nodes take the middle layer.</p>
+<p><strong>Verification.</strong> The patch tests and the shell problems of MacNeal and Harder <a class="footnote-reference brackets" href="#footcite-macneal1985" id="id14" role="doc-noteref"><span class="fn-bracket">[</span>7<span class="fn-bracket">]</span></a>, the
+Scordelis-Lo roof and the NAFEMS shell benchmarks are in the verification suite (<a class="reference internal" href="../verification/verification.html"><span class="doc">Verification: does DynaJAX solve its equations right?</span></a>).</p>
+</section>
+</section>
+<section id="th-se-discrete">
+<span id="springs-and-point-masses"></span><h2>Springs and point masses<a class="headerlink" href="#th-se-discrete" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Springs</strong> (<code class="docutils literal notranslate"><span class="pre">formulation=&quot;spring&quot;</span></code>, cells <code class="docutils literal notranslate"><span class="pre">spring</span></code>, <code class="docutils literal notranslate"><span class="pre">bush</span></code> of two nodes, <code class="docutils literal notranslate"><span class="pre">spring1</span></code>, <code class="docutils literal notranslate"><span class="pre">bush1</span></code> to the ground):
+<span class="math notranslate nohighlight">\(\mathbf K_s = k\,\boldsymbol n\boldsymbol n^{\mathsf T} + \operatorname{diag}(k_x, k_y, k_z)\)</span> on the relative
+displacement <span class="math notranslate nohighlight">\(\boldsymbol u_b - \boldsymbol u_a\)</span> (<code class="docutils literal notranslate"><span class="pre">axial</span></code>, <code class="docutils literal notranslate"><span class="pre">x</span></code>, <code class="docutils literal notranslate"><span class="pre">y</span></code>, <code class="docutils literal notranslate"><span class="pre">z</span></code>), the element matrix
+<span class="math notranslate nohighlight">\(\begin{bmatrix}\mathbf K_s &amp; -\mathbf K_s\\ -\mathbf K_s &amp; \mathbf K_s\end{bmatrix}\)</span> (<span class="math notranslate nohighlight">\(\mathbf K_s\)</span> alone to the
+ground); rotational stiffnesses <span class="math notranslate nohighlight">\(\operatorname{diag}(k_{rx}, k_{ry}, k_{rz})\)</span> on <span class="math notranslate nohighlight">\(\boldsymbol r_b - \boldsymbol r_a\)</span>,
+uncoupled from the translations; axes are the global ones <a class="footnote-reference brackets" href="#footcite-bathe1996" id="id15" role="doc-noteref"><span class="fn-bracket">[</span>14<span class="fn-bracket">]</span></a>.</p></li>
+<li><p><strong>Point masses</strong> (<code class="docutils literal notranslate"><span class="pre">formulation=&quot;point_mass&quot;</span></code>): <span class="math notranslate nohighlight">\(m\mathbf I_3\)</span>, or <span class="math notranslate nohighlight">\(\operatorname{diag}(m, m, m, I_x, I_y, I_z)\)</span>
+with rotary inertias (no product of inertia), the same consistent and lumped.</p></li>
+</ul>
+<div class="dj-differentiable admonition">
+<p class="admonition-title">Differentiability</p>
+<p>Every element of this page is a closed-form JAX function of its node coordinates and of its values (section,
+thickness, <code class="docutils literal notranslate"><span class="pre">drilling</span></code>, spring rates, masses, material), so that the stiffness, the mass and every analysis built on
+them are differentiable in these values and, through <a class="reference internal" href="../api/generated/dyna_jax.model.Structure.html#dyna_jax.model.Structure.with_nodes" title="dyna_jax.model.Structure.with_nodes"><code class="xref py py-meth docutils literal notranslate"><span class="pre">with_nodes()</span></code></a>, in the shape,
+to any order. The frames (Newell’s normal, the beam axes, the directors of the curved cells) are computed in JAX and
+differentiated with the rest. The cell types and the refusal tests (an orientation parallel to the axis, the warping,
+the thickness against the curvature) are host checks on the build values and carry no derivative.</p>
+</div>
+</section>
+<section id="limits">
+<h2>Limits<a class="headerlink" href="#limits" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Small displacements and rotations only.</p></li>
+<li><p>Shells: isotropic homogeneous material only (no laminate, no orthotropy), no offset; refused with contact, damping by
+region, central differences; a strip one cell wide that twists or whose section is curved is wrong (three cells
+across are needed; the build warns); shells sharing nodes with solids transmit the translations only (a hinge), the
+bonds of <a class="reference internal" href="finite_elements.html"><span class="doc">Finite elements of the continuum</span></a> tie them properly.</p></li>
+<li><p>Beams: <code class="docutils literal notranslate"><span class="pre">beam3</span></code> (a quadratic beam) is not computed; deck orientations and sections are not read; refused in planar
+models, with central differences and with damping by region.</p></li>
+<li><p>No contact on a model with rotational dofs.</p></li>
+</ul>
+</section>
+<section id="implementation-and-examples">
+<h2>Implementation and examples<a class="headerlink" href="#implementation-and-examples" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Files: <code class="docutils literal notranslate"><span class="pre">dyna_jax/elements/beam.py</span></code> (<code class="docutils literal notranslate"><span class="pre">frame</span></code>, <code class="docutils literal notranslate"><span class="pre">beam_stiffness</span></code>, <code class="docutils literal notranslate"><span class="pre">beam_mass</span></code>, <code class="docutils literal notranslate"><span class="pre">lumped_mass</span></code>, <code class="docutils literal notranslate"><span class="pre">section_forces</span></code>),
+<code class="docutils literal notranslate"><span class="pre">dyna_jax/elements/shell.py</span></code> (<code class="docutils literal notranslate"><span class="pre">frame</span></code>, <code class="docutils literal notranslate"><span class="pre">operators</span></code>, <code class="docutils literal notranslate"><span class="pre">stiffness_matrix</span></code>, <code class="docutils literal notranslate"><span class="pre">mass_matrix</span></code>, <code class="docutils literal notranslate"><span class="pre">strain_and_stress</span></code>,
+<code class="docutils literal notranslate"><span class="pre">resultants</span></code>), <code class="docutils literal notranslate"><span class="pre">dyna_jax/elements/discrete.py</span></code> (springs, point masses).</p></li>
+<li><p>Public entries: <a class="reference internal" href="../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup.elements" title="dyna_jax.model.Setup.elements"><code class="xref py py-meth docutils literal notranslate"><span class="pre">elements()</span></code></a> (<code class="docutils literal notranslate"><span class="pre">formulation=</span></code>, <code class="docutils literal notranslate"><span class="pre">thickness=</span></code>, <code class="docutils literal notranslate"><span class="pre">drilling=</span></code>, <code class="docutils literal notranslate"><span class="pre">area=</span></code>,
+<code class="docutils literal notranslate"><span class="pre">inertia_y=</span></code>, <code class="docutils literal notranslate"><span class="pre">inertia_z=</span></code>, <code class="docutils literal notranslate"><span class="pre">torsion=</span></code>, <code class="docutils literal notranslate"><span class="pre">shear_y=</span></code>, <code class="docutils literal notranslate"><span class="pre">shear_z=</span></code>, <code class="docutils literal notranslate"><span class="pre">orientation=</span></code>), and the API module pages of
+<code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.beam</span></code>, <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.shell</span></code>, <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.discrete</span></code>.</p></li>
+<li><p>Examples: <a class="reference internal" href="../user_guide/elements.html"><span class="doc">Elements</span></a>, <a class="reference internal" href="../examples/01_modal_plate.html"><span class="doc">Modal analysis of a plate</span></a>, <a class="reference internal" href="../examples/03_harmonic_beam_1d.html"><span class="doc">Harmonic response of a beam in 1D elements</span></a>,
+<a class="reference internal" href="../verification/verification.html"><span class="doc">Verification: does DynaJAX solve its equations right?</span></a> (shell benchmarks).</p></li>
+</ul>
+<p>.. rubric:: References</p>
+<div class="docutils container" id="id16">
+</div>
+</section>
+</section>
+<hr class="footnotes docutils" />
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="footcite-przemieniecki1968" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
+<p>J. S. Przemieniecki. <em>Theory of Matrix Structural Analysis</em>. McGraw-Hill, New York, 1968.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-friedman1993" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">2</a><span class="fn-bracket">]</span></span>
+<p>Z. Friedman and J. B. Kosmatka. An improved two-node Timoshenko beam finite element. <em>Computers &amp; Structures</em>, 47(3):473–481, 1993. <a class="reference external" href="https://doi.org/10.1016/0045-7949(93)90243-7">doi:10.1016/0045-7949(93)90243-7</a>.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-dvorkin1984" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id3">3</a><span class="fn-bracket">]</span></span>
+<p>Eduardo N. Dvorkin and Klaus-Jürgen Bathe. A continuum mechanics based four-node shell element for general non-linear analysis. <em>Engineering Computations</em>, 1(1):77–88, 1984. <a class="reference external" href="https://doi.org/10.1108/eb023562">doi:10.1108/eb023562</a>.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-bletzinger2000" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id4">4</a><span class="fn-bracket">]</span></span>
+<p>K.-U. Bletzinger, M. Bischoff, and E. Ramm. A unified approach for shear-locking-free triangular and rectangular shell finite elements. <em>Computers &amp; Structures</em>, 75(3):321–334, 2000. <a class="reference external" href="https://doi.org/10.1016/S0045-7949(99)00140-6">doi:10.1016/S0045-7949(99)00140-6</a>.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-krysl2022" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id5">5</a><span class="fn-bracket">]</span></span>
+<p>Petr Krysl. Robust flat-facet triangular shell finite element. <em>International Journal for Numerical Methods in Engineering</em>, 123:2399–2423, 2022. <a class="reference external" href="https://doi.org/10.1002/nme.6944">doi:10.1002/nme.6944</a>.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-hughes1989" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id6">6</a><span class="fn-bracket">]</span></span>
+<p>Thomas J. R. Hughes and Franco Brezzi. On drilling degrees of freedom. <em>Computer Methods in Applied Mechanics and Engineering</em>, 72(1):105–121, 1989. <a class="reference external" href="https://doi.org/10.1016/0045-7825(89)90124-2">doi:10.1016/0045-7825(89)90124-2</a>.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-macneal1985" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>7<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id7">1</a>,<a role="doc-backlink" href="#id14">2</a>)</span>
+<p>Richard H. MacNeal and Robert L. Harder. A proposed standard set of problems to test finite element accuracy. <em>Finite Elements in Analysis and Design</em>, 1(1):3–20, 1985. <a class="reference external" href="https://doi.org/10.1016/0168-874X(85)90003-4">doi:10.1016/0168-874X(85)90003-4</a>.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-ahmad1970" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id8">8</a><span class="fn-bracket">]</span></span>
+<p>Sohrabuddin Ahmad, Bruce M. Irons, and O. C. Zienkiewicz. Analysis of thick and thin shell structures by curved finite elements. <em>International Journal for Numerical Methods in Engineering</em>, 2(3):419–451, 1970. <a class="reference external" href="https://doi.org/10.1002/nme.1620020310">doi:10.1002/nme.1620020310</a>.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-bucalem1993" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id9">9</a><span class="fn-bracket">]</span></span>
+<p>Miguel Luiz Bucalem and Klaus-Jürgen Bathe. Higher-order MITC general shell elements. <em>International Journal for Numerical Methods in Engineering</em>, 36(21):3729–3754, 1993. <a class="reference external" href="https://doi.org/10.1002/nme.1620362109">doi:10.1002/nme.1620362109</a>.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-lee2004" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id10">10</a><span class="fn-bracket">]</span></span>
+<p>Phill-Seung Lee and Klaus-Jürgen Bathe. Development of MITC isotropic triangular shell finite elements. <em>Computers &amp; Structures</em>, 82(11–12):945–962, 2004. <a class="reference external" href="https://doi.org/10.1016/j.compstruc.2004.02.004">doi:10.1016/j.compstruc.2004.02.004</a>.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-bathe1986" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id11">11</a><span class="fn-bracket">]</span></span>
+<p>Klaus-Jürgen Bathe and Eduardo N. Dvorkin. A formulation of general shell elements: the use of mixed interpolation of tensorial components. <em>International Journal for Numerical Methods in Engineering</em>, 22(3):697–722, 1986. <a class="reference external" href="https://doi.org/10.1002/nme.1620220312">doi:10.1002/nme.1620220312</a>.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-brezzi1989" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id12">12</a><span class="fn-bracket">]</span></span>
+<p>F. Brezzi, K.-J. Bathe, and M. Fortin. Mixed-interpolated elements for Reissner-Mindlin plates. <em>International Journal for Numerical Methods in Engineering</em>, 28(8):1787–1801, 1989. <a class="reference external" href="https://doi.org/10.1002/nme.1620280806">doi:10.1002/nme.1620280806</a>.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-hinton1976" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id13">13</a><span class="fn-bracket">]</span></span>
+<p>E. Hinton, T. Rock, and O. C. Zienkiewicz. A note on mass lumping and related processes in the finite element method. <em>Earthquake Engineering &amp; Structural Dynamics</em>, 4(3):245–249, 1976. <a class="reference external" href="https://doi.org/10.1002/eqe.4290040305">doi:10.1002/eqe.4290040305</a>.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-bathe1996" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id15">14</a><span class="fn-bracket">]</span></span>
+<p>Klaus-Jürgen Bathe. <em>Finite Element Procedures</em>. Prentice Hall, Englewood Cliffs, NJ, 1996.</p>
+</aside>
+</aside>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="finite_elements.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Finite elements of the continuum</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="constitutive_laws.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Constitutive laws</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-se-dofs">Rotational degrees of freedom</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-se-truss">Trusses</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-se-beam">Three-dimensional Timoshenko beams</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-se-shells">Shells: Reissner-Mindlin theory</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#flat-facets-quad4-and-tri3">Flat facets: quad4 and tri3</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#curved-cells-quad8-and-tri6">Curved cells: quad8 and tri6</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#th-se-discrete">Springs and point masses</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#limits">Limits</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#implementation-and-examples">Implementation and examples</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Sacha Durain.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 19 Dec 2026.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

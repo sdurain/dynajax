@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Your first finite element problem, step by step &#8212; DynaJAX</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/dynajax.css?v=f5b3d650" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>window.MathJax = {"tex": {"macros": {"bm": ["\\boldsymbol{#1}", 1], "K": "\\mathbf{K}", "M": "\\mathbf{M}", "C": "\\mathbf{C}", "uu": "\\mathbf{u}", "ff": "\\mathbf{f}", "dd": "\\mathrm{d}", "grad": "\\nabla", "tr": "\\operatorname{tr}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'getting_started/first_steps/plot_02_first_problem';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://sdurain.github.io/dynajax/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://sdurain.github.io/dynajax/dev/getting_started/first_steps/plot_02_first_problem.html" />
+    <link rel="icon" href="../../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Your first gradient" href="plot_03_first_gradient.html" />
+    <link rel="prev" title="Quickstart: a cantilever in five minutes" href="plot_01_quickstart.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="dev" />
+    <meta name="docbuild:last-update" content="19 Dec 2026"/>
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs..."
+         aria-label="Search the docs..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo-light.svg" class="logo__image only-light" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+    <img src="../../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+  
+  
+    <p class="title logo__title">DynaJAX</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../howto/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../developer/index.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">What DynaJAX is</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">First steps</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="plot_01_quickstart.html">Quickstart: a cantilever in five minutes</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Your first finite element problem, step by step</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_03_first_gradient.html">Your first gradient</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Get started</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">First steps</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Your first finite element problem, step by step</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <div class="sphx-glr-download-link-note admonition note">
+<p class="admonition-title">Note</p>
+<p><a class="reference internal" href="#sphx-glr-download-getting-started-first-steps-plot-02-first-problem-py"><span class="std std-ref">Go to the end</span></a>
+to download the full example code.</p>
+</div>
+<section class="sphx-glr-example-title" id="your-first-finite-element-problem-step-by-step">
+<span id="sphx-glr-getting-started-first-steps-plot-02-first-problem-py"></span><h1>Your first finite element problem, step by step<a class="headerlink" href="#your-first-finite-element-problem-step-by-step" title="Link to this heading">#</a></h1>
+<p class="dj-meta"><span class="dj-badge dj-level-beginner">Beginner</span> <span class="dj-badge dj-domain">Linear elasticity</span> <span class="dj-badge dj-domain">Finite element basics</span> <span class="dj-badge dj-runtime">CPU time about 15 s</span></p>
+<p>A thick steel tube under internal pressure, Lamé’s problem: every step of a DynaJAX model (the mesh and its
+sets, the declarations, the build, the analysis, the fields of the result) explained, and the radial
+displacement, the stresses and the reactions checked against the closed form.</p>
+<section id="the-problem">
+<h2>The problem<a class="headerlink" href="#the-problem" title="Link to this heading">#</a></h2>
+<p>A long tube of inner radius <span class="math notranslate nohighlight">\(a\)</span> and outer radius <span class="math notranslate nohighlight">\(b\)</span>, made of an isotropic elastic material
+(Young’s modulus <span class="math notranslate nohighlight">\(E\)</span>, Poisson’s ratio <span class="math notranslate nohighlight">\(\nu\)</span>), carries a pressure <span class="math notranslate nohighlight">\(p\)</span> on its bore. Far from
+its ends the tube does not stretch along its axis: the problem is one of <strong>plane strain</strong> in a cross-section.
+Lamé solved it in closed form <a class="footnote-reference brackets" href="#footcite-timoshenko1970" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>: with <span class="math notranslate nohighlight">\(c = p a^2 / (b^2 - a^2)\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[u_r(r) = \frac{1+\nu}{E}\, c \left[(1 - 2\nu)\, r + \frac{b^2}{r}\right], \qquad
+\sigma_r(r) = c \left(1 - \frac{b^2}{r^2}\right), \qquad
+\sigma_\theta(r) = c \left(1 + \frac{b^2}{r^2}\right),\]</div>
+<p>and <span class="math notranslate nohighlight">\(\sigma_z = \nu(\sigma_r + \sigma_\theta) = 2\nu c\)</span>. The hoop stress <span class="math notranslate nohighlight">\(\sigma_\theta\)</span> is largest
+at the bore. These formulas are the reference of every check of this page.</p>
+<p>The cross-section has two planes of symmetry, so a quarter of it is enough: the symmetry is written as
+supports on the two cut edges. The units are those of SI (m, N, Pa): DynaJAX converts nothing, so any
+consistent system works.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">dyna_jax</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dj</span><span class="w">
+</span><span class="w">
+</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.2</span>                      <span class="c1"># inner and outer radii (m)</span><span class="w">
+</span><span class="n">E</span><span class="p">,</span> <span class="n">nu</span> <span class="o">=</span> <span class="mf">210e9</span><span class="p">,</span> <span class="mf">0.3</span>                   <span class="c1"># steel (Pa, -)</span><span class="w">
+</span><span class="n">p</span> <span class="o">=</span> <span class="mf">50e6</span>                             <span class="c1"># internal pressure (Pa)</span><span class="w">
+</span><span class="n">c</span> <span class="o">=</span> <span class="n">p</span> <span class="o">*</span> <span class="n">a</span><span class="o">*</span><span class="o">*</span><span class="mi">2</span> <span class="o">/</span> <span class="p">(</span><span class="n">b</span><span class="o">*</span><span class="o">*</span><span class="mi">2</span> <span class="o">-</span> <span class="n">a</span><span class="o">*</span><span class="o">*</span><span class="mi">2</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">lame_ur</span><span class="p">(</span><span class="n">r</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="k">return</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">nu</span><span class="p">)</span> <span class="o">/</span> <span class="n">E</span> <span class="o">*</span> <span class="n">c</span> <span class="o">*</span> <span class="p">(</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">nu</span><span class="p">)</span> <span class="o">*</span> <span class="n">r</span> <span class="o">+</span> <span class="n">b</span><span class="o">*</span><span class="o">*</span><span class="mi">2</span> <span class="o">/</span> <span class="n">r</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">lame_stresses</span><span class="p">(</span><span class="n">r</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">c</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">b</span><span class="o">*</span><span class="o">*</span><span class="mi">2</span> <span class="o">/</span> <span class="n">r</span><span class="o">*</span><span class="o">*</span><span class="mi">2</span><span class="p">)</span><span class="p">,</span> <span class="n">c</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">b</span><span class="o">*</span><span class="o">*</span><span class="mi">2</span> <span class="o">/</span> <span class="n">r</span><span class="o">*</span><span class="o">*</span><span class="mi">2</span><span class="p">)</span>       <span class="c1"># sigma_r, sigma_theta</span><span class="w">
+</span></pre></div></div>
+</section>
+<section id="step-1-the-mesh">
+<h2>Step 1: the mesh<a class="headerlink" href="#step-1-the-mesh" title="Link to this heading">#</a></h2>
+<p>DynaJAX has no mesher: a <a class="reference internal" href="../../api/generated/dyna_jax.model.Mesh.html#dyna_jax.model.Mesh" title="dyna_jax.model.Mesh"><code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code></a> is made of arrays, the node coordinates and the cells
+grouped by type. A quarter ring is a rectangle in polar coordinates <span class="math notranslate nohighlight">\((r, \theta)\)</span>, so the mesh is built
+there, as quad4 cells, then made quadratic with <a class="reference internal" href="../../api/generated/dyna_jax.model.Mesh.html#dyna_jax.model.Mesh.with_degree" title="dyna_jax.model.Mesh.with_degree"><code class="xref py py-meth docutils literal notranslate"><span class="pre">with_degree()</span></code></a> (quad8 cells: one
+more node at the middle of each edge), and only then mapped to <span class="math notranslate nohighlight">\((x, y)\)</span>. The middle nodes are placed
+in <span class="math notranslate nohighlight">\((r, \theta)\)</span>, so after the mapping they lie on the arcs: the quad8 cells follow the circular
+boundaries, where straight-edged quad4 cells would cut them.</p>
+<p>The cells are numbered counter-clockwise (the VTK order): a cell numbered the other way has a negative
+Jacobian, and DynaJAX refuses it.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">nr</span><span class="p">,</span> <span class="n">nt</span> <span class="o">=</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">12</span>                       <span class="c1"># cells across the wall, cells along the quarter</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">rectangle</span><span class="p">(</span><span class="n">nx</span><span class="p">,</span> <span class="n">ny</span><span class="p">,</span> <span class="n">x0</span><span class="p">,</span> <span class="n">lx</span><span class="p">,</span> <span class="n">ly</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;quad4 cells on [x0, x0 + lx] x [0, ly], node (i, j) numbered i + (nx + 1) j.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">x0</span><span class="p">,</span> <span class="n">x0</span> <span class="o">+</span> <span class="n">lx</span><span class="p">,</span> <span class="n">nx</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span><span class="w">
+</span>    <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">ly</span><span class="p">,</span> <span class="n">ny</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span><span class="w">
+</span>    <span class="n">nodes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">indexing</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">xy</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="w">
+</span>    <span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="o">=</span> <span class="p">(</span><span class="n">k</span><span class="o">.</span><span class="n">ravel</span><span class="p">(</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">nx</span><span class="p">)</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">ny</span><span class="p">)</span><span class="p">,</span> <span class="n">indexing</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">ij</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="k">def</span><span class="w"> </span><span class="nf">n</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="k">return</span> <span class="n">i</span> <span class="o">+</span> <span class="p">(</span><span class="n">nx</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">j</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">quads</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span><span class="p">[</span><span class="n">n</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">)</span><span class="p">,</span> <span class="n">n</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">j</span><span class="p">)</span><span class="p">,</span> <span class="n">n</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span><span class="p">,</span> <span class="n">n</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span><span class="p">]</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-class reference internal" href="../../api/generated/dyna_jax.model.Mesh.html#dyna_jax.model.Mesh" title="dyna_jax.model.Mesh"><span class="n">dj</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">Mesh</span></a><span class="p">(</span><span class="n">nodes</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">quad4</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">quads</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/generated/dyna_jax.model.Mesh.html#dyna_jax.model.Mesh" title="dyna_jax.model.Mesh"><span class="n">polar</span></a> <span class="o">=</span> <span class="n">rectangle</span><span class="p">(</span><span class="n">nr</span><span class="p">,</span> <span class="n">nt</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">-</span> <span class="n">a</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">with_degree</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>     <span class="c1"># (r, theta), quad8</span><span class="w">
+</span><span class="n">r</span><span class="p">,</span> <span class="n">theta</span> <span class="o">=</span> <a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/generated/dyna_jax.model.Mesh.html#dyna_jax.model.Mesh" title="dyna_jax.model.Mesh"><span class="n">polar</span></a><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="p">,</span> <a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/generated/dyna_jax.model.Mesh.html#dyna_jax.model.Mesh" title="dyna_jax.model.Mesh"><span class="n">polar</span></a><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="w">
+</span><a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/generated/dyna_jax.model.Mesh.html#dyna_jax.model.Mesh" title="dyna_jax.model.Mesh"><span class="n">mesh</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-class reference internal" href="../../api/generated/dyna_jax.model.Mesh.html#dyna_jax.model.Mesh" title="dyna_jax.model.Mesh"><span class="n">dj</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">Mesh</span></a><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span><span class="p">[</span><span class="n">r</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span><span class="p">,</span> <span class="n">r</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span><span class="p">]</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>                     <a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/generated/dyna_jax.model.Mesh.html#dyna_jax.model.Mesh" title="dyna_jax.model.Mesh"><span class="n">polar</span></a><span class="o">.</span><span class="n">cells</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-property reference internal" href="../../api/generated/dyna_jax.model.Mesh.html#dyna_jax.model.Mesh.n_nodes" title="dyna_jax.model.Mesh.n_nodes"><span class="n">mesh</span><span class="o">.</span><span class="n">n_nodes</span></a><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">nodes,</span><span class="s2">&quot;</span><span class="p">,</span> <a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-property reference internal" href="../../api/generated/dyna_jax.model.Mesh.html#dyna_jax.model.Mesh.n_cells" title="dyna_jax.model.Mesh.n_cells"><span class="n">mesh</span><span class="o">.</span><span class="n">n_cells</span></a><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">cells of type</span><span class="s2">&quot;</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/generated/dyna_jax.model.Mesh.html#dyna_jax.model.Mesh" title="dyna_jax.model.Mesh"><span class="n">mesh</span></a><span class="o">.</span><span class="n">cells</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">coordinates:</span><span class="s2">&quot;</span><span class="p">,</span> <a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/generated/dyna_jax.model.Mesh.html#dyna_jax.model.Mesh" title="dyna_jax.model.Mesh"><span class="n">mesh</span></a><span class="o">.</span><span class="n">nodes</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">(a planar mesh is completed by z = 0)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>253 nodes, 72 cells of type ['quad8']
+coordinates: (253, 3) (a planar mesh is completed by z = 0)
+</pre></div>
+</div>
+</section>
+<section id="step-2-the-sets">
+<h2>Step 2: the sets<a class="headerlink" href="#step-2-the-sets" title="Link to this heading">#</a></h2>
+<p>The declarations of a model act on <strong>named regions</strong> of the mesh: node sets (supports, point loads), element
+sets (materials), facet sets (pressures). <a class="reference internal" href="../../api/generated/dyna_jax.model.Mesh.html#dyna_jax.model.Mesh.nodes_where" title="dyna_jax.model.Mesh.nodes_where"><code class="xref py py-meth docutils literal notranslate"><span class="pre">nodes_where()</span></code></a> selects nodes by a
+condition on their coordinates. A facet is a row <code class="docutils literal notranslate"><span class="pre">(cell,</span> <span class="pre">side)</span></code>: the cell, and the number of its edge (in
+2D) or face (in 3D). <a class="reference internal" href="../../api/generated/dyna_jax.model.Mesh.html#dyna_jax.model.Mesh.boundary" title="dyna_jax.model.Mesh.boundary"><code class="xref py py-meth docutils literal notranslate"><span class="pre">boundary()</span></code></a> gives every facet of the skin of the mesh with its
+cell and side; the bore is the part of the skin at <span class="math notranslate nohighlight">\(r = a\)</span>.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/generated/dyna_jax.model.Boundary.html#dyna_jax.model.Boundary" title="dyna_jax.model.Boundary"><span class="n">skin</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-method reference internal" href="../../api/generated/dyna_jax.model.Mesh.html#dyna_jax.model.Mesh.boundary" title="dyna_jax.model.Mesh.boundary"><span class="n">mesh</span><span class="o">.</span><span class="n">boundary</span></a><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">edges</span> <span class="o">=</span> <a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/generated/dyna_jax.model.Boundary.html#dyna_jax.model.Boundary" title="dyna_jax.model.Boundary"><span class="n">skin</span></a><span class="o">.</span><span class="n">facets</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">line3</span><span class="s2">&quot;</span><span class="p">]</span>                         <span class="c1"># the edges of quad8 cells: line3</span><span class="w">
+</span><span class="n">on_bore</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/generated/dyna_jax.model.Mesh.html#dyna_jax.model.Mesh" title="dyna_jax.model.Mesh"><span class="n">mesh</span></a><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">edges</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="p">,</span> <a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/generated/dyna_jax.model.Mesh.html#dyna_jax.model.Mesh" title="dyna_jax.model.Mesh"><span class="n">mesh</span></a><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">edges</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="p">)</span><span class="p">,</span> <span class="n">a</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>                 <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/generated/dyna_jax.model.Mesh.html#dyna_jax.model.Mesh" title="dyna_jax.model.Mesh"><span class="n">mesh</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-method reference internal" href="../../api/generated/dyna_jax.model.Mesh.html#dyna_jax.model.Mesh.with_sets" title="dyna_jax.model.Mesh.with_sets"><span class="n">mesh</span><span class="o">.</span><span class="n">with_sets</span></a><span class="p">(</span><span class="w">
+</span>    <span class="n">node_sets</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;</span><span class="s2">x_axis</span><span class="s2">&quot;</span><span class="p">:</span> <a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-method reference internal" href="../../api/generated/dyna_jax.model.Mesh.html#dyna_jax.model.Mesh.nodes_where" title="dyna_jax.model.Mesh.nodes_where"><span class="n">mesh</span><span class="o">.</span><span class="n">nodes_where</span></a><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>               <span class="s2">&quot;</span><span class="s2">y_axis</span><span class="s2">&quot;</span><span class="p">:</span> <a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-method reference internal" href="../../api/generated/dyna_jax.model.Mesh.html#dyna_jax.model.Mesh.nodes_where" title="dyna_jax.model.Mesh.nodes_where"><span class="n">mesh</span><span class="o">.</span><span class="n">nodes_where</span></a><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span><span class="p">)</span><span class="p">}</span><span class="p">,</span><span class="w">
+</span>    <span class="n">facet_sets</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;</span><span class="s2">bore</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span><span class="p">[</span><a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/generated/dyna_jax.model.Boundary.html#dyna_jax.model.Boundary" title="dyna_jax.model.Boundary"><span class="n">skin</span></a><span class="o">.</span><span class="n">cell</span><span class="p">,</span> <a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/generated/dyna_jax.model.Boundary.html#dyna_jax.model.Boundary" title="dyna_jax.model.Boundary"><span class="n">skin</span></a><span class="o">.</span><span class="n">side</span><span class="p">]</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="p">[</span><span class="n">on_bore</span><span class="p">]</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">nodes</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">nodes</span> <span class="ow">in</span> <a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/generated/dyna_jax.model.Mesh.html#dyna_jax.model.Mesh" title="dyna_jax.model.Mesh"><span class="n">mesh</span></a><span class="o">.</span><span class="n">node_sets</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">}</span><span class="p">,</span><span class="w">
+</span>      <span class="s2">&quot;</span><span class="s2">| bore:</span><span class="s2">&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/generated/dyna_jax.model.Mesh.html#dyna_jax.model.Mesh" title="dyna_jax.model.Mesh"><span class="n">mesh</span></a><span class="o">.</span><span class="n">facet_sets</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">bore</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">edges</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>{'x_axis': 13, 'y_axis': 13} | bore: 12 edges
+</pre></div>
+</div>
+</section>
+<section id="step-3-the-declarations">
+<h2>Step 3: the declarations<a class="headerlink" href="#step-3-the-declarations" title="Link to this heading">#</a></h2>
+<p>A <a class="reference internal" href="../../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup" title="dyna_jax.model.Setup"><code class="xref py py-class docutils literal notranslate"><span class="pre">Setup</span></code></a> declares the model on the mesh, one call per line, each naming itself:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="../../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup.material" title="dyna_jax.model.Setup.material"><code class="xref py py-meth docutils literal notranslate"><span class="pre">material()</span></code></a>: the law and its parameters. One material and no
+<a class="reference internal" href="../../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup.assign" title="dyna_jax.model.Setup.assign"><code class="xref py py-meth docutils literal notranslate"><span class="pre">assign()</span></code></a>: it takes every cell.</p></li>
+<li><p><a class="reference internal" href="../../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup.elements" title="dyna_jax.model.Setup.elements"><code class="xref py py-meth docutils literal notranslate"><span class="pre">elements()</span></code></a>: what the cells compute. Planar cells need a <code class="docutils literal notranslate"><span class="pre">formulation</span></code>;
+<code class="docutils literal notranslate"><span class="pre">&quot;plane_strain&quot;</span></code> takes a thickness of 1 m by default, so the forces and reactions are per metre of tube.</p></li>
+<li><p><a class="reference internal" href="../../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup.displacement" title="dyna_jax.model.Setup.displacement"><code class="xref py py-meth docutils literal notranslate"><span class="pre">displacement()</span></code></a>: a value of 0 is a support. On the edge <span class="math notranslate nohighlight">\(y = 0\)</span> the
+symmetry forbids <span class="math notranslate nohighlight">\(u_y\)</span>; on <span class="math notranslate nohighlight">\(x = 0\)</span>, <span class="math notranslate nohighlight">\(u_x\)</span>.</p></li>
+<li><p><a class="reference internal" href="../../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup.pressure" title="dyna_jax.model.Setup.pressure"><code class="xref py py-meth docutils literal notranslate"><span class="pre">pressure()</span></code></a>: positive towards the matter, so a positive <span class="math notranslate nohighlight">\(p\)</span> on the bore
+pushes the wall outwards.</p></li>
+</ul>
+<p>Every number becomes a <strong>named value</strong>, <code class="docutils literal notranslate"><span class="pre">&quot;&lt;declaration&gt;.&lt;keyword&gt;&quot;</span></code>: the analyses read them, and the
+derivatives are taken with respect to them (<a class="reference internal" href="plot_03_first_gradient.html"><span class="doc">Your first gradient</span></a>).</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup" title="dyna_jax.model.Setup"><span class="n">setup</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-class reference internal" href="../../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup" title="dyna_jax.model.Setup"><span class="n">dj</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">Setup</span></a><span class="p">(</span><a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/generated/dyna_jax.model.Mesh.html#dyna_jax.model.Mesh" title="dyna_jax.model.Mesh"><span class="n">mesh</span></a><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-method reference internal" href="../../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup.material" title="dyna_jax.model.Setup.material"><span class="n">setup</span><span class="o">.</span><span class="n">material</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">steel</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">E</span><span class="o">=</span><span class="n">E</span><span class="p">,</span> <span class="n">nu</span><span class="o">=</span><span class="n">nu</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-method reference internal" href="../../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup.elements" title="dyna_jax.model.Setup.elements"><span class="n">setup</span><span class="o">.</span><span class="n">elements</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">ring</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">formulation</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">plane_strain</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-method reference internal" href="../../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup.displacement" title="dyna_jax.model.Setup.displacement"><span class="n">setup</span><span class="o">.</span><span class="n">displacement</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">symmetry_x</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">nodes</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">x_axis</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-method reference internal" href="../../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup.displacement" title="dyna_jax.model.Setup.displacement"><span class="n">setup</span><span class="o">.</span><span class="n">displacement</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">symmetry_y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">nodes</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">y_axis</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-method reference internal" href="../../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup.pressure" title="dyna_jax.model.Setup.pressure"><span class="n">setup</span><span class="o">.</span><span class="n">pressure</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">inside</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">facets</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">bore</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">p</span><span class="o">=</span><span class="n">p</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+</section>
+<section id="step-4-the-build">
+<h2>Step 4: the build<a class="headerlink" href="#step-4-the-build" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup.build" title="dyna_jax.model.Setup.build"><code class="xref py py-meth docutils literal notranslate"><span class="pre">build()</span></code></a> checks the whole model once (a formulation for every cell, a material
+for every cell, the Jacobians of the cells, a load on at least one free degree of freedom…), numbers the
+degrees of freedom, and computes the sparsity pattern of the matrices. It gives a
+<a class="reference internal" href="../../api/generated/dyna_jax.model.Structure.html#dyna_jax.model.Structure" title="dyna_jax.model.Structure"><code class="xref py py-class docutils literal notranslate"><span class="pre">Structure</span></code></a>, which every analysis takes. The 2 dofs per node of a planar model, less
+the prescribed ones, are the unknowns of the problem.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/generated/dyna_jax.model.Structure.html#dyna_jax.model.Structure" title="dyna_jax.model.Structure"><span class="n">structure</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-method reference internal" href="../../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup.build" title="dyna_jax.model.Setup.build"><span class="n">setup</span><span class="o">.</span><span class="n">build</span></a><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">named values:</span><span class="s2">&quot;</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-property reference internal" href="../../api/generated/dyna_jax.model.Structure.html#dyna_jax.model.Structure.values" title="dyna_jax.model.Structure.values"><span class="n">structure</span><span class="o">.</span><span class="n">values</span></a><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-property reference internal" href="../../api/generated/dyna_jax.model.Structure.html#dyna_jax.model.Structure.dofmap" title="dyna_jax.model.Structure.dofmap"><span class="n">structure</span><span class="o">.</span><span class="n">dofmap</span><span class="o">.</span><span class="n">n_dofs</span></a><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">dofs,</span><span class="s2">&quot;</span><span class="p">,</span> <a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-property reference internal" href="../../api/generated/dyna_jax.model.Structure.html#dyna_jax.model.Structure.dofmap" title="dyna_jax.model.Structure.dofmap"><span class="n">structure</span><span class="o">.</span><span class="n">dofmap</span><span class="o">.</span><span class="n">n_free</span></a><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">free</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>named values: ['inside.p', 'ring.thickness', 'steel.E', 'steel.nu', 'symmetry_x.y', 'symmetry_y.x']
+506 dofs, 480 free
+</pre></div>
+</div>
+</section>
+<section id="step-5-the-analysis">
+<h2>Step 5: the analysis<a class="headerlink" href="#step-5-the-analysis" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../../api/generated/dyna_jax.analysis.static_analysis.html#dyna_jax.analysis.static_analysis" title="dyna_jax.analysis.static_analysis"><code class="xref py py-func docutils literal notranslate"><span class="pre">static_analysis()</span></code></a> solves the equilibrium <span class="math notranslate nohighlight">\(\mathbf{K}\mathbf{u} = \mathbf{f}\)</span>
+with the declared values. Its result holds the nodal fields: <code class="docutils literal notranslate"><span class="pre">displacement</span></code> [n_nodes, 2] (the imposed values
+on the prescribed dofs) and <code class="docutils literal notranslate"><span class="pre">reactions</span></code> [n_nodes, 2] (the forces of the supports, zero elsewhere).</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-dyna_jax-analysis sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/generated/dyna_jax.analysis.StaticResult.html#dyna_jax.analysis.StaticResult" title="dyna_jax.analysis.StaticResult"><span class="n">result</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-dyna_jax-analysis sphx-glr-backref-type-py-function reference internal" href="../../api/generated/dyna_jax.analysis.static_analysis.html#dyna_jax.analysis.static_analysis" title="dyna_jax.analysis.static_analysis"><span class="n">dj</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">static_analysis</span></a><span class="p">(</span><a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/generated/dyna_jax.model.Structure.html#dyna_jax.model.Structure" title="dyna_jax.model.Structure"><span class="n">structure</span></a><span class="p">)</span><span class="w">
+</span><span class="n">u</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><a class="sphx-glr-backref-module-dyna_jax-analysis sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/generated/dyna_jax.analysis.StaticResult.html#dyna_jax.analysis.StaticResult" title="dyna_jax.analysis.StaticResult"><span class="n">result</span></a><span class="o">.</span><span class="n">displacement</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">displacement:</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">u</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">| largest |u|:</span><span class="s2">&quot;</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">u</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1e6</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> um</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>displacement: (253, 2) | largest |u|: 45.396 um
+</pre></div>
+</div>
+</section>
+<section id="step-6-the-displacement-against-lame">
+<h2>Step 6: the displacement against Lamé<a class="headerlink" href="#step-6-the-displacement-against-lame" title="Link to this heading">#</a></h2>
+<p>The radial displacement is the projection of <span class="math notranslate nohighlight">\(\mathbf{u}\)</span> on the unit radial vector of each node.
+It is compared with Lamé’s formula at every node.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/generated/dyna_jax.model.Mesh.html#dyna_jax.model.Mesh" title="dyna_jax.model.Mesh"><span class="n">mesh</span></a><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="p">,</span> <a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/generated/dyna_jax.model.Mesh.html#dyna_jax.model.Mesh" title="dyna_jax.model.Mesh"><span class="n">mesh</span></a><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="w">
+</span><span class="n">radius</span><span class="p">,</span> <span class="n">angle</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">arctan2</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span><span class="w">
+</span><span class="n">radial</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span><span class="p">]</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="w">
+</span><span class="n">hoop</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span><span class="p">[</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span><span class="p">]</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="w">
+</span><span class="n">u_r</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">u</span> <span class="o">*</span> <span class="n">radial</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="w">
+</span><span class="n">error_u</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">u_r</span> <span class="o">/</span> <span class="n">lame_ur</span><span class="p">(</span><span class="n">radius</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">u_r at the bore: </span><span class="si">{</span><span class="n">u_r</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">radius</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">)</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1e6</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> um, </span><span class="s2">&quot;</span><span class="w">
+</span>      <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Lame </span><span class="si">{</span><span class="n">lame_ur</span><span class="p">(</span><span class="n">a</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1e6</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> um</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">largest relative error of u_r over the nodes: </span><span class="si">{</span><span class="n">error_u</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="k">assert</span> <span class="n">error_u</span> <span class="o">&lt;</span> <span class="mf">1e-4</span>               <span class="c1"># measured 1.5e-5 with 6 x 12 quad8 cells</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>u_r at the bore: 45.3963 um, Lame 45.3968 um
+largest relative error of u_r over the nodes: 1.5e-05
+</pre></div>
+</div>
+</section>
+<section id="step-7-the-reactions">
+<h2>Step 7: the reactions<a class="headerlink" href="#step-7-the-reactions" title="Link to this heading">#</a></h2>
+<p>The reactions are the forces that the supports apply. Cut the quarter along <span class="math notranslate nohighlight">\(y = 0\)</span>: the supports of
+that edge carry the hoop force of the wall, and the equilibrium of the quarter in <span class="math notranslate nohighlight">\(y\)</span> says that it
+balances the pressure on the bore, <span class="math notranslate nohighlight">\(\int_0^{\pi/2} p\, a \sin\theta\, d\theta = p\,a\)</span> per metre. This
+holds for any mesh: the pressure loads and the reactions are in exact balance.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">reactions</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><a class="sphx-glr-backref-module-dyna_jax-analysis sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/generated/dyna_jax.analysis.StaticResult.html#dyna_jax.analysis.StaticResult" title="dyna_jax.analysis.StaticResult"><span class="n">result</span></a><span class="o">.</span><span class="n">reactions</span><span class="p">)</span><span class="w">
+</span><span class="n">hoop_force</span> <span class="o">=</span> <span class="o">-</span><span class="n">reactions</span><span class="p">[</span><a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/generated/dyna_jax.model.Mesh.html#dyna_jax.model.Mesh" title="dyna_jax.model.Mesh"><span class="n">mesh</span></a><span class="o">.</span><span class="n">node_sets</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">x_axis</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">hoop force through the wall: </span><span class="si">{</span><span class="n">hoop_force</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1e6</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2"> MN/m, </span><span class="s2">&quot;</span><span class="w">
+</span>      <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">p a = </span><span class="si">{</span><span class="n">p</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1e6</span><span class="si">}</span><span class="s2"> MN/m</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">hoop_force</span> <span class="o">/</span> <span class="p">(</span><span class="n">p</span> <span class="o">*</span> <span class="n">a</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-10</span>      <span class="c1"># exact balance, up to round-off</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>hoop force through the wall: 5.000000 MN/m, p a = 5.0 MN/m
+</pre></div>
+</div>
+</section>
+<section id="step-8-the-stresses">
+<h2>Step 8: the stresses<a class="headerlink" href="#step-8-the-stresses" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../../api/generated/dyna_jax.model.Structure.html#dyna_jax.model.Structure.stress_state" title="dyna_jax.model.Structure.stress_state"><code class="xref py py-meth docutils literal notranslate"><span class="pre">stress_state()</span></code></a> computes the stresses of a displacement field with the law and
+the formulation that assemble the stiffness: at the quadrature points of each cell, then extrapolated to the
+nodes and averaged over the cells around each node. The result is a full 3 x 3 tensor per node, in the global
+axes (index 2 is <span class="math notranslate nohighlight">\(z\)</span>); the radial and hoop components follow by projection,
+<span class="math notranslate nohighlight">\(\sigma_\theta = \mathbf{t}\cdot\boldsymbol\sigma\,\mathbf{t}\)</span>.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/generated/dyna_jax.model.StressState.html#dyna_jax.model.StressState" title="dyna_jax.model.StressState"><span class="n">state</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-method reference internal" href="../../api/generated/dyna_jax.model.Structure.html#dyna_jax.model.Structure.stress_state" title="dyna_jax.model.Structure.stress_state"><span class="n">structure</span><span class="o">.</span><span class="n">stress_state</span></a><span class="p">(</span><a class="sphx-glr-backref-module-dyna_jax-analysis sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/generated/dyna_jax.analysis.StaticResult.html#dyna_jax.analysis.StaticResult" title="dyna_jax.analysis.StaticResult"><span class="n">result</span></a><span class="o">.</span><span class="n">displacement</span><span class="p">)</span><span class="w">
+</span><span class="n">sigma</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/generated/dyna_jax.model.StressState.html#dyna_jax.model.StressState" title="dyna_jax.model.StressState"><span class="n">state</span></a><span class="o">.</span><span class="n">stress</span><span class="p">)</span>                      <span class="c1"># [n_nodes, 3, 3]</span><span class="w">
+</span><span class="n">in_plane</span> <span class="o">=</span> <span class="n">sigma</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="p">:</span><span class="mi">2</span><span class="p">,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span><span class="w">
+</span><span class="n">sigma_r</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">ni,nij,nj-&gt;n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">radial</span><span class="p">,</span> <span class="n">in_plane</span><span class="p">,</span> <span class="n">radial</span><span class="p">)</span><span class="w">
+</span><span class="n">sigma_t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">ni,nij,nj-&gt;n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">hoop</span><span class="p">,</span> <span class="n">in_plane</span><span class="p">,</span> <span class="n">hoop</span><span class="p">)</span><span class="w">
+</span><span class="n">exact_r</span><span class="p">,</span> <span class="n">exact_t</span> <span class="o">=</span> <span class="n">lame_stresses</span><span class="p">(</span><span class="n">radius</span><span class="p">)</span><span class="w">
+</span><span class="n">error_t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">sigma_t</span> <span class="o">-</span> <span class="n">exact_t</span><span class="p">)</span><span class="p">)</span> <span class="o">/</span> <span class="n">p</span><span class="w">
+</span><span class="n">error_r</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">sigma_r</span> <span class="o">-</span> <span class="n">exact_r</span><span class="p">)</span><span class="p">)</span> <span class="o">/</span> <span class="n">p</span><span class="w">
+</span><span class="n">bore_hoop</span> <span class="o">=</span> <span class="n">sigma_t</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">radius</span><span class="p">,</span> <span class="n">a</span><span class="p">)</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">hoop stress at the bore: </span><span class="si">{</span><span class="n">bore_hoop</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1e6</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> MPa, </span><span class="s2">&quot;</span><span class="w">
+</span>      <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Lame </span><span class="si">{</span><span class="n">exact_t</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1e6</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> MPa</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">largest error over the nodes, as a fraction of p: hoop </span><span class="si">{</span><span class="n">error_t</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">, </span><span class="s2">&quot;</span><span class="w">
+</span>      <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">radial </span><span class="si">{</span><span class="n">error_r</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">sigma_z: mean </span><span class="si">{</span><span class="n">sigma</span><span class="p">[</span><span class="p">:</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1e6</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> MPa, </span><span class="s2">&quot;</span><span class="w">
+</span>      <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">2 nu c = </span><span class="si">{</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">nu</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1e6</span><span class="si">}</span><span class="s2"> MPa</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="k">assert</span> <span class="n">error_t</span> <span class="o">&lt;</span> <span class="mf">0.02</span> <span class="ow">and</span> <span class="n">error_r</span> <span class="o">&lt;</span> <span class="mf">0.04</span>    <span class="c1"># measured 0.010 and 0.026 of p</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>hoop stress at the bore: 83.83 MPa, Lame 83.33 MPa
+largest error over the nodes, as a fraction of p: hoop 0.0100, radial 0.0258
+sigma_z: mean 10.12 MPa, 2 nu c = 10.0 MPa
+</pre></div>
+</div>
+<p>The nodal stresses are less accurate than the displacements: the stress is a derivative of the
+displacement, and its values at the nodes are extrapolated from the quadrature points, where the element
+is most accurate. The largest errors sit at the bore and the outer surface, where the stress varies fastest;
+a finer mesh across the wall reduces them.</p>
+</section>
+<section id="step-9-the-profiles-through-the-wall">
+<h2>Step 9: the profiles through the wall<a class="headerlink" href="#step-9-the-profiles-through-the-wall" title="Link to this heading">#</a></h2>
+<p>Every node gives a point <span class="math notranslate nohighlight">\((r, u_r)\)</span> and <span class="math notranslate nohighlight">\((r, \sigma)\)</span>; the curves are Lamé’s.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">rs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span><span class="w">
+</span><span class="n">fig</span><span class="p">,</span> <span class="p">(</span><span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">)</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">9.0</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">)</span><span class="p">,</span> <span class="n">layout</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">constrained</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">left</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">rs</span> <span class="o">*</span> <span class="mf">1e3</span><span class="p">,</span> <span class="n">lame_ur</span><span class="p">(</span><span class="n">rs</span><span class="p">)</span> <span class="o">*</span> <span class="mf">1e6</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">0.5</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Lamé</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">left</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">radius</span> <span class="o">*</span> <span class="mf">1e3</span><span class="p">,</span> <span class="n">u_r</span> <span class="o">*</span> <span class="mf">1e6</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">o</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">#0d5c7a</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">DynaJAX, quad8</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">left</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">radius r (mm)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">left</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">radial displacement $u_r$ (µm)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">left</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Radial displacement</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">left</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">exact_r_curve</span><span class="p">,</span> <span class="n">exact_t_curve</span> <span class="o">=</span> <span class="n">lame_stresses</span><span class="p">(</span><span class="n">rs</span><span class="p">)</span><span class="w">
+</span><span class="n">right</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">rs</span> <span class="o">*</span> <span class="mf">1e3</span><span class="p">,</span> <span class="n">exact_t_curve</span> <span class="o">/</span> <span class="mf">1e6</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">0.5</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Lamé</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">right</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">rs</span> <span class="o">*</span> <span class="mf">1e3</span><span class="p">,</span> <span class="n">exact_r_curve</span> <span class="o">/</span> <span class="mf">1e6</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">0.5</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="w">
+</span><span class="n">right</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">radius</span> <span class="o">*</span> <span class="mf">1e3</span><span class="p">,</span> <span class="n">sigma_t</span> <span class="o">/</span> <span class="mf">1e6</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">o</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">#0d5c7a</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>           <span class="n">label</span><span class="o">=</span><span class="sa">r</span><span class="s2">&quot;</span><span class="s2">$</span><span class="s2">\</span><span class="s2">sigma_</span><span class="s2">\</span><span class="s2">theta$, DynaJAX</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">right</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">radius</span> <span class="o">*</span> <span class="mf">1e3</span><span class="p">,</span> <span class="n">sigma_r</span> <span class="o">/</span> <span class="mf">1e6</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">#c2410c</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>           <span class="n">label</span><span class="o">=</span><span class="sa">r</span><span class="s2">&quot;</span><span class="s2">$</span><span class="s2">\</span><span class="s2">sigma_r$, DynaJAX</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">right</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">radius r (mm)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">right</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">stress (MPa)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">right</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Hoop and radial stresses</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">right</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_plot_02_first_problem_001.png" srcset="../../_images/sphx_glr_plot_02_first_problem_001.png" alt="Radial displacement, Hoop and radial stresses" class = "sphx-glr-single-img"/></section>
+<section id="step-10-a-picture-of-the-field">
+<h2>Step 10: a picture of the field<a class="headerlink" href="#step-10-a-picture-of-the-field" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../../api/generated/dyna_jax.view.scene.html#dyna_jax.view.scene" title="dyna_jax.view.scene"><code class="xref py py-func docutils literal notranslate"><span class="pre">dj.view.scene</span></code></a> gathers a model and its result (the mesh, the fields of each
+step), and <a class="reference internal" href="../../api/generated/dyna_jax.view.figure.html#dyna_jax.view.figure" title="dyna_jax.view.figure"><code class="xref py py-func docutils literal notranslate"><span class="pre">dj.view.figure</span></code></a> draws one field with Matplotlib (vector in 2D),
+here in an Axes of ours (<code class="docutils literal notranslate"><span class="pre">ax=</span></code>). A field of your own, here the hoop stress, joins the scene through
+<code class="docutils literal notranslate"><span class="pre">point_data</span></code>. The deformed shape is magnified (the factor is in the title); the viewer has no units, so they
+go in the title.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-dyna_jax-exchange sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/generated/dyna_jax.exchange.Scene.html#dyna_jax.exchange.Scene" title="dyna_jax.exchange.Scene"><span class="n">scene</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-dyna_jax-view sphx-glr-backref-type-py-function reference internal" href="../../api/generated/dyna_jax.view.scene.html#dyna_jax.view.scene" title="dyna_jax.view.scene"><span class="n">dj</span><span class="o">.</span><span class="n">view</span><span class="o">.</span><span class="n">scene</span></a><span class="p">(</span><a class="sphx-glr-backref-module-dyna_jax-model sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/generated/dyna_jax.model.Structure.html#dyna_jax.model.Structure" title="dyna_jax.model.Structure"><span class="n">structure</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-dyna_jax-analysis sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/generated/dyna_jax.analysis.StaticResult.html#dyna_jax.analysis.StaticResult" title="dyna_jax.analysis.StaticResult"><span class="n">result</span></a><span class="p">,</span> <span class="n">point_data</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;</span><span class="s2">hoop_stress</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">sigma_t</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">5.0</span><span class="p">,</span> <span class="mf">4.2</span><span class="p">)</span><span class="p">,</span> <span class="n">layout</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">constrained</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-dyna_jax-view sphx-glr-backref-type-py-function reference internal" href="../../api/generated/dyna_jax.view.figure.html#dyna_jax.view.figure" title="dyna_jax.view.figure"><span class="n">dj</span><span class="o">.</span><span class="n">view</span><span class="o">.</span><span class="n">figure</span></a><span class="p">(</span><a class="sphx-glr-backref-module-dyna_jax-exchange sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/generated/dyna_jax.exchange.Scene.html#dyna_jax.exchange.Scene" title="dyna_jax.exchange.Scene"><span class="n">scene</span></a><span class="p">,</span> <span class="n">field</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">hoop_stress</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span><span class="w">
+</span>               <span class="n">title</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Hoop stress (Pa) of the tube under 50 MPa</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_plot_02_first_problem_002.png" srcset="../../_images/sphx_glr_plot_02_first_problem_002.png" alt="Hoop stress (Pa) of the tube under 50 MPa case = 0 (1/1)   deformed x623" class = "sphx-glr-single-img"/></section>
+<section id="what-to-remember">
+<h2>What to remember<a class="headerlink" href="#what-to-remember" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>A model is a mesh with <strong>named sets</strong>, a <a class="reference internal" href="../../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup" title="dyna_jax.model.Setup"><code class="xref py py-class docutils literal notranslate"><span class="pre">Setup</span></code></a> of declarations on those sets, and
+one <a class="reference internal" href="../../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup.build" title="dyna_jax.model.Setup.build"><code class="xref py py-meth docutils literal notranslate"><span class="pre">build()</span></code></a>.</p></li>
+<li><p>Planar cells lie in <span class="math notranslate nohighlight">\(z = 0\)</span>, are numbered counter-clockwise, and need a <code class="docutils literal notranslate"><span class="pre">formulation</span></code>.</p></li>
+<li><p>A result holds nodal fields; the stresses come from
+<a class="reference internal" href="../../api/generated/dyna_jax.model.Structure.html#dyna_jax.model.Structure.stress_state" title="dyna_jax.model.Structure.stress_state"><code class="xref py py-meth docutils literal notranslate"><span class="pre">stress_state()</span></code></a>, in global axes, as full tensors.</p></li>
+<li><p>Check a model on a problem whose answer you know before trusting it on one whose answer you do not.</p></li>
+</ul>
+<p><a class="reference internal" href="plot_03_first_gradient.html"><span class="doc">Your first gradient</span></a> differentiates such a model with respect to its named values, and
+<a class="reference internal" href="../../learn/index.html"><span class="doc">DynaJAX 101</span></a> explains each of these steps in depth.</p>
+<p class="rubric">References</p>
+<div class="docutils container" id="id2">
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="footcite-timoshenko1970" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
+<p>S. P. Timoshenko and J. N. Goodier. <em>Theory of Elasticity</em>. McGraw-Hill, New York, 3 edition, 1970.</p>
+</aside>
+</aside>
+</div>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 2.149 seconds)</p>
+<div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-getting-started-first-steps-plot-02-first-problem-py">
+<div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/452da3f271a19e15ff4809a66dd70f19/plot_02_first_problem.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_02_first_problem.ipynb</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-python docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/cdd5230269c2256b36f3f63bd5509c5f/plot_02_first_problem.py"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Python</span> <span class="pre">source</span> <span class="pre">code:</span> <span class="pre">plot_02_first_problem.py</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-zip docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/e446b06c4f175b687aef5827c77a2db2/plot_02_first_problem.zip"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">zipped:</span> <span class="pre">plot_02_first_problem.zip</span></code></a></p>
+</div>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="plot_01_quickstart.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Quickstart: a cantilever in five minutes</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="plot_03_first_gradient.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Your first gradient</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-problem">The problem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-the-mesh">Step 1: the mesh</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-the-sets">Step 2: the sets</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-the-declarations">Step 3: the declarations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-4-the-build">Step 4: the build</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-5-the-analysis">Step 5: the analysis</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-6-the-displacement-against-lame">Step 6: the displacement against Lamé</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-7-the-reactions">Step 7: the reactions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-8-the-stresses">Step 8: the stresses</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-9-the-profiles-through-the-wall">Step 9: the profiles through the wall</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-10-a-picture-of-the-field">Step 10: a picture of the field</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-to-remember">What to remember</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+
+  <div class="sphx-glr-sidebar-component">
+    
+      
+        <div class="sphx-glr-sidebar-item sphx-glr-download-python-sidebar" title="plot_02_first_problem.py">
+          <a download href="../../_downloads/cdd5230269c2256b36f3f63bd5509c5f/plot_02_first_problem.py">
+            <i class="fa-solid fa-download"></i>
+            Download source code
+          </a>
+        </div>
+      
+    
+      
+        <div class="sphx-glr-sidebar-item sphx-glr-download-jupyter-sidebar" title="plot_02_first_problem.ipynb">
+          <a download href="../../_downloads/452da3f271a19e15ff4809a66dd70f19/plot_02_first_problem.ipynb">
+            <i class="fa-solid fa-download"></i>
+            Download Jupyter notebook
+          </a>
+        </div>
+      
+    
+      
+        <div class="sphx-glr-sidebar-item sphx-glr-download-zip-sidebar" title="plot_02_first_problem.zip">
+          <a download href="../../_downloads/e446b06c4f175b687aef5827c77a2db2/plot_02_first_problem.zip">
+            <i class="fa-solid fa-download"></i>
+            Download zipped
+          </a>
+        </div>
+      
+    
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Sacha Durain.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 19 Dec 2026.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
