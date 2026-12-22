@@ -1,247 +1,170 @@
-# Solvers of the static equilibrium
+# Static equilibrium
 
-A static analysis solves the equilibrium of a discretized structure: one increment from rest or from another
-analysis, or a load path. This page gives the equations, the Newton methods that contact and friction call for, their
-scaling and stopping tests, and how the solution is differentiated. The linear solves are in {doc}`linear_algebra`,
-the contact laws in {doc}`contact`, the materials in {doc}`constitutive_laws`; the notation is that of
-{ref}`th-notation`.
+A static analysis finds the displacement at which the internal forces balance the loads and the contact forces. Without
+contact this is one linear system. With contact the equations are nonlinear, and Newton's method solves them. This page
+gives the residual, the iterations, the stopping test and the load paths. The linear systems are in
+{doc}`linear_algebra`, the contact forces in {doc}`contact`, the symbols in {ref}`th-notation`.
 
 (th-ns-equilibrium)=
-## The static equilibrium
+## The equation
 
-**Physical problem.** A body $\Omega$ held on $\Gamma_u$ by prescribed displacements (and possibly by linear
-relations between dofs), loaded by forces, pressures and gravity, in contact with rigid or deformable bodies, at
-rest: find the displacement at which the internal forces balance the external and contact forces.
+**Hypotheses.** The loads are slow enough to neglect the inertia. The supports stop every rigid motion. The strains are
+small and the materials linear.
 
-**Hypotheses.** Quasi-static loading (no inertia); the body is held by its prescribed dofs, so that the stiffness on
-the free dofs is invertible (a structure that is not held fails with a singular stiffness); small strains and linear
-elastic laws.
-
-**Governing equations and weak form.** The principle of virtual work: for every kinematically admissible virtual
-displacement $\delta\boldsymbol u$ (zero on $\Gamma_u$),
+**Formulation.** On the free dofs, the residual is
 
 $$
-\int_\Omega \boldsymbol\sigma(\boldsymbol u) : \nabla\delta\boldsymbol u \,\mathrm d\Omega
-= \int_\Omega \boldsymbol b\cdot\delta\boldsymbol u \,\mathrm d\Omega
-+ \int_{\Gamma_t} \bar{\boldsymbol t}\cdot\delta\boldsymbol u \,\mathrm d\Gamma
-+ \delta W_c(\boldsymbol u),
-$$ (eq-ns-virtual-work)
-
-$\delta W_c$ the virtual work of the contact forces; without friction, the stationarity of
-$\Pi(\boldsymbol u) = \int_\Omega\psi\,\mathrm d\Omega - W_{\text{ext}} + E_c$.
-
-**Discretization.** The unknowns are the free dofs $\mathbf u_f$; the prescribed dofs carry the imposed field
-$\mathbf u_p$ (the *lifting*). With linear relations the free unknowns are the independent dofs $\mathbf q$ and
-$\mathbf u = \mathbf T\mathbf q + \mathbf u_0$ ({doc}`finite_elements`). The residual on the free dofs is
-
-$$
-\mathbf r(\mathbf u_f;\boldsymbol\theta) = \mathbf K\,\mathbf u_f + \mathbf r_{\text{imp}} - \mathbf f
-+ \nabla E_c(\mathbf u_f) = \mathbf 0,
+\mathbf r(\mathbf u_f;\boldsymbol\theta) = \K\,\mathbf u_f + \mathbf r_{\text{imp}} - \mathbf f
+- \mathbf f_c(\mathbf u_f) = \mathbf 0 .
 $$ (eq-ns-residual)
 
-with $\mathbf K$ the assembled stiffness on the free dofs, $\mathbf r_{\text{imp}}$ the coupling of the free dofs to the
-imposed ones (the gradient of the strain energy at the imposed field alone), $\mathbf f$ the loads of the
-declarations and $E_c$ the penalty energy of the contacts (absent without contact). With Coulomb's friction or large
-sliding, $\nabla E_c$ is replaced by minus the contact forces of the pairs, which derive from no energy. The Jacobian $\mathbf J_r = \partial\mathbf r/\partial\mathbf u_f$ is
-never assembled when there is a contact: it is applied by `jax.linearize`, one sparse product plus the contact term.
+$\mathbf r_{\text{imp}} = \K_{fp}\mathbf u_p$ comes from the prescribed displacements ({eq}`eq-fe-lifting`). With
+linear relations the same equation holds for the retained dofs $\mathbf q$ ({eq}`eq-fe-relations-projected`). The
+contact forces $\mathbf f_c$ are the only nonlinear term. Without friction and in small sliding they derive from an
+energy, $\mathbf f_c = -\nabla E_c$, and the equilibrium is the minimum of the total energy. With friction, or with
+large sliding, no energy exists and the tangent $\mathbf J_r = \partial\mathbf r/\partial\mathbf u_f$ is not
+symmetric.
 
-Without contact the equilibrium is linear and the Newton below converges in its first step;
-with a frictionless penalty contact it is piecewise linear, one linear system per set of closed pairs.
+:::{admonition} In DynaJAX
+:class: tip
+{py:func}`~dyna_jax.analysis.static_analysis`. It takes a {py:class}`~dyna_jax.model.Structure`, a
+{py:class}`~dyna_jax.reduction.ReducedModel` ({doc}`reduction`), or a {py:class}`~dyna_jax.model.MatrixModel`, which has
+no contact. Guide: {doc}`/analyses/static`.
+:::
 
-(th-ns-scales)=
-## Scaling and convergence tests
+(th-ns-newton)=
+## Newton's method
 
-The Newton solver of optimistix stops when the last step and the residual are both small component by component,
-with one absolute tolerance applied to the unknown and to the residual. The problem is therefore solved in scaled
-variables,
+**Formulation.** Each iteration replaces the residual by its tangent and solves a linear system:
 
 $$
-\mathbf y = \mathbf u_f / u_{\text{ref}}, \qquad \hat{\mathbf r}(\mathbf y) = \mathbf r(u_{\text{ref}}\mathbf y) /
-f_{\text{ref}},
-$$ (eq-ns-scaled)
+\mathbf J_r(\mathbf u^{(k)})\,\Delta\mathbf u = -\mathbf r(\mathbf u^{(k)}),\qquad
+\mathbf u^{(k+1)} = \mathbf u^{(k)} + \alpha\,\Delta\mathbf u .
+$$ (eq-ns-newton)
 
-where $u_{\text{ref}}$ is `STEP_FACTOR` times the largest displacement of the linear predictor (imposed displacements
-included; on a path, the running maximum over the increments, so that the unit never shrinks), and $f_{\text{ref}}$
-the largest force of the increment: of its loads (the coupling to the imposed displacements and the contact forces
-included) and of the internal forces of the predictor on every dof. A floor protects the residual test from
-round-off: in a model with rotations (thin shells, slender beams), $f_{\text{ref}} \ge (\mathrm{FLOOR}/\mathrm{tol})
-\max|\mathbf K||\mathbf u_1|$ with $\mathbf u_1$ the predictor.
+**Algorithm without friction** ($\alpha = 1$):
 
-The equilibrium is accepted when
+1. solve once with the stiffness at the start of the increment: this is the predictor $\mathbf u^{(0)}$;
+2. solve {eq}`eq-ns-newton`: exactly by Woodbury's formula when $\K$ is factorized (the default on the CPU) and the
+   contact dofs are few ({ref}`th-la-woodbury`), by the preconditioned conjugate gradient otherwise;
+3. stop when the test {eq}`eq-ns-stop` holds; after `max_steps` iterations the analysis raises an error.
+
+With a frictionless penalty the residual is linear by pieces: each set of closed pairs has its own tangent. The
+iterations look for the right set, and the solution is exact once it is found {footcite}`qi1993`. The problem is convex,
+and full steps are enough. Without contact, the predictor is already the solution.
+
+With a penalty or the augmented Lagrangian, $\mathbf J_r$ is not assembled. The solver needs only its product with a
+vector: the product by $\K$ plus the contact terms, which JAX gives (`jax.linearize`). The preconditioner decides the
+rest:
+
+* `"factorization"`, the default on the CPU: $\K$ is factorized once and serves all the iterations. Up to 1024 contact
+  dofs, within the other limits given in {ref}`th-la-woodbury`, Woodbury's formula makes each solve exact. Beyond, the
+  factors precondition the Krylov solver.
+* `"jacobi"`, the default on the GPU: the diagonal of $\K$, by blocks on the contact dofs ({ref}`th-la-krylov`).
+
+With a Krylov solver the inner systems are solved to a tolerance: this is an *inexact* Newton method
+{footcite}`dembo1982`. The Lagrange multipliers assemble and factorize a bordered matrix at each iteration
+({ref}`th-ct-solvers`).
+
+(th-ns-damped)=
+### With friction or large sliding
+
+Full steps may cycle between sticking and sliding. Three things change:
+
+1. **Predictor.** At rest every pair is open, and the tangent does not see the contact. The predictor takes the closed
+   pairs as sticking, and solves twice: the second solve uses the closed pairs of the first.
+2. **Linear solver.** The tangent is not symmetric. Woodbury's formula still gives the exact solution; where a Krylov
+   solver is needed, BiCGStab replaces the conjugate gradient.
+3. **Step length.** The first 5 steps are full. After that, $\alpha$ is the first of $1, \tfrac12, \tfrac14, \dots$ that
+   decreases the residual enough (Armijo's rule {footcite}`armijo1966`), with $\phi(\mathbf u) = \tfrac12
+   |\hat{\mathbf r}(\mathbf u)|^2$:
+
+$$
+\phi(\mathbf u^{(k)} + \alpha\Delta\mathbf u) \le \phi(\mathbf u^{(k)}) - 0.1\,\alpha\,
+|\hat{\mathbf r}(\mathbf u^{(k)})|^2 .
+$$ (eq-ns-armijo)
+
+The augmented Lagrangian and the Lagrange multipliers add their own unknowns to this scheme: {ref}`th-ct-solvers`.
+
+(th-ns-scales)=
+## Stopping test
+
+**Formulation.** Forces and displacements have different units and sizes. The problem is solved in scaled variables,
+$\mathbf y = \mathbf u_f/u_{\text{ref}}$ and $\hat{\mathbf r} = \mathbf r/f_{\text{ref}}$. The iterations stop when the
+residual and the last step are both small, component by component:
 
 $$
 \max_i |r_i| \le \mathrm{tol}\, f_{\text{ref}}
 \quad\text{and}\quad
-\max_i |\Delta u_{f,i}| \le \mathrm{tol}\,(u_{\text{ref}} + |u_{f,i}|)\ \text{(optimistix's test, componentwise)},
+|\Delta u_i| \le \mathrm{tol}\,(u_{\text{ref}} + |u_i|)\ \text{ for every } i .
 $$ (eq-ns-stop)
 
-that is a residual below `tol` relative to the largest force and a last step below `STEP_FACTOR` x `tol` relative to
-the largest displacement: the round-off of the displacements is about the condition number of $\mathbf K$ times that
-of the residual, hence the looser step test.
+* $f_{\text{ref}}$ is the largest force of the increment: loads, prescribed displacements, contact, and internal forces
+  of the predictor. With beams or shells it is also at least the round-off of $\K\mathbf u$, divided by `tol`.
+* $u_{\text{ref}}$ is 100 times the largest displacement of the predictor, or of the increments already done. The step
+  test is looser than the force test, because the round-off of a displacement is amplified by the condition number of
+  $\K$.
 
-**Constants of the static Newton (`dyna_jax/analysis/static.py`)**
+The default is `tol=1e-10`, with at most `max_steps=50` iterations per increment. The inner linear systems are solved to
+$0.1\,\mathrm{tol}$.
 
-| Constant | Value | Role |
-|---|---|---|
-| `tol` (keyword) | $10^{-10}$ | tolerance of the residual relative to the largest force |
-| `max_steps` (keyword) | 50 | Newton steps per increment |
-| `STEP_FACTOR` | 100 | the step test is `STEP_FACTOR * tol` relative to the largest displacement |
-| `CG_FRACTION` | 0.1 | relative tolerance of each inner Krylov solve, as a fraction of `tol` |
-| `FLOOR` | $10^3\varepsilon_{\text{mach}}$ | round-off level of a residual relative to $\|\mathbf J\|\|\mathbf z\|$ |
-| `WHOLE_STEPS` | 5 | whole Newton steps before backtracking (damped Newton) |
-| `TRIAL_PASSES` | 2 | linear solves of the stuck-trial predictor with friction |
-| backtracking | factor 0.5, slope 0.1 | Armijo's rule on $\tfrac12\|\hat{\mathbf r}\|^2$ ({eq}`eq-ns-armijo`) |
+**Limits.** On very thin shells and slender beams the round-off alone may exceed the test, and `tol=1e-8` is then the
+right setting. With the Jacobi or the multigrid preconditioner, the linear solver may fail to converge on a badly
+conditioned model: the message says to take `preconditioner="factorization"`.
 
-(th-ns-newton)=
-## Newton's method with full steps
-
-**Where it applies.** The symmetric case: no contact, or a contact whose forces derive from an energy (frictionless
-penalty in small sliding). The Jacobian is then symmetric positive semi-definite
-(the Hessian of a convex energy on the free dofs), and it is declared so to optimistix (`tags` symmetric and positive
-semi-definite), which lets the inner solver be a conjugate gradient.
-
-**Algorithm** (`optx.root_find` with `optx.Newton(rtol=tol, atol=tol)`):
-
-1. Predictor: $\mathbf y_0$ from one linear solve with the tangent at the start of the increment (below).
-2. For $k = 0, 1, \dots$: solve $\hat{\mathbf J}(\mathbf y_k)\,\Delta\mathbf y = -\hat{\mathbf r}(\mathbf y_k)$ by the
-   preconditioned conjugate gradient to the relative tolerance `CG_FRACTION * tol`; update $\mathbf y_{k+1} = \mathbf
-   y_k + \Delta\mathbf y$ (a **full step**, no line search).
-3. Stop when {eq}`eq-ns-stop` holds, or after `max_steps` steps (the analysis then raises, or returns its status).
-
-**Inner solves: an inexact Newton.** Each step is solved by a Krylov method to a relative tolerance, which makes the
-method an inexact Newton {footcite}`dembo1982`: quadratic convergence is kept while the forcing term (here
-`CG_FRACTION * tol`) is small compared with the residual. The preconditioner (`preconditioner=`, one of
-{py:data}`~dyna_jax.analysis.PRECONDITIONERS`) is the factorization of $\mathbf K$ (the default on the CPU), its
-diagonal (Jacobi, the default on the GPU) or one V-cycle of smoothed-aggregation multigrid; $\mathbf K$, $|\mathbf K|$
-and the preconditioner are built once per analysis on values without gradient. Without contact and with linear laws
-the preconditioner is $\mathbf K^{-1}$ itself, so that every linear solve is exact: one host solve checked by its
-residual and refined if needed. The solvers, their stopping rules and their limits are those of {doc}`linear_algebra`.
-
-**Properties.** For a symmetric positive definite Jacobian, Newton's method converges quadratically from a start close
-enough to the root. With a frictionless penalty contact the residual is piecewise linear (the penalty energy is convex
-and $C^1$, its Hessian jumps where a pair opens or closes), and full steps act as a semi-smooth Newton on the set of
-closed pairs {footcite}`qi1993`. No line search is used in this case.
-
-(th-ns-damped)=
-## The damped Newton of non-symmetric tangents
-
-**Where it applies.** Every contact whose forces derive from no energy: Coulomb friction and large sliding (forces
-along a smoothed normal). The tangent is not symmetric, and whole Newton steps may cycle between stuck and sliding
-pairs.
-
-**Algorithm** (`_DampedNewton`, an `optx.AbstractRootFinder` that wraps optimistix's Gauss-Newton loop with a Newton
-descent and the search `_WholeThenArmijo`):
-
-1. Predictor (the stuck trial, below).
-2. Newton step $\Delta\mathbf y$ solved by the BiCGStab wrapper (or Woodbury's exact solve, {doc}`linear_algebra`).
-3. The first `WHOLE_STEPS` steps are taken whole when their residual is finite; afterwards the step length
-   $\alpha\in\{1, \tfrac12, \tfrac14, \dots\}$ is the first that satisfies Armijo's rule {footcite}`armijo1966` on the
-   merit $\phi(\mathbf y) = \tfrac12|\hat{\mathbf r}(\mathbf y)|^2$, whose slope along a Newton step is
-   $-|\hat{\mathbf r}|^2$:
-
-   $$
-   \phi(\mathbf y_k + \alpha\Delta\mathbf y) \le \phi(\mathbf y_k) - 0.1\,\alpha\,|\hat{\mathbf r}(\mathbf y_k)|^2 .
-   $$ (eq-ns-armijo)
-
-4. Stop on the test {eq}`eq-ns-stop` applied after an accepted step; the steps counted include the rejected trials.
-
-Being declared a root finder (not a least-squares solver), the method keeps the residual $\hat{\mathbf r}$ as its
-problem, so that the implicit adjoint solves with $\mathbf J_r$, not with $\mathbf J_r^{\mathsf T}\mathbf J_r$. The
-backtracking cannot cycle; whole steps settle the active set fast when they do not cycle; the hybrid takes the best of
-both (measured on a block pressed and dragged on a rigid line, `_WholeThenArmijo` in `dyna_jax/analysis/static.py`). The
-same pattern of whole steps followed by halvings on the merit serves the semi-smooth Newton of the Lagrange multipliers
-({doc}`contact`).
-
-(th-ns-predictor)=
-## Predictors
-
-* **Linear predictor.** The first Newton step is the solve with the tangent at the start of the increment (the rest,
-  or the previous equilibrium on a path). It also sets the scales {eq}`eq-ns-scaled`.
-* **Stuck trial** (friction). At rest every pair is open, so the tangent at the start sees no contact. The predictor
-  is the root of the *trial* forces: the pairs closed or touching taken stuck (the elastic trial of the radial return
-  of {doc}`contact`), solved `TRIAL_PASSES` times, the closed pairs of each pass those of the root of the previous one.
-
-(th-ns-implicit)=
-## Implicit differentiation of the equilibrium
-
-The equilibrium $\mathbf u_f(\boldsymbol\theta)$ is defined by $\mathbf r(\mathbf u_f(\boldsymbol\theta);
-\boldsymbol\theta) = \mathbf 0$. Where $\mathbf J_r$ is invertible, the implicit function theorem gives its tangent and,
-by transposition, its adjoint {footcite}`griewank2008,blondel2022`:
-
-$$
-\dot{\mathbf u}_f = -\mathbf J_r^{-1}\,\frac{\partial\mathbf r}{\partial\boldsymbol\theta}\,\dot{\boldsymbol\theta},
-\qquad
-\bar{\boldsymbol\theta} = -\Big(\frac{\partial\mathbf r}{\partial\boldsymbol\theta}\Big)^{\mathsf T}\boldsymbol\lambda,
-\quad \mathbf J_r^{\mathsf T}\boldsymbol\lambda = \bar{\mathbf u}_f .
-$$ (eq-ns-ift)
-
-:::{admonition} Differentiability
-:class: dj-differentiable
-The root of each increment is differentiated by `optx.ImplicitAdjoint`, with **the same preconditioned linear solver
-as the Newton steps** (CG, BiCGStab with the transposed operator, or Woodbury's exact solve): one linear solve per
-tangent or per cotangent, whatever the number of Newton iterations, which are **never differentiated**. The
-derivative is that of the converged root; its accuracy is that of `tol`. With contact it is the derivative of the
-final active set: a pair exactly at $g = 0$ counts as open, a pair exactly on Coulomb's disc as sliding (the
-derivative is one-sided at such a kink). Second derivatives follow by differentiating {eq}`eq-ns-ift` again; forward
-over reverse (`jax.jacfwd(jax.grad(f))`, `jax.hessian`) works everywhere, reverse over reverse fails along a load path
-with friction (penalty or augmented), in JAX's partial evaluation of the `scan`.
+:::{admonition} In DynaJAX
+:class: tip
+`tol=`, `max_steps=`, `preconditioner=` and `backend=` of {py:func}`~dyna_jax.analysis.static_analysis`; `contact_tol=`
+for the gap of the augmented Lagrangian.
 :::
 
 (th-ns-path)=
-## Load paths and history
+## Load paths
 
-A `path` is a dict of named values with a leading axis of increments. The increments are a `jax.lax.scan` whose body
-is the equilibrium of one increment under `jax.checkpoint`; its carry is (free displacements, contact state, largest
-displacement so far). Each increment starts from the equilibrium of the previous one, the first from rest. The
-history (friction slips, large-sliding contact points, augmented multipliers) enters the
-residual of the next increment **through the arguments of the root find**, never through its start alone, so that the
-implicit adjoint {eq}`eq-ns-ift` differentiates it: the reverse pass goes through the whole path, each root by the
-implicit function theorem and each update of the history by automatic differentiation. The values that enter
-$\mathbf K$ (moduli, Poisson's ratios, element values) are refused on a path: $\mathbf K$, $|\mathbf K|$ and the
-factorization are built once outside the `scan`, so that neither the store of factorizations nor the reverse memory
-grows with the increments.
+**Formulation.** Friction depends on the history: the final state of a press followed by a drag is not that of both
+loads at once. A path gives the values at the increments $1, \dots, m$, and each increment solves
+
+$$
+\mathbf r(\mathbf u_n;\ \boldsymbol\theta_n,\ \mathbf s_{n-1}) = \mathbf 0,\qquad
+\mathbf s_n = \mathbf S(\mathbf u_n;\ \boldsymbol\theta_n,\ \mathbf s_{n-1}),
+$$ (eq-ns-path)
+
+where $\mathbf s_n$ is the state of the contact: friction slips, contact points of large sliding, multipliers. Each
+increment starts from the previous equilibrium, and the first one from rest.
+
+**Algorithm.** One `jax.lax.scan` over the increments. $\K$ and its factorization are computed once, before the path.
+The values that change $\K$, like a modulus, are therefore refused on a path.
+
+**Limits.** The friction is that of a succession of equilibria: no speed and no inertia. Only a contact with
+`drive=` takes the friction of a steady sliding, in the direction given ({ref}`th-ct-steady`). The result depends on the
+increments when the direction of sliding changes between them.
 
 (th-ns-start)=
-## A static analysis from a state
+### Starting from a state
 
-The fourth positional argument `start` (a `StaticResult`, or a `TransientState` of one instant) replaces the rest by
-what an increment leaves to the next (`dyna_jax/analysis/_static_start.py`): its displacements (the start of the Newton,
-without gradient), its history (contact slips, large-sliding contact points, rigid orientation, multipliers), **with**
-gradient, and its unit of displacement. A path in two parts is the path in one piece, to round-off. Velocities,
-accelerations and forces of a transient state are not read.
+`start=` continues an earlier analysis. It brings the displacements, the state $\mathbf s$ of the contact and the scale
+$u_{\text{ref}}$. A path cut in two parts gives the result of the whole path, to round-off. The velocities of a
+transient state are not read.
 
-(th-ns-mechanisms)=
-## Summary of the derivative mechanisms
+:::{admonition} In DynaJAX
+:class: tip
+`path={"<name>": values}` and `start=` of {py:func}`~dyna_jax.analysis.static_analysis`. `start` is a
+{py:class}`~dyna_jax.analysis.StaticResult` or a {py:class}`~dyna_jax.analysis.TransientState`.
+:::
 
-| Where | Mechanism |
-|---|---|
-| Newton with penalty contact, friction, Woodbury | `optx.ImplicitAdjoint(linear_solver=` the same wrapper `)` |
-| Augmented Lagrangian multipliers ({doc}`contact`) | `optx.fixed_point` with `optx.ImplicitAdjoint` (CG or BiCGStab at `MULTIPLIER_FRACTION` x `tol`) |
-| Lagrange multipliers ({doc}`contact`) | `jax.lax.custom_root` on the bordered matrix (its transpose in reverse mode) |
-| Reduced model ({doc}`reduction`) | `jax.custom_jvp` + `custom_linear_solve` with Woodbury's push-through inverse |
-| Every linear solve ({doc}`linear_algebra`) | `custom_linear_solve`: the backend is never differentiated |
-| Load path | `lax.scan` of `jax.checkpoint` bodies |
+(th-ns-implicit)=
+## Derivatives
+
+The equilibrium is differentiated as an equation, not as a sequence of iterations. One linear solve with
+$\mathbf J_r^{\mathsf T}$ at the solution gives the gradient with respect to every parameter ({eq}`eq-ad-ift`). Along a
+path, the gradient goes back through the increments, one solve each. The derivative is that of the final set of closed,
+sticking and sliding pairs. Proofs and details: {ref}`th-ad-implicit` and {ref}`th-ad-nonsmooth`.
 
 (th-ns-limits)=
 ## Limits
 
-* The structure must be held by its prescribed dofs: a stiffness singular on the free dofs fails, and says so.
-* Preconditioned by Jacobi or by the multigrid, a Krylov solve of an ill-conditioned model may not reach its
-  tolerance: the message says to take `"factorization"` or to raise `tol`. With rotations the round-off of the
-  displacements grows with $(L/t)^2$ and the number of cells: on thin, finely meshed strips ($L/t \ge 2000$) the step
-  test may not pass, give `tol=1e-8` there (module docstring of `dyna_jax/analysis/static.py`).
-* Derivatives at a change of the active set are one-sided; reverse over reverse fails along a path with friction
-  (take forward over reverse).
-
-## Implementation and examples
-
-* Files: `dyna_jax/analysis/static.py` (residual, scales, `_DampedNewton`, `_WholeThenArmijo`, `_balanced`,
-  `_semismooth`), `dyna_jax/analysis/_static_start.py`.
-* Public entry: {py:func}`~dyna_jax.analysis.static_analysis` (`tol`, `max_steps`, `preconditioner`, `backend`,
-  `contact_tol`), its result {py:class}`~dyna_jax.analysis.StaticResult`,
-  {py:data}`~dyna_jax.analysis.PRECONDITIONERS`.
-* Examples: {doc}`/learn/plot_07_static_analysis`, {doc}`/learn/plot_11_sensitivity_analysis`,
-  {doc}`/user_guide/static`, {doc}`/user_guide/assembly_and_solvers`, {doc}`/examples/04_contact_hertz`.
+* Static equilibria of linear materials in small displacements, with or without contact: no buckling, no plasticity.
+* A structure that is not held fails: its stiffness is singular ({ref}`th-la-singular`).
 
 ```{footbibliography}
 ```

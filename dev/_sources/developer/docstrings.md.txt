@@ -12,6 +12,9 @@ of a public function or method is named in it; every public field of a public re
 named in the class docstring; every public constant has a `#:` comment above its assignment; every backquoted
 reference that starts with `dj.` or a package name resolves to a documented name.
 
+`tests/test_api_inputs_outputs.py` adds: each argument has its type and a text in `Parameters`, each result a text in
+`Returns`, each field of a class a text in `Parameters` or `Attributes`.
+
 Beyond the test, a docstring of a public entry says, when it applies: the shapes and dtypes of the arrays
 (`[n_nodes, 3]`), the units (DynaJAX has none of its own: the user's consistent system), what is a differentiable
 value and what is static, its behaviour under `jax.jit`, `jax.vmap` and `jax.grad` and the limits of its derivatives,
@@ -61,8 +64,7 @@ Most docstrings of the library were written before the site, as prose with bulle
 sections (`elements.reference_element`). Both render in the reference: the extension of the site escapes the
 characters that reStructuredText would read as markup (a `|x|` norm, a `*args`), and counts the remaining markup
 warnings of the docstrings instead of failing the build on them (`DYNA_JAX_DOCS_DOCSTRINGS=show tools/docs.sh` lists
-them). The migration to the NumPy sections goes package by package, each in its own change, so as not to collide with
-the work in progress on the same modules: its text only, never a name, a signature or a behaviour.
+them).
 
 ## Conventions inside the text
 

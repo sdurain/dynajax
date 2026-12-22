@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Supports and loads &#8212; DynaJAX</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/dynajax.css?v=1d097633" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>window.MathJax = {"tex": {"macros": {"bm": ["\\boldsymbol{#1}", 1], "K": "\\mathbf{K}", "M": "\\mathbf{M}", "C": "\\mathbf{C}", "uu": "\\mathbf{u}", "ff": "\\mathbf{f}", "dd": "\\mathrm{d}", "grad": "\\nabla", "tr": "\\operatorname{tr}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'models/supports_and_loads';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://sdurain.github.io/dynajax/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://sdurain.github.io/dynajax/dev/models/supports_and_loads.html" />
+    <link rel="icon" href="../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Contact" href="contact.html" />
+    <link rel="prev" title="Models" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="dev" />
+    <meta name="docbuild:last-update" content="22 Dec 2026"/>
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs..."
+         aria-label="Search the docs..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo-light.svg" class="logo__image only-light" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+    <img src="../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+  
+  
+    <p class="title logo__title">DynaJAX</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links dj-menu" aria-label="Site navigation">
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../differentiability.html">Differentiability</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../examples/index.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../examples/01_modal_plate.html">Modes of a plate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/02_static_beam_3d.html">Bending of a 3D beam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/03_harmonic_beam_1d.html">Harmonic response of a beam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/04_contact_hertz.html">Hertz's contact</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/CEA_homotopique.html">Squeal of a disc brake</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/CEA_temporal_comparaison.html">Squeal of a pin-on-disc</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../theory/index.html">Theory</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../theory/finite_elements.html">Finite elements of the continuum</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/structural_elements.html">Structural elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/constitutive_laws.html">Materials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/nonlinear_solvers.html">Static equilibrium</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/linear_algebra.html">Linear solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/eigenproblems.html">Modes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/time_integration.html">Transient dynamics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/frequency_response.html">Harmonic response</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/contact.html">Contact and friction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/reduction.html">Model reduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/differentiation.html">Differentiation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/inverse_problems.html">Inverse problems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/bibliography.html">Bibliography</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../performance.html">Performance</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../verification/index.html">Verification</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../verification/verification.html">Verification: does DynaJAX solve its equations right?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verification/gradients.html">Verification of the gradients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verification/validation.html">Validation: does the model describe the real structure?</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../verification/checks/index.html">Checks run at each build</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../verification/checks/plot_01_spatial_convergence.html">Convergence in space: Lamé’s cylinder and the patch test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../verification/checks/plot_02_temporal_convergence.html">Convergence in time: generalized-alpha and central differences</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../verification/checks/plot_03_gradient_checks.html">Gradient checks: every analysis against finite differences</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Models</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Supports and loads</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contact.html">Contact</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reduced_models.html">Reduced models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="matrix_models.html">Matrix models</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../analyses/index.html">Analyses</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../analyses/static.html">Static analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../analyses/modal.html">Modal analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../analyses/complex_modes.html">Complex modes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../analyses/harmonic.html">Harmonic analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../analyses/transient.html">Transient analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../analyses/design_of_experiments.html">Design of experiments</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../materials/index.html">Materials</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../materials/isotropic.html">Isotropic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../materials/orthotropic.html">Orthotropic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../materials/damping.html">Damping</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../elements/index.html">Elements</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../elements/solids.html">Solids</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../elements/planar.html">Planar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../elements/shells.html">Shells</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../elements/beams_and_trusses.html">Beams and trusses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../elements/springs_and_masses.html">Springs and masses</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../mesh/index.html">Mesh</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../mesh/files.html">Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mesh/results.html">Results and viewer</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../solvers/index.html">Solvers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../solvers/devices.html">CPU and GPU</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../api/index.html">API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/model.html">Model: <code class="docutils literal notranslate"><span class="pre">dyna_jax.model</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.model.Assembly.html">Assembly</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.model.Boundary.html">Boundary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.model.ContactState.html">ContactState</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.model.MatrixModel.html">MatrixModel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.model.Mesh.html">Mesh</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.model.Part.html">Part</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.model.PartDefinition.html">PartDefinition</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.model.ProductTree.html">ProductTree</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.model.Setup.html">Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.model.StressState.html">StressState</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.model.Structure.html">Structure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.model.Zone.html">Zone</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/analysis.html">Analyses: <code class="docutils literal notranslate"><span class="pre">dyna_jax.analysis</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.analysis.harmonic_analysis.html">harmonic_analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.analysis.harmonic_settings.html">harmonic_settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.analysis.linearize.html">linearize</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.analysis.mac.html">mac</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.analysis.modal_analysis.html">modal_analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.analysis.modal_settings.html">modal_settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.analysis.operating_shapes.html">operating_shapes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.analysis.static_analysis.html">static_analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.analysis.transient_analysis.html">transient_analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.analysis.transient_settings.html">transient_settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.analysis.HarmonicResult.html">HarmonicResult</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.analysis.HarmonicSettings.html">HarmonicSettings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.analysis.LinearizedSystem.html">LinearizedSystem</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.analysis.ModalResult.html">ModalResult</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.analysis.StaticResult.html">StaticResult</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.analysis.TransientResult.html">TransientResult</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.analysis.TransientSettings.html">TransientSettings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.analysis.TransientState.html">TransientState</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/reduction.html">Reduction: <code class="docutils literal notranslate"><span class="pre">dyna_jax.reduction</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.reduction.concatenate_basis.html">concatenate_basis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.reduction.homotopy_basis.html">homotopy_basis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.reduction.reduce.html">reduce</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.reduction.static_basis.html">static_basis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.reduction.ReducedModel.html">ReducedModel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.reduction.StaticBasis.html">StaticBasis</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/linalg.html">Linear algebra: <code class="docutils literal notranslate"><span class="pre">dyna_jax.linalg</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.linalg.backend_names.html">backend_names</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.linalg.factorize.html">factorize</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.linalg.get_backend.html">get_backend</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.linalg.register_backend.html">register_backend</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.linalg.DenseFactorization.html">DenseFactorization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.linalg.Factorization.html">Factorization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.linalg.Pardiso.html">Pardiso</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.linalg.SparseMatrix.html">SparseMatrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.linalg.SparsePattern.html">SparsePattern</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.linalg.SuperLU.html">SuperLU</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.linalg.FactorizationEvictedError.html">FactorizationEvictedError</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.linalg.SingularMatrixError.html">SingularMatrixError</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/assembly.html">Assembly: <code class="docutils literal notranslate"><span class="pre">dyna_jax.assembly</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.assembly.Assembler.html">Assembler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.assembly.DofMap.html">DofMap</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/elements.html">Elements: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.elements.reference_element.html">reference_element</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.elements.ReferenceElement.html">ReferenceElement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/modules/dyna_jax.elements.beam.html"><code class="docutils literal notranslate"><span class="pre">beam</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.beam</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/modules/dyna_jax.elements.contact.html"><code class="docutils literal notranslate"><span class="pre">contact</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.contact</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/modules/dyna_jax.elements.discrete.html"><code class="docutils literal notranslate"><span class="pre">discrete</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.discrete</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/modules/dyna_jax.elements.hex20.html"><code class="docutils literal notranslate"><span class="pre">hex20</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.hex20</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/modules/dyna_jax.elements.hex8.html"><code class="docutils literal notranslate"><span class="pre">hex8</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.hex8</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/modules/dyna_jax.elements.materials.html"><code class="docutils literal notranslate"><span class="pre">materials</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.materials</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/modules/dyna_jax.elements.quad4.html"><code class="docutils literal notranslate"><span class="pre">quad4</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.quad4</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/modules/dyna_jax.elements.quad8.html"><code class="docutils literal notranslate"><span class="pre">quad8</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.quad8</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/modules/dyna_jax.elements.segment.html"><code class="docutils literal notranslate"><span class="pre">segment</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.segment</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/modules/dyna_jax.elements.shell.html"><code class="docutils literal notranslate"><span class="pre">shell</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.shell</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/modules/dyna_jax.elements.solid.html"><code class="docutils literal notranslate"><span class="pre">solid</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.solid</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/modules/dyna_jax.elements.surface.html"><code class="docutils literal notranslate"><span class="pre">surface</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.surface</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/modules/dyna_jax.elements.tet10.html"><code class="docutils literal notranslate"><span class="pre">tet10</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.tet10</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/modules/dyna_jax.elements.tet4.html"><code class="docutils literal notranslate"><span class="pre">tet4</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.tet4</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/modules/dyna_jax.elements.tri3.html"><code class="docutils literal notranslate"><span class="pre">tri3</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.tri3</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/modules/dyna_jax.elements.tri6.html"><code class="docutils literal notranslate"><span class="pre">tri6</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.tri6</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/exchange.html">Exchange (reading and writing files): <code class="docutils literal notranslate"><span class="pre">dyna_jax.exchange</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.exchange.read_deck.html">read_deck</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.exchange.read_scene.html">read_scene</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.exchange.write_deck.html">write_deck</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.exchange.write_scene.html">write_scene</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.exchange.DeckData.html">DeckData</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.exchange.ElementBlock.html">ElementBlock</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.exchange.Field.html">Field</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.exchange.Scene.html">Scene</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.exchange.UnsupportedCard.html">UnsupportedCard</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/doe.html">Design of experiments: <code class="docutils literal notranslate"><span class="pre">dyna_jax.doe</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.doe.export.html">export</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.doe.lhs.html">lhs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.doe.load.html">load</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.doe.run.html">run</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.doe.Design.html">Design</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.doe.LogNormal.html">LogNormal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.doe.Normal.html">Normal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.doe.Results.html">Results</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.doe.Select.html">Select</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.doe.Uniform.html">Uniform</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/view.html">Viewer: <code class="docutils literal notranslate"><span class="pre">dyna_jax.view</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.view.figure.html">figure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.view.film.html">film</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.view.mac_figure.html">mac_figure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.view.scene.html">scene</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.view.shot.html">shot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.view.show.html">show</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.view.Style.html">Style</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/integrators.html">Integrators (Diffrax): <code class="docutils literal notranslate"><span class="pre">dyna_jax.integrators</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.integrators.CentralDifference.html">CentralDifference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.integrators.GeneralizedAlpha.html">GeneralizedAlpha</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.integrators.PathSteps.html">PathSteps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.integrators.SecondOrderState.html">SecondOrderState</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.integrators.SecondOrderSystem.html">SecondOrderSystem</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.integrators.StepSolution.html">StepSolution</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/transformations.html">JAX transformations of the public entries</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../developer/index.html">Development</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../developer/architecture.html">Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer/gradients.html">Implementing gradients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer/adding_an_element.html">Adding an element</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer/adding_a_law.html">Adding a constitutive law</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer/adding_a_solver.html">Adding a solver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer/testing.html">Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer/contributing.html">Contributing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer/writing_docs.html">Writing the documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer/docstrings.html">Docstrings</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Models</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Supports and loads</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="supports-and-loads">
+<h1>Supports and loads<a class="headerlink" href="#supports-and-loads" title="Link to this heading">#</a></h1>
+<p>A support prescribes displacements, <span class="math notranslate nohighlight">\(u_p = \bar u(t)\)</span>, and leaves the other degrees of freedom to the equilibrium
+<span class="math notranslate nohighlight">\(K u = f\)</span>. The loads make <span class="math notranslate nohighlight">\(f\)</span>; the relations tie degrees of freedom to each other. The theory:
+<a class="reference internal" href="../theory/finite_elements.html#th-fe-dirichlet"><span class="std std-ref">prescribed displacements</span></a>, <a class="reference internal" href="../theory/finite_elements.html#th-fe-loads"><span class="std std-ref">loads</span></a>, <a class="reference internal" href="../theory/finite_elements.html#th-fe-relations"><span class="std std-ref">relations</span></a>,
+<a class="reference internal" href="../theory/finite_elements.html#th-fe-connections"><span class="std std-ref">connections, bonds and frames</span></a>.</p>
+<p>Each declaration takes a region of the mesh (<a class="reference internal" href="../mesh/index.html"><span class="doc">Mesh</span></a>), and its numbers are <a class="reference internal" href="index.html#named-values"><span class="std std-ref">named values</span></a>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">Setup.</span></code></p></th>
+<th class="head"><p>What it does</p></th>
+<th class="head"><p>Values</p></th>
+<th class="head"><p>Unit in SI</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">displacement</span></code></p></td>
+<td><p>a support (0) or an imposed motion, by component</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">y</span> <span class="pre">z</span></code>, <code class="docutils literal notranslate"><span class="pre">rx</span> <span class="pre">ry</span> <span class="pre">rz</span></code></p></td>
+<td><p>m, rad</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><a class="reference internal" href="../theory/finite_elements.html#th-fe-driven"><span class="std std-ref">a support pushed by a force</span></a>, its nodes moving together</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">x_force</span> <span class="pre">y_force</span> <span class="pre">z_force</span></code></p></td>
+<td><p>N</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">force</span></code></p></td>
+<td><p>forces and moments on nodes</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">y</span> <span class="pre">z</span></code>, <code class="docutils literal notranslate"><span class="pre">rx</span> <span class="pre">ry</span> <span class="pre">rz</span></code></p></td>
+<td><p>N, N m</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pressure</span></code></p></td>
+<td><p>a pressure on facets, positive towards the matter</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">p</span></code></p></td>
+<td><p>Pa</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gravity</span></code></p></td>
+<td><p>an acceleration of the cells, the load <span class="math notranslate nohighlight">\(\rho g\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">y</span> <span class="pre">z</span></code></p></td>
+<td><p>m/s²</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">spin</span></code></p></td>
+<td><p>a steady rotation, the model in <a class="reference internal" href="../theory/finite_elements.html#th-fe-spin"><span class="std std-ref">its rotating frame</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">speed</span></code>, <code class="docutils literal notranslate"><span class="pre">axis</span></code>, <code class="docutils literal notranslate"><span class="pre">point</span></code></p></td>
+<td><p>rad/s, -, m</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">initial_velocity</span></code></p></td>
+<td><p>the velocity at <a class="reference internal" href="../theory/time_integration.html#th-ti-start"><span class="std std-ref">the start</span></a> of a transient analysis</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">y</span> <span class="pre">z</span></code>, <code class="docutils literal notranslate"><span class="pre">rx</span> <span class="pre">ry</span> <span class="pre">rz</span></code></p></td>
+<td><p>m/s, rad/s</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">constraint</span></code></p></td>
+<td><p>a linear relation <span class="math notranslate nohighlight">\(\sum_i c_i u_i = v\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">value</span></code></p></td>
+<td><p>that of the dof</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">connection</span></code></p></td>
+<td><p>nodes tied to one reference node, rigidly or by their mean</p></td>
+<td><p>none</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bond</span></code></p></td>
+<td><p>two surfaces tied, whose meshes do not match</p></td>
+<td><p>none</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">frame</span></code></p></td>
+<td><p>local axes for the components of the others</p></td>
+<td><p>none</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Components given on a <code class="docutils literal notranslate"><span class="pre">displacement</span></code> are held; the others stay free. The rotations exist on the nodes of shells and
+beams and on the reference node of a rigid connection. Loads and motions take a <code class="docutils literal notranslate"><span class="pre">phase</span></code>, read by the harmonic analysis
+alone (<a class="reference internal" href="../analyses/harmonic.html"><span class="doc">Harmonic analysis</span></a>).</p>
+<section id="supports-and-imposed-displacements">
+<h2>Supports and imposed displacements<a class="headerlink" href="#supports-and-imposed-displacements" title="Link to this heading">#</a></h2>
+<p>The bar below serves the whole page: 1 m long, of section 0.1 m x 0.1 m. Stretched by <span class="math notranslate nohighlight">\(\delta\)</span> = 0.1 mm, it pulls on
+its support with the force <span class="math notranslate nohighlight">\(E A \delta / L\)</span>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">jax.numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jnp</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">dyna_jax</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dj</span>
+
+<span class="n">section</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">]])</span>
+<span class="n">nodes</span> <span class="o">=</span> <span class="p">[[</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">]</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span> <span class="k">for</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span> <span class="ow">in</span> <span class="n">section</span><span class="p">]</span>
+<span class="n">cells</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">i</span><span class="p">,</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">8</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">)]</span>
+<span class="n">mesh</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">Mesh</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">nodes</span><span class="p">),</span> <span class="p">{</span><span class="s2">"hex8"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">cells</span><span class="p">)},</span> <span class="n">node_sets</span><span class="o">=</span><span class="p">{</span>
+    <span class="s2">"root"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span> <span class="s2">"tip"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">20</span><span class="p">)})</span>
+<span class="n">tip</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">node_sets</span><span class="p">[</span><span class="s2">"tip"</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">bar</span><span class="p">(</span><span class="n">mesh</span><span class="o">=</span><span class="n">mesh</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""A setup of the bar, clamped at its root."""</span>
+    <span class="n">setup</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">Setup</span><span class="p">(</span><span class="n">mesh</span><span class="p">)</span>
+    <span class="n">setup</span><span class="o">.</span><span class="n">material</span><span class="p">(</span><span class="s2">"steel"</span><span class="p">,</span> <span class="n">E</span><span class="o">=</span><span class="mf">210e9</span><span class="p">,</span> <span class="n">nu</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">rho</span><span class="o">=</span><span class="mf">7850.0</span><span class="p">)</span>
+    <span class="n">setup</span><span class="o">.</span><span class="n">displacement</span><span class="p">(</span><span class="s2">"clamp"</span><span class="p">,</span> <span class="n">nodes</span><span class="o">=</span><span class="s2">"root"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">setup</span>
+
+
+<span class="n">setup</span> <span class="o">=</span> <span class="n">bar</span><span class="p">()</span>
+<span class="n">setup</span><span class="o">.</span><span class="n">displacement</span><span class="p">(</span><span class="s2">"stretch"</span><span class="p">,</span> <span class="n">nodes</span><span class="o">=</span><span class="s2">"tip"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">1e-4</span><span class="p">)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">static_analysis</span><span class="p">(</span><span class="n">setup</span><span class="o">.</span><span class="n">build</span><span class="p">())</span>
+<span class="n">pull</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">reactions</span><span class="p">[</span><span class="n">tip</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">pull</span> <span class="o">/</span> <span class="p">(</span><span class="mf">210e9</span> <span class="o">*</span> <span class="mf">0.01</span> <span class="o">*</span> <span class="mf">1e-4</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-9</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">result.reactions</span></code> holds the forces of the supports. Two declarations may prescribe the same degree of freedom if they
+agree: it stays with the first one.</p>
+<p><code class="docutils literal notranslate"><span class="pre">z_force=</span></code> replaces <code class="docutils literal notranslate"><span class="pre">z=</span></code> when a force is known and not a displacement, as under a press: the nodes of the region move
+together along z, pushed by this total force.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">setup</span> <span class="o">=</span> <span class="n">bar</span><span class="p">()</span>
+<span class="n">setup</span><span class="o">.</span><span class="n">displacement</span><span class="p">(</span><span class="s2">"press"</span><span class="p">,</span> <span class="n">nodes</span><span class="o">=</span><span class="s2">"tip"</span><span class="p">,</span> <span class="n">z_force</span><span class="o">=-</span><span class="mf">1e3</span><span class="p">)</span>
+<span class="n">descent</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">static_analysis</span><span class="p">(</span><span class="n">setup</span><span class="o">.</span><span class="n">build</span><span class="p">())</span><span class="o">.</span><span class="n">displacement</span><span class="p">[</span><span class="n">tip</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span>
+<span class="k">assert</span> <span class="nb">float</span><span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">ptp</span><span class="p">(</span><span class="n">descent</span><span class="p">))</span> <span class="o">&lt;</span> <span class="mf">1e-15</span>                    <span class="c1"># one motion for the region</span>
+</pre></div>
+</div>
+<p>In a transient analysis, a motion may follow a function of time (<a class="reference internal" href="../analyses/transient.html"><span class="doc">Transient analysis</span></a>).</p>
+</section>
+<section id="forces-pressures-and-gravity">
+<h2>Forces, pressures and gravity<a class="headerlink" href="#forces-pressures-and-gravity" title="Link to this heading">#</a></h2>
+<p>A <code class="docutils literal notranslate"><span class="pre">force</span></code> is applied to each node of its region; <code class="docutils literal notranslate"><span class="pre">total=True</span></code> shares it between them. A <code class="docutils literal notranslate"><span class="pre">pressure</span></code> acts on the facets
+of a surface: those of a facet set, those of the skin whose nodes are all in a node set, or the skin of a part. In a
+planar model it is multiplied by the thickness, and in axisymmetry taken over the whole revolution. <code class="docutils literal notranslate"><span class="pre">gravity</span></code> needs
+the density of the materials; in axisymmetry it acts along y only.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">setup</span> <span class="o">=</span> <span class="n">bar</span><span class="p">()</span>
+<span class="n">setup</span><span class="o">.</span><span class="n">force</span><span class="p">(</span><span class="s2">"pull"</span><span class="p">,</span> <span class="n">nodes</span><span class="o">=</span><span class="s2">"tip"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">100.0</span><span class="p">,</span> <span class="n">total</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">setup</span><span class="o">.</span><span class="n">pressure</span><span class="p">(</span><span class="s2">"push"</span><span class="p">,</span> <span class="n">facets</span><span class="o">=</span><span class="s2">"tip"</span><span class="p">,</span> <span class="n">p</span><span class="o">=</span><span class="mf">1e4</span><span class="p">)</span>               <span class="c1"># 1e4 Pa x 0.01 m2 = 100 N</span>
+<span class="n">setup</span><span class="o">.</span><span class="n">gravity</span><span class="p">(</span><span class="s2">"weight"</span><span class="p">,</span> <span class="n">z</span><span class="o">=-</span><span class="mf">9.81</span><span class="p">)</span>
+<span class="n">reactions</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">static_analysis</span><span class="p">(</span><span class="n">setup</span><span class="o">.</span><span class="n">build</span><span class="p">())</span><span class="o">.</span><span class="n">reactions</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">reactions</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">0.01</span> <span class="o">*</span> <span class="mi">7850</span> <span class="o">*</span> <span class="mf">9.81</span><span class="p">],</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1e-6</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="a-part-that-turns">
+<h2>A part that turns<a class="headerlink" href="#a-part-that-turns" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">spin</span></code> computes the model in the frame that turns with the cells: a centrifugal load, a stiffness lowered by it, and
+Coriolis forces in the transient analyses. The loads on these cells turn with them. The frequencies against the speed
+are the complex modes with the matrix <code class="docutils literal notranslate"><span class="pre">structure.gyroscopic()</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">setup</span> <span class="o">=</span> <span class="n">bar</span><span class="p">()</span>
+<span class="n">setup</span><span class="o">.</span><span class="n">spin</span><span class="p">(</span><span class="s2">"rotor"</span><span class="p">,</span> <span class="n">speed</span><span class="o">=</span><span class="mf">50.0</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="s2">"z"</span><span class="p">)</span>                 <span class="c1"># rad/s, about z through 0</span>
+<span class="n">rotor</span> <span class="o">=</span> <span class="n">setup</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+<span class="n">stretch</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">static_analysis</span><span class="p">(</span><span class="n">rotor</span><span class="p">)</span><span class="o">.</span><span class="n">displacement</span><span class="p">[</span><span class="n">tip</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">stretch</span> <span class="o">/</span> <span class="p">(</span><span class="mi">7850</span> <span class="o">*</span> <span class="mf">50.0</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="p">(</span><span class="mi">3</span> <span class="o">*</span> <span class="mf">210e9</span><span class="p">))</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.02</span>    <span class="c1"># rho w2 L3 / 3E</span>
+
+<span class="n">fast</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"rotor.speed"</span><span class="p">:</span> <span class="mf">300.0</span><span class="p">}</span>
+<span class="n">modes</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">modal_analysis</span><span class="p">(</span>
+    <span class="n">rotor</span><span class="o">.</span><span class="n">stiffness</span><span class="p">(</span><span class="n">fast</span><span class="p">),</span> <span class="n">rotor</span><span class="o">.</span><span class="n">mass</span><span class="p">(),</span> <span class="mi">2</span><span class="p">,</span> <span class="n">C</span><span class="o">=</span><span class="n">rotor</span><span class="o">.</span><span class="n">gyroscopic</span><span class="p">(</span><span class="n">fast</span><span class="p">),</span>
+    <span class="n">settings</span><span class="o">=</span><span class="n">dj</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">modal_settings</span><span class="p">(</span><span class="n">symmetric</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"dense"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">modes</span><span class="o">.</span><span class="n">frequencies</span><span class="p">)</span>                                  <span class="c1"># Hz</span>
+</pre></div>
+</div>
+</section>
+<section id="relations">
+<h2>Relations<a class="headerlink" href="#relations" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">constraint</span></code> writes one equation, or one per node when its regions have several. The first term is the degree of freedom
+that the equation determines. Here, the nodes of the end stay level:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">setup</span> <span class="o">=</span> <span class="n">bar</span><span class="p">()</span>
+<span class="n">setup</span><span class="o">.</span><span class="n">constraint</span><span class="p">(</span><span class="s2">"flat"</span><span class="p">,</span> <span class="p">[(</span><span class="n">tip</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span> <span class="s2">"z"</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="p">(</span><span class="n">tip</span><span class="p">[:</span><span class="mi">1</span><span class="p">],</span> <span class="s2">"z"</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">)])</span>
+<span class="n">setup</span><span class="o">.</span><span class="n">force</span><span class="p">(</span><span class="s2">"push"</span><span class="p">,</span> <span class="n">nodes</span><span class="o">=</span><span class="n">tip</span><span class="p">[:</span><span class="mi">1</span><span class="p">],</span> <span class="n">z</span><span class="o">=-</span><span class="mf">1e3</span><span class="p">)</span>
+<span class="n">descent</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">static_analysis</span><span class="p">(</span><span class="n">setup</span><span class="o">.</span><span class="n">build</span><span class="p">())</span><span class="o">.</span><span class="n">displacement</span><span class="p">[</span><span class="n">tip</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span>
+<span class="k">assert</span> <span class="nb">float</span><span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">ptp</span><span class="p">(</span><span class="n">descent</span><span class="p">))</span> <span class="o">&lt;</span> <span class="mf">1e-15</span>
+</pre></div>
+</div>
+<p>A <code class="docutils literal notranslate"><span class="pre">connection</span></code> ties a region to one reference node, often a point added by <code class="docutils literal notranslate"><span class="pre">Mesh.with_points</span></code>, where a force, a moment
+or a displacement is then applied:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">kind</span></code></p></th>
+<th class="head"><p>Relation</p></th>
+<th class="head"><p>Use</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;rigid&quot;</span></code> (default)</p></td>
+<td><p>the nodes follow the rigid motion of the reference node</p></td>
+<td><p>a rigid grip, a rigid body</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;mean&quot;</span></code></p></td>
+<td><p>the reference node follows the mean motion of the nodes</p></td>
+<td><p>a load spread without stiffening</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">grip</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">with_points</span><span class="p">(</span><span class="s2">"RP"</span><span class="p">,</span> <span class="p">[[</span><span class="mf">1.05</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">]])</span>
+<span class="n">setup</span> <span class="o">=</span> <span class="n">bar</span><span class="p">(</span><span class="n">grip</span><span class="p">)</span>
+<span class="n">setup</span><span class="o">.</span><span class="n">connection</span><span class="p">(</span><span class="s2">"grip"</span><span class="p">,</span> <span class="n">nodes</span><span class="o">=</span><span class="s2">"tip"</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="s2">"RP"</span><span class="p">)</span>
+<span class="n">setup</span><span class="o">.</span><span class="n">force</span><span class="p">(</span><span class="s2">"torque"</span><span class="p">,</span> <span class="n">nodes</span><span class="o">=</span><span class="s2">"RP"</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mf">50.0</span><span class="p">)</span>                <span class="c1"># a moment, N m</span>
+<span class="n">turned</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">static_analysis</span><span class="p">(</span><span class="n">setup</span><span class="o">.</span><span class="n">build</span><span class="p">())</span><span class="o">.</span><span class="n">displacement</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">turned</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">turned</span><span class="p">[</span><span class="n">grip</span><span class="o">.</span><span class="n">node_sets</span><span class="p">[</span><span class="s2">"RP"</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span> <span class="mi">3</span><span class="p">])</span>   <span class="c1"># 6 components per node</span>
+</pre></div>
+</div>
+<p>A <code class="docutils literal notranslate"><span class="pre">bond</span></code> ties two surfaces: each node of the slave follows the point of the master where it projects. Take the finer
+mesh as the slave. Here, two bars of 4 and 3 cells, one on the other:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">long</span> <span class="o">=</span> <span class="p">[[</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">]</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span> <span class="k">for</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span> <span class="ow">in</span> <span class="n">section</span> <span class="o">+</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">]]</span>
+<span class="n">upper</span> <span class="o">=</span> <span class="p">[</span><span class="mi">20</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">i</span><span class="p">,</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">8</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)]</span>
+<span class="n">pair</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">Mesh</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">nodes</span> <span class="o">+</span> <span class="n">long</span><span class="p">),</span> <span class="p">{</span><span class="s2">"hex8"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">cells</span> <span class="o">+</span> <span class="n">upper</span><span class="p">)})</span>
+<span class="n">height</span><span class="p">,</span> <span class="n">upper_body</span> <span class="o">=</span> <span class="n">pair</span><span class="o">.</span><span class="n">nodes</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">36</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">20</span>
+<span class="n">pair</span> <span class="o">=</span> <span class="n">pair</span><span class="o">.</span><span class="n">with_sets</span><span class="p">(</span><span class="n">node_sets</span><span class="o">=</span><span class="p">{</span>
+    <span class="s2">"root"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">pair</span><span class="o">.</span><span class="n">nodes</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">),</span>
+    <span class="s2">"top"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="o">~</span><span class="n">upper_body</span> <span class="o">&amp;</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">height</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">)),</span>
+    <span class="s2">"bottom"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">upper_body</span> <span class="o">&amp;</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">height</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">)),</span> <span class="s2">"end"</span><span class="p">:</span> <span class="p">[</span><span class="mi">32</span><span class="p">,</span> <span class="mi">33</span><span class="p">]})</span>
+
+<span class="n">setup</span> <span class="o">=</span> <span class="n">bar</span><span class="p">(</span><span class="n">pair</span><span class="p">)</span>
+<span class="n">setup</span><span class="o">.</span><span class="n">bond</span><span class="p">(</span><span class="s2">"glue"</span><span class="p">,</span> <span class="n">slave</span><span class="o">=</span><span class="s2">"top"</span><span class="p">,</span> <span class="n">master</span><span class="o">=</span><span class="s2">"bottom"</span><span class="p">)</span>
+<span class="n">setup</span><span class="o">.</span><span class="n">force</span><span class="p">(</span><span class="s2">"load"</span><span class="p">,</span> <span class="n">nodes</span><span class="o">=</span><span class="s2">"end"</span><span class="p">,</span> <span class="n">z</span><span class="o">=-</span><span class="mf">1e3</span><span class="p">,</span> <span class="n">total</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">bonded</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">static_analysis</span><span class="p">(</span><span class="n">setup</span><span class="o">.</span><span class="n">build</span><span class="p">())</span>
+<span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">bonded</span><span class="o">.</span><span class="n">reactions</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span> <span class="o">/</span> <span class="mf">1e3</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-9</span>
+</pre></div>
+</div>
+</section>
+<section id="local-frames">
+<h2>Local frames<a class="headerlink" href="#local-frames" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">frame</span></code> gives axes by name: a rectangular frame by its axes, or a cylindrical one by its axis (radial, tangential and
+axial directions at each node). A declaration that names it has its components along these axes: a support normal to a
+slope, a torque made of tangential forces.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">c</span><span class="p">,</span> <span class="n">s</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mf">0.3</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mf">0.3</span><span class="p">)</span>
+<span class="n">setup</span> <span class="o">=</span> <span class="n">bar</span><span class="p">()</span>
+<span class="n">setup</span><span class="o">.</span><span class="n">frame</span><span class="p">(</span><span class="s2">"slope"</span><span class="p">,</span> <span class="n">axes</span><span class="o">=</span><span class="p">[[</span><span class="n">c</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="n">s</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="n">s</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">c</span><span class="p">]])</span>
+<span class="n">setup</span><span class="o">.</span><span class="n">displacement</span><span class="p">(</span><span class="s2">"roller"</span><span class="p">,</span> <span class="n">nodes</span><span class="o">=</span><span class="s2">"tip"</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">frame</span><span class="o">=</span><span class="s2">"slope"</span><span class="p">)</span>
+<span class="n">setup</span><span class="o">.</span><span class="n">gravity</span><span class="p">(</span><span class="s2">"weight"</span><span class="p">,</span> <span class="n">z</span><span class="o">=-</span><span class="mf">9.81</span><span class="p">)</span>
+<span class="n">u</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">static_analysis</span><span class="p">(</span><span class="n">setup</span><span class="o">.</span><span class="n">build</span><span class="p">())</span><span class="o">.</span><span class="n">displacement</span><span class="p">[</span><span class="n">tip</span><span class="p">]</span>
+<span class="k">assert</span> <span class="nb">float</span><span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">u</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">s</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">c</span><span class="p">]))</span><span class="o">.</span><span class="n">max</span><span class="p">())</span> <span class="o">&lt;</span> <span class="mf">1e-15</span>        <span class="c1"># no normal motion</span>
+</pre></div>
+</div>
+<p>The reactions stay in global components. The axes are static, not named values.</p>
+</section>
+<section id="limits">
+<h2>Limits<a class="headerlink" href="#limits" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Relations and rotations are linear: small rotations.</p></li>
+<li><p>The build refuses a force whose degrees of freedom are all prescribed, a degree of freedom determined by two
+relations or by a relation and a support, and one that no cell reaches.</p></li>
+<li><p>A rigid connection is refused in a planar model (take <code class="docutils literal notranslate"><span class="pre">&quot;mean&quot;</span></code>), and in axisymmetry, except along y. A mean connection
+whose reference node is prescribed ties all its nodes together: a dense block of the stiffness, heavy on a large face.</p></li>
+<li><p>Across a bond, a uniform stress is not exact when the meshes differ. A slave finer than its master locks thin shells:
+between two shells, take the coarser one as the slave. The rotations of a beam or of a spring are not tied.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">spin</span></code> takes solid and planar cells, a whole body at a time. It has no stiffening by the centrifugal stress, no
+varying speed, and is refused with central differences, contact in time, harmonic analyses and reduced models.</p></li>
+<li><p>The moved nodes of <code class="docutils literal notranslate"><span class="pre">Structure.with_nodes</span></code> must leave the nodes of a bond or a connection where they are relative to
+each other.</p></li>
+</ul>
+</section>
+<section id="signature">
+<h2>Signature<a class="headerlink" href="#signature" title="Link to this heading">#</a></h2>
+<p>The integrals over the facets are functions of <a class="reference internal" href="../api/modules/dyna_jax.elements.surface.html#module-dyna_jax.elements.surface" title="dyna_jax.elements.surface"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dyna_jax.elements.surface</span></code></a> (the faces of solids) and
+<a class="reference internal" href="../api/modules/dyna_jax.elements.segment.html#module-dyna_jax.elements.segment" title="dyna_jax.elements.segment"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dyna_jax.elements.segment</span></code></a> (the edges of planar cells).</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text"><code class="docutils literal notranslate"><span class="pre">Setup.displacement</span></code></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">Setup.</span></span><span class="sig-name descname"><span class="pre">displacement</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">nodes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">z</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">ry</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rz</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">x_force</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">y_force</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">z_force</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">phase</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">frame</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/dyna_jax/model/setup.html#Setup.displacement"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Prescribe a displacement on the dofs of <code class="docutils literal notranslate"><span class="pre">nodes</span></code>: 0 is a support.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>) – Name of the declaration. Its values are <code class="docutils literal notranslate"><span class="pre">&quot;&lt;name&gt;.x&quot;</span></code>, …</p></li>
+<li><p><strong>nodes</strong> (<em>str</em><em> or </em><em>list</em>) – Node region(s).</p></li>
+<li><p><strong>x</strong> (float or array <code class="docutils literal notranslate"><span class="pre">[n_nodes]</span></code>, optional) – Imposed displacement along each axis (m in SI). Default None: free. A dof that an earlier displacement
+prescribes stays with it.</p></li>
+<li><p><strong>y</strong> (float or array <code class="docutils literal notranslate"><span class="pre">[n_nodes]</span></code>, optional) – Imposed displacement along each axis (m in SI). Default None: free. A dof that an earlier displacement
+prescribes stays with it.</p></li>
+<li><p><strong>z</strong> (float or array <code class="docutils literal notranslate"><span class="pre">[n_nodes]</span></code>, optional) – Imposed displacement along each axis (m in SI). Default None: free. A dof that an earlier displacement
+prescribes stays with it.</p></li>
+<li><p><strong>rx</strong> (float or array <code class="docutils literal notranslate"><span class="pre">[n_nodes]</span></code>, optional) – Imposed small rotation about each axis (rad). Nodes that have rotations only.</p></li>
+<li><p><strong>ry</strong> (float or array <code class="docutils literal notranslate"><span class="pre">[n_nodes]</span></code>, optional) – Imposed small rotation about each axis (rad). Nodes that have rotations only.</p></li>
+<li><p><strong>rz</strong> (float or array <code class="docutils literal notranslate"><span class="pre">[n_nodes]</span></code>, optional) – Imposed small rotation about each axis (rad). Nodes that have rotations only.</p></li>
+<li><p><strong>x_force</strong> (<em>float</em><em>, </em><em>optional</em>) – A support driven by a force (N): the nodes move together along that axis, pushed by that total force.
+Instead of <code class="docutils literal notranslate"><span class="pre">x</span></code>, <code class="docutils literal notranslate"><span class="pre">y</span></code>, <code class="docutils literal notranslate"><span class="pre">z</span></code>.</p></li>
+<li><p><strong>y_force</strong> (<em>float</em><em>, </em><em>optional</em>) – A support driven by a force (N): the nodes move together along that axis, pushed by that total force.
+Instead of <code class="docutils literal notranslate"><span class="pre">x</span></code>, <code class="docutils literal notranslate"><span class="pre">y</span></code>, <code class="docutils literal notranslate"><span class="pre">z</span></code>.</p></li>
+<li><p><strong>z_force</strong> (<em>float</em><em>, </em><em>optional</em>) – A support driven by a force (N): the nodes move together along that axis, pushed by that total force.
+Instead of <code class="docutils literal notranslate"><span class="pre">x</span></code>, <code class="docutils literal notranslate"><span class="pre">y</span></code>, <code class="docutils literal notranslate"><span class="pre">z</span></code>.</p></li>
+<li><p><strong>phase</strong> (float or array <code class="docutils literal notranslate"><span class="pre">[n_nodes]</span></code>, optional) – Phase (rad) of the displacement in a harmonic analysis. Default None: in phase. Other analyses ignore it.</p></li>
+<li><p><strong>frame</strong> (<em>str</em><em>, </em><em>optional</em>) – Name of a <code class="docutils literal notranslate"><span class="pre">frame</span></code>: the components are then along its axes at each node.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The reactions are in global components.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">setup</span><span class="o">.</span><span class="n">displacement</span><span class="p">(</span><span class="s2">"clamp"</span><span class="p">,</span> <span class="n">nodes</span><span class="o">=</span><span class="s2">"BASE"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">setup</span><span class="o">.</span><span class="n">displacement</span><span class="p">(</span><span class="s2">"press"</span><span class="p">,</span> <span class="n">nodes</span><span class="o">=</span><span class="s2">"TOP"</span><span class="p">,</span> <span class="n">z_force</span><span class="o">=-</span><span class="mf">202.07</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text"><code class="docutils literal notranslate"><span class="pre">Setup.force</span></code></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">Setup.</span></span><span class="sig-name descname"><span class="pre">force</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">nodes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">z</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">ry</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rz</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">total</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">phase</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">frame</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/dyna_jax/model/setup.html#Setup.force"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Apply forces and moments on <code class="docutils literal notranslate"><span class="pre">nodes</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>) – Name of the declaration. Its values are <code class="docutils literal notranslate"><span class="pre">&quot;&lt;name&gt;.x&quot;</span></code>, …</p></li>
+<li><p><strong>nodes</strong> (<em>str</em><em> or </em><em>list</em>) – Node region(s).</p></li>
+<li><p><strong>x</strong> (float or array <code class="docutils literal notranslate"><span class="pre">[n_nodes]</span></code>, optional) – Force along each axis (N in SI), on each node. Default None: none.</p></li>
+<li><p><strong>y</strong> (float or array <code class="docutils literal notranslate"><span class="pre">[n_nodes]</span></code>, optional) – Force along each axis (N in SI), on each node. Default None: none.</p></li>
+<li><p><strong>z</strong> (float or array <code class="docutils literal notranslate"><span class="pre">[n_nodes]</span></code>, optional) – Force along each axis (N in SI), on each node. Default None: none.</p></li>
+<li><p><strong>rx</strong> (float or array <code class="docutils literal notranslate"><span class="pre">[n_nodes]</span></code>, optional) – Moment about each axis (N m). Nodes that have rotations only.</p></li>
+<li><p><strong>ry</strong> (float or array <code class="docutils literal notranslate"><span class="pre">[n_nodes]</span></code>, optional) – Moment about each axis (N m). Nodes that have rotations only.</p></li>
+<li><p><strong>rz</strong> (float or array <code class="docutils literal notranslate"><span class="pre">[n_nodes]</span></code>, optional) – Moment about each axis (N m). Nodes that have rotations only.</p></li>
+<li><p><strong>total</strong> (<em>bool</em><em>, </em><em>default False</em>) – The number given is the total, split equally over the nodes.</p></li>
+<li><p><strong>phase</strong> (float or array <code class="docutils literal notranslate"><span class="pre">[n_nodes]</span></code>, optional) – Phase (rad) of the force in a harmonic analysis. Default None: in phase. Other analyses ignore it.</p></li>
+<li><p><strong>frame</strong> (<em>str</em><em>, </em><em>optional</em>) – Name of a <code class="docutils literal notranslate"><span class="pre">frame</span></code>: the components are then along its axes at each node.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">setup</span><span class="o">.</span><span class="n">force</span><span class="p">(</span><span class="s2">"side"</span><span class="p">,</span> <span class="n">nodes</span><span class="o">=</span><span class="s2">"TIP"</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">total</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">setup</span><span class="o">.</span><span class="n">force</span><span class="p">(</span><span class="s2">"torque"</span><span class="p">,</span> <span class="n">nodes</span><span class="o">=</span><span class="s2">"RIM"</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mf">3.0</span><span class="p">,</span> <span class="n">total</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">frame</span><span class="o">=</span><span class="s2">"shaft"</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text"><code class="docutils literal notranslate"><span class="pre">Setup.pressure</span></code></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">Setup.</span></span><span class="sig-name descname"><span class="pre">pressure</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">facets</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">phase</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/dyna_jax/model/setup.html#Setup.pressure"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Apply a pressure normal to <code class="docutils literal notranslate"><span class="pre">facets</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>) – Name of the declaration. Its value is <code class="docutils literal notranslate"><span class="pre">&quot;&lt;name&gt;.p&quot;</span></code>.</p></li>
+<li><p><strong>facets</strong> (<em>str</em><em> or </em><em>list</em>) – Facet region(s) that carry the pressure.</p></li>
+<li><p><strong>p</strong> (float or array <code class="docutils literal notranslate"><span class="pre">[n_cells]</span></code>) – Pressure (Pa in SI), positive toward the matter (negative: a suction). One value per cell of the facets.</p></li>
+<li><p><strong>phase</strong> (float or array <code class="docutils literal notranslate"><span class="pre">[n_cells]</span></code>, optional) – Phase (rad) in a harmonic analysis. Default None: in phase. Other analyses ignore it.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>On shells the facets are the cells, and <code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">&gt;</span> <span class="pre">0</span></code> pushes along the negative normal of the positive face.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">setup</span><span class="o">.</span><span class="n">pressure</span><span class="p">(</span><span class="s2">"brake"</span><span class="p">,</span> <span class="n">facets</span><span class="o">=</span><span class="s2">"PAD_BACK"</span><span class="p">,</span> <span class="n">p</span><span class="o">=</span><span class="mf">2e6</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text"><code class="docutils literal notranslate"><span class="pre">Setup.gravity</span></code></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">Setup.</span></span><span class="sig-name descname"><span class="pre">gravity</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">cells</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">z</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">phase</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/dyna_jax/model/setup.html#Setup.gravity"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Apply an acceleration to <code class="docutils literal notranslate"><span class="pre">cells</span></code>: the load rho g.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>) – Name of the declaration. Its values are <code class="docutils literal notranslate"><span class="pre">&quot;&lt;name&gt;.x&quot;</span></code>, …</p></li>
+<li><p><strong>cells</strong> (<em>str</em><em> or </em><em>list</em><em>, </em><em>optional</em>) – Cell region(s). Default None: every cell. Their materials need <code class="docutils literal notranslate"><span class="pre">rho</span></code>.</p></li>
+<li><p><strong>x</strong> (float or array <code class="docutils literal notranslate"><span class="pre">[n_cells]</span></code>, optional) – Acceleration along each axis (m/s2 in SI). In axisymmetry along y only.</p></li>
+<li><p><strong>y</strong> (float or array <code class="docutils literal notranslate"><span class="pre">[n_cells]</span></code>, optional) – Acceleration along each axis (m/s2 in SI). In axisymmetry along y only.</p></li>
+<li><p><strong>z</strong> (float or array <code class="docutils literal notranslate"><span class="pre">[n_cells]</span></code>, optional) – Acceleration along each axis (m/s2 in SI). In axisymmetry along y only.</p></li>
+<li><p><strong>phase</strong> (float or array <code class="docutils literal notranslate"><span class="pre">[n_cells]</span></code>, optional) – Phase (rad) in a harmonic analysis. Default None: in phase. Other analyses ignore it.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">setup</span><span class="o">.</span><span class="n">gravity</span><span class="p">(</span><span class="s2">"weight"</span><span class="p">,</span> <span class="n">z</span><span class="o">=-</span><span class="mf">9.81</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text"><code class="docutils literal notranslate"><span class="pre">Setup.spin</span></code></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">Setup.</span></span><span class="sig-name descname"><span class="pre">spin</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">cells</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">speed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">axis</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">point</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/dyna_jax/model/setup.html#Setup.spin"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Make <code class="docutils literal notranslate"><span class="pre">cells</span></code> turn steadily, and compute the model in their rotating frame.</p>
+<p>Adds the centrifugal load, the spin softening and the Coriolis forces.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>) – Name of the declaration. Its values are <code class="docutils literal notranslate"><span class="pre">&quot;&lt;name&gt;.speed&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;&lt;name&gt;.axis&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;&lt;name&gt;.point&quot;</span></code>.</p></li>
+<li><p><strong>cells</strong> (<em>str</em><em> or </em><em>list</em><em>, </em><em>optional</em>) – Solid or planar cell region(s). Default None: every cell.</p></li>
+<li><p><strong>speed</strong> (<em>float</em>) – Angular velocity (rad/s), signed by the right-hand rule about <code class="docutils literal notranslate"><span class="pre">axis</span></code>.</p></li>
+<li><p><strong>axis</strong> ({“x”, “y”, “z”} or array <code class="docutils literal notranslate"><span class="pre">[3]</span></code>, optional) – Axis of rotation. Required in 3D; left out in plane (z) and in axisymmetry (the axis of the model).</p></li>
+<li><p><strong>point</strong> (array <code class="docutils literal notranslate"><span class="pre">[d]</span></code>, optional) – A point of the axis. Default: the origin.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The materials need <code class="docutils literal notranslate"><span class="pre">rho</span></code>. The loads given on the cells turn with them. Not computed: the centrifugal prestress
+stiffening, a varying speed.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">setup</span><span class="o">.</span><span class="n">spin</span><span class="p">(</span><span class="s2">"disc"</span><span class="p">,</span> <span class="n">speed</span><span class="o">=</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="mf">50.0</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="s2">"z"</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text"><code class="docutils literal notranslate"><span class="pre">Setup.initial_velocity</span></code></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">Setup.</span></span><span class="sig-name descname"><span class="pre">initial_velocity</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">nodes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">z</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">ry</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rz</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">frame</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/dyna_jax/model/setup.html#Setup.initial_velocity"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Give <code class="docutils literal notranslate"><span class="pre">nodes</span></code> a velocity at the start of a transient analysis.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>) – Name of the declaration. Its values are <code class="docutils literal notranslate"><span class="pre">&quot;&lt;name&gt;.x&quot;</span></code>, …</p></li>
+<li><p><strong>nodes</strong> (<em>str</em><em> or </em><em>list</em>) – Node region(s).</p></li>
+<li><p><strong>x</strong> (float or array <code class="docutils literal notranslate"><span class="pre">[n_nodes]</span></code>, optional) – Velocity along each axis (m/s in SI). Dofs that no initial velocity gives start at rest. In axisymmetry x is
+radial.</p></li>
+<li><p><strong>y</strong> (float or array <code class="docutils literal notranslate"><span class="pre">[n_nodes]</span></code>, optional) – Velocity along each axis (m/s in SI). Dofs that no initial velocity gives start at rest. In axisymmetry x is
+radial.</p></li>
+<li><p><strong>z</strong> (float or array <code class="docutils literal notranslate"><span class="pre">[n_nodes]</span></code>, optional) – Velocity along each axis (m/s in SI). Dofs that no initial velocity gives start at rest. In axisymmetry x is
+radial.</p></li>
+<li><p><strong>rx</strong> (float or array <code class="docutils literal notranslate"><span class="pre">[n_nodes]</span></code>, optional) – Angular velocity about each axis (rad/s). Nodes that have rotations only.</p></li>
+<li><p><strong>ry</strong> (float or array <code class="docutils literal notranslate"><span class="pre">[n_nodes]</span></code>, optional) – Angular velocity about each axis (rad/s). Nodes that have rotations only.</p></li>
+<li><p><strong>rz</strong> (float or array <code class="docutils literal notranslate"><span class="pre">[n_nodes]</span></code>, optional) – Angular velocity about each axis (rad/s). Nodes that have rotations only.</p></li>
+<li><p><strong>frame</strong> (<em>str</em><em>, </em><em>optional</em>) – Name of a <code class="docutils literal notranslate"><span class="pre">frame</span></code>: the components are then along its axes at each node.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The nodes of a rigid <code class="docutils literal notranslate"><span class="pre">connection</span></code> follow its reference node: give that node the velocity.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">setup</span><span class="o">.</span><span class="n">initial_velocity</span><span class="p">(</span><span class="s2">"impact"</span><span class="p">,</span> <span class="n">nodes</span><span class="o">=</span><span class="s2">"HEAD"</span><span class="p">,</span> <span class="n">z</span><span class="o">=-</span><span class="mf">5.0</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text"><code class="docutils literal notranslate"><span class="pre">Setup.constraint</span></code></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">Setup.</span></span><span class="sig-name descname"><span class="pre">constraint</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">terms</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/dyna_jax/model/setup.html#Setup.constraint"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Declare a linear relation between dofs, <code class="docutils literal notranslate"><span class="pre">sum_i</span> <span class="pre">c_i</span> <span class="pre">u_i</span> <span class="pre">=</span> <span class="pre">value</span></code>, exact in every analysis.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>) – Name of the relation. Its value is <code class="docutils literal notranslate"><span class="pre">&quot;&lt;name&gt;.value&quot;</span></code>.</p></li>
+<li><p><strong>terms</strong> (<em>list</em><em> of </em><em>tuple</em>) – At least two terms <code class="docutils literal notranslate"><span class="pre">(nodes,</span> <span class="pre">component,</span> <span class="pre">coefficient)</span></code>: <code class="docutils literal notranslate"><span class="pre">nodes</span></code> a node region, <code class="docutils literal notranslate"><span class="pre">component</span></code> one of
+<code class="docutils literal notranslate"><span class="pre">&quot;x&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;y&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;z&quot;</span></code> (no <code class="docutils literal notranslate"><span class="pre">&quot;z&quot;</span></code> in plane), <code class="docutils literal notranslate"><span class="pre">coefficient</span></code> a finite nonzero number. The first term is
+the dof the equation determines (its slave).</p></li>
+<li><p><strong>value</strong> (float or array <code class="docutils literal notranslate"><span class="pre">[n_nodes]</span></code>, default <code class="docutils literal notranslate"><span class="pre">0.0</span></code>) – Right-hand side (in the unit of the dof).</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Regions of several nodes must give the same nodes: the equation is written at each of them. Two surfaces are
+tied by <code class="docutils literal notranslate"><span class="pre">bond</span></code>.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">setup</span><span class="o">.</span><span class="n">constraint</span><span class="p">(</span><span class="s2">"skew"</span><span class="p">,</span> <span class="p">[(</span><span class="s2">"EDGE"</span><span class="p">,</span> <span class="s2">"x"</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="p">(</span><span class="s2">"EDGE"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">)])</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text"><code class="docutils literal notranslate"><span class="pre">Setup.connection</span></code></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">Setup.</span></span><span class="sig-name descname"><span class="pre">connection</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">nodes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">reference</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">kind</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'rigid'</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">components</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">weights</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/dyna_jax/model/setup.html#Setup.connection"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Tie the <code class="docutils literal notranslate"><span class="pre">nodes</span></code> of a region to one reference node.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>) – Name of the connection. It has no value of its own: load the <code class="docutils literal notranslate"><span class="pre">reference</span></code> node.</p></li>
+<li><p><strong>nodes</strong> (<em>str</em><em> or </em><em>list</em>) – Node region(s) to tie.</p></li>
+<li><p><strong>reference</strong> (<em>str</em>) – Region of one node, not among <code class="docutils literal notranslate"><span class="pre">nodes</span></code> (it may be in no cell: <a class="reference internal" href="../api/generated/dyna_jax.model.Mesh.html#dyna_jax.model.Mesh.with_points" title="dyna_jax.model.Mesh.with_points"><code class="xref py dj-name docutils literal notranslate"><span class="pre">Mesh.with_points</span></code></a>).</p></li>
+<li><p><strong>kind</strong> (<em>{&quot;rigid&quot;</em><em>, </em><em>&quot;mean&quot;}</em><em>, </em><em>default &quot;rigid&quot;</em>) – <code class="docutils literal notranslate"><span class="pre">&quot;rigid&quot;</span></code>: the nodes follow the rigid motion of the reference node. <code class="docutils literal notranslate"><span class="pre">&quot;mean&quot;</span></code>: the reference node follows
+their weighted mean motion, and its loads spread over them without stiffening them.</p></li>
+<li><p><strong>components</strong> (<em>str</em><em> or </em><em>list</em><em> of </em><em>str</em><em>, </em><em>optional</em>) – Components tied: letters of <code class="docutils literal notranslate"><span class="pre">&quot;xyz&quot;</span></code> and rotations <code class="docutils literal notranslate"><span class="pre">&quot;rx&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;ry&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;rz&quot;</span></code> (e.g. <code class="docutils literal notranslate"><span class="pre">&quot;xyz&quot;</span></code>). Default
+None: every translation, and the rotations.</p></li>
+<li><p><strong>weights</strong> ({“area”} or array <code class="docutils literal notranslate"><span class="pre">[n_nodes]</span></code>, optional) – Weights of <code class="docutils literal notranslate"><span class="pre">kind=&quot;mean&quot;</span></code>: equal by default, <code class="docutils literal notranslate"><span class="pre">&quot;area&quot;</span></code> or one positive value per node.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Small rotations only. In plane only <code class="docutils literal notranslate"><span class="pre">&quot;mean&quot;</span></code> works.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">setup</span><span class="o">.</span><span class="n">connection</span><span class="p">(</span><span class="s2">"grip"</span><span class="p">,</span> <span class="n">nodes</span><span class="o">=</span><span class="s2">"TOP"</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="s2">"RP"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">setup</span><span class="o">.</span><span class="n">connection</span><span class="p">(</span><span class="s2">"load"</span><span class="p">,</span> <span class="n">nodes</span><span class="o">=</span><span class="s2">"x1"</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="s2">"TIP"</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"mean"</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text"><code class="docutils literal notranslate"><span class="pre">Setup.bond</span></code></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">Setup.</span></span><span class="sig-name descname"><span class="pre">bond</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">slave</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">master</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">components</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/dyna_jax/model/setup.html#Setup.bond"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Tie two surfaces whose meshes do not match.</p>
+<p>Each slave node follows the point of the master facets it projects on, exactly.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>) – Name of the bond.</p></li>
+<li><p><strong>slave</strong> (<em>str</em><em> or </em><em>list</em>) – Facet region(s) of the slave surface. Take the finer mesh.</p></li>
+<li><p><strong>master</strong> (<em>str</em><em> or </em><em>list</em>) – Facet region(s) of the master surface, without a node in common with <code class="docutils literal notranslate"><span class="pre">slave</span></code>.</p></li>
+<li><p><strong>components</strong> (<em>str</em><em>, </em><em>optional</em>) – Components tied, letters of <code class="docutils literal notranslate"><span class="pre">&quot;xyz&quot;</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;xy&quot;</span></code> in plane). Default None: all.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Slave nodes that overhang the master are not tied (a WARNING). For two shells, the coarser one is the slave.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">setup</span><span class="o">.</span><span class="n">bond</span><span class="p">(</span><span class="s2">"glue"</span><span class="p">,</span> <span class="n">slave</span><span class="o">=</span><span class="s2">"PAD_BACK"</span><span class="p">,</span> <span class="n">master</span><span class="o">=</span><span class="s2">"PLATE_FRONT"</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text"><code class="docutils literal notranslate"><span class="pre">Setup.frame</span></code></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">Setup.</span></span><span class="sig-name descname"><span class="pre">frame</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">axes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">origin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">axis</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">shape</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'rectangular'</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/dyna_jax/model/setup.html#Setup.frame"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Declare a local frame for the components of other declarations, or for the axes of a material.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>) – Name of the frame.</p></li>
+<li><p><strong>axes</strong> (array <code class="docutils literal notranslate"><span class="pre">[d,</span> <span class="pre">d]</span></code> or <code class="docutils literal notranslate"><span class="pre">[n_nodes,</span> <span class="pre">d,</span> <span class="pre">d]</span></code>, optional) – Axes of a rectangular frame, as rows in global components: orthonormal and right-handed.</p></li>
+<li><p><strong>origin</strong> (array <code class="docutils literal notranslate"><span class="pre">[d]</span></code>, optional) – A point of the axis of a cylindrical frame. Default: the origin.</p></li>
+<li><p><strong>axis</strong> ({“x”, “y”, “z”} or array <code class="docutils literal notranslate"><span class="pre">[3]</span></code>, optional) – Axis of a cylindrical frame (3D only; z in plane).</p></li>
+<li><p><strong>shape</strong> (<em>{&quot;rectangular&quot;</em><em>, </em><em>&quot;cylindrical&quot;}</em><em>, </em><em>default &quot;rectangular&quot;</em>) – Constant axes, or radial, tangential and axial directions at each node.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>A frame is used by name: <code class="docutils literal notranslate"><span class="pre">frame=</span></code> of <code class="docutils literal notranslate"><span class="pre">displacement</span></code>, <code class="docutils literal notranslate"><span class="pre">force</span></code>, <code class="docutils literal notranslate"><span class="pre">initial_velocity</span></code> and <code class="docutils literal notranslate"><span class="pre">assign</span></code>.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">setup</span><span class="o">.</span><span class="n">frame</span><span class="p">(</span><span class="s2">"shaft"</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="s2">"cylindrical"</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="s2">"z"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">setup</span><span class="o">.</span><span class="n">frame</span><span class="p">(</span><span class="s2">"ramp"</span><span class="p">,</span> <span class="n">axes</span><span class="o">=</span><span class="p">[[</span><span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.6</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">]])</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+</details></section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Models</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="contact.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Contact</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#supports-and-imposed-displacements">Supports and imposed displacements</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#forces-pressures-and-gravity">Forces, pressures and gravity</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-part-that-turns">A part that turns</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#relations">Relations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#local-frames">Local frames</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#limits">Limits</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#signature">Signature</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Sacha Durain.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 22 Dec 2026.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

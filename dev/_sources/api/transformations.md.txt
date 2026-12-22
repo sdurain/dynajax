@@ -1,10 +1,8 @@
 # JAX transformations of the public entries
 
 What each public operation supports under `jax.grad` (reverse mode), `jax.jvp` / `jax.jacfwd` (forward mode),
-`jax.vmap`, `jax.jit` and higher derivatives, with respect to which inputs, and by which mechanism. The table comes from
-an audit of the code and of its 291 test functions that call a derivative transformation (15 December 2026, commit
-`a7687c4`), 236 of which remain since the nonlinear mechanics was archived (16 December 2026); each line is backed by
-tests of the repository listed in {doc}`/verification/gradients`.
+`jax.vmap`, `jax.jit` and higher derivatives, with respect to which inputs, and by which mechanism. Each line is
+backed by tests of the repository, listed in {doc}`/verification/gradients`.
 
 **yes\*** means yes, with the condition written in the last column. "Values" are the named values of the model,
 `"<declaration>.<keyword>"`, scalars or fields per cell or per node.
@@ -62,5 +60,5 @@ tests of the repository listed in {doc}`/verification/gradients`.
 * **Host callbacks** (SuperLU, PARDISO, ARPACK, the contact search) run under `jit` and `vmap` (one host call per
   batch) and are never differentiated themselves: each one sits inside a mechanism that gives its derivative.
 
-{doc}`/user_guide/differentiation` explains how to use these transformations, {doc}`/theory/differentiation` the
+{doc}`/differentiability` explains how to use these transformations, {doc}`/theory/differentiation` the
 mathematics, {doc}`/developer/gradients` how to keep a new operation differentiable.

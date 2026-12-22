@@ -1,9 +1,9 @@
 # Writing the documentation
 
 This page is the contract of the documentation site: where each kind of page lives, how it is written, and how it is
-checked. It is also the brief of anyone who adds a page.
+checked.
 
-## The rules that never bend
+## Rules
 
 1. **Document what exists.** Every name, keyword and behaviour described here is in the code of the tree being
    documented. A feature that is planned is not described, not even as "coming soon"; a limit is described as a limit.
@@ -22,16 +22,27 @@ checked. It is also the brief of anyone who adds a page.
 
 | What | Source | Format | Built into |
 |---|---|---|---|
-| Landing page, prose sections | `docs/site/<section>/*.md` | MyST Markdown | the same path |
-| First steps, learning path, checks of the verification | `docs/site/sources/{first_steps,learn,checks}/` | Sphinx-Gallery scripts | `getting_started/first_steps/`, `learn/`, `verification/checks/` (generated, ignored by git) |
+| Landing page, prose pages | `docs/site/*.md`, `docs/site/<section>/*.md` | MyST Markdown | the same path |
+| Checks of the verification | `docs/site/sources/checks/` | Sphinx-Gallery scripts | `verification/checks/` (generated, ignored by git) |
 | Examples | the notebooks of `examples/` | Jupyter | `examples/<notebook>.md` and `examples/images/` (written by `tools/site/examples.py`, committed) |
 | API reference | the docstrings of `dyna_jax/`, `docs/site/api/index.rst` | reST (autodoc) | `api/<package>.rst` and `api/generated/` (generated at each build by `_ext/dyna_jax_docs.py`) |
 | Bibliography | `docs/site/references.bib` | BibTeX | cited with `` {cite:p}`key` `` |
 
-The sections of the site follow Diátaxis and are fixed: Get started, Tutorials (DynaJAX 101), How-to guides (one
-task a page, `howto/`), Examples, Reference (API, user guide, glossary), Background (why, theory, verification),
-Developer guide. A new page goes into the `toctree` of its folder's `index.md` (a section groups folders by its own
-index page). No page names a task, a plan or a person of the development (`tests/test_site_wording.py`).
+The site has one menu, on the left of every page (`docs/site/_templates/sidebar-global.html`). Its first level is the
+`toctree` of `docs/site/index.md`, and it is fixed: About, Installation, Getting Started, Differentiability, Examples,
+Theory, Performance, Verification, Models, Analyses, Materials, Elements, Mesh, Solvers, API, Development
+(`tests/test_docs_site.py`).
+
+* **A subject has one page.** A new page goes into the `toctree` of its folder's `index.md`, which is itself a page
+  on the subject, not a list of links.
+* **Whole studies are in Examples only**; the other pages show a short excerpt that runs.
+* No page names a task, a plan or a person of the development (`tests/test_site_wording.py`).
+* A docstring that cites a guide of the repository (`docs/guide/`) is shown with a link to the page of the site on the
+  same subject: `_GUIDES` and `_PARTS` of `docs/site/_ext/dyna_jax_docs.py`. Move a page, and its line there moves too.
+* A public name has a line in `docs/site/_ext/topics.py`: its reference page, which names it, and the label of its
+  theory. Its API page ends with both links.
+* A page of Models, Analyses, Materials, Elements, Mesh or Solvers gives the idea and its equation, what can be chosen,
+  a snippet, the limits, then "Signature": the docstring, by `autofunction` or `autoclass` with `:no-index:`.
 
 ## A script of `docs/site/sources/`
 
@@ -55,8 +66,8 @@ One or two sentences: what the reader learns, and the result checked.
 ```
 
 * `:level:` is one of `beginner`, `intermediate`, `advanced`, `research`; `:domain:` lists the domains, comma
-  separated; `:runtime:` is the measured CPU time of the script. The badges under the title and the index of the
-  examples by level are made from these lines.
+  separated; `:runtime:` is the measured CPU time of the script. The badges under the title are made from these
+  lines.
 * The text cells start with `# %%` and are reStructuredText: `:func:`, `:class:`, `:math:`, `:doc:`. Keep them
   short: one idea, then the code that does it, then what its output means.
 * **Each script runs on its own.** DynaJAX has no mesher: a script builds its mesh with NumPy (a dozen lines,
@@ -66,16 +77,8 @@ One or two sentences: what the reader learns, and the result checked.
   Matplotlib (labels with units, a legend, a title). A script that renders with PyVista keeps `pyvista.OFF_SCREEN`
   (the build sets it) and calls `plotter.show()`: the scraper takes the image.
 * A script takes less than a minute on one CPU, and says how long in its `:runtime:`. `tests/test_docs_site.py` runs
-  the first steps in every check and the other scripts with `--slow` (`tools/check.sh --full`); the build of the site
-  runs them all. After a change of the public API: `pytest tests/test_docs_site.py --slow`.
-
-## A chapter of DynaJAX 101
-
-The chapters of the learning path (`sources/learn/`) follow the same twelve headings, in this order, each a
-`# %%` cell with a reST title: *Learning objectives*, *Prerequisites*, *Physical problem*, *Mathematical
-formulation*, *Model description*, *Step-by-step implementation* (several cells), *Results and visualization*,
-*Physical interpretation*, *Common mistakes*, *Exercises*, *Related API and theory*, *References*. A chapter uses
-only what the chapters before it introduced, and introduces one notion at a time.
+  the scripts with `--slow` (`tools/check.sh --full`); the build of the site runs them all. After a change of the
+  public API: `pytest tests/test_docs_site.py --slow`.
 
 ## A Markdown page
 
@@ -108,8 +111,9 @@ python tools/site/examples.py examples/usecase/CEA_homotopique.ipynb   # every n
   nbclient`), and keeps the outputs (`~/.cache/dyna_jax/site_examples`); a
   change of its text alone writes the page at once. The build of the site runs no notebook.
 * Commit the notebook, its page and its figures together: `tests/test_site_examples.py` refuses a page that is not
-  that of its notebook. A new notebook also has its line in `RELATED` of the tool (the pages to read next), its card
-  and its line of the `toctree` in `docs/site/examples/index.md`.
+  that of its notebook. A new notebook also has its entry in `EXAMPLES` of the tool: the title, the keywords and the
+  thumbnail of its card, and the pages to read next. The tool writes the cards and the menu of
+  `docs/site/examples/index.md`.
 * `tests/test_examples.py` checks the notebook itself: its mesh is read from a gmsh file of a `geom_*` folder, its
   lines of code are at most 88 characters, and it holds no saved output.
 
@@ -123,5 +127,4 @@ python -m pytest tests/test_docs_site.py    # the scripts and the blocks of the 
 ```
 
 The build is strict: an unknown page, an undefined label, a malformed table or a failing example stops it. The markup
-warnings of the docstrings are counted and left out (the prose of the docstrings was written before the site; it is
-migrated to the NumPy format package by package, see {doc}`docstrings`).
+warnings of the docstrings are counted and left out ({doc}`docstrings`).

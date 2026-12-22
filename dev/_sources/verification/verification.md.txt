@@ -35,10 +35,7 @@ exit status 0, 1161 s of wall time, a maximum resident set of 20 777 392 kB (GNU
 ```
 
 It gave **175 quantities: 152 verified and within their tolerance, 23 reported, none failed**, from the 21 cases of
-the registry that have a run; 4 more cases are covered by named tests (below) and one is not comparable yet. Run
-again on 16 December 2026, after the nonlinear mechanics (plasticity, hyperelasticity, large deformations) was
-removed from the library (996 s), it gave the same quantities
-and verdicts, and values equal to those of the tables within 2.2e-9 relative. The
+the registry that have a run; 4 more cases are covered by named tests (below) and one is not comparable yet. The
 "time" of a level is the wall time of its run, compilation included, on that shared machine: an indication, not a
 benchmark. The tables below give, for each level, the verified quantity of largest gap (the full report lists every
 quantity, every frequency of a modal case).
@@ -116,8 +113,8 @@ converges to 0.2 to 1.4 % under the published values.
 
 The same model run by another code is a strong verification: the two codes share nothing but the input. It is
 still a comparison of computations, not of measurements (see {doc}`validation`). The other codes are ANSYS, Abaqus,
-SciPy, TensorMesh, JAX-FEM, hytwin_solver (the author's earlier PyTorch finite-element solver) and the code of the
-pin-disc friction bench of the author's PhD thesis.
+SciPy, TensorMesh, JAX-FEM, `hytwin_solver` (an independent finite element code in PyTorch) and a SciPy code written
+for a pin-disc friction bench. The deck and the results of this bench are not public: a reader can run the other cases.
 
 ### In the registry (`python -m verification --kind cross-code`, same run of 15 December 2026)
 
@@ -126,11 +123,11 @@ pin-disc friction bench of the author's PhD thesis.
 | `ansys-pindisc-mass` (slow) | M of the four bodies of the pin-disc, 357 558 dofs, against the matrix exported by ANSYS: Frobenius norm of the difference, largest entry; the total mass 4.3215 kg | 1.8e-13, 1.3e-13; -2.0e-13 (1e-12) | 18.1 s |
 | `ansys-pindisc-stiffness` (slow) | K (mean dilatation hex8, orthotropic pad): every dof; the rows of the disc, blade, mass; of the pad; of the 609 blade-pad and 693 blade-mass interface nodes | 2.7e-13; 1.1e-13, 8.8e-14, 9.6e-14; 1.9e-10 (1e-9: the shear moduli of the pad are written on 9 digits in the deck); 3.8e-12, 9.7e-14 | 19.4 s |
 | `ansys-pindisc-pressing-load` (slow) | the load of the held pin-disc, $-\mathbf K_{fp}\mathbf u_p$, against the F of ANSYS | 2.9e-14 (1e-10) | 17.2 s |
-| `ansys-pindisc-modes` (report) | ten frequencies of the held pin-disc (337 074 free dofs) against SciPy's shift-invert Lanczos on the matrices of ANSYS; $f_1$ against the thesis | 5.6e-10 (1e-8); 760.621 Hz against 760.62 Hz, +1.9e-6 (1e-5) | 914.2 s |
+| `ansys-pindisc-modes` (report) | ten frequencies of the held pin-disc (337 074 free dofs) against SciPy's shift-invert Lanczos on the matrices of ANSYS; $f_1$ against that of the bench's own code | 5.6e-10 (1e-8); 760.621 Hz against 760.62 Hz, +1.9e-6 (1e-5) | 914.2 s |
 | `hytwin-bracket` (fast) | the bracket of `meshes/bracket.py` (160 hex20, 3 240 free dofs) against hytwin_solver: K X, M X; ten frequencies; the static displacement under 10 N a node | 3.4e-15, 2.2e-15 (1e-12); 2.6e-10 at most (1e-9); 4.7e-10 (2e-9) | 4.8 s |
 
-The ANSYS cases need `HYTWIN_PINDISC` (the deck and the exported matrices of the thesis bench, outside the
-repository); `ansys-pindisc-modes`, of the report tier, is never run by the tests nor by the build of this site.
+The ANSYS cases need `HYTWIN_PINDISC`, the folder of the deck and of the exported matrices of the bench;
+`ansys-pindisc-modes`, of the report tier, is never run by the tests nor by the build of this site.
 
 ### Covered by named tests
 
@@ -148,14 +145,12 @@ repository); `ansys-pindisc-modes`, of the report tier, is never run by the test
   kN/mm against 184.2 kN/mm in Abaqus, +10.3 %, a gap attributed
   to the faceted hole, the penalty of Abaqus and the material law of
   its model (measured on 4 December 2026; slow test
-  `tests/test_contact_3d.py::test_ex3_the_bolt_of_a_bearing_specimen_against_abaqus`). The registry still lists this
-  case as "not comparable yet", with an outdated reason ("no rigid bolt"): `Setup.rigid(..., shape="cylinder")` now
-  models the bolt, and the comparison lives in that test.
-* **The code of the thesis on the pin-disc** (the author's Python/SciPy code; its outputs under
-  `HYTWIN_PINDISC_REFERENCE`): the 50 lowest frequencies of the reduced model of 1 379 dofs to 5.6e-10 and the static
-  pressing to 6e-12 (30 November 2026); the complex eigenvalue analysis of one operating point of the thesis on
+  `tests/test_contact_3d.py::test_ex3_the_bolt_of_a_bearing_specimen_against_abaqus`). The bolt is a rigid
+  cylinder.
+* **The SciPy code of the pin-disc bench**: the 50 lowest frequencies of the reduced model of 1 379 dofs to 5.6e-10 and
+  the static pressing to 6e-12 (30 November 2026); the complex eigenvalue analysis of one operating point on
   the full basis, 12 eigenvalues within 1.3e-10 (`bench/results/cea_pindisc.json`); the squeal transient of another
-  operating point, at a pressing force of 202.07 N, against the thesis transient within tolerances fixed before the
+  operating point, at a pressing force of 202.07 N, against its transient within tolerances fixed before the
   run.
 * **TensorMesh and JAX-FEM**, the compliance of a SIMP topology optimization (60 x 30 quad4, 51 MMA iterations):
   83.807 against 83.755 (TensorMesh run on the same machine), 83.75 and 84.03 published (`bench/bench_topology.py`,

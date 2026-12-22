@@ -1,373 +1,320 @@
 # Differentiation
 
-Every analysis of DynaJAX is a function of the named values of the model (moduli, densities, loads, penalties,
-friction coefficients, fields per cell, node coordinates) that JAX can differentiate: `jax.grad`, `jax.jvp`,
-`jax.jacfwd`, `jax.jacrev`, `jax.hessian`, under `jax.jit` and `jax.vmap`. This page states **what** is
-differentiated (the discrete solution the solvers return), **how** (one rule per mathematical object, never the
-iterations of a solver), **where the derivatives stop being defined** (contact statuses, repeated eigenvalues, step
-counts) and how they are verified. The notation is that of {ref}`th-notation`: $\boldsymbol\theta$ the values,
-$\dot{(\cdot)}$ a tangent (forward mode), $\bar{(\cdot)}$ a cotangent (reverse mode).
+This page proves the derivative rules of DynaJAX and gives their conditions. {doc}`/differentiability` is the
+introduction: why, what, and an example. The support of each function under each transformation is in
+{doc}`/api/transformations`. The symbols are in {ref}`th-notation`: $\boldsymbol\theta$ are the values, $J$ a scalar
+objective, $\dot{(\cdot)}$ a tangent and $\bar{(\cdot)}$ a cotangent.
 
 (th-ad-principles)=
 ## Principles
 
-**Discretize, then differentiate.** The object differentiated is the solution of the discrete equations (the
-finite-element system, the time-stepping scheme, the discrete eigenproblem), not the continuous problem. A derivative
-is exact for that discrete solution up to the tolerances of the solvers (Newton, Krylov, Uzawa): it is the derivative
-a finite difference converges to as its step shrinks, and the derivative an optimizer needs for the discrete
-objective it minimizes {footcite}`griewank2008`.
+**Discretize, then differentiate.** The derivative is that of the discrete equations, the ones that the program solves.
+It is what a finite difference of the program converges to {footcite}`griewank2008`.
 
-1. **Values are leaves, topology is static.** Each number given to a declaration of
-   {py:class}`~dyna_jax.model.Setup` becomes a value `"<declaration>.<keyword>"` of the structure, a JAX array (a
-   scalar, or a field of one entry per cell or per node). The mesh, its regions, the prescribed components, the laws,
-   the formulations, the contact pairs and the shapes of the values are fixed when the model is built: a change
-   builds again; a new value of the same shape compiles nothing again.
-2. **No solver is differentiated through its iterations.** A linear solve is differentiated from its linear equation,
-   a nonlinear root by the implicit function theorem, an eigenpair by its own derivative rule, a time integration by
-   the adjoints of Diffrax {footcite}`kidger2021`. The number of iterations, the preconditioner and the factorization
-   carry no derivative.
-3. **Host code is never differentiated.** SuperLU, PARDISO, ARPACK, the contact search and the messages run on the host
-   through `jax.pure_callback` (or a buffer callback); their inputs pass through `jax.lax.stop_gradient`, and a rule
-   written in JAX supplies the derivative. Callbacks accept `jax.jit` and `jax.vmap` (one host call per batch).
-4. **One derivative rule per object** ({doc}`/developer/architecture`): the eigenpairs in
-   `dyna_jax/linalg/eigen.py`, the complex modes in `dyna_jax/linalg/eigen_complex.py`, the linear solves in
-   `dyna_jax/linalg/factorization.py`. Every analysis reaches them; none writes its own.
-5. **float64.** `import dyna_jax` enables `jax_enable_x64` for the process (structural matrices span many orders of
-   magnitude); the solves accept float64 and complex128 only, and every tolerance of the library assumes it.
+**The equation, not the algorithm.** A solution is defined by its equation. How the solver found it has no influence on
+how it changes. A linear system, a nonlinear equilibrium, an eigenvalue and a time step each have one rule. The
+iterations, the factorizations and the preconditioners carry no derivative, and may run outside JAX.
+
+**The values vary, the model does not.** The mesh, the regions, the laws and the pairs of the contact are fixed when the
+model is built. The numbers of the declarations vary, and the coordinates of the nodes.
 
 (th-ad-modes)=
 ## Forward and reverse modes
 
-For an output $\mathbf y = \mathbf F(\boldsymbol\theta)$ with Jacobian $\mathbf J = \partial\mathbf F/\partial
-\boldsymbol\theta$, the forward mode propagates a tangent and the reverse mode a cotangent {footcite}`griewank2008`:
+A program computes $\mathbf y = \mathbf F(\boldsymbol\theta)$, of derivative matrix $\mathbf F'$. The two modes multiply
+this matrix by a vector, from the right or from the left {footcite}`griewank2008,bradbury2018`:
 
 $$
-\dot{\mathbf y} = \mathbf J\,\dot{\boldsymbol\theta}\quad(\texttt{jax.jvp}),\qquad
-\bar{\boldsymbol\theta} = \mathbf J^{\mathsf T}\,\bar{\mathbf y}\quad(\texttt{jax.vjp},\ \texttt{jax.grad}) .
+\dot{\mathbf y} = \mathbf F'\,\dot{\boldsymbol\theta}\quad\text{(forward, \texttt{jax.jvp})},\qquad
+\bar{\boldsymbol\theta} = \mathbf F'^{\mathsf T}\,\bar{\mathbf y}\quad\text{(reverse, \texttt{jax.grad})} .
 $$ (eq-ad-modes)
 
-One forward pass gives one column of $\mathbf J$, one reverse pass one row: `jax.grad` of a scalar objective costs a
-small multiple of the analysis whatever the number of values (a field of moduli per cell), `jax.jacfwd` is cheaper
-when there are few values and many outputs. **Second derivatives** compose the two: the Hessian-vector product
-$\mathbf H\mathbf v$ is a forward pass over the reverse pass (`jax.jvp` of `jax.grad`, which is what `jax.hessian`
-does). Forward over reverse is the recipe that works for every analysis that has second derivatives
-({ref}`th-ad-second`).
+One forward pass gives the derivative of every output with respect to one parameter. One reverse pass gives the
+derivative of one output with respect to every parameter. With one objective and many parameters, take the reverse
+mode; with few parameters and many outputs, `jax.jacfwd`.
 
 (th-ad-linear)=
-## Linear solves
+## Linear systems
 
-The solution of $\mathbf A\mathbf x = \mathbf b$, $\mathbf A$ sparse with fixed pattern and values $\mathbf a$,
-differentiates as
+**Formulation.** $\mathbf A(\boldsymbol\theta)\,\mathbf x = \mathbf b(\boldsymbol\theta)$.
+
+**Forward.** Differentiate both sides, $\dot{\mathbf A}\mathbf x + \mathbf A\dot{\mathbf x} = \dot{\mathbf b}$, then
+solve.
+
+**Reverse.** The change of the objective is $\dd J = \bar{\mathbf x}^{\mathsf T}\dot{\mathbf x} = \bar{\mathbf
+x}^{\mathsf T}\mathbf A^{-1}(\dot{\mathbf b} - \dot{\mathbf A}\mathbf x)$. Let $\boldsymbol\lambda$ be the solution of
+the adjoint system $\mathbf A^{\mathsf T}\boldsymbol\lambda = \bar{\mathbf x}$. Then $\dd J =
+\boldsymbol\lambda^{\mathsf T} \dot{\mathbf b} - \boldsymbol\lambda^{\mathsf T}\dot{\mathbf A}\mathbf x$, and the
+cotangents are read term by term:
 
 $$
 \dot{\mathbf x} = \mathbf A^{-1}\left(\dot{\mathbf b} - \dot{\mathbf A}\,\mathbf x\right),\qquad
-\boldsymbol\lambda = \mathbf A^{-\mathsf T}\bar{\mathbf x},\quad \bar{\mathbf b} = \boldsymbol\lambda,\quad
-\bar a_{(ij)} = -\lambda_i x_j ,
+\mathbf A^{\mathsf T}\boldsymbol\lambda = \bar{\mathbf x},\quad \bar{\mathbf b} = \boldsymbol\lambda,\quad
+\bar A_{ij} = -\lambda_i\,x_j .
 $$ (eq-ad-linear)
 
-the last one on the stored entries $(ij)$ of the pattern only. {py:func}`~dyna_jax.linalg.factorize` factorizes
-`stop_gradient` of the values once on the host (or in JAX for a dense matrix, or with cuDSS on the GPU) and returns
-a {py:class}`~dyna_jax.linalg.Factorization` whose `solve` is
+Only the stored entries of $\mathbf A$ need $\bar A_{ij}$. In structural terms, $\boldsymbol\lambda$ is the displacement
+of the same structure under the virtual load $\partial J/\partial\mathbf u$: when $J$ is the displacement of one point,
+the virtual load is a unit force at this point.
 
-```text
-jax.lax.custom_linear_solve(matvec = lambda x: A @ x,  b,  solve = factors.solve("N"),
-                            transpose_solve = factors.solve("T"))
-```
+**Algorithm.** `jax.lax.custom_linear_solve` receives the product with $\mathbf A$, written in JAX, and the two solves,
+with $\mathbf A$ and $\mathbf A^{\mathsf T}$, on the same factors. JAX derives {eq}`eq-ad-linear` from them, and the
+higher orders by applying it again.
 
-JAX derives {eq}`eq-ad-linear` from this linear equation: $\dot{\mathbf A}\mathbf x$ comes from differentiating the
-product written in JAX, the reverse mode solves with $\mathbf A^{\mathsf T}$ on the **same factors**, and higher
-orders differentiate the same rule again. Properties:
-
-* **Complex systems** (the dynamic stiffness of {doc}`frequency_response`): JAX transposes linear maps without
-  conjugating, so the reverse solve is with $\mathbf A^{\mathsf T}$, never $\mathbf A^{\mathsf H}$; the gradient of a
-  real objective of complex responses then follows JAX's convention for complex numbers.
-* **Cost.** A linear static equilibrium on the CPU makes one factorization and two host solves, its
-  `jax.value_and_grad` one more solve: three (`tests/test_static_analysis.py::test_a_linear_equilibrium_makes_two_host_
-  solves_and_its_gradient_three`, which counts the host calls).
-* **Memory of the factors.** The factors live in a store ({py:data}`~dyna_jax.linalg.STORE`, 64 factorizations or
-  16 GB by default); a batch or a reverse pass that needs more raises
-  {py:class}`~dyna_jax.linalg.FactorizationEvictedError` ({doc}`linear_algebra`).
+**Complex systems.** JAX transposes without conjugating: the adjoint uses $\mathbf A^{\mathsf T}$, not $\mathbf
+A^{\mathsf H}$.
 
 (th-ad-implicit)=
-## Static equilibria: the implicit function theorem
+## Nonlinear equilibria
 
-A static equilibrium is the root of the residual $\mathbf R(\mathbf u, \boldsymbol\theta) = \mathbf 0$ on the free
-dofs ({doc}`nonlinear_solvers`). If the tangent $\mathbf J = \partial\mathbf R/\partial\mathbf u$ is regular at the
-root, the implicit function theorem gives
+**Formulation.** $\mathbf r(\mathbf u, \boldsymbol\theta) = \mathbf 0$, with a regular tangent $\mathbf J_r =
+\partial\mathbf r/\partial\mathbf u$ at the solution. The implicit function theorem says that $\mathbf u$ is then a
+differentiable function of $\boldsymbol\theta$. Differentiating the equation gives $\mathbf J_r\dot{\mathbf u} +
+(\partial\mathbf r/\partial\boldsymbol\theta)\,\dot{\boldsymbol\theta} = \mathbf 0$: this is a linear system, and the
+rules above apply {footcite}`blondel2022`:
 
 $$
-\dot{\mathbf u} = -\mathbf J^{-1}\frac{\partial\mathbf R}{\partial\boldsymbol\theta}\dot{\boldsymbol\theta},\qquad
-\mathbf J^{\mathsf T}\boldsymbol\lambda = \bar{\mathbf u},\quad \bar{\boldsymbol\theta} = -\left(\frac{\partial\mathbf
-R}{\partial\boldsymbol\theta}\right)^{\mathsf T}\boldsymbol\lambda ,
+\dot{\mathbf u} = -\mathbf J_r^{-1}\frac{\partial\mathbf r}{\partial\boldsymbol\theta}\,\dot{\boldsymbol\theta},\qquad
+\mathbf J_r^{\mathsf T}\boldsymbol\lambda = \bar{\mathbf u},\quad
+\bar{\boldsymbol\theta} = -\left(\frac{\partial\mathbf r}{\partial\boldsymbol\theta}\right)^{\mathsf T}
+\boldsymbol\lambda .
 $$ (eq-ad-ift)
 
-one linear solve with the tangent (forward) or its transpose (reverse) per derivative, whatever the number of Newton
-iterations {footcite}`blondel2022`. The products $\mathbf J\mathbf v$ and $\mathbf J^{\mathsf T}\mathbf w$ come from
-`jax.linearize` and `jax.linear_transpose` of the residual; the tangent is never assembled for this purpose. The
-mechanism depends on the solver:
+One linear solve per derivative, whatever the number of Newton iterations.
 
-```{list-table} The implicit derivatives of the static solvers
+```{list-table} How each solver applies the rule
 :header-rows: 1
-:widths: 28 36 36
+:widths: 34 30 36
 
 * - Solver
-  - Mechanism
-  - Linear solve of {eq}`eq-ad-ift`
-* - Newton (without contact, penalty contact, friction)
-  - `optx.root_find(optx.Newton)` with `optx.ImplicitAdjoint`
-  - the same preconditioned solver as the Newton steps (exact factorization, conjugate gradient, BiCGStab, Woodbury)
-* - Lagrange multipliers (semi-smooth Newton)
-  - `jax.lax.custom_root`
-  - the bordered matrix of $(\mathbf u, \mathbf w, \boldsymbol\lambda)$ factorized on the host, its transpose in reverse
-* - augmented Lagrangian (Uzawa with Anderson mixing)
-  - `optx.fixed_point` with `optx.ImplicitAdjoint`
-  - the fixed point $\boldsymbol\lambda = \boldsymbol\Phi(\boldsymbol\lambda, \boldsymbol\theta)$, each product an
-    inner implicit solve of the equilibrium
+  - Equation differentiated
+  - Linear solve
+* - Newton: no contact, penalty, friction
+  - the equilibrium
+  - the solver of the Newton steps: exact, conjugate gradient or BiCGStab
+* - Lagrange multipliers
+  - the system {eq}`eq-ct-bordered`
+  - its factorization, transposed in reverse
+* - augmented Lagrangian
+  - the fixed point of the multipliers
+  - conjugate gradient or BiCGStab; each product solves a linear system of the equilibrium
+* - reduced model
+  - {eq}`eq-rd-rows`
+  - a small dense inverse
 ```
 
-**The root is differentiated as converged.** {eq}`eq-ad-ift` holds at the exact root; at a root converged to a
-tolerance $\varepsilon$ the derivative carries an error of the order of $\varepsilon$ relative to the derivative. This
-matters most for the augmented Lagrangian, whose outer loop stops at `contact_tol` (default $10^{-4}$ relative to the
-contact forces): in the documentation audit of 2026-12-15 (CPU, the pressed block of the contact tests), the identity
-$E\,\partial P/\partial E = P$ held to $2.6\times10^{-5}$ at the default and to $3.9\times10^{-12}$ with
-`contact_tol=1e-10`; the derivative in the penalty, zero for an exact contact, was $2.7\times10^{-4}$ and then
-$3.9\times10^{-11}$. For derivative studies with `method="augmented"`, give a small `contact_tol` (the tests use
-$10^{-9}$ to $10^{-10}$) or take `method="lagrange"`, which is exact.
+**Accuracy.** The rule is exact at the exact solution. At a solution found to a tolerance, the derivative has an error
+of about this tolerance. It matters most for the augmented Lagrangian: take `contact_tol=1e-9`, or
+`method="lagrange"`.
 
 (th-ad-paths)=
-## Load paths and histories
+### Load paths
 
-A load path is a `jax.lax.scan` of increments, each the root of {eq}`eq-ad-ift`, and the state at the start of an
-increment (the slips of friction, the contact points of large sliding, the multipliers) is passed **in
-the arguments** of the root find, never only through its start value: the implicit adjoint then differentiates the
-whole history, increment after increment, as a chain of implicit functions $\mathbf u_n = \mathbf u_n(\mathbf
-u_{n-1}, \mathbf q_{n-1}, \boldsymbol\theta)$. Each increment is rematerialized by `jax.checkpoint`: the reverse
-mode keeps the carry alone and solves the increment again. The stiffness, its absolute values and the preconditioner
-are built once, outside the scan, under `stop_gradient`, so that neither the store nor the reverse memory grows with
-the increments; the values of $\mathbf K$ (moduli, element values) are therefore refused on a path. Measured on 4192
-free dofs (docstring of `_equilibrium` in `dyna_jax/analysis/static.py`): 37 bytes per increment and free dof instead of
-470, and a gradient in 2.4 times the analysis instead of 1.55; without the checkpoint, JAX's reverse mode of the scan
-lost the custom rule of the implicit root at second order.
+Each increment depends on the state $\mathbf s_{n-1}$ left by the previous one ({eq}`eq-ns-path`). The state is an
+argument of the equation, so {eq}`eq-ad-ift` also gives its cotangent $\bar{\mathbf s}_{n-1}$, which the reverse mode
+carries back to the previous increment. The increments are solved again during the reverse pass, so that the memory
+stays small.
 
 (th-ad-eigen)=
-## Eigenproblems
+## Eigenvalues and modes
 
-The derivative rules of {doc}`eigenproblems` are written once: for a simple real eigenpair,
-$\mathrm d\lambda = \boldsymbol\varphi^{\mathsf T}(\mathrm d\mathbf K - \lambda\,\mathrm d\mathbf M)
-\boldsymbol\varphi$ and the bordered system {eq}`eq-ep-bordered` for the mode {footcite}`nelson1976`; for a simple
-complex eigenvalue, $\mathrm d\lambda = -\boldsymbol\psi^{\mathsf T}\mathrm d\mathbf T\,\boldsymbol\varphi$ and
-{eq}`eq-ep-complex-derivative` {footcite}`andrew1993`. Their properties:
+**Real eigenvalues.** Differentiate $\K\boldsymbol\varphi = \lambda\M\boldsymbol\varphi$:
 
-* the forward solvers (ARPACK, LAPACK, LOBPCG) are never differentiated; the rule is a `jax.custom_jvp` that JAX
-  transposes for the reverse mode and differentiates again for second derivatives;
-* the bordered factorizations sit inside the solve of a `custom_linear_solve`, so that a frequency gradient makes
-  none (`tests/test_modal.py::test_frequency_gradient_uses_no_eigenvector_factorizations`); with Lanczos, the $k$
-  bordered systems are solved together, so that reading one mode pays all $k$ factorizations;
-* **repeated eigenvalues**: the eigenvector derivatives are undefined. A differentiated call warns when two computed
-  eigenvalues are closer than $10^{-8}$ (relative). The audit of 2026-12-15 measured, on the square cantilever of the
-  getting-started guide (a pair of bending modes): eigenvalue derivatives right (the derivative in the density to
-  $10^{-16}$, a perturbation that keeps the symmetry), but `"lanczos"` raising `SingularMatrixError` for a mode
-  derivative, also of the simple mode beside the pair (its message blames the boundary conditions, while the
-  singular matrix is the bordered system), and `"dense"` and `"lobpcg"` returning finite numbers with no meaning.
+$$
+(\K - \lambda\M)\,\dd\boldsymbol\varphi + (\dd\K - \lambda\,\dd\M - \dd\lambda\,\M)\,\boldsymbol\varphi = \mathbf 0 .
+$$ (eq-ad-eigen-differential)
+
+Multiply on the left by $\boldsymbol\varphi^{\mathsf T}$. The first term vanishes, because $\K$ and $\M$ are symmetric
+and $(\K - \lambda\M)\boldsymbol\varphi = \mathbf 0$. With $\boldsymbol\varphi^{\mathsf T}\M\boldsymbol\varphi = 1$,
+what remains is $\dd\lambda = \boldsymbol\varphi^{\mathsf T}(\dd\K - \lambda\,\dd\M)\boldsymbol\varphi$
+{footcite}`fox1968`. No system is solved.
+
+**Real modes.** {eq}`eq-ad-eigen-differential` cannot be solved alone, since $\K - \lambda\M$ is singular along
+$\boldsymbol\varphi$. The derivative of the normalization gives the missing equation {footcite}`nelson1976`:
+
+$$
+\begin{gathered}
+\begin{bmatrix}\K - \lambda\M & \M\boldsymbol\varphi\\ \boldsymbol\varphi^{\mathsf T}\M & 0\end{bmatrix}
+\begin{bmatrix}\dd\boldsymbol\varphi\\ \eta\end{bmatrix}
+=
+\begin{bmatrix}-(\dd\K - \lambda\,\dd\M - \dd\lambda\,\M)\,\boldsymbol\varphi\\
+-\tfrac12\,\boldsymbol\varphi^{\mathsf T}\dd\M\,\boldsymbol\varphi\end{bmatrix} , \\[4pt]
+\eta = 0 .
+\end{gathered}
+$$ (eq-ep-bordered)
+
+The bordered matrix is regular when $\lambda$ is simple. Lanczos factorizes it on the CPU, one per mode; the dense
+method does it in JAX; LOBPCG solves the same equations by a conjugate gradient, on the vectors orthogonal to the
+modes already computed. These systems are not built when only the eigenvalues are used.
+
+**Complex modes** {footcite}`andrew1993`. With $\mathbf T(\lambda) = \lambda^2\M + \lambda\C + \K$, $\mathbf T' =
+2\lambda\M + \C$, and $\dd\mathbf T = \lambda^2\dd\M + \lambda\,\dd\C + \dd\K$, the same steps with the left mode
+$\boldsymbol\psi$, normalized by $\boldsymbol\psi^{\mathsf T}\mathbf T'\boldsymbol\varphi = 1$, give
+
+$$
+\begin{gathered}
+\dd\lambda = -\boldsymbol\psi^{\mathsf T}\dd\mathbf T\,\boldsymbol\varphi, \\[4pt]
+\begin{bmatrix}\mathbf T(\lambda) & \mathbf T'\boldsymbol\varphi\\ \mathbf e_p^{\mathsf T} & 0\end{bmatrix}
+\begin{bmatrix}\dd\boldsymbol\varphi\\ \dd\lambda\end{bmatrix} =
+\begin{bmatrix}-\dd\mathbf T\,\boldsymbol\varphi\\ 0\end{bmatrix} ,
+\end{gathered}
+$$ (eq-ep-complex-derivative)
+
+where $\mathbf e_p$ keeps the component $p$ of the mode, the largest, equal to 1. The transposed matrix gives the
+derivative of the left mode. The normalization of the result is applied afterwards.
+
+**Repeated eigenvalues.** When two eigenvalues are equal, any combination of their modes is a mode. The bordered
+matrix is singular, and the derivative of the modes does not exist, nor that of each eigenvalue alone; their sum has
+one. When a derivative is taken, DynaJAX emits a `RuntimeWarning` if two computed eigenvalues are closer than
+$10^{-8}$, in relative value. With Lanczos, the derivative of *any* mode of the analysis then raises
+{py:class}`~dyna_jax.linalg.SingularMatrixError`; the dense method and LOBPCG return numbers that mean nothing. Take a
+quantity that does not depend on the choice of the modes, like the sum of the two eigenvalues, or break the symmetry.
 
 (th-ad-transient)=
 ## Time integration
 
-The transient analysis is a `diffrax.diffeqsolve` whose solver is the scheme of {doc}`time_integration`; Diffrax
-owns the loop, the saves and the adjoints. `transient_settings(derivatives=...)`
-({py:data}`~dyna_jax.analysis.DERIVATIVES`) chooses the adjoint:
+**Formulation.** Each step solves $\mathbf g_n(\mathbf y_{n+1}, \mathbf y_n, \boldsymbol\theta) = \mathbf 0$, with
+$\mathbf y = (\mathbf u, \mathbf v, \mathbf a, \dots)$. It is an equation, so {eq}`eq-ad-ift` applies with the
+parameters $(\mathbf y_n, \boldsymbol\theta)$. From the last step to the first {footcite}`giles2008`:
+
+$$
+\begin{gathered}
+\left(\frac{\partial\mathbf g_n}{\partial\mathbf y_{n+1}}\right)^{\mathsf T}\boldsymbol\mu_n
+= \bar{\mathbf y}_{n+1}, \\[4pt]
+\bar{\mathbf y}_n = \frac{\partial J}{\partial\mathbf y_n}
+- \left(\frac{\partial\mathbf g_n}{\partial\mathbf y_n}\right)^{\mathsf T}\boldsymbol\mu_n, \\[4pt]
+\bar{\boldsymbol\theta} = \frac{\partial J}{\partial\boldsymbol\theta}
+- \sum_n\left(\frac{\partial\mathbf g_n}{\partial\boldsymbol\theta}\right)^{\mathsf T}\boldsymbol\mu_n .
+\end{gathered}
+$$ (eq-ad-transient)
+
+**Algorithm.** The reverse pass needs the states in reverse order. Diffrax {footcite}`kidger2021` keeps a few of them,
+the *checkpoints*, and computes the others again.
 
 ```{list-table}
 :header-rows: 1
-:widths: 14 30 56
+:widths: 20 36 44
 
-* - `derivatives`
-  - Diffrax adjoint
-  - Use and cost
+* - `derivatives=`
+  - Use
+  - Memory
 * - `"reverse"` (default)
-  - `RecursiveCheckpointAdjoint(checkpoints)`
-  - `jax.grad`. Binomial checkpointing {footcite}`griewank2008`: $\lfloor\sqrt{2n}\rfloor$ checkpoints for $n$ steps
-    known before the solve, 447 when unknown (central differences, adaptive solvers), capped so that they hold at most
-    1 GiB (`CHECKPOINT_BYTES`); the memory is bounded and the steps are recomputed
+  - `jax.grad`
+  - $\lfloor\sqrt{2n}\rfloor$ checkpoints for $n$ steps, 447 when $n$ is not known before; at most 1 GiB
 * - `"forward"`
-  - `ForwardMode`
-  - `jax.jvp`, `jax.jacfwd`, {py:func}`~dyna_jax.doe.run` with `gradients=True`; a forward derivative of the reverse
-    adjoint is refused by JAX (a `custom_vjp` under `jvp`)
+  - `jax.jvp`, `jax.jacfwd`, `doe.run(gradients=True)`
+  - that of the analysis, for each parameter
 * - `"both"`
-  - `DirectAdjoint`
-  - second derivatives (`jax.jacfwd(jax.grad(...))`); needs the number of steps before the solve: refused with central
-    differences and adaptive solvers
+  - second derivatives, `jax.jacfwd(jax.grad(f))`
+  - every step; refused for the central differences and the adaptive solvers
 ```
 
-`BacksolveAdjoint` (the continuous adjoint) is refused: the structural schemes have no adjoint equation of their own,
-and the state holds the forces of the step. The derivative is that of the discrete trajectory, the "discretize, then
-differentiate" adjoint {footcite}`giles2008`. Inside a step, the step matrix is factorized without gradient once per
-step size and the step solves the matrix built again from the leaves, so that {eq}`eq-ad-linear` applies; with
-contact, each implicit step is a static equilibrium differentiated by {eq}`eq-ad-ift` inside the checkpointed
-adjoint. The step of central differences (Irons' bound) and the step sizes of adaptive solvers are under
-`stop_gradient`: the **number of steps carries no derivative**.
+`checkpoints=` sets another number: fewer checkpoints take less memory and more time.
 
-The memory of the default checkpoints is bounded whatever the window: XLA's memory analysis gives 11.7 MiB of
-temporaries for the gradient over $10^3$ and over $10^4$ explicit steps with 447 checkpoints, 1.3 MiB with 10, and
-28.6 MiB over $10^4$ generalized-alpha steps with $\lfloor\sqrt{2\cdot10^4}\rfloor = 141$
-(`tests/test_transient_batches.py::test_the_memory_of_the_gradient_is_bounded_by_the_checkpoints`). Through impacts
-and friction, the gradient of a generalized-alpha window of 100 steps through the first impact of a thrown block
-agrees with central differences of the analysis to $3.1\times10^{-6}$ (modulus), $5.8\times10^{-9}$ (friction
-coefficient) and $2.3\times10^{-6}$ (weights of a neural network correcting the model), within tolerances
-$10^{-5}$, $10^{-8}$, $5\times10^{-5}$
-(`tests/test_transient_batches.py::test_the_gradients_through_impacts_and_friction_in_implicit`).
+**Limits.** The sizes and the number of the steps have no derivative. In a chaotic motion, with many impacts, the
+gradient of the computed trajectory is exact but grows with the length of the window.
 
-**The frequency response** ({doc}`frequency_response`) maps the frequencies by `jax.lax.map` with `jax.checkpoint`
-around each one: the reverse mode factorizes each frequency again rather than keep every factorization (two
-factorizations and two solves per frequency in reverse, one and two in forward).
+The harmonic analysis works frequency by frequency: in reverse, each frequency is factorized again rather than kept.
 
 (th-ad-nonsmooth)=
-## Non-smooth points
+## Contact and other kinks
 
-The discrete solution is only piecewise smooth where the model switches: a contact pair opens or closes, a pair
-sticks or slides. The derivative returned is the derivative of the **final active set**
-(the statuses of the converged solution), a one-sided derivative at a switch:
+A contact force is continuous, but its slope jumps when a pair opens, closes, or starts to slide. Let $\mathcal A$ be
+the states of the pairs at the solution. The derivative returned is
 
 $$
-\frac{\partial\mathbf u}{\partial\boldsymbol\theta}\bigg|_{\mathcal A} = -\mathbf J_{\mathcal A}^{-1}
-\frac{\partial\mathbf R_{\mathcal A}}{\partial\boldsymbol\theta},
+\frac{\partial\mathbf u}{\partial\boldsymbol\theta} = -\mathbf J_{\mathcal A}^{-1}\,
+\frac{\partial\mathbf r_{\mathcal A}}{\partial\boldsymbol\theta} ,
 $$ (eq-ad-active-set)
 
-$\mathcal A$ the set of closed (stuck, sliding) pairs at the root. A pair exactly at $g = 0$
-counts as open (zero force, zero stiffness); a pair exactly on Coulomb's disc counts as sliding; statuses are
-integers without derivative. In the documentation audit of 2026-12-15 (pressed block, penalty), $\partial P/\partial
-z$ was $-1.017\times10^6$ at an approach of $10^{-9}$ and $0$ at a separation of $10^{-9}$: the kink is seen from one
-side at a time. Finite-difference checks therefore keep both ends of the difference in one active set. Other
-non-smooth points: `principal` stresses are differentiable only where the three values are distinct; the von Mises
-stress has a safe square root (a finite gradient everywhere, a kink at a hydrostatic stress); the eigenvector
-derivatives at repeated eigenvalues
-({ref}`th-ad-eigen`).
+the derivative of the problem with these states fixed. It is exact as long as a small change of $\boldsymbol\theta$
+does not change $\mathcal A$. At a change, it is the derivative of one side: a pair exactly at $g = 0$ counts as open,
+a pair exactly at Coulomb's limit as sliding.
+
+**Contact points.** In large sliding, the closest point $\boldsymbol\xi$ is itself the
+solution of an equation, the stationarity of {eq}`eq-ct-closest-point`. With $\boldsymbol\rho(\boldsymbol\xi,
+\boldsymbol x) = \mathbf 0$ this equation and $\mathbf H = \partial\boldsymbol\rho/\partial\boldsymbol\xi$:
+
+$$
+\dd\boldsymbol\xi = -\mathbf H^{-1}\,\frac{\partial\boldsymbol\rho}{\partial\boldsymbol x}\,\dd\boldsymbol x .
+$$ (eq-ct-projection)
+
+On an edge of the facet, only the direction of the edge is free.
+
+**Other kinks.** The principal stresses have no derivative where two of them are equal. The stress of von Mises has one
+everywhere, except at a purely hydrostatic stress, where DynaJAX returns a finite value.
 
 (th-ad-shape)=
 ## Shape derivatives
 
-{py:meth}`~dyna_jax.model.Structure.with_nodes` returns the same structure on new node coordinates $\mathbf X$
-(`[n_nodes, 3]`, or `[n_nodes, 2]` for planar models), recomputing in JAX the gradients of the shape functions and the
-volume weights of every cell, the radii of axisymmetry, the contact geometry (gaps, normals, weights), the load
-geometry (facet areas and normals, nodal volumes) and the lumped masses. Every analysis then differentiates in
-$\mathbf X$, the discrete form of a shape derivative with the mesh moving with the boundary. What stays fixed: the
-contact pairs and their parent coordinates, the arms and weights of connections, the weights and offsets of bonds, the
-directions of cylindrical frames (moved nodes of these are refused when concrete, said at WARNING level when traced),
-and a gap given explicitly (its shape derivative is zero).
+`structure.with_nodes(X)` is the same model on other coordinates $\mathbf X$, with the same cells. The gradients of
+the shape functions, the volumes, the loads and the gaps are computed again in JAX, so that any result is
+differentiable with respect to $\mathbf X$.
+
+**Limits.** The contact pairs keep the facets and the points found at the build. Coordinates that would change the
+coefficients of a connection, of a bond or of a cylindrical frame are refused. Inside `jax.grad` they cannot be
+checked: a WARNING says that the coefficients stay those of the build. A gap given by `gap=` does not depend on the
+shape. The gradient is per node: in a shape optimization, move the nodes by a few smooth parameters, or the mesh
+folds.
+
+:::{admonition} In DynaJAX
+:class: tip
+{py:meth}`~dyna_jax.model.Structure.with_nodes`.
+:::
 
 (th-ad-static)=
-## What is not differentiated
+## Reduced models
 
-```{list-table}
-:header-rows: 1
-:widths: 34 66
-
-* - Input or step
-  - Why, and what to do instead
-* - the mesh, the regions, `Setup.build`, `exchange.read_deck`, the viewer
-  - host NumPy: topology is static; a change builds again
-* - integers and choices: `n_modes`, `steps`, `substeps`, `checkpoints`, `max_steps`, `chunk`, methods, backends
-  - static arguments; a traced value raises JAX's own error
-* - factorizations, preconditioners, $|\mathbf K|$, the default modal shift, the stable step, adaptive step sizes,
-    the candidate search of large sliding
-  - under `stop_gradient` by construction: only the solves and the roots carry derivatives
-* - {py:func}`~dyna_jax.reduction.static_basis`, {py:func}`~dyna_jax.reduction.concatenate_basis`,
-    {py:func}`~dyna_jax.reduction.reduce` of a structure, `modal_analysis(cache=...)`
-  - host steps (NumPy, SciPy): they **raise under a trace** (`jax.jit`, `jax.vmap`, `jax.grad`). The basis carries no
-    derivative, and a reduced model freezes the values of its materials, elements and damping
-    (`dyna_jax.reduction.reduced.FROZEN`). Its live values (loads, friction, gap, penalty, drive) stay
-    differentiable; to differentiate in a modulus, project differentiable matrices,
-    `jax.jacfwd(lambda E: reduce(basis, structure.stiffness({"steel.E": E})))` ({doc}`reduction`)
-```
+The basis is computed outside JAX. {py:func}`~dyna_jax.reduction.static_basis`,
+{py:func}`~dyna_jax.reduction.concatenate_basis`, {py:func}`~dyna_jax.reduction.homotopy_basis` and `reduce` of a
+structure raise an error inside `jax.grad`, `jax.vmap` and `jax.jit`. The analyses of a reduced model are
+differentiable with respect to its live values ({ref}`th-rd-static`).
 
 (th-ad-second)=
 ## Second derivatives
 
-```{list-table}
-:header-rows: 1
-:widths: 40 30 30
-
-* - Analysis
-  - forward over reverse (`jax.hessian`)
-  - reverse over reverse
-* - linear static and load paths without history; Lagrange contact, even with friction along a path
-  - yes
-  - yes (tested)
-* - a load path with friction (penalty or augmented)
-  - yes
-  - fails in JAX's partial evaluation of the scan
-* - eigenvalues, modes (simple), complex modes, harmonic responses
-  - yes (tested)
-  - not tested
-* - transient, generalized-alpha
-  - with `derivatives="both"` only
-  - not tested
-* - transient, central differences or adaptive Diffrax solvers
-  - no (`"both"` refused)
-  - no
-* - `doe.run(gradients=True)`
-  - first order only (`jax.jacfwd`)
-  - no
-```
-
-The safe recipe is `jax.jacfwd(jax.grad(f))`, with `derivatives="both"` for a transient.
-
-:::{admonition} Differentiability
-:class: dj-differentiable
-The per-entry summary of `jax.jit`, `jax.vmap`, `jax.grad`, `jax.jvp` and second derivatives of every public function
-is the table of {doc}`/api/transformations`. A failed transient case with `throw=False` gives NaN values and NaN
-derivatives with its status; with the default `throw=True` it raises.
-:::
+The rules above are JAX functions, so they can be differentiated again. Take the forward mode over the reverse mode,
+`jax.jacfwd(jax.grad(f))`, which is also what `jax.hessian` does. A transient analysis needs `derivatives="both"`. The
+reverse mode over the reverse mode fails on a load path with friction, except with the Lagrange multipliers.
 
 (th-ad-verification)=
-## How derivatives are verified
+## Checking a gradient
 
-Three kinds of checks, each stating its tolerance and measured figure in its docstring:
+**Finite differences.** The central difference of step $h$ has two errors, one that decreases with $h$ and one that
+increases:
 
-1. **Closed-form identities**, exact for the discrete model: homogeneity $E\,\partial\mathbf u/\partial E = -\mathbf
-   u$ of linear elasticity; $\partial\lambda/\partial\rho = -\lambda/\rho$; $E\,\partial P/\partial E = P$ for penalty
-   contact (the penalty scales with $E$); $\sum_c E_c\,\partial w/\partial E_c = -w$ for a field of moduli; full
-   sliding $\partial(Q/P)/\partial\mu = 1$. They hold to $10^{-11}$-$10^{-16}$.
-2. **Forward against reverse** (`jax.jvp` against `jax.grad`, `jax.jacfwd` against `jax.jacrev`): the two
-   transpositions of the same rule agree to round-off.
-3. **Central finite differences** of the whole analysis, step $h$ relative. Their error is bounded by
-   $$
-   \left|\frac{F(\theta + h) - F(\theta - h)}{2h} - F'(\theta)\right| \lesssim \frac{h^2}{6}|F'''| +
-   \frac{\varepsilon_{\text{solver}}\,|F|}{h},
-   $$ (eq-ad-fd)
-   the second term the tolerance of the solver over the step: at `tol=1e-10` and $h = 10^{-4}$ to $10^{-6}$ the
-   agreement cannot pass $10^{-6}$ to $10^{-4}$ of the derivative, so the tests tighten `tol` to $10^{-12}$ or
-   $10^{-13}$ and keep both ends in one active set.
+$$
+\left|\frac{J(\theta + h) - J(\theta - h)}{2h} - J'(\theta)\right| \lesssim \frac{h^2}{6}|J'''| +
+\frac{\varepsilon\,|J|}{h} .
+$$ (eq-ad-fd)
 
-The verification pages ({doc}`/verification/gradients`) collect these checks per analysis.
+$\varepsilon$ is the relative error of $J$: that of the solver, not only the round-off. With the default tolerances, a
+relative step of $10^{-3}$ is a good start. No step gives more than about six digits, so a difference at this level
+does not mean that the gradient is wrong. With contact, both ends must have the same states of the pairs.
 
-## Limits
+**Exact identities.** Some derivatives are known without any computation, from the units. In a linear structure under
+given forces, with one modulus $E_c$ and one density $\rho_c$ per cell, a quantity $J$ proportional to the
+displacement and a frequency $f$ satisfy
 
-* The derivatives are those of the discrete solution at the converged tolerance: a loose tolerance (Newton `tol`,
-  `contact_tol`) is a loose derivative.
-* Non-smooth points give the derivative of the final active set; there is no generalized (Clarke) derivative and no
-  smoothing of the contact laws.
-* Eigenvector derivatives need simple eigenvalues; mode derivatives with Lanczos raise when the computed set holds a
-  repeated pair.
-* No derivative crosses a reduction (the basis is a host step), the topology, an integer or a step count.
-* Reverse over reverse along a path with friction (penalty, augmented) fails; second derivatives of a transient
-  need `derivatives="both"`.
+$$
+\sum_c E_c\frac{\partial J}{\partial E_c} = -J,\qquad
+\sum_c E_c\frac{\partial f}{\partial E_c} = \frac f2,\qquad
+\sum_c \rho_c\frac{\partial f}{\partial\rho_c} = -\frac f2 .
+$$ (eq-ad-euler)
 
-## Implementation and examples
+They hold to the tolerance of the solver. The first one fails as soon as a factor is missing in the objective.
 
-* Files: `dyna_jax/linalg/factorization.py`, `dyna_jax/linalg/dense.py` (solves), `dyna_jax/analysis/static.py`
-  (`_equilibrium`, `_balanced`, the path), `dyna_jax/linalg/eigen.py`,
-  `dyna_jax/linalg/eigen_complex.py`, `dyna_jax/analysis/transient.py` (`_adjoint`),
-  `dyna_jax/integrators/_system.py`, `dyna_jax/model/structure.py` (`with_nodes`), `dyna_jax/linalg/_devices.py`
-  (host callbacks).
-* Public entries: {py:func}`~dyna_jax.analysis.static_analysis`, {py:func}`~dyna_jax.analysis.transient_settings`
-  ({py:data}`~dyna_jax.analysis.DERIVATIVES`), {py:func}`~dyna_jax.analysis.modal_analysis`,
-  {py:func}`~dyna_jax.linalg.factorize`, {py:meth}`~dyna_jax.model.Structure.with_nodes`,
-  {py:func}`~dyna_jax.doe.run`.
-* Examples and guides: {doc}`/getting_started/why_differentiable`,
-  {doc}`/getting_started/first_steps/plot_03_first_gradient`,
-  {doc}`/learn/plot_10_automatic_differentiation`, {doc}`/learn/plot_11_sensitivity_analysis`,
-  {doc}`/user_guide/differentiation`, {doc}`/developer/gradients`, {doc}`/verification/gradients`.
+**Forward against reverse.** For any direction $\dot{\boldsymbol\theta}$, `jax.jvp` and the product of `jax.grad` with
+$\dot{\boldsymbol\theta}$ must agree.
+
+The checks of the library are in {doc}`/verification/gradients`.
+
+(th-ad-sensitivity)=
+## Normalized sensitivities
+
+To compare parameters of different units, use $(\theta_i/J)\,\partial J/\partial\theta_i$: the
+change of $J$ in percent for a change of $\theta_i$ of one percent. For a field, divide the gradient of each cell by
+its volume before drawing it, or the large cells look more important than they are.
 
 ```{footbibliography}
 ```

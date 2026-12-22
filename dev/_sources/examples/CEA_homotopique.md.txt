@@ -1,6 +1,8 @@
 <!-- Written by tools/site/examples.py from examples/usecase/CEA_homotopique.ipynb (run 6b1d53db3094c9aa): edit the notebook. -->
 # Complex eigenvalue analysis of the brake of Sadet et al.: FOM, ROM and ROM + homotopy
 
+{repo}`Notebook on GitHub <examples/usecase/CEA_homotopique.ipynb>` · {download}`Download it <../../../examples/usecase/CEA_homotopique.ipynb>` · {repo}`sadet_brake_coarse.msh <examples/geom_usecase/sadet_brake_coarse.msh>`
+
 The coarse brake of Sadet et al. (MSSP 153, 2021): a cast-iron disc, two pads (a steel back
 plate and an orthotropic sintered lining), 25 bar on the pad backs, the disc turning at
 8.17 rad/s. The mesh is `../geom_usecase/sadet_brake_coarse.msh` (gmsh); its node group
@@ -11,8 +13,6 @@ models: the full model (FOM, Arnoldi on the full tangent), and the tangent proje
 bases built once at the friction of the paper (mu = 0.6): the real modes of the system
 without friction (ROM), and these modes with the perturbed vectors of the homotopy, order 3
 (ROM + homotopy). The branches are then tracked by MAC and compared.
-
-Download the notebook: {download}`examples/usecase/CEA_homotopique.ipynb <../../../examples/usecase/CEA_homotopique.ipynb>`.
 
 ```{code-block} python
 
@@ -503,7 +503,7 @@ of the ROM swaps them. This is why the branches above are tracked by their shape
 
 ## See also
 
-* {doc}`/howto/brake_squeal`
-* {doc}`/howto/reduced_model`
+* {doc}`/analyses/complex_modes`
+* {doc}`/models/reduced_models`
 * {doc}`/theory/eigenproblems`
 * {doc}`/theory/reduction`

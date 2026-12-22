@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Performance &#8212; DynaJAX</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="_static/dynajax.css?v=1d097633" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="_static/documentation_options.js?v=01f34227"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=fd10adb8"></script>
+    <script src="_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'performance';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://sdurain.github.io/dynajax/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://sdurain.github.io/dynajax/dev/performance.html" />
+    <link rel="icon" href="_static/favicon.svg"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Verification" href="verification/index.html" />
+    <link rel="prev" title="Bibliography" href="theory/bibliography.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="dev" />
+    <meta name="docbuild:last-update" content="22 Dec 2026"/>
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs..."
+         aria-label="Search the docs..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo-light.svg" class="logo__image only-light" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+    <img src="_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+  
+  
+    <p class="title logo__title">DynaJAX</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links dj-menu" aria-label="Site navigation">
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="index.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="differentiability.html">Differentiability</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="examples/index.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="examples/01_modal_plate.html">Modes of a plate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/02_static_beam_3d.html">Bending of a 3D beam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/03_harmonic_beam_1d.html">Harmonic response of a beam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/04_contact_hertz.html">Hertz's contact</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/CEA_homotopique.html">Squeal of a disc brake</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/CEA_temporal_comparaison.html">Squeal of a pin-on-disc</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="theory/index.html">Theory</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="theory/finite_elements.html">Finite elements of the continuum</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theory/structural_elements.html">Structural elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theory/constitutive_laws.html">Materials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theory/nonlinear_solvers.html">Static equilibrium</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theory/linear_algebra.html">Linear solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theory/eigenproblems.html">Modes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theory/time_integration.html">Transient dynamics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theory/frequency_response.html">Harmonic response</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theory/contact.html">Contact and friction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theory/reduction.html">Model reduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theory/differentiation.html">Differentiation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theory/inverse_problems.html">Inverse problems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theory/bibliography.html">Bibliography</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Performance</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="verification/index.html">Verification</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="verification/verification.html">Verification: does DynaJAX solve its equations right?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="verification/gradients.html">Verification of the gradients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="verification/validation.html">Validation: does the model describe the real structure?</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="verification/checks/index.html">Checks run at each build</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="verification/checks/plot_01_spatial_convergence.html">Convergence in space: Lamé’s cylinder and the patch test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="verification/checks/plot_02_temporal_convergence.html">Convergence in time: generalized-alpha and central differences</a></li>
+<li class="toctree-l3"><a class="reference internal" href="verification/checks/plot_03_gradient_checks.html">Gradient checks: every analysis against finite differences</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="models/index.html">Models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="models/supports_and_loads.html">Supports and loads</a></li>
+<li class="toctree-l2"><a class="reference internal" href="models/contact.html">Contact</a></li>
+<li class="toctree-l2"><a class="reference internal" href="models/reduced_models.html">Reduced models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="models/matrix_models.html">Matrix models</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="analyses/index.html">Analyses</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="analyses/static.html">Static analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="analyses/modal.html">Modal analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="analyses/complex_modes.html">Complex modes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="analyses/harmonic.html">Harmonic analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="analyses/transient.html">Transient analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="analyses/design_of_experiments.html">Design of experiments</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="materials/index.html">Materials</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="materials/isotropic.html">Isotropic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="materials/orthotropic.html">Orthotropic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="materials/damping.html">Damping</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="elements/index.html">Elements</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="elements/solids.html">Solids</a></li>
+<li class="toctree-l2"><a class="reference internal" href="elements/planar.html">Planar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="elements/shells.html">Shells</a></li>
+<li class="toctree-l2"><a class="reference internal" href="elements/beams_and_trusses.html">Beams and trusses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="elements/springs_and_masses.html">Springs and masses</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="mesh/index.html">Mesh</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="mesh/files.html">Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mesh/results.html">Results and viewer</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="solvers/index.html">Solvers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="solvers/devices.html">CPU and GPU</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="api/index.html">API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="api/model.html">Model: <code class="docutils literal notranslate"><span class="pre">dyna_jax.model</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.model.Assembly.html">Assembly</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.model.Boundary.html">Boundary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.model.ContactState.html">ContactState</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.model.MatrixModel.html">MatrixModel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.model.Mesh.html">Mesh</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.model.Part.html">Part</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.model.PartDefinition.html">PartDefinition</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.model.ProductTree.html">ProductTree</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.model.Setup.html">Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.model.StressState.html">StressState</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.model.Structure.html">Structure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.model.Zone.html">Zone</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="api/analysis.html">Analyses: <code class="docutils literal notranslate"><span class="pre">dyna_jax.analysis</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.analysis.harmonic_analysis.html">harmonic_analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.analysis.harmonic_settings.html">harmonic_settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.analysis.linearize.html">linearize</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.analysis.mac.html">mac</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.analysis.modal_analysis.html">modal_analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.analysis.modal_settings.html">modal_settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.analysis.operating_shapes.html">operating_shapes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.analysis.static_analysis.html">static_analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.analysis.transient_analysis.html">transient_analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.analysis.transient_settings.html">transient_settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.analysis.HarmonicResult.html">HarmonicResult</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.analysis.HarmonicSettings.html">HarmonicSettings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.analysis.LinearizedSystem.html">LinearizedSystem</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.analysis.ModalResult.html">ModalResult</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.analysis.StaticResult.html">StaticResult</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.analysis.TransientResult.html">TransientResult</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.analysis.TransientSettings.html">TransientSettings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.analysis.TransientState.html">TransientState</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="api/reduction.html">Reduction: <code class="docutils literal notranslate"><span class="pre">dyna_jax.reduction</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.reduction.concatenate_basis.html">concatenate_basis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.reduction.homotopy_basis.html">homotopy_basis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.reduction.reduce.html">reduce</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.reduction.static_basis.html">static_basis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.reduction.ReducedModel.html">ReducedModel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.reduction.StaticBasis.html">StaticBasis</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="api/linalg.html">Linear algebra: <code class="docutils literal notranslate"><span class="pre">dyna_jax.linalg</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.linalg.backend_names.html">backend_names</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.linalg.factorize.html">factorize</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.linalg.get_backend.html">get_backend</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.linalg.register_backend.html">register_backend</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.linalg.DenseFactorization.html">DenseFactorization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.linalg.Factorization.html">Factorization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.linalg.Pardiso.html">Pardiso</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.linalg.SparseMatrix.html">SparseMatrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.linalg.SparsePattern.html">SparsePattern</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.linalg.SuperLU.html">SuperLU</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.linalg.FactorizationEvictedError.html">FactorizationEvictedError</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.linalg.SingularMatrixError.html">SingularMatrixError</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="api/assembly.html">Assembly: <code class="docutils literal notranslate"><span class="pre">dyna_jax.assembly</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.assembly.Assembler.html">Assembler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.assembly.DofMap.html">DofMap</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="api/elements.html">Elements: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.elements.reference_element.html">reference_element</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.elements.ReferenceElement.html">ReferenceElement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/modules/dyna_jax.elements.beam.html"><code class="docutils literal notranslate"><span class="pre">beam</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.beam</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/modules/dyna_jax.elements.contact.html"><code class="docutils literal notranslate"><span class="pre">contact</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.contact</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/modules/dyna_jax.elements.discrete.html"><code class="docutils literal notranslate"><span class="pre">discrete</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.discrete</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/modules/dyna_jax.elements.hex20.html"><code class="docutils literal notranslate"><span class="pre">hex20</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.hex20</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/modules/dyna_jax.elements.hex8.html"><code class="docutils literal notranslate"><span class="pre">hex8</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.hex8</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/modules/dyna_jax.elements.materials.html"><code class="docutils literal notranslate"><span class="pre">materials</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.materials</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/modules/dyna_jax.elements.quad4.html"><code class="docutils literal notranslate"><span class="pre">quad4</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.quad4</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/modules/dyna_jax.elements.quad8.html"><code class="docutils literal notranslate"><span class="pre">quad8</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.quad8</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/modules/dyna_jax.elements.segment.html"><code class="docutils literal notranslate"><span class="pre">segment</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.segment</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/modules/dyna_jax.elements.shell.html"><code class="docutils literal notranslate"><span class="pre">shell</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.shell</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/modules/dyna_jax.elements.solid.html"><code class="docutils literal notranslate"><span class="pre">solid</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.solid</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/modules/dyna_jax.elements.surface.html"><code class="docutils literal notranslate"><span class="pre">surface</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.surface</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/modules/dyna_jax.elements.tet10.html"><code class="docutils literal notranslate"><span class="pre">tet10</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.tet10</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/modules/dyna_jax.elements.tet4.html"><code class="docutils literal notranslate"><span class="pre">tet4</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.tet4</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/modules/dyna_jax.elements.tri3.html"><code class="docutils literal notranslate"><span class="pre">tri3</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.tri3</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/modules/dyna_jax.elements.tri6.html"><code class="docutils literal notranslate"><span class="pre">tri6</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.tri6</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="api/exchange.html">Exchange (reading and writing files): <code class="docutils literal notranslate"><span class="pre">dyna_jax.exchange</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.exchange.read_deck.html">read_deck</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.exchange.read_scene.html">read_scene</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.exchange.write_deck.html">write_deck</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.exchange.write_scene.html">write_scene</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.exchange.DeckData.html">DeckData</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.exchange.ElementBlock.html">ElementBlock</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.exchange.Field.html">Field</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.exchange.Scene.html">Scene</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.exchange.UnsupportedCard.html">UnsupportedCard</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="api/doe.html">Design of experiments: <code class="docutils literal notranslate"><span class="pre">dyna_jax.doe</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.doe.export.html">export</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.doe.lhs.html">lhs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.doe.load.html">load</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.doe.run.html">run</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.doe.Design.html">Design</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.doe.LogNormal.html">LogNormal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.doe.Normal.html">Normal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.doe.Results.html">Results</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.doe.Select.html">Select</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.doe.Uniform.html">Uniform</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="api/view.html">Viewer: <code class="docutils literal notranslate"><span class="pre">dyna_jax.view</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.view.figure.html">figure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.view.film.html">film</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.view.mac_figure.html">mac_figure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.view.scene.html">scene</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.view.shot.html">shot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.view.show.html">show</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.view.Style.html">Style</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="api/integrators.html">Integrators (Diffrax): <code class="docutils literal notranslate"><span class="pre">dyna_jax.integrators</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.integrators.CentralDifference.html">CentralDifference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.integrators.GeneralizedAlpha.html">GeneralizedAlpha</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.integrators.PathSteps.html">PathSteps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.integrators.SecondOrderState.html">SecondOrderState</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.integrators.SecondOrderSystem.html">SecondOrderSystem</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/dyna_jax.integrators.StepSolution.html">StepSolution</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="api/transformations.html">JAX transformations of the public entries</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="developer/index.html">Development</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="developer/architecture.html">Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="developer/gradients.html">Implementing gradients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="developer/adding_an_element.html">Adding an element</a></li>
+<li class="toctree-l2"><a class="reference internal" href="developer/adding_a_law.html">Adding a constitutive law</a></li>
+<li class="toctree-l2"><a class="reference internal" href="developer/adding_a_solver.html">Adding a solver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="developer/testing.html">Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="developer/contributing.html">Contributing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="developer/writing_docs.html">Writing the documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="developer/docstrings.html">Docstrings</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Performance</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="performance">
+<h1>Performance<a class="headerlink" href="#performance" title="Link to this heading">#</a></h1>
+<p>How the time and the memory of DynaJAX grow with the size of the model, on four problems, on a CPU and on a GPU. Every
+figure was measured: a size that was not measured is not drawn.</p>
+<section id="what-is-measured">
+<h2>What is measured<a class="headerlink" href="#what-is-measured" title="Link to this heading">#</a></h2>
+<p>The curves add three phases, timed apart:</p>
+<ol class="arabic simple">
+<li><p><strong>Setup</strong>: from the mesh to a <a class="reference internal" href="api/generated/dyna_jax.model.Structure.html#dyna_jax.model.Structure" title="dyna_jax.model.Structure"><code class="xref py py-class docutils literal notranslate"><span class="pre">Structure</span></code></a>, with the numbering of its unknowns and the
+pattern of K and M.</p></li>
+<li><p><strong>Forward</strong>: the analysis, from the values to one number, its assembly included.</p></li>
+<li><p><strong>Backward</strong>: the backward pass alone, which gives the gradient of that number with respect to Young’s modulus of
+<strong>every cell</strong>. It is the function that <code class="docutils literal notranslate"><span class="pre">jax.vjp</span></code> returns, compiled and called by itself.</p></li>
+</ol>
+<p>Each phase is called once, which compiles it, then at least three times: the tables give the <strong>median</strong> of these calls,
+and the <strong>range</strong> (largest minus smallest, forward and backward together) relative to it. <strong>Compilation</strong> is apart, all
+the programs of the three phases together; a process pays it once. The memory is the <strong>peak</strong> at the end of the backward
+pass: the RAM of the whole process (Python and JAX take about 0.6 GB of it, 0.8 GB with a GPU), and on the GPU what JAX
+allocated on the card. Each measure runs in its own process. Both devices take the default solver of the library.</p>
+<!-- table machine -->
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Date</p></td>
+<td><p>2026-12-22</p></td>
+</tr>
+<tr class="row-odd"><td><p>CPU</p></td>
+<td><p>one socket of a workstation: Intel Xeon Gold 5215 &#64; 2.50GHz, 10 cores, 20 threads</p></td>
+</tr>
+<tr class="row-even"><td><p>GPU</p></td>
+<td><p>Tesla V100S-PCIE-32GB, driver 560.35.03</p></td>
+</tr>
+<tr class="row-odd"><td><p>Memory</p></td>
+<td><p>1007 GiB</p></td>
+</tr>
+<tr class="row-even"><td><p>Versions</p></td>
+<td><p>JAX and jaxlib 0.11.2, NumPy 2.5.4, SciPy 1.18.1, Diffrax 0.7.2</p></td>
+</tr>
+<tr class="row-odd"><td><p>Precision</p></td>
+<td><p>float64</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- end -->
+</section>
+<section id="static-analysis-of-a-beam">
+<h2>Static analysis of a beam<a class="headerlink" href="#static-analysis-of-a-beam" title="Link to this heading">#</a></h2>
+<p>A steel beam of 4 m × 1 m × 1 m in hex8 cells, clamped at one end and bent by a force at the other. The number is the
+deflection of its tip. The CPU factorizes K by PARDISO; the GPU solves by a conjugate gradient with Jacobi.</p>
+<p><a class="only-light reference internal" href="_images/static-model-light.png"><img alt="The bent beam, coloured by its displacement" class="only-light" src="_images/static-model-light.png" style="width: 460px;" /></a>
+<a class="only-dark reference internal" href="_images/static-model-dark.png"><img alt="The bent beam, coloured by its displacement" class="only-dark" src="_images/static-model-dark.png" style="width: 460px;" /></a></p>
+<div class="dj-figures docutils">
+<p><img alt="Static analysis, time against the size" class="only-light" src="_images/static-time-light.svg" />
+<img alt="Static analysis, time against the size" class="only-dark" src="_images/static-time-dark.svg" /></p>
+<p><img alt="Static analysis, peak memory against the size" class="only-light" src="_images/static-memory-light.svg" />
+<img alt="Static analysis, peak memory against the size" class="only-dark" src="_images/static-memory-dark.svg" /></p>
+</div>
+<!-- table static -->
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head text-right"><p>Free dofs</p></th>
+<th class="head text-right"><p>Setup</p></th>
+<th class="head text-right"><p>Forward</p></th>
+<th class="head text-right"><p>Backward</p></th>
+<th class="head text-right"><p>Range</p></th>
+<th class="head text-right"><p>Compilation</p></th>
+<th class="head text-right"><p>RAM</p></th>
+<th class="head text-right"><p>GPU memory</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>CPU</p></td>
+<td class="text-right"><p>1 200</p></td>
+<td class="text-right"><p>19.0 ms</p></td>
+<td class="text-right"><p>26.3 ms</p></td>
+<td class="text-right"><p>4.80 ms</p></td>
+<td class="text-right"><p>17 %</p></td>
+<td class="text-right"><p>2.80 s</p></td>
+<td class="text-right"><p>0.96 GB</p></td>
+<td class="text-right"><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p>CPU</p></td>
+<td class="text-right"><p>7 776</p></td>
+<td class="text-right"><p>110 ms</p></td>
+<td class="text-right"><p>133 ms</p></td>
+<td class="text-right"><p>26.9 ms</p></td>
+<td class="text-right"><p>18 %</p></td>
+<td class="text-right"><p>2.77 s</p></td>
+<td class="text-right"><p>1.80 GB</p></td>
+<td class="text-right"><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p>CPU</p></td>
+<td class="text-right"><p>55 488</p></td>
+<td class="text-right"><p>820 ms</p></td>
+<td class="text-right"><p>1.03 s</p></td>
+<td class="text-right"><p>188 ms</p></td>
+<td class="text-right"><p>2 %</p></td>
+<td class="text-right"><p>2.89 s</p></td>
+<td class="text-right"><p>3.44 GB</p></td>
+<td class="text-right"><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p>CPU</p></td>
+<td class="text-right"><p>180 000</p></td>
+<td class="text-right"><p>3.30 s</p></td>
+<td class="text-right"><p>6.07 s</p></td>
+<td class="text-right"><p>667 ms</p></td>
+<td class="text-right"><p>1 %</p></td>
+<td class="text-right"><p>3.29 s</p></td>
+<td class="text-right"><p>8.01 GB</p></td>
+<td class="text-right"><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p>CPU</p></td>
+<td class="text-right"><p>418 176</p></td>
+<td class="text-right"><p>8.34 s</p></td>
+<td class="text-right"><p>23.4 s</p></td>
+<td class="text-right"><p>1.63 s</p></td>
+<td class="text-right"><p>2 %</p></td>
+<td class="text-right"><p>3.23 s</p></td>
+<td class="text-right"><p>17.89 GB</p></td>
+<td class="text-right"><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p>CPU</p></td>
+<td class="text-right"><p>806 880</p></td>
+<td class="text-right"><p>16.3 s</p></td>
+<td class="text-right"><p>80.4 s</p></td>
+<td class="text-right"><p>3.62 s</p></td>
+<td class="text-right"><p>2 %</p></td>
+<td class="text-right"><p>3.95 s</p></td>
+<td class="text-right"><p>35.58 GB</p></td>
+<td class="text-right"><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p>GPU</p></td>
+<td class="text-right"><p>1 200</p></td>
+<td class="text-right"><p>17.4 ms</p></td>
+<td class="text-right"><p>7.07 ms</p></td>
+<td class="text-right"><p>6.17 ms</p></td>
+<td class="text-right"><p>5 %</p></td>
+<td class="text-right"><p>4.53 s</p></td>
+<td class="text-right"><p>1.06 GB</p></td>
+<td class="text-right"><p>0.11 GB</p></td>
+</tr>
+<tr class="row-odd"><td><p>GPU</p></td>
+<td class="text-right"><p>7 776</p></td>
+<td class="text-right"><p>100 ms</p></td>
+<td class="text-right"><p>14.7 ms</p></td>
+<td class="text-right"><p>14.3 ms</p></td>
+<td class="text-right"><p>7 %</p></td>
+<td class="text-right"><p>4.55 s</p></td>
+<td class="text-right"><p>1.10 GB</p></td>
+<td class="text-right"><p>0.21 GB</p></td>
+</tr>
+<tr class="row-even"><td><p>GPU</p></td>
+<td class="text-right"><p>55 488</p></td>
+<td class="text-right"><p>730 ms</p></td>
+<td class="text-right"><p>62.7 ms</p></td>
+<td class="text-right"><p>57.3 ms</p></td>
+<td class="text-right"><p>7 %</p></td>
+<td class="text-right"><p>4.80 s</p></td>
+<td class="text-right"><p>1.68 GB</p></td>
+<td class="text-right"><p>1.13 GB</p></td>
+</tr>
+<tr class="row-odd"><td><p>GPU</p></td>
+<td class="text-right"><p>180 000</p></td>
+<td class="text-right"><p>2.77 s</p></td>
+<td class="text-right"><p>234 ms</p></td>
+<td class="text-right"><p>216 ms</p></td>
+<td class="text-right"><p>3 %</p></td>
+<td class="text-right"><p>5.86 s</p></td>
+<td class="text-right"><p>3.17 GB</p></td>
+<td class="text-right"><p>3.65 GB</p></td>
+</tr>
+<tr class="row-even"><td><p>GPU</p></td>
+<td class="text-right"><p>418 176</p></td>
+<td class="text-right"><p>6.80 s</p></td>
+<td class="text-right"><p>645 ms</p></td>
+<td class="text-right"><p>582 ms</p></td>
+<td class="text-right"><p>0 %</p></td>
+<td class="text-right"><p>5.52 s</p></td>
+<td class="text-right"><p>6.05 GB</p></td>
+<td class="text-right"><p>7.78 GB</p></td>
+</tr>
+<tr class="row-odd"><td><p>GPU</p></td>
+<td class="text-right"><p>806 880</p></td>
+<td class="text-right"><p>13.3 s</p></td>
+<td class="text-right"><p>1.57 s</p></td>
+<td class="text-right"><p>1.36 s</p></td>
+<td class="text-right"><p>0 %</p></td>
+<td class="text-right"><p>6.29 s</p></td>
+<td class="text-right"><p>10.80 GB</p></td>
+<td class="text-right"><p>16.16 GB</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>CPU: the measure of 1 382 976 free dofs, each phase called four times at least, exceeded its budget of 900 s.
+GPU: 1 382 976 free dofs ran out of GPU memory in the backward phase.</p>
+<!-- end -->
+<ul class="simple">
+<li><p>The GPU is faster at every size, 6.2 times at 806 880 free dofs. Its forward analysis is 51 times faster there;
+what remains is the setup, done on the host for both devices: 82 % of the total of the GPU.</p></li>
+<li><p>On the CPU the backward pass costs 5 % of the forward one at 806 880 free dofs: it solves once more with the factors
+of the forward pass. The conjugate gradient keeps no factors, and its backward pass costs about as much as its
+forward one.</p></li>
+<li><p>At 806 880 free dofs the process holds 36 GB of RAM on the CPU; on the GPU, 16 GB of the card.</p></li>
+</ul>
+</section>
+<section id="ten-modes-of-a-beam">
+<h2>Ten modes of a beam<a class="headerlink" href="#ten-modes-of-a-beam" title="Link to this heading">#</a></h2>
+<p>The same beam without its force: its ten first modes, K and M assembled each time. The number is the sum of the ten
+frequencies. The CPU takes Lanczos (ARPACK) on a PARDISO factorization, the GPU LOBPCG with Jacobi.</p>
+<p><a class="only-light reference internal" href="_images/modal-model-light.png"><img alt="The second bending mode of the beam" class="only-light" src="_images/modal-model-light.png" style="width: 460px;" /></a>
+<a class="only-dark reference internal" href="_images/modal-model-dark.png"><img alt="The second bending mode of the beam" class="only-dark" src="_images/modal-model-dark.png" style="width: 460px;" /></a></p>
+<div class="dj-figures docutils">
+<p><img alt="Ten modes, time against the size" class="only-light" src="_images/modal-time-light.svg" />
+<img alt="Ten modes, time against the size" class="only-dark" src="_images/modal-time-dark.svg" /></p>
+<p><img alt="Ten modes, peak memory against the size" class="only-light" src="_images/modal-memory-light.svg" />
+<img alt="Ten modes, peak memory against the size" class="only-dark" src="_images/modal-memory-dark.svg" /></p>
+</div>
+<!-- table modal -->
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head text-right"><p>Free dofs</p></th>
+<th class="head text-right"><p>Setup</p></th>
+<th class="head text-right"><p>Forward</p></th>
+<th class="head text-right"><p>Backward</p></th>
+<th class="head text-right"><p>Range</p></th>
+<th class="head text-right"><p>Compilation</p></th>
+<th class="head text-right"><p>RAM</p></th>
+<th class="head text-right"><p>GPU memory</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>CPU</p></td>
+<td class="text-right"><p>1 200</p></td>
+<td class="text-right"><p>18.8 ms</p></td>
+<td class="text-right"><p>55.2 ms</p></td>
+<td class="text-right"><p>4.18 ms</p></td>
+<td class="text-right"><p>12 %</p></td>
+<td class="text-right"><p>1.58 s</p></td>
+<td class="text-right"><p>0.94 GB</p></td>
+<td class="text-right"><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p>CPU</p></td>
+<td class="text-right"><p>7 776</p></td>
+<td class="text-right"><p>99.5 ms</p></td>
+<td class="text-right"><p>459 ms</p></td>
+<td class="text-right"><p>54.3 ms</p></td>
+<td class="text-right"><p>7 %</p></td>
+<td class="text-right"><p>1.63 s</p></td>
+<td class="text-right"><p>1.56 GB</p></td>
+<td class="text-right"><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p>CPU</p></td>
+<td class="text-right"><p>55 488</p></td>
+<td class="text-right"><p>832 ms</p></td>
+<td class="text-right"><p>4.22 s</p></td>
+<td class="text-right"><p>256 ms</p></td>
+<td class="text-right"><p>3 %</p></td>
+<td class="text-right"><p>1.75 s</p></td>
+<td class="text-right"><p>4.58 GB</p></td>
+<td class="text-right"><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p>CPU</p></td>
+<td class="text-right"><p>180 000</p></td>
+<td class="text-right"><p>3.31 s</p></td>
+<td class="text-right"><p>20.3 s</p></td>
+<td class="text-right"><p>704 ms</p></td>
+<td class="text-right"><p>2 %</p></td>
+<td class="text-right"><p>2.21 s</p></td>
+<td class="text-right"><p>8.23 GB</p></td>
+<td class="text-right"><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p>CPU</p></td>
+<td class="text-right"><p>418 176</p></td>
+<td class="text-right"><p>8.36 s</p></td>
+<td class="text-right"><p>63.9 s</p></td>
+<td class="text-right"><p>1.57 s</p></td>
+<td class="text-right"><p>2 %</p></td>
+<td class="text-right"><p>2.16 s</p></td>
+<td class="text-right"><p>19.03 GB</p></td>
+<td class="text-right"><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p>GPU</p></td>
+<td class="text-right"><p>1 200</p></td>
+<td class="text-right"><p>17.4 ms</p></td>
+<td class="text-right"><p>203 ms</p></td>
+<td class="text-right"><p>0.15 ms</p></td>
+<td class="text-right"><p>2 %</p></td>
+<td class="text-right"><p>4.24 s</p></td>
+<td class="text-right"><p>1.15 GB</p></td>
+<td class="text-right"><p>0.11 GB</p></td>
+</tr>
+<tr class="row-even"><td><p>GPU</p></td>
+<td class="text-right"><p>7 776</p></td>
+<td class="text-right"><p>100 ms</p></td>
+<td class="text-right"><p>865 ms</p></td>
+<td class="text-right"><p>0.54 ms</p></td>
+<td class="text-right"><p>8 %</p></td>
+<td class="text-right"><p>4.26 s</p></td>
+<td class="text-right"><p>1.18 GB</p></td>
+<td class="text-right"><p>0.22 GB</p></td>
+</tr>
+<tr class="row-odd"><td><p>GPU</p></td>
+<td class="text-right"><p>55 488</p></td>
+<td class="text-right"><p>727 ms</p></td>
+<td class="text-right"><p>6.96 s</p></td>
+<td class="text-right"><p>3.27 ms</p></td>
+<td class="text-right"><p>2 %</p></td>
+<td class="text-right"><p>4.43 s</p></td>
+<td class="text-right"><p>1.68 GB</p></td>
+<td class="text-right"><p>1.09 GB</p></td>
+</tr>
+<tr class="row-even"><td><p>GPU</p></td>
+<td class="text-right"><p>180 000</p></td>
+<td class="text-right"><p>2.70 s</p></td>
+<td class="text-right"><p>13.2 s</p></td>
+<td class="text-right"><p>10.5 ms</p></td>
+<td class="text-right"><p>10 %</p></td>
+<td class="text-right"><p>5.32 s</p></td>
+<td class="text-right"><p>3.17 GB</p></td>
+<td class="text-right"><p>3.36 GB</p></td>
+</tr>
+<tr class="row-odd"><td><p>GPU</p></td>
+<td class="text-right"><p>418 176</p></td>
+<td class="text-right"><p>6.81 s</p></td>
+<td class="text-right"><p>37.4 s</p></td>
+<td class="text-right"><p>23.2 ms</p></td>
+<td class="text-right"><p>3 %</p></td>
+<td class="text-right"><p>5.09 s</p></td>
+<td class="text-right"><p>6.05 GB</p></td>
+<td class="text-right"><p>7.03 GB</p></td>
+</tr>
+<tr class="row-even"><td><p>GPU</p></td>
+<td class="text-right"><p>806 880</p></td>
+<td class="text-right"><p>13.2 s</p></td>
+<td class="text-right"><p>81.3 s</p></td>
+<td class="text-right"><p>47.1 ms</p></td>
+<td class="text-right"><p>2 %</p></td>
+<td class="text-right"><p>5.95 s</p></td>
+<td class="text-right"><p>10.81 GB</p></td>
+<td class="text-right"><p>13.51 GB</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>CPU: the measure of 806 880 free dofs, each phase called four times at least, exceeded its budget of 900 s.
+GPU: 1 382 976 free dofs ran out of GPU memory in the recorded forward phase.</p>
+<!-- end -->
+<ul class="simple">
+<li><p>Up to 105 840 free dofs the CPU is faster: LOBPCG iterates where Lanczos works on a factorization, and at 1 200
+free dofs the GPU takes 2.8 times as long. From 180 000 free dofs on, the GPU is faster, 1.7 times at 418 176 free
+dofs, and it reaches 806 880 free dofs in 95 s, where the CPU exceeds the budget.</p></li>
+<li><p>The backward pass is almost free: the derivative of a frequency is a product of its mode with the derivatives of K
+and M, cell by cell, without a solve. It takes 2 % of the forward pass on the CPU at 418 176 free dofs, 47 ms on the
+GPU at 806 880.</p></li>
+</ul>
+</section>
+<section id="implicit-transient-of-a-beam">
+<h2>Implicit transient of a beam<a class="headerlink" href="#implicit-transient-of-a-beam" title="Link to this heading">#</a></h2>
+<p>The beam starts from rest when the force is applied, and 50 steps of generalized-alpha follow it for 20 ms. The number
+is the last deflection of the tip. The CPU factorizes the matrix of the step once for all the steps; the GPU runs a
+conjugate gradient with Jacobi at every step.</p>
+<p><a class="only-light reference internal" href="_images/transient-model-light.png"><img alt="The beam at 4.8 ms, coloured by its speed" class="only-light" src="_images/transient-model-light.png" style="width: 460px;" /></a>
+<a class="only-dark reference internal" href="_images/transient-model-dark.png"><img alt="The beam at 4.8 ms, coloured by its speed" class="only-dark" src="_images/transient-model-dark.png" style="width: 460px;" /></a></p>
+<div class="dj-figures docutils">
+<p><img alt="Implicit transient, time against the size" class="only-light" src="_images/transient-time-light.svg" />
+<img alt="Implicit transient, time against the size" class="only-dark" src="_images/transient-time-dark.svg" /></p>
+<p><img alt="Implicit transient, peak memory against the size" class="only-light" src="_images/transient-memory-light.svg" />
+<img alt="Implicit transient, peak memory against the size" class="only-dark" src="_images/transient-memory-dark.svg" /></p>
+</div>
+<!-- table transient -->
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head text-right"><p>Free dofs</p></th>
+<th class="head text-right"><p>Setup</p></th>
+<th class="head text-right"><p>Forward</p></th>
+<th class="head text-right"><p>Backward</p></th>
+<th class="head text-right"><p>Range</p></th>
+<th class="head text-right"><p>Compilation</p></th>
+<th class="head text-right"><p>RAM</p></th>
+<th class="head text-right"><p>GPU memory</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>CPU</p></td>
+<td class="text-right"><p>1 200</p></td>
+<td class="text-right"><p>18.9 ms</p></td>
+<td class="text-right"><p>169 ms</p></td>
+<td class="text-right"><p>409 ms</p></td>
+<td class="text-right"><p>6 %</p></td>
+<td class="text-right"><p>8.38 s</p></td>
+<td class="text-right"><p>1.09 GB</p></td>
+<td class="text-right"><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p>CPU</p></td>
+<td class="text-right"><p>7 776</p></td>
+<td class="text-right"><p>101 ms</p></td>
+<td class="text-right"><p>1.05 s</p></td>
+<td class="text-right"><p>2.50 s</p></td>
+<td class="text-right"><p>1 %</p></td>
+<td class="text-right"><p>8.30 s</p></td>
+<td class="text-right"><p>1.78 GB</p></td>
+<td class="text-right"><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p>CPU</p></td>
+<td class="text-right"><p>55 488</p></td>
+<td class="text-right"><p>846 ms</p></td>
+<td class="text-right"><p>6.46 s</p></td>
+<td class="text-right"><p>15.9 s</p></td>
+<td class="text-right"><p>1 %</p></td>
+<td class="text-right"><p>8.56 s</p></td>
+<td class="text-right"><p>8.50 GB</p></td>
+<td class="text-right"><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p>CPU</p></td>
+<td class="text-right"><p>180 000</p></td>
+<td class="text-right"><p>3.30 s</p></td>
+<td class="text-right"><p>25.7 s</p></td>
+<td class="text-right"><p>139 s</p></td>
+<td class="text-right"><p>1 %</p></td>
+<td class="text-right"><p>8.99 s</p></td>
+<td class="text-right"><p>27.48 GB</p></td>
+<td class="text-right"><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p>GPU</p></td>
+<td class="text-right"><p>1 200</p></td>
+<td class="text-right"><p>17.3 ms</p></td>
+<td class="text-right"><p>198 ms</p></td>
+<td class="text-right"><p>551 ms</p></td>
+<td class="text-right"><p>1 %</p></td>
+<td class="text-right"><p>12.3 s</p></td>
+<td class="text-right"><p>1.19 GB</p></td>
+<td class="text-right"><p>0.11 GB</p></td>
+</tr>
+<tr class="row-odd"><td><p>GPU</p></td>
+<td class="text-right"><p>7 776</p></td>
+<td class="text-right"><p>95.1 ms</p></td>
+<td class="text-right"><p>524 ms</p></td>
+<td class="text-right"><p>1.46 s</p></td>
+<td class="text-right"><p>0 %</p></td>
+<td class="text-right"><p>12.2 s</p></td>
+<td class="text-right"><p>1.22 GB</p></td>
+<td class="text-right"><p>0.19 GB</p></td>
+</tr>
+<tr class="row-even"><td><p>GPU</p></td>
+<td class="text-right"><p>55 488</p></td>
+<td class="text-right"><p>736 ms</p></td>
+<td class="text-right"><p>2.11 s</p></td>
+<td class="text-right"><p>5.69 s</p></td>
+<td class="text-right"><p>0 %</p></td>
+<td class="text-right"><p>13.1 s</p></td>
+<td class="text-right"><p>1.69 GB</p></td>
+<td class="text-right"><p>1.08 GB</p></td>
+</tr>
+<tr class="row-odd"><td><p>GPU</p></td>
+<td class="text-right"><p>180 000</p></td>
+<td class="text-right"><p>2.77 s</p></td>
+<td class="text-right"><p>7.92 s</p></td>
+<td class="text-right"><p>21.4 s</p></td>
+<td class="text-right"><p>0 %</p></td>
+<td class="text-right"><p>14.9 s</p></td>
+<td class="text-right"><p>3.17 GB</p></td>
+<td class="text-right"><p>3.39 GB</p></td>
+</tr>
+<tr class="row-even"><td><p>GPU</p></td>
+<td class="text-right"><p>418 176</p></td>
+<td class="text-right"><p>6.89 s</p></td>
+<td class="text-right"><p>21.6 s</p></td>
+<td class="text-right"><p>58.7 s</p></td>
+<td class="text-right"><p>0 %</p></td>
+<td class="text-right"><p>14.7 s</p></td>
+<td class="text-right"><p>5.92 GB</p></td>
+<td class="text-right"><p>7.63 GB</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>CPU: the measure of 418 176 free dofs, each phase called four times at least, exceeded its budget of 900 s.
+GPU: the measure of 806 880 free dofs, each phase called four times at least, exceeded its budget of 900 s.</p>
+<!-- end -->
+<ul class="simple">
+<li><p>The backward pass runs the 50 steps backwards and computes the forward ones again from checkpoints: 3.4 times
+the forward pass on the CPU at 105 840 free dofs, 2.7 times on the GPU.</p></li>
+<li><p>At 1 200 free dofs the CPU is faster, 597 ms against 766 ms. From 3 528 free dofs on, the GPU is faster, 3.7 times at
+105 840 free dofs; it goes to 418 176 free dofs, the CPU to 180 000.</p></li>
+<li><p>The factorization of cuDSS makes the GPU faster still (next section).</p></li>
+</ul>
+</section>
+<section id="frictional-contact-of-a-block">
+<h2>Frictional contact of a block<a class="headerlink" href="#frictional-contact-of-a-block" title="Link to this heading">#</a></h2>
+<p>A polymer block of 1 mm × 1 mm × 0.5 mm, pressed by 1 µm on a rigid plane with a friction of 0.3: its centre sticks, its
+edges slide. The number is the force of the press. A damped Newton solves the contact, each step by the solver of the
+static analysis.</p>
+<p><a class="only-light reference internal" href="_images/contact-model-light.png"><img alt="The face in contact, turned upwards, coloured by its slip" class="only-light" src="_images/contact-model-light.png" style="width: 460px;" /></a>
+<a class="only-dark reference internal" href="_images/contact-model-dark.png"><img alt="The face in contact, turned upwards, coloured by its slip" class="only-dark" src="_images/contact-model-dark.png" style="width: 460px;" /></a></p>
+<div class="dj-figures docutils">
+<p><img alt="Frictional contact, time against the size" class="only-light" src="_images/contact-time-light.svg" />
+<img alt="Frictional contact, time against the size" class="only-dark" src="_images/contact-time-dark.svg" /></p>
+<p><img alt="Frictional contact, peak memory against the size" class="only-light" src="_images/contact-memory-light.svg" />
+<img alt="Frictional contact, peak memory against the size" class="only-dark" src="_images/contact-memory-dark.svg" /></p>
+</div>
+<!-- table contact -->
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head text-right"><p>Free dofs</p></th>
+<th class="head text-right"><p>Setup</p></th>
+<th class="head text-right"><p>Forward</p></th>
+<th class="head text-right"><p>Backward</p></th>
+<th class="head text-right"><p>Range</p></th>
+<th class="head text-right"><p>Compilation</p></th>
+<th class="head text-right"><p>RAM</p></th>
+<th class="head text-right"><p>GPU memory</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>CPU</p></td>
+<td class="text-right"><p>972</p></td>
+<td class="text-right"><p>27.8 ms</p></td>
+<td class="text-right"><p>104 ms</p></td>
+<td class="text-right"><p>8.22 ms</p></td>
+<td class="text-right"><p>14 %</p></td>
+<td class="text-right"><p>7.86 s</p></td>
+<td class="text-right"><p>1.08 GB</p></td>
+<td class="text-right"><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p>CPU</p></td>
+<td class="text-right"><p>6 936</p></td>
+<td class="text-right"><p>134 ms</p></td>
+<td class="text-right"><p>717 ms</p></td>
+<td class="text-right"><p>50.7 ms</p></td>
+<td class="text-right"><p>9 %</p></td>
+<td class="text-right"><p>8.81 s</p></td>
+<td class="text-right"><p>1.64 GB</p></td>
+<td class="text-right"><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p>CPU</p></td>
+<td class="text-right"><p>52 272</p></td>
+<td class="text-right"><p>961 ms</p></td>
+<td class="text-right"><p>82.7 s</p></td>
+<td class="text-right"><p>17.6 s</p></td>
+<td class="text-right"><p>0 %</p></td>
+<td class="text-right"><p>10.0 s</p></td>
+<td class="text-right"><p>3.63 GB</p></td>
+<td class="text-right"><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p>GPU</p></td>
+<td class="text-right"><p>972</p></td>
+<td class="text-right"><p>39.3 ms</p></td>
+<td class="text-right"><p>22.4 ms</p></td>
+<td class="text-right"><p>3.22 ms</p></td>
+<td class="text-right"><p>18 %</p></td>
+<td class="text-right"><p>19.4 s</p></td>
+<td class="text-right"><p>1.33 GB</p></td>
+<td class="text-right"><p>0.11 GB</p></td>
+</tr>
+<tr class="row-even"><td><p>GPU</p></td>
+<td class="text-right"><p>6 936</p></td>
+<td class="text-right"><p>136 ms</p></td>
+<td class="text-right"><p>86.9 ms</p></td>
+<td class="text-right"><p>11.8 ms</p></td>
+<td class="text-right"><p>20 %</p></td>
+<td class="text-right"><p>19.7 s</p></td>
+<td class="text-right"><p>1.37 GB</p></td>
+<td class="text-right"><p>0.23 GB</p></td>
+</tr>
+<tr class="row-odd"><td><p>GPU</p></td>
+<td class="text-right"><p>52 272</p></td>
+<td class="text-right"><p>889 ms</p></td>
+<td class="text-right"><p>315 ms</p></td>
+<td class="text-right"><p>159 ms</p></td>
+<td class="text-right"><p>11 %</p></td>
+<td class="text-right"><p>18.2 s</p></td>
+<td class="text-right"><p>1.70 GB</p></td>
+<td class="text-right"><p>1.22 GB</p></td>
+</tr>
+<tr class="row-even"><td><p>GPU</p></td>
+<td class="text-right"><p>172 872</p></td>
+<td class="text-right"><p>3.28 s</p></td>
+<td class="text-right"><p>1.29 s</p></td>
+<td class="text-right"><p>602 ms</p></td>
+<td class="text-right"><p>8 %</p></td>
+<td class="text-right"><p>20.3 s</p></td>
+<td class="text-right"><p>3.18 GB</p></td>
+<td class="text-right"><p>4.03 GB</p></td>
+</tr>
+<tr class="row-odd"><td><p>GPU</p></td>
+<td class="text-right"><p>405 600</p></td>
+<td class="text-right"><p>8.40 s</p></td>
+<td class="text-right"><p>3.64 s</p></td>
+<td class="text-right"><p>1.78 s</p></td>
+<td class="text-right"><p>5 %</p></td>
+<td class="text-right"><p>20.0 s</p></td>
+<td class="text-right"><p>6.05 GB</p></td>
+<td class="text-right"><p>8.64 GB</p></td>
+</tr>
+<tr class="row-even"><td><p>GPU</p></td>
+<td class="text-right"><p>787 320</p></td>
+<td class="text-right"><p>16.2 s</p></td>
+<td class="text-right"><p>8.84 s</p></td>
+<td class="text-right"><p>4.41 s</p></td>
+<td class="text-right"><p>8 %</p></td>
+<td class="text-right"><p>21.1 s</p></td>
+<td class="text-right"><p>10.79 GB</p></td>
+<td class="text-right"><p>17.72 GB</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>CPU: the measure of 100 860 free dofs, each phase called four times at least, exceeded its budget of 900 s.
+GPU: 1 354 896 free dofs ran out of GPU memory in the recorded forward phase.</p>
+<!-- end -->
+<ul class="simple">
+<li><p>On the CPU the forward pass grows 38 times between 6 936 and 22 500 free dofs, with 7 then 8 Newton iterations.
+Beyond 1 024 contact dofs (here 867, then 1 875) the library gives up the exact solve of the contact dofs by
+Woodbury’s formula: BiCGStab iterates, preconditioned by the factorization of K alone.</p></li>
+<li><p>The GPU solves by BiCGStab with Jacobi at every size and does not meet that step: 74 times faster than the CPU at
+52 272 free dofs, it reaches 787 320 free dofs in 29.4 s.</p></li>
+<li><p>The compilation takes 18 to 21 s on the GPU, about twice that of the CPU: for one call on a small model it outweighs
+the analysis.</p></li>
+</ul>
+</section>
+<section id="factorization-instead-of-iterations-on-the-gpu">
+<h2>Factorization instead of iterations on the GPU<a class="headerlink" href="#factorization-instead-of-iterations-on-the-gpu" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">preconditioner=&quot;factorization&quot;</span></code> takes NVIDIA’s cuDSS on the GPU instead of the conjugate gradient. Forward and backward
+together, same campaign:</p>
+<!-- table direct -->
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Problem</p></th>
+<th class="head text-right"><p>Free dofs</p></th>
+<th class="head text-right"><p>Conjugate gradient (default)</p></th>
+<th class="head text-right"><p>Factorization (cuDSS)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Static</p></td>
+<td class="text-right"><p>1 200</p></td>
+<td class="text-right"><p>13.2 ms</p></td>
+<td class="text-right"><p>13.8 ms</p></td>
+</tr>
+<tr class="row-odd"><td><p>Static</p></td>
+<td class="text-right"><p>7 776</p></td>
+<td class="text-right"><p>29.0 ms</p></td>
+<td class="text-right"><p>30.8 ms</p></td>
+</tr>
+<tr class="row-even"><td><p>Static</p></td>
+<td class="text-right"><p>55 488</p></td>
+<td class="text-right"><p>120 ms</p></td>
+<td class="text-right"><p>185 ms</p></td>
+</tr>
+<tr class="row-odd"><td><p>Static</p></td>
+<td class="text-right"><p>180 000</p></td>
+<td class="text-right"><p>451 ms</p></td>
+<td class="text-right"><p>788 ms</p></td>
+</tr>
+<tr class="row-even"><td><p>Static</p></td>
+<td class="text-right"><p>418 176</p></td>
+<td class="text-right"><p>1.23 s</p></td>
+<td class="text-right"><p>not reached</p></td>
+</tr>
+<tr class="row-odd"><td><p>Transient</p></td>
+<td class="text-right"><p>1 200</p></td>
+<td class="text-right"><p>749 ms</p></td>
+<td class="text-right"><p>162 ms</p></td>
+</tr>
+<tr class="row-even"><td><p>Transient</p></td>
+<td class="text-right"><p>7 776</p></td>
+<td class="text-right"><p>1.98 s</p></td>
+<td class="text-right"><p>319 ms</p></td>
+</tr>
+<tr class="row-odd"><td><p>Transient</p></td>
+<td class="text-right"><p>55 488</p></td>
+<td class="text-right"><p>7.79 s</p></td>
+<td class="text-right"><p>1.18 s</p></td>
+</tr>
+<tr class="row-even"><td><p>Transient</p></td>
+<td class="text-right"><p>180 000</p></td>
+<td class="text-right"><p>29.3 s</p></td>
+<td class="text-right"><p>8.74 s ¹</p></td>
+</tr>
+<tr class="row-odd"><td><p>Transient</p></td>
+<td class="text-right"><p>418 176</p></td>
+<td class="text-right"><p>80.3 s</p></td>
+<td class="text-right"><p>not reached</p></td>
+</tr>
+<tr class="row-even"><td><p>Contact</p></td>
+<td class="text-right"><p>972</p></td>
+<td class="text-right"><p>25.6 ms</p></td>
+<td class="text-right"><p>22.2 ms</p></td>
+</tr>
+<tr class="row-odd"><td><p>Contact</p></td>
+<td class="text-right"><p>6 936</p></td>
+<td class="text-right"><p>98.7 ms</p></td>
+<td class="text-right"><p>86.1 ms</p></td>
+</tr>
+<tr class="row-even"><td><p>Contact</p></td>
+<td class="text-right"><p>52 272</p></td>
+<td class="text-right"><p>475 ms</p></td>
+<td class="text-right"><p>3.26 s</p></td>
+</tr>
+<tr class="row-odd"><td><p>Contact</p></td>
+<td class="text-right"><p>172 872</p></td>
+<td class="text-right"><p>1.89 s</p></td>
+<td class="text-right"><p>13.9 s</p></td>
+</tr>
+<tr class="row-even"><td><p>Contact</p></td>
+<td class="text-right"><p>405 600</p></td>
+<td class="text-right"><p>5.42 s</p></td>
+<td class="text-right"><p>not reached</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>¹ <code class="docutils literal notranslate"><span class="pre">jax.value_and_grad</span></code> in one call, minus the forward analysis: there the backward pass alone
+loses the factors of its forward pass (the factors of both exceed the store of the card).</p>
+<p>Static by cuDSS: at 418 176 free dofs its factors need 5.78 GiB, beyond the 4.00 GiB of <code class="docutils literal notranslate"><span class="pre">dj.linalg.STORE</span></code>.
+Transient by cuDSS: at 418 176 free dofs its factors need 5.78 GiB, beyond the 4.00 GiB of <code class="docutils literal notranslate"><span class="pre">dj.linalg.STORE</span></code>.
+Contact by cuDSS: at 405 600 free dofs its factors need 6.28 GiB, beyond the 4.00 GiB of <code class="docutils literal notranslate"><span class="pre">dj.linalg.STORE</span></code>.</p>
+<!-- end -->
+<ul class="simple">
+<li><p>cuDSS pays off in the transient, where one factorization serves the 50 steps: 6.6 times faster than the conjugate
+gradient at 55 488 free dofs.</p></li>
+<li><p>For one static solve the conjugate gradient is as fast at the small sizes, 1.7 times faster at 180 000 free dofs,
+and it goes further: there the factors of cuDSS fill the store of the card (4 GiB by default) at 418 176 free dofs.</p></li>
+<li><p>In the contact, beyond 1 024 contact dofs, cuDSS only preconditions BiCGStab, as on the CPU: 6.9 times slower than
+the conjugate gradient at 52 272 free dofs.</p></li>
+</ul>
+</section>
+<section id="reproduce-the-measures">
+<h2>Reproduce the measures<a class="headerlink" href="#reproduce-the-measures" title="Link to this heading">#</a></h2>
+<p>From the root of a clone, on a quiet machine:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>bench/suite.py<span class="w"> </span>--cases<span class="w"> </span>scaling_static,scaling_modal,scaling_transient,scaling_contact<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--calm<span class="w"> </span>--budget<span class="w"> </span><span class="m">900</span><span class="w"> </span>--out<span class="w"> </span>bench/results/scaling/&lt;date&gt;_&lt;commit&gt;.json
+python<span class="w"> </span>tools/site/performance_figures.py<span class="w">          </span><span class="c1"># the curves and the tables of this page, from the latest campaign</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">--devices</span> <span class="pre">cpu</span></code> leaves the GPU out, <code class="docutils literal notranslate"><span class="pre">--sizes</span> <span class="pre">4,8</span></code> takes two sizes. The suite holds the measures on one socket, waits for
+a quiet socket and GPU before each of them, and notes the load. It stops a curve at the first size that exceeds the
+budget of the measure (all its calls included) or the memory, and writes the reason in the file.</p>
+<p>Each measure is checked: the gradient against Euler’s theorem (the deflection goes as 1/E, the frequencies as the square
+root of E, the force of the press as E) or against finite differences for the transient, within 10⁻⁵.</p>
+<!-- table repeat -->
+<p>The same sizes measured again, 2026-12-22:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Problem</p></th>
+<th class="head"><p>Device</p></th>
+<th class="head"><p>Free dofs</p></th>
+<th class="head text-right"><p>Largest gap of the total</p></th>
+<th class="head text-right"><p>Largest gap of the value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Static</p></td>
+<td><p>CPU</p></td>
+<td><p>1 200, 7 776, 24 336, 55 488</p></td>
+<td class="text-right"><p>4 %</p></td>
+<td class="text-right"><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>Static</p></td>
+<td><p>GPU</p></td>
+<td><p>1 200, 7 776, 24 336, 55 488</p></td>
+<td class="text-right"><p>4 %</p></td>
+<td class="text-right"><p>1.4e-13</p></td>
+</tr>
+<tr class="row-even"><td><p>Modal</p></td>
+<td><p>CPU</p></td>
+<td><p>1 200, 7 776, 24 336, 55 488</p></td>
+<td class="text-right"><p>3 %</p></td>
+<td class="text-right"><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>Modal</p></td>
+<td><p>GPU</p></td>
+<td><p>1 200, 7 776, 24 336, 55 488</p></td>
+<td class="text-right"><p>1 %</p></td>
+<td class="text-right"><p>6.0e-12</p></td>
+</tr>
+<tr class="row-even"><td><p>Transient</p></td>
+<td><p>CPU</p></td>
+<td><p>1 200, 7 776, 24 336, 55 488</p></td>
+<td class="text-right"><p>2 %</p></td>
+<td class="text-right"><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>Transient</p></td>
+<td><p>GPU</p></td>
+<td><p>1 200, 7 776, 24 336, 55 488</p></td>
+<td class="text-right"><p>1 %</p></td>
+<td class="text-right"><p>1.8e-12</p></td>
+</tr>
+<tr class="row-even"><td><p>Contact</p></td>
+<td><p>CPU</p></td>
+<td><p>972, 6 936, 22 500, 52 272</p></td>
+<td class="text-right"><p>3 %</p></td>
+<td class="text-right"><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>Contact</p></td>
+<td><p>GPU</p></td>
+<td><p>972, 6 936, 22 500, 52 272</p></td>
+<td class="text-right"><p>3 %</p></td>
+<td class="text-right"><p>1.2e-10</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- end -->
+</section>
+<section id="other-measures">
+<h2>Other measures<a class="headerlink" href="#other-measures" title="Link to this heading">#</a></h2>
+<p>These were measured earlier on the same workstation, by other scripts of <code class="docutils literal notranslate"><span class="pre">bench/</span></code>.</p>
+<p><strong>Direct solvers</strong> (28 and 29 November 2026): the factorization of one stiffness matrix. PARDISO is the default of the
+CPU when MKL is installed, SuperLU otherwise; see <a class="reference internal" href="solvers/index.html"><span class="doc">Solvers</span></a>. The machine was shared during these measures.</p>
+<!-- table factorization -->
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Matrix</p></th>
+<th class="head text-right"><p>Free dofs</p></th>
+<th class="head text-right"><p>SuperLU</p></th>
+<th class="head text-right"><p>PARDISO, 1 thread</p></th>
+<th class="head text-right"><p>PARDISO, 8 threads</p></th>
+<th class="head text-right"><p>cuDSS, on the GPU</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>hex8 block</p></td>
+<td class="text-right"><p>14 520</p></td>
+<td class="text-right"><p>1.73 s</p></td>
+<td class="text-right"><p>539 ms</p></td>
+<td class="text-right"><p>297 ms</p></td>
+<td class="text-right"><p>80.3 ms</p></td>
+</tr>
+<tr class="row-odd"><td><p>hex8 block</p></td>
+<td class="text-right"><p>46 080</p></td>
+<td class="text-right"><p>24.7 s</p></td>
+<td class="text-right"><p>3.37 s</p></td>
+<td class="text-right"><p>1.41 s</p></td>
+<td class="text-right"><p>254 ms</p></td>
+</tr>
+<tr class="row-even"><td><p>hex8 block</p></td>
+<td class="text-right"><p>105 840</p></td>
+<td class="text-right"><p>170 s</p></td>
+<td class="text-right"><p>13.9 s</p></td>
+<td class="text-right"><p>4.39 s</p></td>
+<td class="text-right"><p>635 ms</p></td>
+</tr>
+<tr class="row-odd"><td><p>tet4 hollow cube</p></td>
+<td class="text-right"><p>10 350</p></td>
+<td class="text-right"><p>901 ms</p></td>
+<td class="text-right"><p>334 ms</p></td>
+<td class="text-right"><p>246 ms</p></td>
+<td class="text-right"><p>58.5 ms</p></td>
+</tr>
+<tr class="row-even"><td><p>tet4 hollow cube</p></td>
+<td class="text-right"><p>23 058</p></td>
+<td class="text-right"><p>4.21 s</p></td>
+<td class="text-right"><p>775 ms</p></td>
+<td class="text-right"><p>389 ms</p></td>
+<td class="text-right"><p>117 ms</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- end -->
+<p><strong>Compilation cache</strong> (1 December 2026, beam of 1 200 free dofs): the first call of an analysis in a new process. JAX
+can keep the compiled programs on disk, if you ask for it before importing JAX; the tracing in Python remains.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">JAX_COMPILATION_CACHE_DIR</span><span class="o">=</span>~/.cache/jax
+<span class="nb">export</span><span class="w"> </span><span class="nv">JAX_PERSISTENT_CACHE_MIN_COMPILE_TIME_SECS</span><span class="o">=</span><span class="m">0</span>
+</pre></div>
+</div>
+<!-- table cache -->
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>First call</p></th>
+<th class="head text-right"><p>CPU</p></th>
+<th class="head text-right"><p>CPU, cached</p></th>
+<th class="head text-right"><p>GPU</p></th>
+<th class="head text-right"><p>GPU, cached</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Static, value and gradient</p></td>
+<td class="text-right"><p>1.43 s</p></td>
+<td class="text-right"><p>986 ms</p></td>
+<td class="text-right"><p>2.12 s</p></td>
+<td class="text-right"><p>1.13 s</p></td>
+</tr>
+<tr class="row-odd"><td><p>Transient, implicit, 50 steps</p></td>
+<td class="text-right"><p>2.51 s</p></td>
+<td class="text-right"><p>1.53 s</p></td>
+<td class="text-right"><p>5.20 s</p></td>
+<td class="text-right"><p>1.99 s</p></td>
+</tr>
+<tr class="row-even"><td><p>Transient, explicit (200 steps on the CPU, 1 000 on the GPU)</p></td>
+<td class="text-right"><p>2.37 s</p></td>
+<td class="text-right"><p>1.37 s</p></td>
+<td class="text-right"><p>4.49 s</p></td>
+<td class="text-right"><p>1.42 s</p></td>
+</tr>
+<tr class="row-odd"><td><p>Design of experiments, 64 points by 16</p></td>
+<td class="text-right"><p>2.43 s</p></td>
+<td class="text-right"><p>1.89 s</p></td>
+<td class="text-right"><p>2.62 s</p></td>
+<td class="text-right"><p>1.21 s</p></td>
+</tr>
+<tr class="row-even"><td><p>Gradient through 1 000 explicit steps</p></td>
+<td class="text-right"><p>6.27 s</p></td>
+<td class="text-right"><p>4.86 s</p></td>
+<td class="text-right"><p>6.34 s</p></td>
+<td class="text-right"><p>4.32 s</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- end -->
+<p><strong>Explicit steps</strong> (1 December 2026): one step of central differences on the beam, against the same scheme written by
+hand in JAX with the stresses at the Gauss points.</p>
+<!-- table explicit -->
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p>Free dofs</p></th>
+<th class="head text-right"><p>CPU</p></th>
+<th class="head text-right"><p>CPU, by hand</p></th>
+<th class="head text-right"><p>GPU</p></th>
+<th class="head text-right"><p>GPU, by hand</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p>1 200</p></td>
+<td class="text-right"><p>0.404 ms</p></td>
+<td class="text-right"><p>0.258 ms</p></td>
+<td class="text-right"><p>0.0684 ms</p></td>
+<td class="text-right"><p>0.018 ms</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>7 776</p></td>
+<td class="text-right"><p>2.75 ms</p></td>
+<td class="text-right"><p>2.17 ms</p></td>
+<td class="text-right"><p>0.107 ms</p></td>
+<td class="text-right"><p>0.0678 ms</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>55 488</p></td>
+<td class="text-right"><p>13.1 ms</p></td>
+<td class="text-right"><p>7.15 ms</p></td>
+<td class="text-right"><p>0.224 ms</p></td>
+<td class="text-right"><p>0.601 ms</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>180 000</p></td>
+<td class="text-right"><p>34.9 ms</p></td>
+<td class="text-right"><p>21.5 ms</p></td>
+<td class="text-right"><p>0.629 ms</p></td>
+<td class="text-right"><p>2.04 ms</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>418 176</p></td>
+<td class="text-right"><p>—</p></td>
+<td class="text-right"><p>—</p></td>
+<td class="text-right"><p>1.35 ms</p></td>
+<td class="text-right"><p>4.89 ms</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- end -->
+<p>On a model with linear laws the library multiplies by the cell matrices, computed once, instead of going back to the
+stresses: this is what makes it faster than the loop by hand on the large models of the GPU.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="theory/bibliography.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Bibliography</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="verification/index.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Verification</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-measured">What is measured</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#static-analysis-of-a-beam">Static analysis of a beam</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ten-modes-of-a-beam">Ten modes of a beam</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#implicit-transient-of-a-beam">Implicit transient of a beam</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#frictional-contact-of-a-block">Frictional contact of a block</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#factorization-instead-of-iterations-on-the-gpu">Factorization instead of iterations on the GPU</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reproduce-the-measures">Reproduce the measures</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#other-measures">Other measures</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Sacha Durain.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 22 Dec 2026.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

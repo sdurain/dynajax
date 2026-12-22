@@ -1,6 +1,8 @@
 <!-- Written by tools/site/examples.py from examples/basic_examples/02_static_beam_3d.ipynb (run d466b1e5e693d373): edit the notebook. -->
 # Statics of a beam in 3D elements
 
+{repo}`Notebook on GitHub <examples/basic_examples/02_static_beam_3d.ipynb>` · {download}`Download it <../../../examples/basic_examples/02_static_beam_3d.ipynb>` · {repo}`beam_3d.msh <examples/geom_basic/beam_3d.msh>` · {repo}`beam_3d.geo <examples/geom_basic/beam_3d.geo>`
+
 A 1 m steel beam with a 0.1 m × 0.1 m square cross-section, meshed with hex8 hexahedra
 (`../geom_basic/beam_3d.geo`, 40 × 4 × 4 elements). It is clamped at x = 0 and carries a
 1 kN load along −z, spread over its face x = L. We compare with Timoshenko beam theory:
@@ -9,8 +11,6 @@ A 1 m steel beam with a 0.1 m × 0.1 m square cross-section, meshed with hex8 he
   $I = bh^3/12$, $A = bh$, $G = E / 2(1+\nu)$ and $\kappa = 5/6$;
 * the bending stress on the top fiber $\sigma_{xx}(x) = \dfrac{F (L - x)}{I}
   \dfrac{h}{2}$ (tension).
-
-Download the notebook: {download}`examples/basic_examples/02_static_beam_3d.ipynb <../../../examples/basic_examples/02_static_beam_3d.ipynb>`.
 
 ```{code-block} python
 
@@ -181,7 +181,7 @@ bbar                   0.1892 mm, error -1.44 %
 
 ## See also
 
-* {doc}`/howto/read_a_model`
-* {doc}`/learn/plot_07_static_analysis`
-* {doc}`/user_guide/static`
+* {doc}`/analyses/static`
+* {doc}`/mesh/files`
+* {doc}`/elements/solids`
 * {doc}`/theory/finite_elements`

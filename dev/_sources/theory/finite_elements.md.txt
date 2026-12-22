@@ -1,23 +1,17 @@
 # Finite elements of the continuum
 
-This page states the discretization of a continuous body in DynaJAX: the weak form, the isoparametric cells and
-their quadrature rules, the element matrices computed from the energy of a law, their assembly, the mass and the
-loads, the planar hypotheses, the two modified rules (B-bar and reduced integration), the recovery of the stresses,
-and the conditions on the dofs (prescribed displacements, linear relations, connections, bonds, local frames). The
-beams, shells, springs and point masses are in {doc}`structural_elements`, the laws in {doc}`constitutive_laws`.
-The notation is that of {ref}`th-notation`.
+This page gives the discretization of a solid body: the weak form, the cells and their quadrature, the element
+matrices, the assembly, the loads, the planar hypotheses, the stresses, the damping, the conditions on the degrees of
+freedom (dofs), and the rotating frame. Beams, shells, springs and point masses are in {doc}`structural_elements`, the
+materials in {doc}`constitutive_laws`, the symbols in {ref}`th-notation`.
 
 (th-fe-weak-form)=
-## Elastostatics and elastodynamics
+## From the equilibrium to the discrete system
 
-**Physical problem.** A body $\Omega$ loaded by body forces $\boldsymbol b$ and tractions $\bar{\boldsymbol t}$ on
-$\Gamma_t$, its displacement prescribed on $\Gamma_u$, at rest or in motion from an initial displacement and velocity.
+**Hypotheses.** Displacements, rotations and strains are small: the strain is the symmetric part of the gradient, and
+the equilibrium is written on the initial geometry.
 
-**Hypotheses.** Small displacements and strains ($\boldsymbol\varepsilon = \operatorname{sym}\nabla\boldsymbol u$,
-the equilibrium written on the initial geometry); a law given by an energy density
-$\psi(\boldsymbol\varepsilon;\boldsymbol\theta)$ ({doc}`constitutive_laws`).
-
-**Governing equations.** Balance of momentum, boundary and initial conditions:
+**Strong form.** At every point of the body, and on the two parts of its boundary:
 
 $$
 \nabla\cdot\boldsymbol\sigma + \boldsymbol b = \rho\,\ddot{\boldsymbol u}\ \text{in }\Omega,\qquad
@@ -26,45 +20,59 @@ $$
 \boldsymbol\sigma = \frac{\partial\psi}{\partial\boldsymbol\varepsilon}.
 $$ (eq-fe-strong)
 
-**Weak form.** For every virtual displacement $\delta\boldsymbol u$ that vanishes on $\Gamma_u$,
+**Weak form.** Multiply by a virtual displacement $\delta\boldsymbol u$ that vanishes on $\Gamma_u$, integrate over
+$\Omega$, and integrate the stress term by parts:
 
 $$
-\int_\Omega \rho\,\ddot{\boldsymbol u}\cdot\delta\boldsymbol u\,\mathrm d\Omega
-+ \int_\Omega \boldsymbol\sigma : \delta\boldsymbol\varepsilon\,\mathrm d\Omega
-= \int_\Omega \boldsymbol b\cdot\delta\boldsymbol u\,\mathrm d\Omega
-+ \int_{\Gamma_t}\bar{\boldsymbol t}\cdot\delta\boldsymbol u\,\mathrm d\Gamma .
+\int_\Omega \rho\,\ddot{\boldsymbol u}\cdot\delta\boldsymbol u\,\dd V
++ \int_\Omega \boldsymbol\sigma : \delta\boldsymbol\varepsilon\,\dd V
+= \int_\Omega \boldsymbol b\cdot\delta\boldsymbol u\,\dd V
++ \int_{\Gamma_t}\bar{\boldsymbol t}\cdot\delta\boldsymbol u\,\dd S .
 $$ (eq-fe-weak)
 
-It is the stationarity of the action $\int_{t_0}^{t_1}(T - \Pi)\,\mathrm dt$ (Hamilton's principle), with the kinetic
-energy $T = \tfrac12\int_\Omega\rho|\dot{\boldsymbol u}|^2$ and the potential $\Pi = \int_\Omega\psi\,\mathrm d\Omega -
-W_{\text{ext}}$; at rest, the stationarity of $\Pi$ {footcite}`hughes2000,zienkiewicz2013`. DynaJAX computes the
-internal forces as the gradient of the discrete $\int_\Omega\psi$, never from a stress written by hand.
+Only first derivatives remain, so functions that are continuous and smooth in each cell are enough. The two boundary
+conditions play different roles. The displacement is *essential*: it must be imposed. The traction is *natural*: it is
+in the equation, and a boundary with no load is free without any declaration. At rest, {eq}`eq-fe-weak` says that the
+potential energy is stationary {footcite}`hughes2000,zienkiewicz2013`.
 
-**Discretization.** With $\boldsymbol u^h = \sum_a N_a\mathbf u_a$ the weak form becomes
+**Discrete form.** Replace $\boldsymbol u$ by the sum $\sum_a N_a\mathbf u_a$ over the nodes, and take each $N_a$ as a
+virtual displacement:
 
 $$
-\mathbf M\ddot{\mathbf u} + \mathbf C\dot{\mathbf u} + \mathbf f_{\text{int}}(\mathbf u) = \mathbf f(t),\qquad
-\mathbf f_{\text{int}} = \frac{\partial}{\partial\mathbf u}\sum_e\sum_q \psi(\boldsymbol\varepsilon_q)\,\mathrm dV_q ,
+\M\,\ddot{\mathbf u} + \C\,\dot{\mathbf u} + \mathbf f_{\text{int}}(\mathbf u) = \mathbf f(t),\qquad
+\mathbf f_{\text{int}} = \frac{\partial}{\partial\mathbf u}\sum_e\sum_q \psi(\boldsymbol\varepsilon_q)\,\dd V_q .
 $$ (eq-fe-semidiscrete)
 
-$\mathbf C$ the damping of {ref}`th-fe-damping`; $\mathbf f_{\text{int}} = \mathbf K\mathbf u$ for a linear law. Its
-time integration is in {doc}`time_integration`, its static and nonlinear solution in {doc}`nonlinear_solvers`.
+The internal forces are the gradient of the discrete strain energy. For the linear laws, $\mathbf f_{\text{int}} =
+\K\mathbf u$. The damping $\C$ is added to the model ({ref}`th-fe-damping`).
+
+**Convergence.** When the cells get smaller, the error of a smooth solution decreases as $h^{p+1}$ for the displacement
+and as $h^p$ for the strain and the stress, with $h$ the cell size and $p$ the degree of the cell: 1 for the linear
+cells, 2 for the quadratic ones. This is the *discretization* error. It says nothing about the *modelling* error: a
+wrong modulus or a wrong support does not decrease with $h$.
 
 (th-fe-interpolation)=
-## Isoparametric interpolation
+## Shape functions
 
-Every cell maps a reference element of parent coordinates $\boldsymbol\xi$ with the same shape functions as the
-displacement:
+```{image} /_static/theory/shape-functions-light.png
+:class: only-light
+:alt: Shape functions of the quad4 and the quad8 on their parent square, with the nodes and the quadrature points.
+```
+
+```{image} /_static/theory/shape-functions-dark.png
+:class: only-dark
+:alt: Shape functions of the quad4 and the quad8 on their parent square, with the nodes and the quadrature points.
+```
+
+**Formulation.** A cell is the image of a reference cell, called the parent. The same shape functions interpolate the
+position and the displacement, hence the name *isoparametric*:
 
 $$
 \boldsymbol x(\boldsymbol\xi) = \sum_a N_a(\boldsymbol\xi)\,\boldsymbol x_a,\qquad
 \mathbf J = \frac{\partial\boldsymbol x}{\partial\boldsymbol\xi},\qquad
 \frac{\partial N_a}{\partial\boldsymbol x} = \frac{\partial N_a}{\partial\boldsymbol\xi}\,\mathbf J^{-1},\qquad
-\mathrm dV_q = w_q\det\mathbf J(\boldsymbol\xi_q).
+\dd V_q = w_q\det\mathbf J(\boldsymbol\xi_q).
 $$ (eq-fe-isoparametric)
-
-The node order of each cell is that of VTK (the readers of `dyna_jax.exchange` convert to it). Four families of shape
-functions serve every cell:
 
 ```{list-table}
 :header-rows: 1
@@ -88,15 +96,27 @@ functions serve every cell:
   - corner $\lambda_i(2\lambda_i - 1)$, mid-edge node $4\lambda_i\lambda_j$
 ```
 
-The reference element of a cell type, its points, weights, shape functions and extrapolation matrix, is
-{py:func}`~dyna_jax.elements.reference_element`. Implementation: `dyna_jax/elements/reference.py` and one module per
-cell (`hex8.py`, `tet10.py`, ...).
+Every family has two properties:
+
+* $N_a(\boldsymbol\xi_b) = \delta_{ab}$: the unknown of a node is the displacement at this node;
+* $\sum_a N_a = 1$: a rigid translation gives no strain, and a uniform strain is represented exactly.
+
+The nodes of a cell follow the order of VTK: the corners first, then the middles of the edges. In the wrong
+order $\det\mathbf J$ is negative at some points, and the build refuses the cell.
+
+:::{admonition} In DynaJAX
+:class: tip
+The type of a cell is the key of `cells` in {py:class}`~dyna_jax.model.Mesh`, and
+{py:meth}`~dyna_jax.model.Mesh.with_degree` changes the degree of a mesh.
+{py:func}`~dyna_jax.elements.reference_element` gives the tables of a cell: nodes, shape functions, points, weights.
+Guides: {doc}`/mesh/index`, {doc}`/elements/index`.
+:::
 
 (th-fe-quadrature)=
 ## Quadrature
 
-Each cell has one default rule, used for the stiffness, the mass and the loads; the rules are exact for the
-consistent mass of an affine cell, which needs twice the degree of the stiffness.
+**Formulation.** The integral over a cell is a sum over points. With $n$ points per direction, Gauss's rule is exact
+for polynomials up to the degree $2n-1$.
 
 ```{list-table}
 :header-rows: 1
@@ -105,6 +125,18 @@ consistent mass of an affine cell, which needs twice the degree of the stiffness
 * - Cell
   - Rule (degree)
   - Points (parent coordinates) and weights
+* - hex8, quad4, line2
+  - Gauss-Legendre $2^d$ (3)
+  - $\pm1/\sqrt3$ per direction
+* - hex20, quad8, line3
+  - Gauss $3^d$ (5); reduced $2^d$
+  - $0$, $\pm\sqrt{3/5}$ per direction
+* - tri3
+  - 3 points (2)
+  - $(\tfrac16,\tfrac16)$, $(\tfrac23,\tfrac16)$, $(\tfrac16,\tfrac23)$, $w = 1/6$
+* - tri6
+  - Radon's 7 points (5)
+  - the centroid, $w = 9/80$; orbits $(a,a,1-2a)$, $a = (6\mp\sqrt{15})/21$, $w = (155\mp\sqrt{15})/2400$
 * - tet4
   - 4 points (2)
   - $(b,b,b)$, $(a,b,b)$, $(b,a,b)$, $(b,b,a)$, $a = 0.5854101966249685$, $b = 0.1381966011250105$, $w = 1/24$
@@ -113,262 +145,349 @@ consistent mass of an affine cell, which needs twice the degree of the stiffness
   - two orbits $(a,a,a,1-3a)$: $a_1 = 0.09273525031089085$, $w_1 = 0.012248840519393544$; $a_2 =
     0.31088591926330034$, $w_2 = 0.018781320953002337$; one orbit $(b,b,\tfrac12-b,\tfrac12-b)$: $b =
     0.4544962958743485$, $w_3 = 0.007091003462847189$ (barycentric)
-* - tri3
-  - 3 points (2)
-  - $(\tfrac16,\tfrac16)$, $(\tfrac23,\tfrac16)$, $(\tfrac16,\tfrac23)$, $w = 1/6$
-* - tri6
-  - Radon's 7 points (5)
-  - the centroid, $w = 9/80$ (times the area $1/2$); orbits $(a,a,1-2a)$, $a = (6\mp\sqrt{15})/21$, $w =
-    (155\mp\sqrt{15})/2400$
-* - hex8, quad4, line2
-  - Gauss-Legendre $2^d$ (3)
-  - $\pm1/\sqrt3$ per direction
-* - hex20, quad8, line3
-  - Gauss $3^d$ (5); reduced $2^d$
-  - $0$, $\pm\sqrt{3/5}$ per direction
 ```
 
-All points lie inside their cell and all weights are positive. On a tri3 in axisymmetry the mass $\rho N_aN_b r$ is of
-degree 3: its total is exact, its entries are not. On curved cells no rule is exact: the rules are those of the
-straight-edged cell.
+The same rule serves the stiffness, the mass and the loads. All points are inside the cell and all
+weights are positive. The rule is exact for the stiffness and for the mass of parallelograms, of parallelepipeds, and of
+triangles and tetrahedra with straight edges.
 
-(th-fe-element-matrices)=
-## Element matrices from the energy
+**Limits.** On the other cells the stiffness has a small error. So has the mass of a hexahedron that is not a
+parallelepiped, and of a curved quadratic cell. On a tri3 in axisymmetry, the total mass is exact but its entries are
+not.
 
-**Algorithm.** For one cell $e$ of nodes $\mathbf x_e$ and displacements $\mathbf u_e$:
+(th-fe-reduced)=
+### Reduced integration
 
-1. at each point $q$, the geometry {eq}`eq-fe-isoparametric` and the displacement gradient $\nabla\boldsymbol u_q =
-   \sum_a\mathbf u_a\otimes\partial N_a/\partial\boldsymbol x$, completed to 3 x 3 for a planar cell
-   ({ref}`th-fe-planar`);
-2. the material tangent at the point, $\mathbb C_q = \partial^2\psi(\operatorname{sym}\boldsymbol G)/\partial\boldsymbol
-   G^2$ at $\boldsymbol G = \nabla\boldsymbol u_q$, by `jax.hessian` on the 3 x 3 x 3 x 3 entries;
-3. the contraction
+**Formulation.** `integration="reduced"` computes the stiffness, the internal forces and the stresses of the hex20 and
+quad8 cells with $2^d$ points instead of $3^d$ {footcite}`zienkiewicz1971`. The cell is softer, and it does not lock
+when $\nu$ is close to $\tfrac12$. The mass and the gravity keep the full rule.
+
+**Limits.** With fewer points, some displacements give no strain at any point. One quad8 alone, one hex20 alone, or a
+column of hex20 that is one cell wide, has such zero-energy modes; a patch of several cells in each direction does not.
+The build logs a WARNING for these cells. The reduced rule is refused on hex8 and quad4: they would have one point, and
+DynaJAX has no stabilization.
+
+(th-fe-bbar)=
+### Mean dilatation (B-bar)
+
+**Problem.** Two kinds of *locking* make linear cells too stiff. In bending, a hex8 cannot curve and answers by a shear
+strain that does not exist (shear locking). When $\nu\to\tfrac12$, the volume must stay constant at its 8 points, which
+is too many conditions for its few unknowns (volumetric locking) {footcite}`nagtegaal1974`.
+
+**Formulation.** `integration="bbar"` replaces the dilatation of each point by its mean over the cell
+{footcite}`hughes1980`:
 
 $$
-K_{e,\,ai\,bk} = \sum_q \mathrm dV_q\,\frac{\partial N_a}{\partial x_j}(\boldsymbol\xi_q)\,
-\mathbb C_{q,\,ijkl}\,\frac{\partial N_b}{\partial x_l}(\boldsymbol\xi_q),\qquad
-M_{e,\,ai\,bk} = \sum_q \mathrm dV_q\,\rho\,N_a(\boldsymbol\xi_q)N_b(\boldsymbol\xi_q)\,\delta_{ik} .
-$$ (eq-fe-element-matrices)
+\begin{gathered}
+\mathbf m_a = \frac{\sum_q \dd V_q\,\partial N_a/\partial\boldsymbol x(\boldsymbol\xi_q)}{\sum_q \dd V_q}, \\[4pt]
+\bar\theta = \sum_a\mathbf m_a\cdot\mathbf u_a, \\[4pt]
+\nabla\boldsymbol u_q \leftarrow \nabla\boldsymbol u_q + \tfrac13\bigl(\bar\theta - \operatorname{tr}\nabla
+\boldsymbol u_q\bigr)\boldsymbol I .
+\end{gathered}
+$$ (eq-fe-bbar)
 
-Automatic differentiation is applied at the material point only, on 9 entries, never to the cell or the assembled
-energy: the contraction is an explicit `einsum`. For a law whose energy is quadratic at fixed parameters (the linear
-laws, `_LINEAR` in `dyna_jax/elements/materials.py`) the energy of the cell is exactly $\tfrac12\mathbf u_e^{\mathsf T}
-\mathbf K_e\mathbf u_e$, so its internal force is $\mathbf K_e\mathbf u_e$, computed with the cell matrices once per
-analysis. The isotropic law is homogeneous of degree one in $E$,
+**Limits.** It removes the volumetric locking, not the shear locking: for bending, take quadratic cells. It exists on
+hex8 only. It adds no spurious mode.
 
-$$
-\mathbf K_e(E,\nu) = E\,\mathbf K_e(1,\nu),
-$$ (eq-fe-scale)
-
-so that a batch over $E$ (`jax.vmap`) shares one $\mathbf K_e(1,\nu)$ per cell; the orthotropic law has no such scale. A
-law added to the library without being declared linear keeps the gradient of its energy.
-
-:::{admonition} Differentiability
-:class: dj-differentiable
-$\mathbf K_e$, $\mathbf M_e$ and the internal forces are JAX functions of the coordinates $\mathbf x_e$ (through
-$\mathbf J$ and $\det\mathbf J$), of every parameter of the law, of $\rho$ and of the thickness: `jax.jvp` and
-`jax.vjp` pass through them with no rule written by hand. The derivative with respect to the nodes is that of the
-shape optimization; it is not defined where $\det\mathbf J = 0$.
+:::{admonition} In DynaJAX
+:class: tip
+`integration="full"` (the default), `"reduced"` or `"bbar"` of {py:meth}`~dyna_jax.model.Setup.elements`. How to choose
+a cell: {doc}`/elements/solids`.
 :::
 
-Implementation: `dyna_jax/elements/solid.py` ({py:func}`~dyna_jax.elements.solid.stiffness_matrix`,
-{py:func}`~dyna_jax.elements.solid.mass_matrix`, {py:func}`~dyna_jax.elements.solid.material_tangent`). Examples:
-{doc}`/learn/plot_03_shape_functions_and_quadrature`, {doc}`/learn/plot_04_materials_as_energies`.
+(th-fe-element-matrices)=
+## Element matrices
+
+**Formulation.** The tangent $\mathbb C$ of the law and the gradients of the shape functions give the stiffness and the
+mass of a cell:
+
+$$
+\begin{gathered}
+K_{e,\,ai\,bk} = \sum_q \dd V_q\,\frac{\partial N_a}{\partial x_j}(\boldsymbol\xi_q)\,
+\mathbb C_{q,\,ijkl}\,\frac{\partial N_b}{\partial x_l}(\boldsymbol\xi_q), \\[4pt]
+M_{e,\,ai\,bk} = \sum_q \dd V_q\,\rho\,N_a(\boldsymbol\xi_q)N_b(\boldsymbol\xi_q)\,\delta_{ik} .
+\end{gathered}
+$$ (eq-fe-element-matrices)
+
+**Algorithm.** For each cell:
+
+1. compute $\mathbf J$, $\dd V_q$ and $\partial N_a/\partial\boldsymbol x$ at each point;
+2. compute the tangent $\mathbb C$, the second derivative of the energy, by `jax.hessian`: once per cell, or at each
+   point when the axes of the material turn;
+3. contract the two, by an explicit sum.
+
+Automatic differentiation acts at the material point only, on the 9 entries of the gradient. Differentiating the
+energy of a whole cell twice would give the same matrix at a much higher cost.
+
+The isotropic law is proportional to $E$, and so is the stiffness of a cell:
+
+$$
+\mathbf K_e(E,\nu) = E\,\mathbf K_e(1,\nu) .
+$$ (eq-fe-scale)
+
+The transient analyses use it: a batch over $E$ by `jax.vmap` computes their cells once.
 
 (th-fe-assembly)=
 ## Assembly
 
-**Pattern.** The sparsity of $\mathbf K$ is that of the node pairs of the cells: the unique (row node, column node)
-pairs, each a $d\times d$ block (64 pairs for a hex8 instead of 576 dof pairs). The matrix is stored in compressed
-columns; the entry (row dof $di+a$, column dof $dj+b$) of the pair $k$ of column node $j$ sits at the closed position
-$d^2p_j + d\,n_jb + d(k - p_j) + a$, $p_j$ the first pair of column node $j$ and $n_j$ its number of row nodes.
+**Formulation.** The global matrices are the sums of the matrices of the cells, each one placed at the dofs of its
+nodes. Two nodes that share no cell give a zero block, so the matrices are sparse. For a connected body with no
+support, $\K$ has exactly six zero eigenvalues: its rigid motions (three in plane, one in
+axisymmetry), with the full rule.
 
-**Values.** The cell blocks are gathered by the index of their pair and summed by `jax.ops.segment_sum`; the free dofs
-are then selected (prescribed dofs removed, {ref}`th-fe-dirichlet`). The pattern is built once on the host; the values
-are a JAX function of the cell matrices, differentiable and batched by `jax.vmap`. With linear relations the assembly
-gives $\mathbf T^{\mathsf T}\mathbf K\mathbf T$ by weights on the same principle ({ref}`th-fe-relations`).
-Implementation: `dyna_jax/assembly/assembler.py`, `dyna_jax/linalg/sparse.py`; public entries
-{py:class}`~dyna_jax.assembly.Assembler`, {py:meth}`~dyna_jax.model.Structure.stiffness`. Example:
-{doc}`/learn/plot_06_assembly`.
+**Algorithm.** The *pattern*, the list of the pairs of nodes that share a cell, is built once on the host. The *values*
+are gathered by the index of their pair and added (`jax.ops.segment_sum`). Each pair is a block of $d\times d$ entries,
+stored in compressed columns. The values are a JAX function of the cell matrices, so `jax.vmap` and `jax.grad` act on
+them while the pattern stays fixed.
+
+:::{admonition} In DynaJAX
+:class: tip
+{py:meth}`~dyna_jax.model.Structure.stiffness`, {py:meth}`~dyna_jax.model.Structure.mass` and
+{py:meth}`~dyna_jax.model.Structure.damping` return a {py:class}`~dyna_jax.linalg.SparseMatrix` on the free dofs.
+{py:class}`~dyna_jax.assembly.Assembler` assembles your own element matrices. Guides: {doc}`/models/index`,
+{doc}`/solvers/index`.
+:::
 
 (th-fe-mass)=
 ## Consistent and lumped mass
 
-The consistent mass is {eq}`eq-fe-element-matrices`. The lumped mass is diagonal, its entry at node $a$:
+**Formulation.** The consistent mass is {eq}`eq-fe-element-matrices`. The lumped mass is diagonal, so it needs no
+solve. Its entry at node $a$ of a cell is:
 
 $$
-m_a = \rho\int_{\Omega_e} N_a\,\mathrm dV\ \ \text{(linear cells)},\qquad
-m_a = \rho\int_{\Omega_e} N_a^2\,\mathrm dV\;
-\frac{\int_{\Omega_e}\mathrm dV}{\sum_b\int_{\Omega_e} N_b^2\,\mathrm dV}\ \ \text{(hex20, tet10, quad8, tri6)} .
+m_a = \begin{cases}
+\displaystyle\rho\int_{\Omega_e} N_a\,\dd V & \text{on linear cells,}\\[2ex]
+\displaystyle\rho\int_{\Omega_e} N_a^2\,\dd V\;
+\frac{\int_{\Omega_e}\dd V}{\sum_b\int_{\Omega_e} N_b^2\,\dd V} & \text{on hex20, tet10, quad8 and tri6.}
+\end{cases}
 $$ (eq-fe-lumped)
 
-The row sums of the linear cells are positive; those of the quadratic cells are not (a corner of a hex20 has a
-negative row sum), so these take the diagonal scaling of Hinton, Rock and Zienkiewicz {footcite}`hinton1976`, positive
-at every node and of the exact total mass. The thickness multiplies both in plane, $2\pi r$ in axisymmetry. The
-lumped mass is the default of the explicit integration ({doc}`time_integration`). Implementation:
-`dyna_jax/model/structure.py` (`_cell_masses`), {py:meth}`~dyna_jax.model.Structure.mass`.
+The first formula is the sum of a row of the consistent mass. On quadratic cells that sum is zero or negative at the
+corners, so these cells take the diagonal, scaled to the total mass {footcite}`hinton1976`: every entry is positive,
+and the total is exact. A linear relation whose slave follows several dofs couples them in the projected mass. In
+plane the mass is multiplied by the thickness, in axisymmetry by $2\pi r$.
+
+:::{admonition} In DynaJAX
+:class: tip
+{py:meth}`~dyna_jax.model.Structure.mass` gives the consistent mass, or the lumped one with `lumped=True`. The analyses
+take the consistent mass, except the transient with the central differences or with a solver of Diffrax, which take the
+lumped one by default (`mass=` of {py:func}`~dyna_jax.analysis.transient_settings`).
+:::
 
 (th-fe-loads)=
 ## Loads
 
-* **Nodal forces and moments**, on the dofs of a region ({py:meth}`~dyna_jax.model.Setup.force`).
-* **Gravity** ({py:meth}`~dyna_jax.model.Setup.gravity`): node $a$ of a cell takes $\rho\,\boldsymbol g\,V_a$, $V_a =
-  \int_{\Omega_e}N_a\,\mathrm dV$, the row sums of the consistent mass of unit density. Their sum is the volume of the
-  cell, exact for the default rule of every cell; on an affine cell a corner takes $-V/8$ (hex20), $-V/12$ (quad8),
-  $-V/20$ (tet10) or $0$ (tri6).
-* **Pressure** ({py:meth}`~dyna_jax.model.Setup.pressure`), positive into the material: node $a$ of a facet takes
+**Forces and moments** act directly on the dofs of the nodes.
+
+**Gravity.** Node $a$ of a cell takes $\rho\,\boldsymbol g\int_{\Omega_e} N_a\,\dd V$. On quadratic cells the corners
+take a zero or negative share of the volume $V$: $-V/8$ on a hex20 that is a parallelepiped, $-V/12$ on a quad8 that is
+a parallelogram, $-V/20$ on a tet10 and $0$ on a tri6 with straight edges. The sum over the cell is exact.
+
+**Pressure.** It is positive into the material. Node $a$ of a facet takes
 
 $$
-\mathbf f_a = -p\,\mathbf A_a,\qquad \mathbf A_a = \int_{\Gamma_e} N_a\,\boldsymbol n\,\mathrm dS
-= \int N_a\,(\boldsymbol t_\xi\times\boldsymbol t_\eta)\,\mathrm d\xi\,\mathrm d\eta ,
+\mathbf f_a = -p\,\mathbf A_a,\qquad \mathbf A_a = \int_{\Gamma_e} N_a\,\boldsymbol n\,\dd S
+= \int N_a\,(\boldsymbol t_\xi\times\boldsymbol t_\eta)\,\dd\xi\,\dd\eta ,
 $$ (eq-fe-pressure)
 
-the area vectors of the facet, integrated exactly by the facet's own rule on curved and warped facets too (an integrand
-of degree 1 on a tri3 facet, 4 on a tri6, 2 and 5 per direction on a quad4 and a quad8). The facets are those of
-the initial geometry: the pressure does not follow their motion.
+with $\boldsymbol t_\xi$, $\boldsymbol t_\eta$ the tangents of the facet. The facets are those of the initial geometry:
+the pressure does not follow the motion.
 
-Implementation: `dyna_jax/elements/surface.py` ({py:func}`~dyna_jax.elements.surface.area_vectors`),
-`dyna_jax/elements/solid.py` ({py:func}`~dyna_jax.elements.solid.nodal_volumes`),
-{py:meth}`~dyna_jax.model.Structure.load`. Example: {doc}`/learn/plot_05_boundary_conditions_and_loads`.
+Equal forces on the nodes are not a uniform traction. On a quadratic edge, the consistent shares of a uniform traction
+are $\tfrac16, \tfrac23, \tfrac16$. Far from the loaded edge the difference vanishes; near it, use a pressure.
+
+:::{admonition} In DynaJAX
+:class: tip
+{py:meth}`~dyna_jax.model.Setup.force` (`total=True` splits a total equally between the nodes),
+{py:meth}`~dyna_jax.model.Setup.gravity`, {py:meth}`~dyna_jax.model.Setup.pressure`. The load vector is
+{py:meth}`~dyna_jax.model.Structure.load`. Guide: {doc}`/models/supports_and_loads`.
+:::
 
 (th-fe-planar)=
 ## Planar hypotheses
 
-A planar cell (tri3, tri6, quad4, quad8) completes its 2 x 2 gradient to 3 x 3, so that the 3D law serves:
+A planar cell fills its 2 x 2 gradient up to 3 x 3, and the three-dimensional law serves unchanged.
 
-* **Plane strain**: $\varepsilon_{zz} = \varepsilon_{xz} = \varepsilon_{yz} = 0$; every integral times the
-  thickness $t$ (keyword `thickness`, 1.0 by default).
-* **Plane stress**: $\sigma_{zz} = \partial\psi/\partial\varepsilon_{zz} = 0$, $\varepsilon_{zz}$ eliminated at each
-  point by one Newton step from $\varepsilon_{zz} = 0$,
+**Plane strain** (`"plane_strain"`): $\varepsilon_{zz} = \varepsilon_{xz} = \varepsilon_{yz} = 0$. It is the section of
+a body that is long along $z$. The integrals are multiplied by the thickness (1 by default).
+
+**Plane stress** (`"plane_stress"`): $\sigma_{zz} = 0$. It is a thin sheet. The strain $\varepsilon_{zz}$ is
+eliminated at each point:
 
 $$
 \varepsilon_{zz} = -\frac{\partial_{zz}\psi(\boldsymbol\varepsilon)|_{\varepsilon_{zz}=0}}
-{\partial^2_{zz}\psi(\boldsymbol\varepsilon)|_{\varepsilon_{zz}=0}} ,
+{\partial^2_{zz}\psi(\boldsymbol\varepsilon)|_{\varepsilon_{zz}=0}} .
 $$ (eq-fe-plane-stress)
 
-  exact for a quadratic energy, whose tangent is the Schur complement of $\mathbb C$ on $zz$ ($E/(1-\nu^2)$ for the
-  isotropic law); the laws that are not quadratic are in {doc}`constitutive_laws`.
-* **Axisymmetric**: $x$ is the radius $r\ge0$; the hoop strain $\varepsilon_{\theta\theta} = u_r/r = \sum_a (N_a/r)\,
-  u_{a,r}$ fills the entry $[2,2]$; every integral is over the whole revolution, $\mathrm dV_q = 2\pi r_q\,w_q\det
-  \mathbf J_q$. The stiffness takes the cross terms of the hoop strain with the in-plane gradient and
-  $\mathbb C_{2222}(N_a/r)(N_b/r)$.
-
-With the operator $\mathsf G_{a,ijk}$, $(\nabla\boldsymbol u)_{ij} = \sum_a\mathsf G_{a,ijk}u_{ak}$ ($\delta_{ik}
-\partial N_a/\partial x_j$, plus $N_a/r$ at $ij = 22$, $k = r$ in axisymmetry), the stiffness of every hypothesis is
-$K_{e,ak\,bl} = \sum_q\mathrm dV_q\,\mathsf G_{a,ijk}\mathbb C_{ijmn}\mathsf G_{b,mnl}$. Implementation:
-`dyna_jax/elements/solid.py` (`HYPOTHESES`, {py:func}`~dyna_jax.elements.solid.measure`), the hypothesis given by
-`formulation=` of {py:meth}`~dyna_jax.model.Setup.elements`. Guide: {doc}`/user_guide/elements`.
-
-(th-fe-bbar)=
-## Mean dilatation (B-bar) of the hex8
-
-**Problem.** The full $2\times2\times2$ rule of the hex8 locks as $\nu\to\tfrac12$: the incompressibility imposed at
-8 points per cell is too many constraints {footcite}`nagtegaal1974`.
-
-**Method** {footcite}`hughes1980`. The dilatation of each point is replaced by its mean over the cell:
+**Axisymmetry** (`"axisymmetric"`): $x$ is the radius $r\ge0$ and $y$ the axis. A radial displacement stretches the
+circles, which gives the hoop strain
 
 $$
-\mathbf m_a = \frac{\sum_q \mathrm dV_q\,\partial N_a/\partial\boldsymbol x(\boldsymbol\xi_q)}{\sum_q \mathrm dV_q},
-\qquad \bar\theta = \sum_a\mathbf m_a\cdot\mathbf u_a,\qquad
-\nabla\boldsymbol u_q \leftarrow \nabla\boldsymbol u_q + \tfrac13\bigl(\bar\theta - \operatorname{tr}\nabla
-\boldsymbol u_q\bigr)\boldsymbol I .
-$$ (eq-fe-bbar)
+\varepsilon_{\theta\theta} = \frac{u_r}{r} = \sum_a \frac{N_a}{r}\,u_{a,r},\qquad
+\dd V_q = 2\pi r_q\,w_q\det\mathbf J_q .
+$$ (eq-fe-axisymmetric)
 
-The modified operator is $\mathsf G_{a,ijk} + \delta_{ij}P_{q,ak}$ with $P_{q,ak} = (m_{ak} - \partial N_a/\partial
-x_k(\boldsymbol\xi_q))/3$, contracted with $\mathbb C$ as in {eq}`eq-fe-element-matrices`. The deviatoric strain and
-the shear stay those of the point; the pressure is one per cell.
+The integrals, the loads and the reactions are for the whole revolution.
 
-**Properties.** It passes the patch test, lifts the volumetric locking and leaves no spurious mode
-(`tests/test_bbar.py`); it does not lift the shear locking in bending. **Limits.** `integration="bbar"` is refused on
-a declaration holding other cells than hex8. The mass, the gravity and the cell volume
-keep the full rule.
-
-(th-fe-reduced)=
-## Reduced integration
-
-`integration="reduced"` integrates the stiffness, the energy, the internal forces, the lifting and the stresses of
-hex20 and quad8 cells with the $2^d$ Gauss rule {footcite}`zienkiewicz1971`; the mass, the gravity and the cell volume
-keep the full rule. It is refused on hex8 and quad4 (one point: zero-energy modes, and DynaJAX has **no
-stabilization**). **Limits** (`tests/test_reduced_integration.py`): a hex20 alone, a column of hex20 one cell across,
-or a quad8 alone has spurious zero-energy modes that a support does not hold; the build logs these cells at WARNING
-level. A hex20 with curved edges integrates the internal forces of a linear field only to the square of its curvature.
-A linear cell (hex8, tet4, quad4, tri3) under full integration locks as $\nu\to\tfrac12$ (but in plane stress).
+:::{admonition} In DynaJAX
+:class: tip
+`formulation=` and `thickness=` of {py:meth}`~dyna_jax.model.Setup.elements`. Guide: {doc}`/elements/planar`.
+:::
 
 (th-fe-stress-recovery)=
-## Stress recovery
+## Stresses
 
-At each point the stress is $\boldsymbol\sigma_q = \partial\psi/\partial\boldsymbol\varepsilon$ with the law, the
-hypothesis and the mean dilatation that assembled $\mathbf K$. Each cell takes
-its point values to its nodes by the extrapolation matrix
+**Formulation.** The stress at a quadrature point is $\boldsymbol\sigma_q =
+\partial\psi/\partial\boldsymbol\varepsilon$. Each cell takes it to its nodes by the matrix $\mathbf E$:
 
 $$
-\mathbf E = \mathbf N^{+}\ \ (n_{\text{points}}\ge n_{\text{nodes}}),\qquad
-N_{qa} = N_a(\boldsymbol\xi_q),
+\mathbf E = \mathbf N^{+},\qquad N_{qa} = N_a(\boldsymbol\xi_q) .
 $$ (eq-fe-extrapolation)
 
-the least-squares nodal field of the point values (the inverse of $\mathbf N$ for as many points as nodes). Under a
-reduced rule the pseudo-inverse is that of the corner element (hex8, quad4), each mid-edge node taking the mean of its
-two corners. The value at a node is the mean over the cells that touch it, across parts and materials: a stress jump
-at an interface is smoothed. Every tensor is exactly symmetric. Implementation: `dyna_jax/model/stress.py`,
-`dyna_jax/elements/reference.py`; entry {py:meth}`~dyna_jax.model.Structure.stress_state`.
+$\mathbf N^+$ is the pseudo-inverse: the nodal field of the cell that fits its points best in the sense of least
+squares. With the reduced rule, the corner values come from the linear cell with the same corners, and a mid-edge node
+takes the mean of its two corners. The value at a node of the mesh is the mean over the cells that touch it.
 
-(th-fe-damping)=
-## Rayleigh damping per component
+**Limits.** The mean crosses the materials: a jump of stress at an interface is smoothed. Read the values at the
+points there. On a shell, the nodal stress is that of the middle surface. The bending is in the stresses at the points,
+given at three heights ({ref}`th-se-shells`).
+
+(th-fe-invariants)=
+### Von Mises and principal stresses
+
+With $\boldsymbol s = \boldsymbol\sigma - \tfrac13\operatorname{tr}(\boldsymbol\sigma)\boldsymbol I$ the
+deviator, the equivalent stress of von Mises is
 
 $$
-\mathbf C = \sum_c\bigl(\alpha_c\mathbf M_c + \beta_c\mathbf K_c\bigr),\qquad
-\alpha_c = \alpha_{\text{structure}} + \alpha_{\text{component}},\qquad
-\zeta(\omega) = \frac{\alpha}{2\omega} + \frac{\beta\omega}{2},
+\sigma_{\text{vM}} = \sqrt{\tfrac32\,\boldsymbol s:\boldsymbol s} .
+$$ (eq-fe-von-mises)
+
+The principal stresses $\sigma_1\ge\sigma_2\ge\sigma_3$ are the eigenvalues of $\boldsymbol\sigma$. They are
+differentiable only where they are distinct.
+
+:::{admonition} In DynaJAX
+:class: tip
+{py:meth}`~dyna_jax.model.Structure.stress_state` returns the stress and the strain at the nodes and at the points.
+{py:func}`~dyna_jax.elements.materials.von_mises` and {py:func}`~dyna_jax.elements.materials.principal` give the
+invariants. Guide: {doc}`/mesh/results`.
+:::
+
+(th-fe-damping)=
+## Rayleigh damping
+
+**Formulation.** The damping is a combination of the mass and of the stiffness {footcite}`rayleigh1877`, with
+coefficients that may differ from one material $m$ to another:
+
+$$
+\C = \sum_m\bigl(\alpha_m\M_m + \beta_m\K_m\bigr),\qquad
+\alpha_m = \alpha_{\text{structure}} + \alpha_{\text{material}},\qquad
+\zeta(\omega) = \frac{\alpha}{2\omega} + \frac{\beta\omega}{2} .
 $$ (eq-fe-rayleigh)
 
-assembled on the pattern of $\mathbf K$, symmetric and positive semidefinite; $\zeta$ the ratio of a mode of a region
-of uniform $(\alpha,\beta)$. The values are named `"damping.mass"`, `"damping.stiffness"`
-({py:meth}`~dyna_jax.model.Setup.damping`) and `"<component>.damping_mass"`, `"<component>.damping_stiffness"`
-({py:meth}`~dyna_jax.model.Setup.assign`). A modal ratio `"damping.ratio"` is no matrix: only the analyses on the modes
-take it ({doc}`time_integration`).
+$\zeta(\omega)$ is the damping ratio of a mode when $\alpha$ and $\beta$ are the same everywhere. The mass term damps
+the low frequencies, the stiffness term the high ones. Two measured ratios $\zeta_1$, $\zeta_2$ at $\omega_1$,
+$\omega_2$ give the two coefficients:
+
+$$
+\alpha = \frac{2\omega_1\omega_2(\zeta_1\omega_2 - \zeta_2\omega_1)}{\omega_2^2 - \omega_1^2},\qquad
+\beta = \frac{2(\zeta_2\omega_2 - \zeta_1\omega_1)}{\omega_2^2 - \omega_1^2} .
+$$ (eq-fe-rayleigh-fit)
+
+**Limits.** The ratio is imposed at two frequencies and follows from the formula elsewhere. Rayleigh's model is a fit,
+not a description of where the energy is lost.
+
+:::{admonition} In DynaJAX
+:class: tip
+{py:meth}`~dyna_jax.model.Setup.damping` (`mass=`, `stiffness=`) for the structure, `damping_mass=` and
+`damping_stiffness=` of {py:meth}`~dyna_jax.model.Setup.material` for one material. `ratio=` is a modal ratio and makes
+no matrix: only the analyses on modes take it. Guide: {doc}`/materials/damping`.
+:::
 
 (th-fe-dirichlet)=
 ## Prescribed displacements
 
-The dofs are numbered node-major ($d\,\text{node} + \text{component}$). A prescribed dof is **eliminated**: it is no
-unknown, and its value $\mathbf u_p$ enters the free equations as a lifting,
+**Formulation.** A prescribed dof is eliminated. It is not an unknown, and its value loads the others:
 
 $$
-\mathbf K_{ff}\,\mathbf u_f = \mathbf f_f - \mathbf K_{fp}\,\mathbf u_p ,
+\K_{ff}\,\mathbf u_f = \mathbf f_f - \K_{fp}\,\mathbf u_p .
 $$ (eq-fe-lifting)
 
-computed as the gradient of the strain energy at the imposed field alone. The reaction is the residual
-on the prescribed dofs. Implementation: `dyna_jax/assembly/dofs.py` ({py:class}`~dyna_jax.assembly.DofMap`); entry
-{py:meth}`~dyna_jax.model.Setup.displacement`. Guide: {doc}`/user_guide/boundary_conditions`.
+The elimination is exact: there is no penalty and no additional unknown. The reactions are the forces that the
+supports must give, $\mathbf R_p = \mathbf f_{\text{int},p} - \mathbf f_p$. When the supports alone hold the model, the
+sum of the loads and of the reactions is zero: it is a useful check of a static result. A contact with a rigid body, the
+springs to the ground and the centrifugal load enter this balance. In axisymmetry only the sum along $y$ is zero.
+
+**Limits.** The supports must stop every rigid motion of a static model, or $\K_{ff}$ is singular
+({ref}`th-la-singular`).
+
+(th-fe-driven)=
+### Supports driven by a force
+
+A press pushes a plate by a force, and the plate stays flat. With `z_force=F`, all the nodes of the region move by the
+same unknown displacement $u_F$ along $z$, and the total force $F$ acts on it:
+
+$$
+u_{a,z} = u_F\ \text{ for every node } a \text{ of the region},\qquad
+\sum_a \bigl(f_{\text{int},a,z} - f_{a,z}\bigr) = F .
+$$ (eq-fe-driven)
+
+These equalities are linear relations ({ref}`th-fe-relations`) whose retained dof is the first node of the region.
+
+**Limits.** A static analysis needs each body to be held without the contact. When only the driven support and the
+contact hold a body, the full static analysis refuses the model: impose the displacement, or take a reduced model with
+constraint modes ({ref}`th-rd-constraint-modes`).
+
+:::{admonition} In DynaJAX
+:class: tip
+{py:meth}`~dyna_jax.model.Setup.displacement`: `x=`, `y=`, `z=` prescribe a value, `x_force=`, `y_force=`, `z_force=`
+drive the region by a force.
+:::
 
 (th-fe-relations)=
 ## Linear relations
 
-{py:meth}`~dyna_jax.model.Setup.constraint` declares $\sum_i c_iu_i = v$, the first term its slave. With the slaves
-$S$, the prescribed dofs $P$ and the retained free dofs $F$, $\mathbf C = [\mathbf C_S, \mathbf C_F, \mathbf C_P]$ and
+**Formulation.** A relation $\sum_i c_i u_i = v$ expresses one dof, the *slave*, by the others. With $S$ the slaves, $F$
+the free dofs that remain and $P$ the prescribed dofs, the relations $\mathbf C_S\mathbf u_S + \mathbf C_F\mathbf u_F +
+\mathbf C_P\mathbf u_P = \mathbf v$ give
 
 $$
-\mathbf u_S = \mathbf T_S\mathbf u_F + \mathbf B_S\mathbf u_P + \mathbf V_S\mathbf v,\quad
-\mathbf T_S = -\mathbf C_S^{-1}\mathbf C_F,\ \mathbf B_S = -\mathbf C_S^{-1}\mathbf C_P,\ \mathbf V_S =
-\mathbf C_S^{-1};\qquad \mathbf u = \mathbf T\mathbf q + \mathbf u_0 ,
+\mathbf u_S = -\mathbf C_S^{-1}\mathbf C_F\,\mathbf u_F - \mathbf C_S^{-1}\mathbf C_P\,\mathbf u_P
++ \mathbf C_S^{-1}\mathbf v,\qquad\text{that is}\qquad
+\mathbf u = \mathbf T\mathbf q + \mathbf u_0 ,
 $$ (eq-fe-relations)
 
-$\mathbf T = [\mathbf I;\mathbf T_S]$ and $\mathbf u_0$ the lifting. The equations solved are $\mathbf T^{\mathsf T}
-\mathbf K\mathbf T\mathbf q = \mathbf T^{\mathsf T}(\mathbf f - \mathbf K\mathbf u_0)$ (master-slave elimination,
-exact). $\mathbf T_S$, $\mathbf B_S$, $\mathbf V_S$ are computed once on the host; $\mathbf C_S$ is diagonal or
-triangular for chains of slaves, factorized for a cycle, refused when singular (condition above $10^{12}$). Every
-analysis takes them; a value $v$ is a named value `"<name>.value"`.
+with $\mathbf q = \mathbf u_F$ the unknowns and $\mathbf u_0$ the part given by the prescribed values. The equations are
+projected with the same matrix:
+
+$$
+\mathbf T^{\mathsf T}\K\mathbf T\,\mathbf q = \mathbf T^{\mathsf T}(\mathbf f - \K\mathbf u_0) .
+$$ (eq-fe-relations-projected)
+
+**Algorithm.** The slaves are eliminated when the model is built. A slave may depend on another slave (a chain). The
+build refuses relations that contradict each other or repeat one another.
+
+**Limits.** A slave cannot be prescribed, nor be the slave of two relations. The coefficients $c_i$ are fixed at the
+build: the values $v$ are differentiable, the coefficients are not.
+
+:::{admonition} In DynaJAX
+:class: tip
+{py:meth}`~dyna_jax.model.Setup.constraint`. The first term given is the slave. The value $v$ is the named value
+`"<name>.value"`.
+:::
 
 (th-fe-connections)=
 ## Connections, bonds and local frames
 
-All three are linear relations of {eq}`eq-fe-relations`, written at the build from the coordinates, in small
-rotations.
+They are linear relations that the build writes from the coordinates of the nodes, for small rotations.
 
-* **Rigid connection** ({py:meth}`~dyna_jax.model.Setup.connection`, `kind="rigid"`): $\boldsymbol u_i =
-  \boldsymbol u_r + \boldsymbol\theta_r\times(\boldsymbol x_i - \boldsymbol x_r)$, $\boldsymbol\theta_i =
-  \boldsymbol\theta_r$.
-* **Mean connection** (`kind="mean"`): the reference node follows the weighted mean motion of the nodes,
+**Rigid connection** (`kind="rigid"`). The nodes $i$ follow the reference node $r$ like a rigid body:
+
+$$
+\boldsymbol u_i = \boldsymbol u_r + \boldsymbol\theta_r\times(\boldsymbol x_i - \boldsymbol x_r),\qquad
+\boldsymbol\theta_i = \boldsymbol\theta_r .
+$$ (eq-fe-rigid-connection)
+
+**Mean connection** (`kind="mean"`). The reference node follows the mean motion of the nodes, which stay free to deform:
 
 $$
 \bar{\boldsymbol u} = \frac{\sum_i w_i\boldsymbol u_i}{W},\quad
@@ -376,59 +495,87 @@ $$
 \boldsymbol u_r = \bar{\boldsymbol u} + \boldsymbol\theta\times(\boldsymbol x_r - \boldsymbol c),
 $$ (eq-fe-mean-connection)
 
-  $W = \sum w_i$, $\boldsymbol c = \sum w_i\boldsymbol x_i/W$, $\boldsymbol d_i = \boldsymbol x_i - \boldsymbol c$,
-  $\mathbf J = \sum w_i(|\boldsymbol d_i|^2\mathbf I - \boldsymbol d_i\boldsymbol d_i^{\mathsf T})$; a force and a
-  moment on $r$ spread as $\boldsymbol f_i = (w_i/W)\boldsymbol F + w_i\,(\mathbf J^{-1}(\boldsymbol M +
-  (\boldsymbol x_r - \boldsymbol c)\times\boldsymbol F))\times\boldsymbol d_i$ (the transpose of the relation).
-  The weights are equal, the areas $\int N_i\,\mathrm dS$ of the facets (`weights="area"`), or given per node.
-* **Bond** of two non-matching surfaces ({py:meth}`~dyna_jax.model.Setup.bond`): each slave node follows the point
-  $\boldsymbol\xi_s$ of the master facet it projects on, $\boldsymbol u_s = \sum_aN_a(\boldsymbol\xi_s)\boldsymbol
-  u_a$, plus the terms of the rotation of the master that keep an offset slave exact for rigid motions; redundant
-  equations are removed.
-* **Local frame** ({py:meth}`~dyna_jax.model.Setup.frame`): a displacement prescribed along an axis
-  $\boldsymbol e'_c$ is the relation $\boldsymbol e'_c\cdot\boldsymbol u_n = v_{c'}$, the axes taken at the build
-  coordinates.
+with $W = \sum w_i$, the center $\boldsymbol c = \sum w_i\boldsymbol x_i/W$, $\boldsymbol d_i = \boldsymbol x_i -
+\boldsymbol c$ and $\mathbf J = \sum w_i(|\boldsymbol d_i|^2\mathbf I - \boldsymbol d_i\boldsymbol d_i^{\mathsf T})$. A
+force on the reference node is spread over the nodes without stiffening them. The weights are equal, the areas of the
+facets (`weights="area"`), or given.
 
-:::{admonition} Differentiability
-:class: dj-differentiable
-The coefficients $\mathbf T_S$, $\mathbf B_S$, $\mathbf V_S$ of relations, connections, bonds and frames are host
-constants: the values $v$, $\mathbf u_p$ and the loads are differentiable, the coefficients are not.
-{py:meth}`~dyna_jax.model.Structure.with_nodes` keeps the arms, weights and offsets of the build and refuses
-coordinates that move the nodes of a connection from their reference node, a bonded slave from its master point, or
-the nodes of a cylindrical frame about its axis (traced coordinates are not compared: a WARNING). The elimination of
-the prescribed dofs is a selection, linear and exact in its derivative.
+**Bond** of two surfaces whose meshes do not match. Each slave node follows the point $\boldsymbol\xi_s$ of the master
+facet it projects on, $\boldsymbol u_s = \sum_aN_a(\boldsymbol\xi_s)\boldsymbol u_a$. When the surfaces are a
+distance apart, the rotation of the master adds a term that keeps the rigid motions exact.
+
+**Local frame.** A displacement prescribed along an axis $\boldsymbol e'$ is the relation
+$\boldsymbol e'\cdot\boldsymbol u_n = v$.
+
+**Limits.** Small rotations. A rigid connection is refused in a planar model, and in axisymmetry except along $y$. These
+relations are built with the coordinates of the mesh: {py:meth}`~dyna_jax.model.Structure.with_nodes` keeps their
+coefficients, and refuses new coordinates that would change them.
+
+:::{admonition} In DynaJAX
+:class: tip
+{py:meth}`~dyna_jax.model.Setup.connection`, {py:meth}`~dyna_jax.model.Setup.bond` and
+{py:meth}`~dyna_jax.model.Setup.frame`. Guide: {doc}`/models/supports_and_loads`.
 :::
 
-**Limits.** Small rotations only in connections and bonds; a rigid connection is refused in a planar
-model, and in axisymmetry but along $y$; a slave cannot be prescribed nor be the slave of two equations.
-Implementation: `dyna_jax/assembly/dofs.py`, `dyna_jax/model/_connections.py`, `dyna_jax/model/_bond.py`,
-`dyna_jax/model/_frames.py`. Verification: {doc}`/verification/verification`. To add a cell type:
-{doc}`/developer/adding_an_element`.
+(th-fe-spin)=
+## Rotating frame
+
+**Hypotheses.** A part turns at a constant speed $\Omega$ about a fixed axis of unit vector $\boldsymbol e$ through the
+point $\boldsymbol P$. The equations are written in the frame that turns with the part: the displacements are small in
+this frame, and the loads turn with it.
+
+**Formulation.** The acceleration in the rotating frame has two more terms, the centrifugal and the Coriolis ones. With
+the projector $\boldsymbol\Pi = \boldsymbol I - \boldsymbol e\otimes\boldsymbol e$ on the plane of rotation, the
+matrix $[\boldsymbol e\times]$ of the cross product, and $m_{ab} = \int\rho N_aN_b\,\dd V$, the equation of motion is
+{footcite}`geradin2015,lalanne1998`
+
+$$
+\M\,\mathbf a + (\C + \mathbf G)\,\mathbf v + (\K - \K_s)\,\mathbf u = \mathbf f + \mathbf f_\Omega ,
+$$ (eq-fe-spin)
+
+$$
+\mathbf f_{\Omega,a} = \Omega^2\,\boldsymbol\Pi\sum_b m_{ab}(\boldsymbol x_b - \boldsymbol P),\qquad
+\K_{s,ab} = \Omega^2 m_{ab}\,\boldsymbol\Pi,\qquad
+\mathbf G_{ab} = 2\Omega\,m_{ab}\,[\boldsymbol e\times] .
+$$ (eq-fe-spin-terms)
+
+$\mathbf f_\Omega$ is the centrifugal load. $\K_s$ is the *spin softening*: a point that moves outward feels a larger
+centrifugal force. $\mathbf G$ is the gyroscopic matrix. It is skew-symmetric, so it does no work; it splits the double
+frequencies of a disc into a forward and a backward mode. In axisymmetry $\mathbf G$ is zero and only the radial
+direction softens.
+
+**Limits.**
+
+* The geometric stiffening by the centrifugal stress is not computed. It raises the frequencies of slender blades.
+* Beyond the first critical speed $\K - \K_s$ is not positive definite: a static solution exists but is not stable.
+  Check that the lowest eigenvalue of $(\K-\K_s, \M)$ is positive.
+* Solid and planar cells only, with springs if needed. The central differences, the transient on modes (`modes=`) or
+  with the multigrid preconditioner, the harmonic analysis, the reduction, `linearize` and the transient with contact
+  refuse a model that turns.
+* The gravity must be along the axis: across it, it would turn in this frame.
+
+:::{admonition} In DynaJAX
+:class: tip
+{py:meth}`~dyna_jax.model.Setup.spin`. {py:meth}`~dyna_jax.model.Structure.stiffness` then returns $\K - \K_s$ and
+{py:meth}`~dyna_jax.model.Structure.gyroscopic` returns $\mathbf G$. The frequencies against the speed (Campbell's
+diagram) are those of `modal_analysis(K, M, n, C=C + G, settings=modal_settings(symmetric=False))`
+({ref}`th-ep-complex`). Without a declared damping, `damping()` is `None`: give `C=G`. Guide:
+{doc}`/models/supports_and_loads`.
+:::
+
+## Derivatives
+
+The matrices, the loads and the stresses are JAX functions of the coordinates of the nodes, of the parameters of the
+materials, of the density and of the thickness. JAX differentiates them directly. The derivative with respect to the
+nodes is a shape derivative ({ref}`th-ad-shape`). The pattern of the matrices, the supports, and the coefficients of the
+relations are fixed at the build.
 
 ## Limits
 
-* Small displacements and strains only.
-* Linear cells (hex8, tet4, quad4, tri3) under full integration lock as $\nu\to\tfrac12$; B-bar is offered on hex8
-  only.
-* Reduced integration is offered on hex20 and quad8 only, without hourglass stabilization; isolated cells keep
-  spurious zero-energy modes.
-* The quadrature rules are those of straight-edged cells: no rule is exact on curved cells.
-* Nodal stresses are averaged across materials: a jump at an interface is smoothed.
-* Connections and bonds are linear relations in small rotations.
-
-## Implementation and examples
-
-* Files: `dyna_jax/elements/reference.py` and one module per cell, `dyna_jax/elements/solid.py`,
-  `dyna_jax/elements/surface.py`, `dyna_jax/assembly/assembler.py`, `dyna_jax/assembly/dofs.py`,
-  `dyna_jax/linalg/sparse.py`, `dyna_jax/model/structure.py`, `dyna_jax/model/stress.py`,
-  `dyna_jax/model/_connections.py`, `dyna_jax/model/_bond.py`, `dyna_jax/model/_frames.py`.
-* Public entries: {py:func}`~dyna_jax.elements.reference_element`, {py:meth}`~dyna_jax.model.Setup.elements`,
-  {py:meth}`~dyna_jax.model.Setup.displacement`, {py:meth}`~dyna_jax.model.Setup.constraint`,
-  {py:meth}`~dyna_jax.model.Structure.stiffness`, {py:meth}`~dyna_jax.model.Structure.mass`,
-  {py:meth}`~dyna_jax.model.Structure.load`, {py:meth}`~dyna_jax.model.Structure.stress_state`.
-* Examples: {doc}`/learn/plot_01_fem_in_one_dimension`, {doc}`/learn/plot_02_meshes_and_elements`,
-  {doc}`/learn/plot_03_shape_functions_and_quadrature`, {doc}`/learn/plot_06_assembly`, {doc}`/user_guide/elements`,
-  {doc}`/verification/verification`.
+* Small displacements, rotations and strains.
+* Linear cells lock in bending, and when $\nu\to\tfrac12$ except in plane stress.
+* Pressures and forces keep the direction of the initial geometry.
+* To add a cell type: {doc}`/developer/adding_an_element`.
 
 ```{footbibliography}
 ```

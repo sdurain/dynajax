@@ -1,6 +1,8 @@
 <!-- Written by tools/site/examples.py from examples/basic_examples/04_contact_hertz.ipynb (run 7fda8a4298f16ebc): edit the notebook. -->
 # Contact: penalty, Lagrange and augmented Lagrangian against Hertz
 
+{repo}`Notebook on GitHub <examples/basic_examples/04_contact_hertz.ipynb>` · {download}`Download it <../../../examples/basic_examples/04_contact_hertz.ipynb>` · {repo}`hertz_2d.msh <examples/geom_basic/hertz_2d.msh>` · {repo}`hertz_2d.geo <examples/geom_basic/hertz_2d.geo>`
+
 A polymer cylinder of radius R = 10 mm, pressed on a rigid plane, in plane strain. By
 symmetry we mesh a quarter disc (`../geom_basic/hertz_2d.geo`), refined near the contact
 point. The cut y = 0 moves down by δ = 0.05 mm; the rigid plane is y = −R.
@@ -21,8 +23,6 @@ p(x) = p_0\sqrt{1 - x^2/b^2}, \qquad E^* = \frac{E}{1-\nu^2}$$
   `contact_tol` (relative to the facet size).
 
 Hertz assumes b ≪ R (here b/R ≈ 0.05): the comparison holds to within a percent.
-
-Download the notebook: {download}`examples/basic_examples/04_contact_hertz.ipynb <../../../examples/basic_examples/04_contact_hertz.ipynb>`.
 
 ```{code-block} python
 
@@ -220,6 +220,5 @@ dj.view.show(scene, field="displacement", warp=None)
 
 ## See also
 
-* {doc}`/howto/contact_with_friction`
-* {doc}`/user_guide/contact`
+* {doc}`/models/contact`
 * {doc}`/theory/contact`

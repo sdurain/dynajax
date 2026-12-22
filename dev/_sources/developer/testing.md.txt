@@ -28,7 +28,7 @@ tools/check.sh --status --full  # exit 0 when HEAD's tree has a green receipt of
 Every numerical test **states its tolerance and its measured figure in its docstring**: what is compared, against
 what reference (a closed form, a benchmark, another code, finite differences), the tolerance and the value measured
 when the test was written, with the date and the machine. A tolerance that a change has to widen is a finding, not a
-fix. Examples: `tests/test_getting_started.py`, `tests/test_docs_site.py`.
+fix. Example: `tests/test_hertz.py`.
 
 A test of a derivative compares it with central finite differences at a step chosen by a step study (truncation
 $O(h^2)$ against round-off $O(\epsilon/h)$, $\epsilon$ the accuracy of the solve), or better with an exact identity
@@ -37,11 +37,9 @@ $O(h^2)$ against round-off $O(\epsilon/h)$, $\epsilon$ the accuracy of the solve
 
 ## The documentation is tested
 
-* `tests/test_getting_started.py` runs every Python block of `docs/getting-started.md` ({doc}`/getting_started/guide`)
-  in order, with its `assert` lines.
-* `tests/test_docs_site.py` runs every script of the galleries of this site (first steps, DynaJAX 101, examples) in a
-  subprocess from an empty folder, and every ```` ```python ```` block of its Markdown pages; it checks their titles,
-  their levels and the 88 columns of their code.
+* `tests/test_docs_site.py` runs, in a subprocess from an empty folder, every ```` ```python ```` block of the Markdown
+  pages, in order in one namespace per page, with their `assert` lines, and the scripts of the verification; it checks
+  the titles and the levels of the scripts, and the 88 columns of the code.
 * `tests/test_reference_docs.py` keeps the rules of the docstrings: every public function, method and property
   documented, every parameter named, every public record field and constant described.
 * `tools/docs.sh` builds the site with every warning an error: an unknown page, an undefined label or a failing

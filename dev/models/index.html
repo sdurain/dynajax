@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Models &#8212; DynaJAX</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/dynajax.css?v=1d097633" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'models/index';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://sdurain.github.io/dynajax/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://sdurain.github.io/dynajax/dev/models/index.html" />
+    <link rel="icon" href="../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Supports and loads" href="supports_and_loads.html" />
+    <link rel="prev" title="Gradient checks: every analysis against finite differences" href="../verification/checks/plot_03_gradient_checks.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="dev" />
+    <meta name="docbuild:last-update" content="22 Dec 2026"/>
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs..."
+         aria-label="Search the docs..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo-light.svg" class="logo__image only-light" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+    <img src="../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="DynaJAX: differentiable structural dynamics in JAX"/>
+  
+  
+    <p class="title logo__title">DynaJAX</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sdurain/dynajax" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links dj-menu" aria-label="Site navigation">
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../differentiability.html">Differentiability</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../examples/index.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../examples/01_modal_plate.html">Modes of a plate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/02_static_beam_3d.html">Bending of a 3D beam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/03_harmonic_beam_1d.html">Harmonic response of a beam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/04_contact_hertz.html">Hertz's contact</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/CEA_homotopique.html">Squeal of a disc brake</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/CEA_temporal_comparaison.html">Squeal of a pin-on-disc</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../theory/index.html">Theory</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../theory/finite_elements.html">Finite elements of the continuum</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/structural_elements.html">Structural elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/constitutive_laws.html">Materials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/nonlinear_solvers.html">Static equilibrium</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/linear_algebra.html">Linear solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/eigenproblems.html">Modes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/time_integration.html">Transient dynamics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/frequency_response.html">Harmonic response</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/contact.html">Contact and friction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/reduction.html">Model reduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/differentiation.html">Differentiation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/inverse_problems.html">Inverse problems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/bibliography.html">Bibliography</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../performance.html">Performance</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../verification/index.html">Verification</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../verification/verification.html">Verification: does DynaJAX solve its equations right?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verification/gradients.html">Verification of the gradients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../verification/validation.html">Validation: does the model describe the real structure?</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../verification/checks/index.html">Checks run at each build</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../verification/checks/plot_01_spatial_convergence.html">Convergence in space: Lamé’s cylinder and the patch test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../verification/checks/plot_02_temporal_convergence.html">Convergence in time: generalized-alpha and central differences</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../verification/checks/plot_03_gradient_checks.html">Gradient checks: every analysis against finite differences</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a aria-current="page" class="current reference internal" href="#">Models</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="supports_and_loads.html">Supports and loads</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contact.html">Contact</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reduced_models.html">Reduced models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="matrix_models.html">Matrix models</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../analyses/index.html">Analyses</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../analyses/static.html">Static analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../analyses/modal.html">Modal analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../analyses/complex_modes.html">Complex modes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../analyses/harmonic.html">Harmonic analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../analyses/transient.html">Transient analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../analyses/design_of_experiments.html">Design of experiments</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../materials/index.html">Materials</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../materials/isotropic.html">Isotropic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../materials/orthotropic.html">Orthotropic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../materials/damping.html">Damping</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../elements/index.html">Elements</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../elements/solids.html">Solids</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../elements/planar.html">Planar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../elements/shells.html">Shells</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../elements/beams_and_trusses.html">Beams and trusses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../elements/springs_and_masses.html">Springs and masses</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../mesh/index.html">Mesh</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../mesh/files.html">Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mesh/results.html">Results and viewer</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../solvers/index.html">Solvers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../solvers/devices.html">CPU and GPU</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../api/index.html">API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/model.html">Model: <code class="docutils literal notranslate"><span class="pre">dyna_jax.model</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.model.Assembly.html">Assembly</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.model.Boundary.html">Boundary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.model.ContactState.html">ContactState</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.model.MatrixModel.html">MatrixModel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.model.Mesh.html">Mesh</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.model.Part.html">Part</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.model.PartDefinition.html">PartDefinition</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.model.ProductTree.html">ProductTree</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.model.Setup.html">Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.model.StressState.html">StressState</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.model.Structure.html">Structure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.model.Zone.html">Zone</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/analysis.html">Analyses: <code class="docutils literal notranslate"><span class="pre">dyna_jax.analysis</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.analysis.harmonic_analysis.html">harmonic_analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.analysis.harmonic_settings.html">harmonic_settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.analysis.linearize.html">linearize</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.analysis.mac.html">mac</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.analysis.modal_analysis.html">modal_analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.analysis.modal_settings.html">modal_settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.analysis.operating_shapes.html">operating_shapes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.analysis.static_analysis.html">static_analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.analysis.transient_analysis.html">transient_analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.analysis.transient_settings.html">transient_settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.analysis.HarmonicResult.html">HarmonicResult</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.analysis.HarmonicSettings.html">HarmonicSettings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.analysis.LinearizedSystem.html">LinearizedSystem</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.analysis.ModalResult.html">ModalResult</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.analysis.StaticResult.html">StaticResult</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.analysis.TransientResult.html">TransientResult</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.analysis.TransientSettings.html">TransientSettings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.analysis.TransientState.html">TransientState</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/reduction.html">Reduction: <code class="docutils literal notranslate"><span class="pre">dyna_jax.reduction</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.reduction.concatenate_basis.html">concatenate_basis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.reduction.homotopy_basis.html">homotopy_basis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.reduction.reduce.html">reduce</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.reduction.static_basis.html">static_basis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.reduction.ReducedModel.html">ReducedModel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.reduction.StaticBasis.html">StaticBasis</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/linalg.html">Linear algebra: <code class="docutils literal notranslate"><span class="pre">dyna_jax.linalg</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.linalg.backend_names.html">backend_names</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.linalg.factorize.html">factorize</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.linalg.get_backend.html">get_backend</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.linalg.register_backend.html">register_backend</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.linalg.DenseFactorization.html">DenseFactorization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.linalg.Factorization.html">Factorization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.linalg.Pardiso.html">Pardiso</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.linalg.SparseMatrix.html">SparseMatrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.linalg.SparsePattern.html">SparsePattern</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.linalg.SuperLU.html">SuperLU</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.linalg.FactorizationEvictedError.html">FactorizationEvictedError</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.linalg.SingularMatrixError.html">SingularMatrixError</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/assembly.html">Assembly: <code class="docutils literal notranslate"><span class="pre">dyna_jax.assembly</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.assembly.Assembler.html">Assembler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.assembly.DofMap.html">DofMap</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/elements.html">Elements: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.elements.reference_element.html">reference_element</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.elements.ReferenceElement.html">ReferenceElement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/modules/dyna_jax.elements.beam.html"><code class="docutils literal notranslate"><span class="pre">beam</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.beam</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/modules/dyna_jax.elements.contact.html"><code class="docutils literal notranslate"><span class="pre">contact</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.contact</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/modules/dyna_jax.elements.discrete.html"><code class="docutils literal notranslate"><span class="pre">discrete</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.discrete</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/modules/dyna_jax.elements.hex20.html"><code class="docutils literal notranslate"><span class="pre">hex20</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.hex20</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/modules/dyna_jax.elements.hex8.html"><code class="docutils literal notranslate"><span class="pre">hex8</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.hex8</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/modules/dyna_jax.elements.materials.html"><code class="docutils literal notranslate"><span class="pre">materials</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.materials</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/modules/dyna_jax.elements.quad4.html"><code class="docutils literal notranslate"><span class="pre">quad4</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.quad4</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/modules/dyna_jax.elements.quad8.html"><code class="docutils literal notranslate"><span class="pre">quad8</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.quad8</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/modules/dyna_jax.elements.segment.html"><code class="docutils literal notranslate"><span class="pre">segment</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.segment</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/modules/dyna_jax.elements.shell.html"><code class="docutils literal notranslate"><span class="pre">shell</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.shell</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/modules/dyna_jax.elements.solid.html"><code class="docutils literal notranslate"><span class="pre">solid</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.solid</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/modules/dyna_jax.elements.surface.html"><code class="docutils literal notranslate"><span class="pre">surface</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.surface</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/modules/dyna_jax.elements.tet10.html"><code class="docutils literal notranslate"><span class="pre">tet10</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.tet10</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/modules/dyna_jax.elements.tet4.html"><code class="docutils literal notranslate"><span class="pre">tet4</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.tet4</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/modules/dyna_jax.elements.tri3.html"><code class="docutils literal notranslate"><span class="pre">tri3</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.tri3</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/modules/dyna_jax.elements.tri6.html"><code class="docutils literal notranslate"><span class="pre">tri6</span></code>: <code class="docutils literal notranslate"><span class="pre">dyna_jax.elements.tri6</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/exchange.html">Exchange (reading and writing files): <code class="docutils literal notranslate"><span class="pre">dyna_jax.exchange</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.exchange.read_deck.html">read_deck</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.exchange.read_scene.html">read_scene</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.exchange.write_deck.html">write_deck</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.exchange.write_scene.html">write_scene</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.exchange.DeckData.html">DeckData</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.exchange.ElementBlock.html">ElementBlock</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.exchange.Field.html">Field</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.exchange.Scene.html">Scene</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.exchange.UnsupportedCard.html">UnsupportedCard</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/doe.html">Design of experiments: <code class="docutils literal notranslate"><span class="pre">dyna_jax.doe</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.doe.export.html">export</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.doe.lhs.html">lhs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.doe.load.html">load</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.doe.run.html">run</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.doe.Design.html">Design</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.doe.LogNormal.html">LogNormal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.doe.Normal.html">Normal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.doe.Results.html">Results</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.doe.Select.html">Select</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.doe.Uniform.html">Uniform</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/view.html">Viewer: <code class="docutils literal notranslate"><span class="pre">dyna_jax.view</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.view.figure.html">figure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.view.film.html">film</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.view.mac_figure.html">mac_figure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.view.scene.html">scene</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.view.shot.html">shot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.view.show.html">show</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.view.Style.html">Style</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/integrators.html">Integrators (Diffrax): <code class="docutils literal notranslate"><span class="pre">dyna_jax.integrators</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.integrators.CentralDifference.html">CentralDifference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.integrators.GeneralizedAlpha.html">GeneralizedAlpha</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.integrators.PathSteps.html">PathSteps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.integrators.SecondOrderState.html">SecondOrderState</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.integrators.SecondOrderSystem.html">SecondOrderSystem</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/dyna_jax.integrators.StepSolution.html">StepSolution</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/transformations.html">JAX transformations of the public entries</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../developer/index.html">Development</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../developer/architecture.html">Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer/gradients.html">Implementing gradients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer/adding_an_element.html">Adding an element</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer/adding_a_law.html">Adding a constitutive law</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer/adding_a_solver.html">Adding a solver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer/testing.html">Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer/contributing.html">Contributing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer/writing_docs.html">Writing the documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer/docstrings.html">Docstrings</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Models</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="models">
+<h1>Models<a class="headerlink" href="#models" title="Link to this heading">#</a></h1>
+<p>A model is declared on a mesh, once. Every analysis is then a function of the numbers of the declarations. The theory:
+<a class="reference internal" href="../theory/index.html#th-notation"><span class="std std-ref">the equations and their notations</span></a>, <a class="reference internal" href="../theory/finite_elements.html#th-fe-assembly"><span class="std std-ref">the assembly</span></a>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Object</p></th>
+<th class="head"><p>What it holds</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p><a class="reference internal" href="../api/generated/dyna_jax.model.Mesh.html#dyna_jax.model.Mesh" title="dyna_jax.model.Mesh"><code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code></a></p></td>
+<td><p>the nodes, the cells, the named sets (<a class="reference internal" href="../mesh/index.html"><span class="doc">Mesh</span></a>)</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><a class="reference internal" href="../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup" title="dyna_jax.model.Setup"><code class="xref py py-class docutils literal notranslate"><span class="pre">Setup</span></code></a></p></td>
+<td><p>the declarations, one call per line; no computation</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p><a class="reference internal" href="../api/generated/dyna_jax.model.Structure.html#dyna_jax.model.Structure" title="dyna_jax.model.Structure"><code class="xref py py-class docutils literal notranslate"><span class="pre">Structure</span></code></a></p></td>
+<td><p>the model that <code class="docutils literal notranslate"><span class="pre">setup.build()</span></code> has checked and numbered, with its values</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>a result</p></td>
+<td><p>what an analysis of the structure returns (<a class="reference internal" href="../analyses/index.html"><span class="doc">Analyses</span></a>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">jax</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">jax.numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jnp</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">dyna_jax</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dj</span>
+
+<span class="n">section</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">]])</span>
+<span class="n">nodes</span> <span class="o">=</span> <span class="p">[[</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">]</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">9</span><span class="p">)</span> <span class="k">for</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span> <span class="ow">in</span> <span class="n">section</span><span class="p">]</span>
+<span class="n">cells</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">i</span><span class="p">,</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">8</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">8</span><span class="p">)]</span>
+<span class="n">mesh</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">Mesh</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">nodes</span><span class="p">),</span> <span class="p">{</span><span class="s2">"hex8"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">cells</span><span class="p">)},</span> <span class="n">node_sets</span><span class="o">=</span><span class="p">{</span>
+    <span class="s2">"root"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span> <span class="s2">"tip"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">32</span><span class="p">,</span> <span class="mi">36</span><span class="p">)})</span>
+
+<span class="n">setup</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">Setup</span><span class="p">(</span><span class="n">mesh</span><span class="p">)</span>
+<span class="n">setup</span><span class="o">.</span><span class="n">material</span><span class="p">(</span><span class="s2">"steel"</span><span class="p">,</span> <span class="n">E</span><span class="o">=</span><span class="mf">210e9</span><span class="p">,</span> <span class="n">nu</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">rho</span><span class="o">=</span><span class="mf">7850.0</span><span class="p">)</span>
+<span class="n">setup</span><span class="o">.</span><span class="n">displacement</span><span class="p">(</span><span class="s2">"clamp"</span><span class="p">,</span> <span class="n">nodes</span><span class="o">=</span><span class="s2">"root"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+<span class="n">setup</span><span class="o">.</span><span class="n">force</span><span class="p">(</span><span class="s2">"end"</span><span class="p">,</span> <span class="n">nodes</span><span class="o">=</span><span class="s2">"tip"</span><span class="p">,</span> <span class="n">z</span><span class="o">=-</span><span class="mf">1e3</span><span class="p">,</span> <span class="n">total</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">structure</span> <span class="o">=</span> <span class="n">setup</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+</pre></div>
+</div>
+<section id="the-declarations">
+<h2>The declarations<a class="headerlink" href="#the-declarations" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Subject</p></th>
+<th class="head"><p>Methods of <code class="docutils literal notranslate"><span class="pre">Setup</span></code></p></th>
+<th class="head"><p>Page</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>what a cell computes</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">elements</span></code></p></td>
+<td><p><a class="reference internal" href="../elements/index.html"><span class="doc">Elements</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>materials</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">material</span></code>, <code class="docutils literal notranslate"><span class="pre">assign</span></code></p></td>
+<td><p><a class="reference internal" href="../materials/index.html"><span class="doc">Materials</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>damping</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">damping</span></code></p></td>
+<td><p><a class="reference internal" href="../materials/damping.html"><span class="doc">Damping</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>supports and loads</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">displacement</span></code>, <code class="docutils literal notranslate"><span class="pre">force</span></code>, <code class="docutils literal notranslate"><span class="pre">pressure</span></code>, <code class="docutils literal notranslate"><span class="pre">gravity</span></code>, <code class="docutils literal notranslate"><span class="pre">spin</span></code>, <code class="docutils literal notranslate"><span class="pre">initial_velocity</span></code>, <code class="docutils literal notranslate"><span class="pre">frame</span></code></p></td>
+<td><p><a class="reference internal" href="supports_and_loads.html"><span class="doc">Supports and loads</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>relations between dofs</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">constraint</span></code>, <code class="docutils literal notranslate"><span class="pre">connection</span></code>, <code class="docutils literal notranslate"><span class="pre">bond</span></code></p></td>
+<td><p><a class="reference internal" href="supports_and_loads.html"><span class="doc">Supports and loads</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>contact</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">contact</span></code>, <code class="docutils literal notranslate"><span class="pre">rigid</span></code></p></td>
+<td><p><a class="reference internal" href="contact.html"><span class="doc">Contact</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The order of the calls is free, but for two rules: a material comes before its <code class="docutils literal notranslate"><span class="pre">assign</span></code>, and the shells, the beams and
+the other formulations before the supports and the loads. <code class="docutils literal notranslate"><span class="pre">setup.copy()</span></code> gives an independent variant.
+<code class="docutils literal notranslate"><span class="pre">setup.to_mapping()</span></code> writes the declarations as plain data, for a JSON file, and <code class="docutils literal notranslate"><span class="pre">Setup.from_mapping(data,</span> <span class="pre">mesh)</span></code>
+reads them back.</p>
+<p><code class="docutils literal notranslate"><span class="pre">build</span></code> checks the whole model, and its messages name the declaration to correct. The structure keeps its own copy:
+what is declared afterwards changes nothing in it.</p>
+</section>
+<section id="named-values">
+<span id="id1"></span><h2>Named values<a class="headerlink" href="#named-values" title="Link to this heading">#</a></h2>
+<p>Each number of a declaration is a <strong>named value</strong>, <code class="docutils literal notranslate"><span class="pre">&quot;&lt;declaration&gt;.&lt;keyword&gt;&quot;</span></code>. The structure holds them all, and an
+analysis takes others in their place:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">structure</span><span class="o">.</span><span class="n">values</span><span class="p">))</span>        <span class="c1"># ['clamp.x', ..., 'end.z', 'steel.E', ...]</span>
+
+<span class="n">reference</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">static_analysis</span><span class="p">(</span><span class="n">structure</span><span class="p">)</span>
+<span class="n">softer</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">static_analysis</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="p">{</span><span class="s2">"steel.E"</span><span class="p">:</span> <span class="mf">105e9</span><span class="p">})</span>
+<span class="n">ratio</span> <span class="o">=</span> <span class="n">softer</span><span class="o">.</span><span class="n">displacement</span><span class="p">[</span><span class="mi">32</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span> <span class="o">/</span> <span class="n">reference</span><span class="o">.</span><span class="n">displacement</span><span class="p">[</span><span class="mi">32</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span>
+<span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">ratio</span> <span class="o">-</span> <span class="mi">2</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-9</span>                                    <span class="c1"># half the modulus</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>The dictionary is partial: the values that it leaves out are the declared ones. <code class="docutils literal notranslate"><span class="pre">None</span></code> takes them all.</p></li>
+<li><p>A value is a number, or a <strong>field</strong>: one number per cell <code class="docutils literal notranslate"><span class="pre">[n_cells]</span></code> for a modulus, a density, a thickness or a
+pressure, one per node <code class="docutils literal notranslate"><span class="pre">[n_nodes]</span></code> for a force, an imposed displacement or an initial gap.</p></li>
+<li><p>Changing a value never builds the model again, and <code class="docutils literal notranslate"><span class="pre">jax.grad</span></code>, <code class="docutils literal notranslate"><span class="pre">jax.jvp</span></code> and <code class="docutils literal notranslate"><span class="pre">jax.vmap</span></code> take the values.</p></li>
+</ul>
+<p>Everything else is <strong>static</strong>: the regions, the prescribed components, the formulation, the law, the pairs of a
+contact. Changing it means building again.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">soft_tip</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">4</span><span class="p">,</span> <span class="mf">210e9</span><span class="p">,</span> <span class="mf">105e9</span><span class="p">)</span>           <span class="c1"># one modulus per cell</span>
+<span class="n">dj</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">static_analysis</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="p">{</span><span class="s2">"steel.E"</span><span class="p">:</span> <span class="n">soft_tip</span><span class="p">})</span>
+
+<span class="n">moduli</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">190e9</span><span class="p">,</span> <span class="mf">210e9</span><span class="p">,</span> <span class="mf">230e9</span><span class="p">])</span>                       <span class="c1"># a batch of models</span>
+<span class="n">batch</span> <span class="o">=</span> <span class="n">jax</span><span class="o">.</span><span class="n">vmap</span><span class="p">(</span><span class="n">dj</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">static_analysis</span><span class="p">,</span> <span class="n">in_axes</span><span class="o">=</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="mi">0</span><span class="p">))(</span>
+    <span class="n">structure</span><span class="p">,</span> <span class="p">{</span><span class="s2">"steel.E"</span><span class="p">:</span> <span class="n">moduli</span><span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">batch</span><span class="o">.</span><span class="n">displacement</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>                                 <span class="c1"># (3, 36, 3)</span>
+</pre></div>
+</div>
+<p>Pass the structure as an argument of a transformed function, as here, and build it outside.</p>
+</section>
+<section id="the-structure">
+<h2>The structure<a class="headerlink" href="#the-structure" title="Link to this heading">#</a></h2>
+<p>It gives what the analyses compute with. Each method takes the same partial <code class="docutils literal notranslate"><span class="pre">values</span></code>:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Method or property</p></th>
+<th class="head"><p>What it gives</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">stiffness(values)</span></code>, <code class="docutils literal notranslate"><span class="pre">mass(values,</span> <span class="pre">lumped=False)</span></code>, <code class="docutils literal notranslate"><span class="pre">damping(values)</span></code></p></td>
+<td><p>the matrices of the free dofs (<a class="reference internal" href="../theory/finite_elements.html#th-fe-assembly"><span class="std std-ref">assembly</span></a>, <a class="reference internal" href="../theory/finite_elements.html#th-fe-mass"><span class="std std-ref">mass</span></a>), as <code class="docutils literal notranslate"><span class="pre">linalg.SparseMatrix</span></code> (<a class="reference internal" href="../solvers/index.html"><span class="doc">Solvers</span></a>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gyroscopic(values)</span></code></p></td>
+<td><p>the Coriolis matrix of the cells that <a class="reference internal" href="supports_and_loads.html"><span class="doc">spin</span></a> (<a class="reference internal" href="../theory/finite_elements.html#th-fe-spin"><span class="std std-ref">rotating frame</span></a>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">load(values)</span></code></p></td>
+<td><p>the load vector <code class="docutils literal notranslate"><span class="pre">[n_free]</span></code>, imposed displacements included</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">stress_state(u,</span> <span class="pre">values)</span></code></p></td>
+<td><p>stresses and strains (<a class="reference internal" href="../mesh/results.html"><span class="doc">Results and viewer</span></a>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">contact_state(u,</span> <span class="pre">values)</span></code></p></td>
+<td><p>the state of the contacts (<a class="reference internal" href="contact.html"><span class="doc">Contact</span></a>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">strain_energy(u,</span> <span class="pre">values)</span></code></p></td>
+<td><p>the strain energy</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">with_nodes(nodes)</span></code></p></td>
+<td><p>the same structure on moved nodes, for the derivatives with respect to the shape (<a class="reference internal" href="../differentiability.html"><span class="doc">Differentiability</span></a>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dofmap</span></code></p></td>
+<td><p>the numbering of the dofs: <code class="docutils literal notranslate"><span class="pre">dofmap.expand(q)</span></code> puts a vector of the free dofs on the nodes</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mesh</span></code>, <code class="docutils literal notranslate"><span class="pre">values</span></code>, <code class="docutils literal notranslate"><span class="pre">n_cells</span></code>, <code class="docutils literal notranslate"><span class="pre">cell_volume</span></code></p></td>
+<td><p>the mesh, the declared values, the number of cells and their volumes</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="messages">
+<span id="id2"></span><h2>Messages<a class="headerlink" href="#messages" title="Link to this heading">#</a></h2>
+<p>The library writes nothing until <code class="docutils literal notranslate"><span class="pre">dj.log</span></code> is called:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">dj</span><span class="o">.</span><span class="n">log</span><span class="p">()</span>                                <span class="c1"># a few lines per operation</span>
+<span class="n">dj</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">static_analysis</span><span class="p">(</span><span class="n">structure</span><span class="p">)</span>
+<span class="n">dj</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="s2">"off"</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Level</p></th>
+<th class="head"><p>What is written</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;quiet&quot;</span></code></p></td>
+<td><p>warnings and errors</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;normal&quot;</span></code> (default)</p></td>
+<td><p>the model, the contact, the analysis and its iterations, the device</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;detailed&quot;</span></code></p></td>
+<td><p>also the factorizations and their cost, and what was not read in a file</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;off&quot;</span></code></p></td>
+<td><p>nothing</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">every=10</span></code> writes a line every ten increments or time steps, <code class="docutils literal notranslate"><span class="pre">show=</span></code> chooses its columns, and <code class="docutils literal notranslate"><span class="pre">file=</span></code> writes the lines
+to a file too. Only the logger <code class="docutils literal notranslate"><span class="pre">dyna_jax</span></code> of <code class="docutils literal notranslate"><span class="pre">logging</span></code> changes, not those of JAX or of your program.</p>
+</section>
+<section id="limits">
+<h2>Limits<a class="headerlink" href="#limits" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>The mesh is checked when the setup is created: a cell type without an element, or a linear cell that shares an edge
+with a quadratic one, is refused.</p></li>
+<li><p>Planar cells in z = 0 alone make a planar model, with two components per node; any other mesh makes a model in space.</p></li>
+</ul>
+</section>
+<section id="signature">
+<h2>Signature<a class="headerlink" href="#signature" title="Link to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Setup</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">mesh</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../api/generated/dyna_jax.model.Mesh.html#dyna_jax.model.Mesh" title="dyna_jax.model.mesh.Mesh"><span class="pre">Mesh</span></a></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">tree</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../api/generated/dyna_jax.model.ProductTree.html#dyna_jax.model.ProductTree" title="dyna_jax.model.product.ProductTree"><span class="pre">ProductTree</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../_modules/dyna_jax/model/setup.html#Setup"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>The declarations of a model on a mesh, one call per line: each method adds its declaration and returns nothing.</p>
+<p>Every cell of the mesh enters the model. Planar cells alone in z = 0 are a planar model until a
+<code class="docutils literal notranslate"><span class="pre">formulation=&quot;shell&quot;</span></code>; any other mesh is 3D.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>mesh</strong> (<a class="reference internal" href="../api/generated/dyna_jax.model.Mesh.html#dyna_jax.model.Mesh" title="dyna_jax.model.Mesh"><em>Mesh</em></a>) – Every cell type must have an element, and no linear cell may share an edge with a quadratic one
+(<code class="docutils literal notranslate"><span class="pre">mesh.with_degree(2)</span></code> makes them all quadratic).</p></li>
+<li><p><strong>tree</strong> (<a class="reference internal" href="../api/generated/dyna_jax.model.ProductTree.html#dyna_jax.model.ProductTree" title="dyna_jax.model.ProductTree"><em>ProductTree</em></a><em>, </em><em>optional</em>) – The product tree: its part paths become regions of the declarations. Refused when a zone names a set unknown to
+the mesh, or when two parts of different materials overlap (<code class="docutils literal notranslate"><span class="pre">tree.check(mesh)</span></code> lists every problem).</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">setup</span> <span class="o">=</span> <span class="n">dj</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">Setup</span><span class="p">(</span><span class="n">mesh</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">setup</span><span class="o">.</span><span class="n">material</span><span class="p">(</span><span class="s2">"steel"</span><span class="p">,</span> <span class="n">E</span><span class="o">=</span><span class="mf">210e9</span><span class="p">,</span> <span class="n">nu</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">rho</span><span class="o">=</span><span class="mf">7850.0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">setup</span><span class="o">.</span><span class="n">displacement</span><span class="p">(</span><span class="s2">"clamp"</span><span class="p">,</span> <span class="n">nodes</span><span class="o">=</span><span class="s2">"clamp"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">structure</span> <span class="o">=</span> <span class="n">setup</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">Setup.</span></span><span class="sig-name descname"><span class="pre">build</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../api/generated/dyna_jax.model.Structure.html#dyna_jax.model.Structure" title="dyna_jax.model.structure.Structure"><span class="pre">Structure</span></a></span></span><a class="reference internal" href="../_modules/dyna_jax/model/setup.html#Setup.build"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Build the <a class="reference internal" href="../api/generated/dyna_jax.model.Structure.html#dyna_jax.model.Structure" title="dyna_jax.model.Structure"><code class="xref py dj-name docutils literal notranslate"><span class="pre">model.Structure</span></code></a> of these declarations.</p>
+<p>Runs the checks of the whole model (an error names the declaration to fix), numbers the dofs and finds the
+contact pairs. The structure keeps a frozen copy: declaring afterwards changes nothing in it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>Structure</em> – The built model. Its <code class="docutils literal notranslate"><span class="pre">values</span></code> are the named values declared here; every analysis takes them, optional and
+partial.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">structure</span> <span class="o">=</span> <span class="n">setup</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">Setup.</span></span><span class="sig-name descname"><span class="pre">copy</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup" title="dyna_jax.model.setup.Setup"><span class="pre">Setup</span></a></span></span><a class="reference internal" href="../_modules/dyna_jax/model/setup.html#Setup.copy"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Return an independent variant: the same mesh and tree, the declarations copied.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>Setup</em> – Declaring in one changes nothing in the other.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Structure</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">geometry</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">radii</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">assembler</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../api/generated/dyna_jax.assembly.Assembler.html#dyna_jax.assembly.Assembler" title="dyna_jax.assembly.assembler.Assembler"><span class="pre">Assembler</span></a></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">topology</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_Topology</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">contact_geometry</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">values</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">load_geometry</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">((),</span> <span class="pre">())</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">full_dV</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">discrete_nodes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">cell_nodes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">frame_points</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../_modules/dyna_jax/model/structure.html#Structure"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>A built model: cached cell geometry, assembler, dof numbering and named values. Built by <a class="reference internal" href="../api/generated/dyna_jax.model.Setup.html#dyna_jax.model.Setup.build" title="dyna_jax.model.Setup.build"><code class="xref py dj-name docutils literal notranslate"><span class="pre">Setup.build</span></code></a>.</p>
+<p>A JAX pytree: pass it as an argument of a jitted function.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Attributes<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>values</strong> (<em>dict</em>) – The declared named values, <code class="docutils literal notranslate"><span class="pre">{&quot;&lt;declaration&gt;.&lt;keyword&gt;&quot;:</span> <span class="pre">float64</span> <span class="pre">array}</span></code>.</p></li>
+<li><p><strong>geometry</strong> (<em>tuple</em><em> of </em><em>(</em><em>array</em><em>, </em><em>array</em><em>)</em>) – One <code class="docutils literal notranslate"><span class="pre">(dN_dx</span> <span class="pre">[n_cells,</span> <span class="pre">n_points,</span> <span class="pre">n_nodes,</span> <span class="pre">d],</span> <span class="pre">dV</span> <span class="pre">[n_cells,</span> <span class="pre">n_points])</span></code> per block of cells, d = <code class="docutils literal notranslate"><span class="pre">dim</span></code>. dV is the
+area in plane (the thickness, a value, multiplies it at the use) and carries 2 pi r in axisymmetry. The points
+are those of the rule of the stiffness (<code class="docutils literal notranslate"><span class="pre">topology.references</span></code>): the reduced one of a block in reduced
+integration.</p></li>
+<li><p><strong>full_dV</strong> (<em>tuple</em><em> of </em><em>array</em><em> or </em><em>None</em>) – Per block in reduced integration, the weights dV of its full rule (<code class="docutils literal notranslate"><span class="pre">topology.full_references</span></code>: the mass, the
+gravity, <code class="docutils literal notranslate"><span class="pre">cell_volume</span></code>). None for a block in full integration, whose <code class="docutils literal notranslate"><span class="pre">geometry</span></code> serves.</p></li>
+<li><p><strong>radii</strong> (tuple of array <code class="docutils literal notranslate"><span class="pre">[n_cells,</span> <span class="pre">n_points]</span></code> or None) – Per block, the radius of the quadrature points of the stiffness (axisymmetric). None otherwise.</p></li>
+<li><p><strong>assembler</strong> (<a class="reference internal" href="../api/generated/dyna_jax.assembly.Assembler.html#dyna_jax.assembly.Assembler" title="dyna_jax.assembly.Assembler"><em>Assembler</em></a>) – The scatter map of the element matrices.</p></li>
+<li><p><strong>topology</strong> (<em>_Topology</em>) – Static data: the blocks, the <a class="reference internal" href="../api/generated/dyna_jax.assembly.DofMap.html#dyna_jax.assembly.DofMap" title="dyna_jax.assembly.DofMap"><code class="xref py dj-name docutils literal notranslate"><span class="pre">DofMap</span></code></a>, the contact pairs, the declarations.</p></li>
+<li><p><strong>contact_geometry</strong> (<em>tuple</em>) – Per contact, the arrays of its pairs computed from the node coordinates. () without contact.</p></li>
+<li><p><strong>load_geometry</strong> (<em>tuple</em>) – The integrals of the distributed loads, per unit thickness in plane: the area vectors int N_a n dS [f, n, d] of
+the facets of every entry of <code class="docutils literal notranslate"><span class="pre">topology.pressures</span></code> (<a class="reference internal" href="../api/modules/dyna_jax.elements.surface.html#dyna_jax.elements.surface.area_vectors" title="dyna_jax.elements.surface.area_vectors"><code class="xref py dj-name docutils literal notranslate"><span class="pre">elements.surface.area_vectors</span></code></a>), then the nodal volumes
+int N_a dV [n_cells, n] of every block when the structure has a gravity, else ()
+(<a class="reference internal" href="../api/modules/dyna_jax.elements.solid.html#dyna_jax.elements.solid.nodal_volumes" title="dyna_jax.elements.solid.nodal_volumes"><code class="xref py dj-name docutils literal notranslate"><span class="pre">elements.solid.nodal_volumes</span></code></a>).</p></li>
+<li><p><strong>discrete_nodes</strong> (tuple of array <code class="docutils literal notranslate"><span class="pre">[n_cells,</span> <span class="pre">k,</span> <span class="pre">d]</span></code> or None) – Per block of <code class="docutils literal notranslate"><span class="pre">topology.discrete</span></code>, the coordinates of the nodes of its cells (a spring: its direction and its
+length; a truss or a beam: its axis and its length). None for a point mass, () without discrete cells.</p></li>
+<li><p><strong>cell_nodes</strong> (tuple of array <code class="docutils literal notranslate"><span class="pre">[n_cells,</span> <span class="pre">n,</span> <span class="pre">d]</span></code> or None) – Per block, the coordinates of the nodes of its cells, for a block with cells that spin (their centrifugal load).
+None for another, () without such a block.</p></li>
+<li><p><strong>frame_points</strong> (tuple of array <code class="docutils literal notranslate"><span class="pre">[n_cells,</span> <span class="pre">n_points,</span> <span class="pre">d]</span></code> or None) – Per block, the coordinates of the points of <code class="docutils literal notranslate"><span class="pre">geometry</span></code>, for a block with cells in a cylindrical frame of a
+material (<code class="docutils literal notranslate"><span class="pre">Setup.assign(...,</span> <span class="pre">frame=)</span></code>). None for another, () without such a frame.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="dyna_jax.log">
+<span class="sig-name descname"><span class="pre">log</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">level</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'normal'</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">file</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">PathLike</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">console</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">stream</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">TextIO</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">every</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">show</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/dyna_jax/_messages.html#log"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#dyna_jax.log" title="Link to this definition">#</a></dt>
+<dd><p>Show the messages of dyna_jax, one short block per step of a computation.</p>
+<p>Without a call, the library writes nothing. A second call replaces the first. Only the logger <code class="docutils literal notranslate"><span class="pre">dyna_jax</span></code> is set:
+those of JAX, of the other libraries and of the program stay as they are.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>level</strong> (<em>{&quot;quiet&quot;</em><em>, </em><em>&quot;normal&quot;</em><em>, </em><em>&quot;detailed&quot;</em><em>, </em><em>&quot;off&quot;}</em><em>, </em><em>default &quot;normal&quot;</em>) – <code class="docutils literal notranslate"><span class="pre">&quot;quiet&quot;</span></code>: the warnings and the errors. <code class="docutils literal notranslate"><span class="pre">&quot;normal&quot;</span></code>: also the file read, the model, the contact, the analysis
+and its iterations. <code class="docutils literal notranslate"><span class="pre">&quot;detailed&quot;</span></code>: also the factorizations and their cost, the backward errors of the modes,
+the cards of a file that are not read. <code class="docutils literal notranslate"><span class="pre">&quot;off&quot;</span></code>: the state before the first call.</p></li>
+<li><p><strong>file</strong> (<em>str</em><em> or </em><em>Path</em><em>, </em><em>optional</em>) – A file where the same lines are added (UTF-8). Default None: none.</p></li>
+<li><p><strong>console</strong> (<em>bool</em><em>, </em><em>default True</em>) – False writes no line to <code class="docutils literal notranslate"><span class="pre">stream</span></code>; it needs <code class="docutils literal notranslate"><span class="pre">file</span></code>.</p></li>
+<li><p><strong>stream</strong> (<em>file object</em><em>, </em><em>optional</em>) – Where the lines go. Default None: <code class="docutils literal notranslate"><span class="pre">sys.stderr</span></code>.</p></li>
+<li><p><strong>every</strong> (<em>int</em><em>, </em><em>optional</em>) – N &gt;= 1: one line every N increments of a static analysis or N time steps of a transient one. Default None: a
+table of the Newton iterations in statics, about 100 rows over a transient.</p></li>
+<li><p><strong>show</strong> (<em>str</em><em> or </em><em>list</em><em> of </em><em>str</em><em>, </em><em>optional</em>) – The columns of the lines of <code class="docutils literal notranslate"><span class="pre">every</span></code>, among <code class="docutils literal notranslate"><span class="pre">&quot;iterations&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;residual&quot;</span></code> (the largest force out of
+balance), <code class="docutils literal notranslate"><span class="pre">&quot;contact&quot;</span></code> (the penetration, the pairs open, stuck and sliding) and <code class="docutils literal notranslate"><span class="pre">&quot;energy&quot;</span></code>. Default None: all
+but <code class="docutils literal notranslate"><span class="pre">&quot;energy&quot;</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p><code class="docutils literal notranslate"><span class="pre">every</span></code> and <code class="docutils literal notranslate"><span class="pre">show</span></code> are read when an analysis is traced: call <code class="docutils literal notranslate"><span class="pre">log</span></code> before tracing a function of yours under
+<code class="docutils literal notranslate"><span class="pre">jax.jit</span></code>.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">dj</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="s2">"normal"</span><span class="p">,</span> <span class="n">every</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="p">[</span><span class="s2">"residual"</span><span class="p">,</span> <span class="s2">"contact"</span><span class="p">])</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<div class="toctree-wrapper compound">
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../verification/checks/plot_03_gradient_checks.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Gradient checks: every analysis against finite differences</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="supports_and_loads.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Supports and loads</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-declarations">The declarations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#named-values">Named values</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-structure">The structure</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#messages">Messages</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#limits">Limits</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#signature">Signature</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dyna_jax.log"><code class="docutils literal notranslate"><span class="pre">log()</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Sacha Durain.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 22 Dec 2026.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

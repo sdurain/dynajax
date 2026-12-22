@@ -1,6 +1,8 @@
 <!-- Written by tools/site/examples.py from examples/basic_examples/01_modal_plate.ipynb (run dd5a8d2dceefc69d): edit the notebook. -->
 # Modal analysis of a plate
 
+{repo}`Notebook on GitHub <examples/basic_examples/01_modal_plate.ipynb>` · {download}`Download it <../../../examples/basic_examples/01_modal_plate.ipynb>` · {repo}`plate_2d.msh <examples/geom_basic/plate_2d.msh>` · {repo}`plate_2d.geo <examples/geom_basic/plate_2d.geo>`
+
 A steel plate of 1 m × 0.5 m × 5 mm, meshed with quad4 shells (`../geom_basic/plate_2d.geo`,
 20 × 10 elements), simply supported on its four edges. We compute its first natural modes
 and compare the frequencies with Kirchhoff's solution for a simply supported thin plate:
@@ -9,8 +11,6 @@ $$f_{mn} = \frac{\pi}{2}\left(\frac{m^2}{a^2} + \frac{n^2}{b^2}\right)\sqrt{\fra
 \qquad D = \frac{E h^3}{12(1-\nu^2)}$$
 
 where $m$ and $n$ are the numbers of half-waves along $x$ and $y$.
-
-Download the notebook: {download}`examples/basic_examples/01_modal_plate.ipynb <../../../examples/basic_examples/01_modal_plate.ipynb>`.
 
 ```{code-block} python
 
@@ -176,7 +176,7 @@ for k in range(4):
 
 ## See also
 
-* {doc}`/howto/modes_and_frf`
-* {doc}`/learn/plot_08_modal_analysis`
+* {doc}`/analyses/modal`
+* {doc}`/elements/shells`
 * {doc}`/theory/structural_elements`
 * {doc}`/theory/eigenproblems`
