@@ -54,7 +54,17 @@ def _typed_solve(solve, dtype, b):
 
 @register_pytree_node_class
 class DenseFactorization:
-    """A dense matrix [m, m] and its LU factors (float64 or complex128)."""
+    """A factorized dense matrix: what `factorize` returns for an array [m, m].
+
+    Parameters
+    ----------
+    matrix : array [m, m]
+        The matrix, float64 or complex128.
+    lu : array [m, m]
+        Its LU factors.
+    pivots : int array [m]
+        Their row pivots.
+    """
 
     def __init__(self, matrix, lu, pivots):
         self.matrix, self.lu, self.pivots = matrix, lu, pivots

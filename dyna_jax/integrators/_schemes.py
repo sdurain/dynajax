@@ -119,22 +119,21 @@ class _StepEnds(dfx.AbstractLocalInterpolation):
 
 
 class PathSteps(dfx.AbstractStepSizeController):
-    """The step-size controller of the schemes of the library: the steps on the instants ``ts`` [n_t] (increasing,
-    in the units of t) of a path. In each interval [ts_k, ts_k+1], n_k uniform steps, ts_k + (ts_k+1 - ts_k) j / n_k,
-    and ts_k+1 exactly: n_k = ``substeps`` (an integer >= 1) when ``dt`` is None, or max(``substeps``, ceil((ts_k+1 -
-    ts_k) / dt (1 - 1e-12))) with a largest step ``dt`` (the stable step of central differences, which the caller
-    computes; traced: under ``jax.vmap`` each case its number of steps; the 1e-12 keeps a length of 1000 steps from
-    becoming 1001 by round-off): ``substeps`` a floor, never a step above ``dt`` (task P6: a floor at least the steps
-    of the stiffest case of a batch gives every case the same steps, so that none is masked). Every step is accepted
-    (no error estimate).
+    """The steps of a time integration on the instants of a path: the step-size controller of the schemes.
 
-    The solve runs from ``ts[0]`` to ``ts[-1]`` with ``dt0=None``; ``max_steps`` is at least the number of steps, the
-    sum of the n_k (``substeps * (len(ts) - 1)`` without ``dt``; ``RecursiveCheckpointAdjoint`` sizes its checkpoints
-    by it); ``diffrax.SaveAt(ts=ts)`` saves the states of the ends of the steps exactly (the interpolation of the
-    schemes is exact there, linear inside a step)::
+    Parameters
+    ----------
+    ts : array [n_t]
+        The instants, increasing, in the units of t. Each is the end of a step, exactly.
+    dt : float or scalar array, optional
+        The largest step (for `CentralDifference`, a fraction of its stable step). Default None: ``substeps`` alone sets
+        the steps.
+    substeps : int, default 1
+        The steps per interval, >= 1; with ``dt``, the least number of them.
 
-        stepsize_controller=PathSteps(ts, substeps=4)           # GeneralizedAlpha: 4 steps per interval
-        stepsize_controller=PathSteps(ts, dt=0.9 * critical)    # CentralDifference: steps of at most 0.9 critical
+    Notes
+    -----
+    See ``docs/guide/numerics.md#pathsteps``.
     """
 
     ts: Any
@@ -153,9 +152,15 @@ class PathSteps(dfx.AbstractStepSizeController):
         direction : {1, -1}
             Forwards or backwards in time.
 
+        Returns
+        -------
+        PathSteps
+            The controller itself, its instants in the order of the integration.
+
         Notes
         -----
-        See ``docs/guide/numerics.md#pathstepswrap``. """
+        See ``docs/guide/numerics.md#pathstepswrap``.
+        """
         return self
 
     def _count(self, k):
@@ -176,6 +181,11 @@ class PathSteps(dfx.AbstractStepSizeController):
         ----------
         terms, t0, t1, y0, dt0, args, func, error_order : object
             Unused: the steps are those of the path (``dt0`` is None).
+
+        Returns
+        -------
+        tuple
+            ``(next_t1, controller_state)``.
         """
         n = self._count(0)
         first = jnp.asarray(1, jnp.int32)
@@ -236,33 +246,17 @@ class _Scheme(dfx.AbstractSolver):
 
 
 class GeneralizedAlpha(_Scheme):
-    """Chung and Hulbert's generalized-alpha, the forces interpolated (decision of 26/11, "The schemes"), a solver of
-    Diffrax for a `SecondOrderSystem`: y a `SecondOrderState`, the term `TERM`, the steps of `PathSteps`::
+    """The implicit generalized-alpha scheme of Chung and Hulbert, as a solver of Diffrax for a `SecondOrderSystem`.
 
-        diffrax.diffeqsolve(TERM, GeneralizedAlpha(0.5), ts[0], ts[-1], None, y0, args=system,
-                            stepsize_controller=PathSteps(ts, substeps=4), saveat=diffrax.SaveAt(ts=ts),
-                            max_steps=4 * (len(ts) - 1))
+    Parameters
+    ----------
+    rho_inf : float or scalar array, default 0.5
+        The spectral radius at infinite frequency, in [0, 1]: 1 keeps the energy (the trapezoidal rule), less damps the
+        high frequencies. A number is static (another value compiles again), a JAX scalar is traced and differentiable.
 
-    ``rho_inf`` in [0, 1], a number (static: another value compiles again) or a JAX scalar (traced, differentiable);
-    out of [0, 1], a ValueError at the construction (a number, a concrete array), an error at the start of the solve
-    when it is traced (``eqx.error_if``). The step:
-
-        (1 - alpha_m) M a_n+1 + alpha_m M a_n + (1 - alpha_f) F(t_n+1, u_n+1, v_n+1; h_n) + alpha_f F_n = 0
-
-    with F_n, the forces of the end of the previous step, in y. The predictor a_n+1 = a_n: u^ = advance(u_n, h v_n +
-    h^2/2 a_n), v^ = v_n + h a_n; the system's `step_solver` finds du with c_a = (1 - alpha_m) / (beta h^2), c_v = c_u
-    gamma / (beta h), c_u = 1 - alpha_f and b = M a_n + alpha_f F_n (the tangent c_a M + c_v C + c_u K); then Newmark's
-    relations on the whole vector, u_n+1 = advance(u^, du), v_n+1 = v^ + gamma du / (beta h), a_n+1 = a_n + du / (beta
-    h^2): v and a of the held dofs are those of Newmark on their imposed u; when the imposed motion is exact (the
-    system's ``exact_motion``: a function of time), its u and v at t_n+1 and its a at t_n+1 + (alpha_m - alpha_f) h
-    instead (`_exact`), the free rows taking their inertia and damping. The forces at the end of the step are
-    those of u_n+1 with the history of the start, the force that the update keeps (consistent with the radial return
-    of a friction). On a linear system F_n = F(u_n), the scheme of Chung and Hulbert itself: second order in u and v,
-    rho_inf (in [0, 1]) the spectral radius at infinity, rho_inf = 1 the trapezoidal rule (energy conserved); its
-    a_n is of second order at t_n + (alpha_m - alpha_f) h, of first order at t_n when rho_inf < 1 (measured on matrices,
-    ``tests/test_schemes.py``). A Newton that fails returns its result: Diffrax stops that case with the status. The
-    cache of the next step is that of the system's `prepare`, or the one that the step returns (`StepSolution.cache`).
-    ``diffrax.BacksolveAdjoint`` is refused (ValueError).
+    Notes
+    -----
+    See ``docs/guide/numerics.md#generalizedalpha``.
     """
 
     rho_inf: Any = 0.5
@@ -284,6 +278,11 @@ class GeneralizedAlpha(_Scheme):
             The initial state (``ValueError`` otherwise).
         args : SecondOrderSystem
             The system. A traced ``rho_inf`` outside [0, 1] stops the solve.
+
+        Returns
+        -------
+        tuple
+            ``(cache, h, reach)``: the solver state, with the size of the first step.
         """
         _checked(y0)
         nan = jnp.full((), jnp.nan)
@@ -369,28 +368,11 @@ class GeneralizedAlpha(_Scheme):
 
 
 class CentralDifference(_Scheme):
-    """Central differences, half step, step, half step (decision of 26/11, "The schemes"), an explicit solver of
-    Diffrax for a `SecondOrderSystem` (y a `SecondOrderState`, the term `TERM`): one `inverse_mass` per step, its
-    `step_solver` never called; the steps of `PathSteps` with ``dt`` below the critical step, which the caller
-    computes (above it the solve diverges)::
+    """The explicit central differences, as a solver of Diffrax for a `SecondOrderSystem`. No parameter.
 
-        diffrax.diffeqsolve(TERM, CentralDifference(), ts[0], ts[-1], None, y0, args=system,
-                            stepsize_controller=PathSteps(ts, dt=0.9 * critical), saveat=diffrax.SaveAt(ts=ts),
-                            max_steps=n)            # n at least the number of steps, sum of ceil(interval / dt)
-
-    The step:
-
-        v_n+1/2 = v_n + h/2 a_n,  u_n+1 = advance(u_n, h v_n+1/2),  F_n+1 = F(t_n+1, u_n+1, v_n+1/2; h_n),
-        a_n+1 = M^-1 (-F_n+1),    v_n+1 = v_n+1/2 + h/2 a_n+1,       h_n+1 = update
-
-    The damping takes v_n+1/2 (beta K included): the critical step is 2 / omega_max (sqrt(1 + xi^2) - xi), xi the
-    damping ratio of omega_max, and the scheme is of second order without damping, of first order in the damping
-    (measured on matrices, ``tests/test_schemes.py``). On the held dofs, u_n+1 = imposed(t_n+1) and v_n+1/2 =
-    (u_n+1 - u_n) / h (what the forces see), then v_n+1 = v_n+1/2 and a_n+1 = 0 there (`inverse_mass` is zero on
-    them); when the imposed motion is exact (the system's ``exact_motion``: a function of time), v_n+1 and a_n+1 there
-    are those of the motion at t_n+1 and the free accelerations take its inertia, a_n+1 = M^-1 (-F_n+1 - M a_h) + a_h
-    (a consistent mass couples them to it). A step whose state is not finite returns ``diffrax.RESULTS.nonfinite``:
-    Diffrax stops that case there. ``diffrax.BacksolveAdjoint`` is refused (ValueError).
+    Notes
+    -----
+    See ``docs/guide/numerics.md#centraldifference``.
     """
 
     def init(self, terms: object, t0: float, t1: float, y0: SecondOrderState, args: SecondOrderSystem) -> tuple:
@@ -406,6 +388,11 @@ class CentralDifference(_Scheme):
             The initial state (``ValueError`` otherwise).
         args : SecondOrderSystem
             The system; its `prepare` gives the cache.
+
+        Returns
+        -------
+        tuple
+            ``(cache, h)``: the solver state, with the size of the first step.
         """
         _checked(y0)
         return args.prepare(t0, None, y0.u, y0.history, None), _first_size(t0, t1)

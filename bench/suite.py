@@ -74,6 +74,9 @@ MARK = "@@dyna_jax-bench@@ "
 LOCK = Path(os.environ.get("DYNA_JAX_PERF_LOCK", "~/.cache/dyna_jax/perf.lock")).expanduser()
 #: At the start, wait (at most WAIT_S) while the chosen socket has more busy CPUs than this, or the GPU is busier.
 SOCKET_BUSY, GPU_BUSY, WAIT_S = 8.0, 50.0, 600.0
+#: Under ``--calm``, before every measure: at most so many busy CPUs on the socket (4 busy CPUs of its 20 slowed the
+#: measures of the CPU by 5 to 21 %, task RS4, 22/12/2026).
+CALM_BUSY = 1.0
 VERSIONS = ("jax", "jaxlib", "numpy", "scipy", "diffrax", "lineax", "optimistix", "equinox")
 
 
@@ -357,7 +360,7 @@ def parse_size(text: str):
 
 def plan(cases_module, args) -> list[tuple]:
     """The measures (case, variant, n, device, skip reason or None), device by device, in the order of the cases."""
-    names = list(cases_module.CASES) if not args.cases else args.cases.split(",")
+    names = args.cases.split(",") if args.cases else [n for n, c in cases_module.CASES.items() if not c.stops]
     unknown = [n for n in names if n not in cases_module.CASES]
     if unknown:
         raise SystemExit(f"unknown cases {unknown}: {list(cases_module.CASES)}")
@@ -487,6 +490,18 @@ def choose_socket(args) -> tuple[int | None, list[int]]:
     return choice, found[choice]
 
 
+def wait_for_calm(socket: int | None, cpus: list[int], device: str, busy: float = SOCKET_BUSY) -> str | None:
+    """Wait (at most `WAIT_S`) until the socket (at most ``busy`` busy CPUs), then the GPU for a measure on it, are
+    calm: the notes, or None."""
+    def calm():
+        load = socket_load(cpus, 1.0)
+        return load["busy_cpus"] <= busy, f"{load['busy_cpus']} busy CPUs on socket {socket}"
+
+    notes = [wait_until(calm, f"socket {socket}") if socket is not None else None,
+             wait_until(gpu_calm, "the GPU") if device == "gpu" else None]
+    return "; ".join(note for note in notes if note) or None
+
+
 def run_campaign(args) -> Path:
     import cases as cases_module                 # its metadata only: jax on the CPU in this process, no GPU
 
@@ -526,12 +541,12 @@ def run_campaign(args) -> Path:
     if args.check_seconds is not None:
         campaign["check_s"] = args.check_seconds
     if socket is not None and not args.no_wait:
-        note = wait_until(lambda: (lambda load: (load["busy_cpus"] <= SOCKET_BUSY, f"{load['busy_cpus']} busy CPUs "
-                                                f"on socket {socket}"))(socket_load(cpus, 1.0)), f"socket {socket}")
+        note = wait_for_calm(socket, cpus, "cpu")
         if note:
             campaign["load_notes"].append(note)
     gpu_ok = gpu_reason = None
     probes = {}                     # the probe of the explicit path per case, size, device and variant but its loop
+    stopped = {}                    # the size at which a case that `stops` gave up, per case, variant and device
     began = time.monotonic()
     print(f"campaign {out.relative_to(ROOT) if out.is_relative_to(ROOT) else out}: {len(measures)} measures, "
           f"socket {socket}", flush=True)
@@ -551,6 +566,14 @@ def run_campaign(args) -> Path:
                     campaign["load_notes"].append(note)
         if device == "gpu" and not gpu_ok:
             reason = reason or gpu_reason
+        series = (name, json.dumps(variant, sort_keys=True), device)
+        if reason is None and series in stopped and n > stopped[series][0]:
+            reason = f"not measured: n = {stopped[series][0]} ended by {stopped[series][1]}"
+        if reason is None and args.calm:
+            note = wait_for_calm(socket, cpus, device, CALM_BUSY)
+            if note:
+                campaign["load_notes"].append(f"before {name} {n} {device}: {note}")
+            load = socket_load(cpus) if socket is not None else load
         if reason is not None:
             line = blank(spec, "skipped", reason)
         else:
@@ -568,6 +591,8 @@ def run_campaign(args) -> Path:
             probe = (line.get("extra") or {}).get("probe")
             if line["status"] == "ok" and probe and "loop" in variant:
                 probes.setdefault(shared, {"tau": probe["tau"], "k": probe["k"]})
+        if cases_module.CASES[name].stops and line["status"] in ("failed", "timeout"):
+            stopped.setdefault(series, (n, line["reason"]))
         line["load"] = load
         campaign["runs"].append(line)
         out.write_text(json.dumps(campaign, indent=1) + "\n")
@@ -645,7 +670,9 @@ def main(argv=None) -> int:
     parser.add_argument("--socket", help="auto (the least busy, the default), 0, 1 or none; without it PERF_SOCKET")
     parser.add_argument("--no-lock", action="store_true", help="no bench lock (the tests of the suite only)")
     parser.add_argument("--no-wait", action="store_true", help="no wait for a calm socket or GPU at the start (the "
-                        "load is still noted)")
+                        "load is still noted; --calm still waits before each measure)")
+    parser.add_argument("--calm", action="store_true", help="wait for a calm socket (at most CALM_BUSY busy CPUs) "
+                        "and GPU (10 min at most, noted) before every measure, not at the start only")
     parser.add_argument("--lock-wait", type=float, help="give up after waiting so many seconds for the lock (exit 3)")
     parser.add_argument("--compare", help="after the campaign, compare it (bench/compare.py): 'auto' (the latest "
                         "campaign of main per device) or a campaign file; the exit status is compare's")

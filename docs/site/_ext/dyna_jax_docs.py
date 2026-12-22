@@ -7,8 +7,7 @@
 * The default role ``dj``: a backquoted name of a docstring (`Setup.build`, `model.Setup`, `dj.analysis.modal_analysis`)
   becomes a link when it names a public object, and stays code otherwise (the convention of the docstrings, decision
   ``2026-12-11-reference-docs.md``).
-* ``.. example-meta::`` (the level, the domain, the run time of a script of the checks or of the learning path) draws
-  badges, and ``.. examples-by-level::`` lists the scripts by level, read from their sources: one place per fact.
+* ``.. example-meta::`` (the level, the domain, the run time of a script of the checks) draws badges.
 * The scraper and the reset of pyvista for Sphinx-Gallery (an off-screen render, closed after each script).
 """
 from __future__ import annotations
@@ -22,24 +21,21 @@ from pathlib import Path
 from docutils import nodes
 from docutils.parsers.rst import Directive, directives
 from sphinx import addnodes
+from sphinx.domains.python import PyObject
 from sphinx.util import logging
 
 sys.path.insert(0, str(Path(__file__).parent))              # already there in a build (conf.py)
 from public_text import without_notes  # noqa: E402
+from topics import topic  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 SITE = HERE.parent
 ROOT = SITE.parents[1]
 LOG = logging.getLogger(__name__)
 
-#: The levels of an example, in the order of the index; the class of its badge.
+#: The levels of a script; the class of its badge.
 LEVELS = {"beginner": "Beginner", "intermediate": "Intermediate", "advanced": "Advanced",
           "research": "Research application"}
-#: The galleries whose scripts carry an ``example-meta`` block, and the folder of their generated pages.
-GALLERIES = {"sources/learn": "learn", "sources/checks": "verification/checks",
-             "sources/first_steps": "getting_started/first_steps"}
-#: The options of an ``example-meta`` block, as a script's docstring writes them.
-_META = re.compile(r"^\.\. example-meta::\s*\n((?:[ \t]+:[\w-]+:.*\n?)+)", re.M)
 
 
 def _api_reference():
@@ -232,63 +228,6 @@ class ExampleMeta(Directive):
         return [line]
 
 
-def read_examples() -> list[dict]:
-    """The scripts of the galleries with their title, level, domains and page, read from their sources."""
-    found = []
-    for source, target in GALLERIES.items():
-        for path in sorted((SITE / source).rglob("*.py")):
-            if path.name.startswith("_"):
-                continue
-            text = path.read_text(encoding="utf-8")
-            match = _META.search(text)
-            if not match:
-                continue
-            options = dict(re.findall(r":([\w-]+):[ \t]*(.*)", match.group(1)))
-            doc = re.search(r'^r?"""\s*\n(.+?)\n[=#*-]{3,}', text, re.S | re.M)
-            title = doc.group(1).strip() if doc else path.stem
-            page = f"/{target}/{path.relative_to(SITE / source).with_suffix('').as_posix()}"
-            found.append({"path": path, "title": title, "level": options.get("level", "").strip().lower(),
-                          "domain": options.get("domain", "").strip(), "runtime": options.get("runtime", "").strip(),
-                          "page": page, "gallery": target})
-    return found
-
-
-class ExamplesByLevel(Directive):
-    """A table of the examples of one gallery (or all), grouped by level."""
-    option_spec = {"gallery": directives.unchanged}
-
-    def run(self):
-        env = self.state.document.settings.env
-        wanted = self.options.get("gallery")
-        examples = [e for e in read_examples() if wanted is None or e["gallery"] == wanted]
-        for e in examples:
-            env.note_dependency(str(e["path"]))
-        out = []
-        for level, label in LEVELS.items():
-            chosen = [e for e in examples if e["level"] == level]
-            if not chosen:
-                continue
-            section = nodes.rubric(text=label, classes=[f"dj-level-heading-{level}"])
-            listing = nodes.bullet_list(classes=["dj-level-list"])
-            for e in chosen:
-                item = nodes.list_item()
-                para = nodes.paragraph()
-                ref = addnodes.pending_xref("", refdomain="std", reftype="doc", reftarget=e["page"],
-                                            refexplicit=True)
-                ref += nodes.inline(text=e["title"])
-                para += ref
-                if e["domain"]:
-                    para += nodes.Text(" ")
-                    para += nodes.inline(text=e["domain"], classes=["dj-badge", "dj-domain"])
-                if e["runtime"]:
-                    para += nodes.Text(" ")
-                    para += nodes.inline(text=e["runtime"], classes=["dj-badge", "dj-runtime"])
-                item += para
-                listing += item
-            out += [section, listing]
-        return out
-
-
 # ------------------------------------------------------------------------------------------- autodoc
 
 def skip_member(app, what, name, obj, skip, options):
@@ -305,17 +244,27 @@ def skip_member(app, what, name, obj, skip, options):
 _LITERAL = re.compile(r"(``.+?``)")
 
 
-_STAR = re.compile(r"(?<=[\s(,\[])(\*{1,2})(?=\w)")
+_STAR = re.compile(r"(?<![\w*\\])(\*{1,2})(?=\w)")
+#: Emphasis, ``*title*`` or ``**name**``, within a paragraph (the bars are already escaped, the literals held aside).
+_EMPHASIS = re.compile(r"(?<![\w*\\])(\*{1,2})(?=[^\s*])((?:[^*\n]|\n(?![ \t]*\n))+)(?<=\S)\1(?![\w*])")
 
 
 def _escaped(text: str) -> str:
-    """A bar (``|x|``, a norm) and a star of an argument (``*parameters``) are text, never markup of reST."""
-    out = []
-    for part in _LITERAL.split(text):
-        if not part.startswith("``"):
-            part = _STAR.sub(lambda m: "\\*" * len(m.group(1)), part.replace("|", r"\|"))
-        out.append(part)
-    return "".join(out)
+    """A bar (``|x|``, a norm) and a star of an argument (``*parameters``) are text, never markup of reST; a pair of
+    stars around words is emphasis and stays (its stars leave when it holds code, which reST does not nest)."""
+    held: list[str] = []
+
+    def hold(given: str) -> str:
+        held.append(given)
+        return f"\0{len(held) - 1}\0"
+
+    def emphasis(match):
+        stars, words = match.groups()
+        return words if "\0" in words or "`" in words else hold(stars) + words + hold(stars)
+
+    text = _LITERAL.sub(lambda m: hold(m.group(0)), text).replace("|", r"\|")
+    text = _STAR.sub(lambda m: "\\*" * len(m.group(1)), _EMPHASIS.sub(emphasis, text))
+    return re.sub("\0(\\d+)\0", lambda m: held[int(m.group(1))], text)
 
 
 def escape_docstring(app, what, name, obj, options, lines):
@@ -329,42 +278,134 @@ def escape_docstring(app, what, name, obj, options, lines):
         if any(doc and given == "\n".join(prepare_docstring(doc)).strip() for doc in inherited):
             lines.clear()
             return
-    for index, line in enumerate(lines):
-        if "|" in line or "*" in line:
-            lines[index] = _escaped(line)
+    text = "\n".join(lines)
+    if "|" in text or "*" in text:
+        lines[:] = _escaped(text).split("\n")
+    if what in ("data", "attribute"):
+        _COMMENTS[name] = list(lines)
+
+
+#: The comments of the constants, by name, between `escape_docstring` and `restore_comment`.
+_COMMENTS: dict[str, list[str]] = {}
+
+
+def restore_comment(app, what, name, obj, options, lines):
+    """The comment of a constant as it was before napoleon, which reads "words: text" as a type and its description."""
+    if name in _COMMENTS:
+        lines[:] = _COMMENTS.pop(name)
 
 
 # ------------------------------------------------------------------------------- docstrings for a reader of the site
 
-#: The guides of the repository (``docs/guide/``) that the docstrings cite, and the page of the user guide of the
-#: site on the same subject; ``setup.md`` by its anchors.
-_GUIDES = {"doe": "design_of_experiments", "exchange": "files", "model": "mesh", "numerics": "assembly_and_solvers",
-           "reduction": "reduction", "spectral-analyses": "dynamics", "static-analysis": "static",
-           "transient-analysis": "dynamics", "viewer": "postprocessing"}
-_SETUP = {"setupmaterial": "materials", "setupdamping": "materials", "setupcontact": "contact",
-          "setupelements": "elements", "setupfrom_deck": "files", "setupto_mapping": "files"}
+#: The guides of the repository (``docs/guide/``) that the docstrings cite, and the page of the site on the same
+#: subject; `_PARTS` gives, by anchor, the sections whose subject has another page than the rest of their guide.
+_GUIDES = {"doe": "analyses/design_of_experiments", "elements": "elements/index", "exchange": "mesh/files",
+           "model": "mesh/index", "numerics": "solvers/index", "reduction": "models/reduced_models",
+           "setup": "models/supports_and_loads",
+           "spectral-analyses": "analyses/modal", "static-analysis": "analyses/static",
+           "transient-analysis": "analyses/transient", "viewer": "mesh/results"}
+_PARTS = {"setupmaterial": "materials/index", "setupassign": "materials/index", "setupdamping": "materials/damping",
+          "setupelements": "elements/index", "setupcontact": "models/contact", "setuprigid": "models/contact",
+          "setupbuild": "models/index", "setupfrom_deck": "mesh/files", "setupto_mapping": "mesh/files",
+          "write_scene": "mesh/results", "structurestiffness": "solvers/index", "structuremass": "solvers/index",
+          "structureload": "solvers/index", "structurestrain_energy": "solvers/index",
+          "structurestress_state": "mesh/results", "structurecontact_state": "models/contact",
+          "structurewith_nodes": "differentiability", "reference_element": "elements/index",
+          "centraldifferencestep": "analyses/transient", "generalizedalphastep": "analyses/transient",
+          "pathstepswrap": "analyses/transient", "pathstepsadapt_step_size": "analyses/transient",
+          "log": "models/index", "centraldifference": "analyses/transient", "generalizedalpha": "analyses/transient",
+          "pathsteps": "analyses/transient", "secondorderstate": "analyses/transient",
+          "secondordersystem": "analyses/transient", "stepsolution": "analyses/transient",
+          "harmonic_analysis": "analyses/harmonic", "harmonic_settings": "analyses/harmonic",
+          "linearize": "analyses/complex_modes", "linearizedsystem": "analyses/complex_modes",
+          "contactstate": "models/contact", "stressstate": "mesh/results",
+          "operating_shapes": "analyses/transient"}
+#: The functions of one cell (``docs/guide/elements.md``), by the module that starts their anchor.
+_CELLS = {"beam": "elements/beams_and_trusses", "contact": "models/contact",
+          "discrete": "elements/springs_and_masses", "materials": "materials/index", "shell": "elements/shells",
+          "solid": "elements/solids", "surface": "models/supports_and_loads"}
 _GUIDE = re.compile(r"``?docs/guide/([a-z-]+)\.md(?:#([a-z_]+))?``?")
 
 
 def _guide_page(match) -> str:
-    guide, part = match.group(1), match.group(2) or ""
-    page = _SETUP.get(part, "boundary_conditions") if guide == "setup" else _GUIDES.get(guide)
-    return f":doc:`/user_guide/{page}`" if page else match.group(0)
+    guide, part = match.groups()
+    cells = _CELLS if guide == "elements" else {}
+    cell = next((page for module, page in cells.items() if (part or "").startswith(module)), None)
+    page = cell or _PARTS.get(part) or _GUIDES.get(guide)
+    return f":doc:`/{page}`" if page else match.group(0)
 
 
 def public_text(text: str) -> str:
     """A docstring or a comment as a reader of the site reads it: the notes of the development it cites
     left out (`without_notes`), the guides of the repository (``docs/guide/``) it points to replaced by the page of
-    the user guide on the same subject. The source keeps both (the trace of the development); only the pages
+    the site on the same subject. The source keeps both (the trace of the development); only the pages
     change."""
     return _GUIDE.sub(_guide_page, without_notes(text))
+
+
+#: A sentence that ends on a guide ("See ``docs/guide/setup.md``.", "The options: ``docs/guide/viewer.md#show``.").
+_POINTER = re.compile(r"(?:(?<=\.)[ \n]+|^[ \t]*)(?!- )[^.\n]*(?:\n[^.\n]+)*?"
+                      r"``?docs/guide/[a-z-]+\.md(?:#[a-z_]+)?``?\.",
+                      re.MULTILINE)
+_EMPTY_NOTES = re.compile(r"Notes\n-+\n\s*(?=\S+\n-{3,}|\Z)")
+
+
+def _docname(app) -> str:
+    """The page being read, "" outside of one."""
+    return app.env.temp_data.get("docname") or ""
+
+
+def without_pointers_to(page: str, text: str) -> str:
+    """``text`` (a docstring) without its sentences that send the reader to ``page``: the page they are on."""
+    def kept(match):
+        target = _guide_page(_GUIDE.search(match.group(0)))
+        return "" if target == f":doc:`/{page}`" else match.group(0)
+
+    return _EMPTY_NOTES.sub("", _POINTER.sub(kept, text))
 
 
 def public_docstring(app, what, name, obj, options, lines):
     """`public_text` on the docstrings that autodoc reads."""
     text = "\n".join(lines)
+    if "docs/guide/" in text:
+        text = without_pointers_to(_docname(app), text)
     if any(word in text for word in ("ask", "ecision", "docs/")):
-        lines[:] = public_text(text).split("\n")
+        text = public_text(text)
+    lines[:] = text.split("\n")
+
+
+def link_topic(app, what, name, obj, options, lines):
+    """At the end of an object on its API page, the links to its reference page and to its theory (`topics.TOPICS`)."""
+    found = topic(name) if _docname(app).startswith("api/") else None
+    if found:
+        page, theory = found
+        line = f"**Reference page:** :doc:`/{page}`."
+        lines += ["", line + (f" **Theory:** :ref:`{theory}`." if theory else ""), ""]
+
+
+_TYPE = re.compile(r"^:(?:var|r)?type\b[^:]*: ")
+#: In the type of an entry, what Sphinx would take for names of objects: a shape ``[n_nodes, 3]``, a decimal number.
+_BRACKETS = r"\[[^\[\]`]*\]"
+for _ in range(3):                                                      # dict[str, dict[str, array [n, ...]]]
+    _BRACKETS = rf"\[(?:[^\[\]`]|{_BRACKETS})*\]"
+_NO_NAME = re.compile(rf"(?<!`)(\w*{_BRACKETS}|(?<![\w.`])-?\d+\.\d*(?:e-?\d+)?)(?!`)")
+
+
+def literal_types(app, what, name, obj, options, lines):
+    """The shapes and the decimal numbers of the types as literals: Sphinx linked ``n_nodes`` to any attribute of this
+    name and wrote ``default 0.5`` as ``5``, the last part of a dotted name."""
+    def literal(text):
+        return "".join(part if part.startswith("``") else _NO_NAME.sub(r"``\1``", part)
+                       for part in _LITERAL.split(text))
+
+    lines[:] = [m.group(0) + literal(line[m.end():]) if (m := _TYPE.match(line)) else line for line in lines]
+
+
+def name_the_attributes() -> None:
+    """The fields of a class under the title "Attributes", as in its docstring (Sphinx writes "Variables")."""
+    for field in PyObject.doc_field_types:
+        if field.name == "variable":
+            field.label = "Attributes"
 
 
 class DocstringMarkup:
@@ -506,15 +547,49 @@ def _object(parts):
     return obj
 
 
+_CODE = re.compile(r"<(pre|code|script|style)\b.*?</\1>", re.DOTALL)
+_LEFT_OVER = re.compile(r"``|(?<![\w*])\*\*(?=\w)[^*]+(?<=\S)\*\*(?![\w*])")
+
+
+def left_over_markup(body: str) -> list[str]:
+    """The marks of reST that a page shows as text: double backquotes, a pair of double stars."""
+    text = re.sub(r"<[^>]+>", "", _CODE.sub("", body))
+    return [text[max(0, m.start() - 30):m.end() + 30].replace("\n", " ") for m in _LEFT_OVER.finditer(text)]
+
+
+def warn_of_left_over_markup(app, pagename, templatename, context, doctree) -> None:
+    """A warning, so a failure of the build, for each mark that a page shows (`left_over_markup`)."""
+    if doctree is not None:
+        for found in left_over_markup(context.get("body") or ""):
+            LOG.warning("markup shown as text: %r", found, location=pagename)
+
+
+def link_the_source_to_the_api(app, env) -> None:
+    """The "[docs]" links of the pages of the source go to the API: viewcode sends them to the last page that shows the
+    signature, often a page of reference, whose ``:no-index:`` directive has no anchor."""
+    objects = env.get_domain("py").objects
+    for entry in getattr(env, "_viewcode_modules", {}).values():
+        if entry:
+            _, _, used, module = entry
+            for name in used:
+                if f"{module}.{name}" in objects:
+                    used[name] = objects[f"{module}.{name}"].docname
+
+
 def setup(app):
+    name_the_attributes()
+    app.connect("env-updated", link_the_source_to_the_api)
     app.connect("missing-reference", soft_reference, priority=900)
     app.add_role("dj", dj_role)
     app.add_directive("example-meta", ExampleMeta)
-    app.add_directive("examples-by-level", ExamplesByLevel)
     app.connect("config-inited", lambda app, config: write_api_pages(app))
     app.connect("autodoc-skip-member", skip_member)
     app.connect("autodoc-process-docstring", public_docstring, priority=390)
     app.connect("autodoc-process-docstring", escape_docstring, priority=400)   # before napoleon
+    app.connect("autodoc-process-docstring", restore_comment, priority=580)    # after it: a comment has no section
+    app.connect("html-page-context", warn_of_left_over_markup)
+    app.connect("autodoc-process-docstring", literal_types, priority=590)      # after it: on its fields
+    app.connect("autodoc-process-docstring", link_topic, priority=600)         # after it: no section takes the links
     app.connect("builder-inited", install_filter)
     app.connect("build-finished", report_markup)
     return {"version": "1", "parallel_read_safe": True, "parallel_write_safe": True}

@@ -46,7 +46,8 @@ _log = logging.getLogger(__name__)
 #: Hertz's cylinder of notebook 09 (radius 10 mm, cells of 0.05 mm near the contact) and its zoom.
 R = 10.0
 ZOOM = (0.0, 1.5, -R - 0.1, -R + 1.25)
-needs_pdflatex = pytest.mark.skipif(shutil.which("pdflatex") is None, reason="no pdflatex (TeX Live)")
+PDFLATEX = shutil.which("pdflatex") is not None
+needs_pdflatex = pytest.mark.skipif(not PDFLATEX, reason="no pdflatex (TeX Live)")
 needs_latex = pytest.mark.skipif(shutil.which("latex") is None, reason="no latex (TeX Live)")
 
 
@@ -138,11 +139,13 @@ def colour_images(pdf: bytes) -> int:
 def test_each_format_receives_the_field_it_draws_well(tmp_path):
     """PDF and EPS keep the shading vector (Gouraud: ``/ShadingType 4``, ``shfill``), an SVG and a PGF get the field as
     one image (``raster="auto"``); ``raster=False`` writes an SVG of paths and no image, ``raster=True`` an image in the
-    PDF. The colour bar stays vector."""
+    PDF. The colour bar stays vector. The PGF where pdflatex is installed."""
     scene = planar_result()
     paths = {}
     for name, suffix, raster in (("auto", ".pdf", None), ("image", ".pdf", True), ("auto", ".eps", None),
                                  ("auto", ".svg", None), ("vector", ".svg", False), ("vector", ".pgf", False)):
+        if suffix == ".pgf" and not PDFLATEX:
+            continue
         paths[name + suffix] = dj.view.shot(scene, tmp_path / f"{name}{suffix}", field="von_mises", step=2,
                                             raster=raster)
     pdf = paths["auto.pdf"].read_bytes()
@@ -156,7 +159,8 @@ def test_each_format_receives_the_field_it_draws_well(tmp_path):
     flat = paths["vector.svg"].read_text()
     _, panel = drawn(scene, step=2, field="von_mises", raster=False)
     assert "<image" not in flat and flat.count("<path") > panel.counts["triangles"]
-    assert "includegraphics" not in paths["vector.pgf"].read_text()
+    if PDFLATEX:
+        assert "includegraphics" not in paths["vector.pgf"].read_text()
 
 
 def test_the_field_layer_follows_the_renderer():
@@ -223,8 +227,9 @@ def test_the_figure_draws_what_the_staging_gives(tmp_path):
                     style=dj.view.Style(names={"displacement": r"$u_{x}$"}))
     fig, panel = figures._drawn_figure(named, 2, (3.5, None), 300, "auto")
     assert panel.legend.get_texts()[-1].get_text().startswith(r"$u_{x}$, largest ")  # math, not escaped
-    fig.savefig(tmp_path / "named.pgf")
-    assert r"$u_{x}$, largest " in (tmp_path / "named.pgf").read_text()
+    if PDFLATEX:
+        fig.savefig(tmp_path / "named.pgf")
+        assert r"$u_{x}$, largest " in (tmp_path / "named.pgf").read_text()
     # a selection (the option on= of step 1 fills these masks)
     selected = _View(scene, dataclasses.replace(_look(scene, {}), on=(("cell", "RIGHT"),)))
     _, part = figures._drawn_figure(selected, 0, (3.5, None), 300, "auto")
@@ -456,9 +461,11 @@ def test_the_arguments_are_checked(tmp_path, monkeypatch):
         (ValueError, "LaTeX chooses the font", dict(style=dj.view.Style(font="DejaVu Sans", latex=True))),
         (TypeError, "unexpected keyword argument 'sizes'", dict(sizes=(3, 2))),
     ]
-    for error, text, arguments in refusals:
-        with pytest.raises(error, match=re.escape(text)):
-            dj.view.figure(scene, **arguments)
+    with monkeypatch.context() as installed:               # the arguments, not the LaTeX of the machine
+        installed.setattr(figures.shutil, "which", lambda program: f"/usr/bin/{program}")
+        for error, text, arguments in refusals:
+            with pytest.raises(error, match=re.escape(text)):
+                dj.view.figure(scene, **arguments)
     with pytest.raises(ValueError, match="raster=False is for 2D scenes"):
         dj.view.figure(beam_modes(), raster=False)
     with pytest.raises(ValueError, match=re.escape("in inches, width in [0.5, 50]")):
@@ -494,7 +501,7 @@ def test_the_figure_needs_no_pyplot():
 @pytest.mark.render
 def test_a_3d_figure_is_an_image_with_a_vector_colour_bar(tmp_path, plotters):
     """A 3D scene: one image of pyvista, cropped to what it shows, over the background; the title, the colour bar and
-    the legend vector; a PGF with one image beside it; no plotter left open."""
+    the legend vector; a PGF with one image beside it (where pdflatex is installed); no plotter left open."""
     scene = beam_modes()
     fig, panel = drawn(scene, step=1, field="von_mises", sets=True, style=dj.view.Style(font_size=8))
     width, height = panel.counts["image"]
@@ -507,8 +514,9 @@ def test_a_3d_figure_is_an_image_with_a_vector_colour_bar(tmp_path, plotters):
     path = dj.view.shot(scene, tmp_path / "beam.pdf", step=1, field="von_mises")
     pdf = path.read_bytes()
     assert pdf.count(b"/Subtype /Image") == colour_images(pdf) == 1 and b"/ShadingType" not in pdf
-    dj.view.shot(scene, tmp_path / "beam.pgf", step=1, style=dj.view.Style(background=None))
-    assert sorted(p.name for p in tmp_path.iterdir()) == ["beam-img0.png", "beam.pdf", "beam.pgf"]
+    if PDFLATEX:
+        dj.view.shot(scene, tmp_path / "beam.pgf", step=1, style=dj.view.Style(background=None))
+        assert sorted(p.name for p in tmp_path.iterdir()) == ["beam-img0.png", "beam.pdf", "beam.pgf"]
     _, transparent = drawn(scene, style=dj.view.Style(background=None))
     assert transparent.ax.get_images()[0].get_array().shape[2] == 4
 

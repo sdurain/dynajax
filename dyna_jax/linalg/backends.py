@@ -104,17 +104,19 @@ class SuperLUFactorization:
 
 
 class SuperLU:
-    """SciPy SuperLU, the default backend.
+    """The sparse direct solver of SciPy, SuperLU: the default backend (``"superlu"``), real or complex.
 
-    ``permc_spec="MMD_AT_PLUS_A"`` orders on the pattern of A + A^T, the right model for finite element
-    matrices (symmetric pattern): on a brake tangent hytwin measured 1.75x less fill than COLAMD.
+    Parameters
+    ----------
+    permc_spec : {"MMD_AT_PLUS_A", "COLAMD", "MMD_ATA", "NATURAL"}, default "MMD_AT_PLUS_A"
+        The fill-reducing ordering, as in ``scipy.sparse.linalg.splu``. The default suits the symmetric pattern of
+        finite elements.
+    check_singular : bool, default True
+        Detect a matrix singular up to round-off (a structure that is not held): `SingularMatrixError`.
 
-    ``factorize`` pivots by rows (partial pivoting, SuperLU's threshold 1). The library factorizes the matrices it
-    builds symmetric positive definite with the private ``_factorize_definite``: SuperLU's symmetric mode (the
-    ordering applied to rows and columns, pivots taken on the diagonal), the same fill, 9 to 13 times faster on gmsh
-    tetrahedra at one BLAS thread (decision ``2026-11-28-superlu-symmetric-mode.md``). Only with a symmetric
-    ordering (`SYMMETRIC_ORDERINGS`); with another ``permc_spec`` (``"COLAMD"``, which orders A^T A) it is
-    ``factorize``.
+    Notes
+    -----
+    See ``docs/guide/numerics.md#superlu``.
     """
 
     name = "superlu"
@@ -133,6 +135,12 @@ class SuperLU:
         ----------
         A : scipy.sparse.csc_matrix
             The matrix, CSC.
+
+        Returns
+        -------
+        SuperLUFactorization
+            The factors, on the host. With ``check_singular``, a matrix singular to round-off raises
+            `SingularMatrixError`.
         """
         return _on_superlu_thread(self._partial_pivoting, A)
 
@@ -529,41 +537,17 @@ class PardisoFactorization:
 class Pardiso:
     """Intel MKL PARDISO, a parallel sparse direct solver (optional: ``pip install dyna-jax[pardiso]``).
 
-    Registered as ``"pardiso"`` when the library ``libmkl_rt`` is found (`_pardiso.find`: ``DYNA_JAX_MKL_RT``, the
-    ``lib`` folder of the environment, the system), without loading it; it is loaded, and its interface checked, at
-    the first `get_backend` that names it or the first factorization. Each matrix is tested for symmetry
-    (`SYMMETRY`, `_asymmetry`): a symmetric one is factorized as symmetric indefinite (``mtype = -2``, LDL^T with
-    Bunch-Kaufman pivots: stiffnesses, ``K - sigma M``, the bordered systems of the mode derivatives), any other one as
-    unsymmetric (``mtype = 11``: friction, the bordered systems of Lagrange multipliers). A symmetric factorization
-    that perturbed pivots (below 1e-8 |A|: a saddle point with zero diagonal entries, a structure that is not held)
-    is made again as unsymmetric, whose weighted matching and scaling perturb only below 1e-13 |A|: the solution is
-    then that of A, not of a matrix perturbed at 1e-8.
-
     Parameters
     ----------
-    threads : MKL threads during PARDISO's calls (set for the calling thread only, then restored); None: the
-        default, ``MKL_NUM_THREADS`` when it is set, else MKL's number of cores up to 8 (`_pardiso.THREADS`: more were
-        no faster in the measures of task E0). An integer >= 1. Factorizations that run at the same time (host
-        callbacks of concurrent computations) each take that many. Two factorizations and solves of the same matrix
-        on the same number of threads give the same bits (the solves are sequential, `_pardiso.SUBSTITUTIONS`). MKL
-        starts its OpenMP with ``KMP_BLOCKTIME=0`` unless ``KMP_BLOCKTIME`` or ``OMP_WAIT_POLICY`` is set (the
-        variable removed after): its threads sleep after each call instead of spinning (`_pardiso.BLOCKTIME`).
-    check_singular : detect a matrix singular up to round-off, which PARDISO factorizes without an error (a
-        structure that is not held gives noise): as for SuperLU, a suspect factorization triggers three probes
-        ``|A^-1 (A z) - z| / |z|`` (`_probe`, one solve with three columns), `SingularMatrixError` above
-        `PROBE_TOL`. Suspect: PARDISO perturbed pivots (``iparm(14) > 0``: those below ``eps |A|`` after its
-        scaling, 1e-13 for 11, replaced by that size; with -2, at 1e-8, the matrix is factorized again by 11), or
-        the ratio of the diagonal of its
-        factors is below `PIVOT_RATIO` (``pardiso_getdiag``; a structure that is not held may leave round-off
-        pivots in 2 x 2 blocks of Bunch-Kaufman, unperturbed: 2.2e-15 on the free beam of the tests). The probes are
-        those of the equilibrated matrix (``_probe(..., equilibrated=True)``): the 2 x 2 blocks of the regular
-        bordered systems of the mode derivatives show a ratio near 1e-19 and their unscaled probe 6e-7, near
-        `PROBE_TOL`; equilibrated, 4e-12. A regular matrix with a column of 1e-30 is solved exactly (to 2e-16) by
-        PARDISO's scaling, where SuperLU's pivot ratio (9e-31) and its unscaled probe declare it singular.
+    threads : int, optional
+        MKL threads during its calls, >= 1. Default: ``MKL_NUM_THREADS`` when it is set, else the number of cores up to
+        8.
+    check_singular : bool, default True
+        Detect a matrix singular up to round-off (a structure that is not held): `SingularMatrixError`.
 
-    Example: ``dj.linalg.register_backend(dj.linalg.Pardiso(threads=4))``, then ``backend="pardiso"`` in
-    ``static_analysis``, ``transient_settings``, ``modal_settings`` or ``linalg.factorize`` (or ``DYNA_JAX_SOLVER=
-    pardiso`` for the whole process).
+    Notes
+    -----
+    See ``docs/guide/numerics.md#pardiso``.
     """
 
     name = "pardiso"
@@ -587,6 +571,12 @@ class Pardiso:
         ----------
         A : scipy.sparse.spmatrix
             Its index arrays are prepared for this call only.
+
+        Returns
+        -------
+        PardisoFactorization
+            The factors, on the host. With ``check_singular``, a matrix singular to round-off raises
+            `SingularMatrixError`.
         """
         A = sp.csc_matrix(A)
         if not A.has_canonical_format:
@@ -725,7 +715,13 @@ def register_backend(backend: object) -> None:
 def backend_names() -> tuple[str, ...]:
     """Return the sorted names `get_backend` accepts, registered backends included.
 
-    ``"superlu"`` at least; ``"cudss"`` when its library is found. """
+    ``"superlu"`` at least; ``"cudss"`` when its library is found.
+
+    Returns
+    -------
+    tuple of str
+        The names that every ``backend=`` takes.
+    """
     return tuple(sorted(_BACKENDS))
 
 
@@ -737,6 +733,11 @@ def get_backend(name: str | None = None) -> object:
     name : str, optional
         A name of `backend_names`. Default None: the default of the host for a large matrix: ``DYNA_JAX_SOLVER`` if set,
         else PARDISO when Intel MKL loads, else SuperLU.
+
+    Returns
+    -------
+    object
+        The backend registered under that name. An unknown name raises ``ValueError``.
     """
     if name is None:
         return _host_default()

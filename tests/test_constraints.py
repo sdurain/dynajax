@@ -805,7 +805,8 @@ def test_a_support_driven_by_a_force_is_the_imposed_descent():
     (the displacement of every node of the end, its master the first); with d imposed, the displacements equal to
     1e-12 of the largest (measured 2e-15) and the total reaction of the end F to 1e-12 (measured 1e-15). The value is
     the named ``"tip.z_force"``; ``jax.grad`` of the descent in the force against centred finite differences (1e-8,
-    measured 1e-10: linear) and ``jax.vmap`` over 3 forces equal to the loop (1e-13)."""
+    measured 1e-10: linear) and ``jax.vmap`` over 3 forces equal to the loop (1e-12; measured 2.2e-13 on the runner
+    of GitHub, whose processor rounds otherwise)."""
     F = 2e3
     mesh, structure = cantilever(force=F)
     assert "tip.z_force" in structure.values
@@ -828,7 +829,7 @@ def test_a_support_driven_by_a_force_is_the_imposed_descent():
     forces = jnp.array([1e3, 2e3, 3.5e3])
     swept = np.asarray(jax.vmap(lowered)(forces))
     loop = np.array([float(lowered(f)) for f in forces])
-    assert np.abs(swept - loop).max() <= 1e-13 * np.abs(loop).max()
+    assert np.abs(swept - loop).max() <= 1e-12 * np.abs(loop).max()
 
 
 def pressed(force=None, descent=None, method="penalty", tie=False):

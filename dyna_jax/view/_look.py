@@ -179,52 +179,72 @@ def _texts(value, what: str) -> _Frozen:
 
 @dataclass(frozen=True)
 class Style:
-    r"""How a scene is drawn; the options of `show`, `shot`, `film` and `figure` say what is drawn. One `Style` serves
-    a whole paper: ``paper = Style(font_size=9, bar="bottom")``, then ``shot(..., style=paper)``.
+    r"""How a scene is drawn; the options of `show`, `shot`, `film` and `figure` say what is drawn.
 
-    font : None (the default font of each engine: VTK's Arial in pyvista), ``"sans-serif"``, ``"serif"``,
-        ``"monospace"``, a family that matplotlib's font manager finds, or a .ttf or .otf file. Resolved once into
-        a file (`font_file`) that every engine uses (a PGF figure takes the font of the LaTeX document)
-    font_size : the size of every text in points (>= 1), or None: in pyvista, a size that follows the height of the
-        image (the title and the legend at 1/32 of it, the colour bar at 0.8 and 0.7 of that). pyvista renders at 72
-        dpi: one point is one pixel of the image
-    text_color : the colour of the title, of the colour bar and of the numbers (black)
-    background : the colour of the background (white); None: transparent (a PNG with an alpha channel; refused by
-        `film`, a GIF, and by a JPEG)
-    bar : where the colour bar goes: ``"auto"`` (default: on the right or at the bottom, the side that leaves the model
-        larger, `view/_layout.py`), ``"right"``, ``"left"``, ``"bottom"``, ``"top"``, or None (no bar)
-    bar_format : the printf format of its numbers (``"%.3g"``)
-    bar_ticks : how many numbers it shows, evenly spread from the low to the high end of the range (5), or their
-        values (those within the range are shown)
-    legend : the corner of the legend: ``"auto"`` (default: the corner over the fewest points of the model, the upper
-        left on a tie; above the view, on the left, in the html page), ``"upper left"`` (under the title), ``"upper
-        right"``, ``"lower left"``, ``"lower right"``, or None (no legend)
-    colors : {name: colour}, over `ANNOTATION_COLORS`: the supports (``fixed``) and the contacts (``slave``,
-        ``master``); a field name gives the colour of its arrows (``loads``, ``imposed`` and the others)
-    set_colors : the colours of the sets, in turn (a sequence; default `SET_COLORS`), or {set name: colour}, the
-        sets not named taking `SET_COLORS` in turn
-    mesh_color : the mesh without a coloured field (`GREY`)
-    nan_color : the items without value of the coloured field (`GREY`)
-    ghost_color, ghost_opacity : the faded mesh under the cell sets when no field is coloured, and the model outside
-        of a selection (`GREY`, 0.3)
-    edge_color, edge_width : the edges of the cells (black; their width in points, None: 1 pixel in pyvista)
-    point_size : the diameter of the dots in points (> 0): the node sets, the slave nodes of the contacts, the nodes
-        selected alone by ``on=``; 1.2 times it the nodes of a field drawn on its nodes (``contact_pressure``) and
-        the nodes alone coloured by a node field; None: 1/64 of the height of the image in pyvista (at least 8
-        pixels), 3 points in a figure (2D, and the image of a 3D one)
-    line_width : the width of the lines of the contacts (the master facets, the rigid line of a 2D scene) in points
-        (> 0); None: 3 pixels in pyvista, 1 point in a figure (2D, and the image of a 3D one)
-    names : {field name: text} shown in place of a field's name (the title of the colour bar), e.g.
-        ``{"von_mises": r"$\sigma_\mathrm{VM}$"}``
-    latex : True typesets the texts of a matplotlib figure with LaTeX (usetex, which always runs ``latex``, whatever
-        ``texsystem``); False (default): matplotlib's mathtext, which reads ``$...$`` too
-    texsystem : the TeX engine that measures the texts of a PGF figure, that of the document which inputs it:
-        ``"pdflatex"`` (default), ``"lualatex"``, ``"xelatex"``
-    preamble : LaTeX lines added to the preamble of a PGF figure and of the texts of ``latex=True``
-        (``r"\usepackage{siunitx}"``)
+    One `Style` serves a whole paper: ``paper = Style(font_size=9, bar="bottom")``, then ``shot(..., style=paper)``.
+    Colours are names of matplotlib (``"red"``, ``"tab:blue"``, ``"0.5"``), ``#rrggbb`` or (r, g, b) in [0, 1]; they are
+    kept as ``#rrggbb``. The dicts are kept read-only; a `Style` hashes, pickles and copies.
 
-    Colours are names of matplotlib (``"red"``, ``"tab:blue"``, ``"0.5"``), ``#rrggbb`` or (r, g, b) in [0, 1]; they
-    are kept as ``#rrggbb``. The dicts are kept read-only; a `Style` hashes, pickles and copies."""
+    Parameters
+    ----------
+    font : str, optional
+        ``"sans-serif"``, ``"serif"``, ``"monospace"``, a family that matplotlib's font manager finds, or a .ttf or .otf
+        file. Resolved once into a file (`font_file`) that every engine uses (a PGF figure takes the font of the LaTeX
+        document). Default: that of each engine (VTK's Arial in pyvista).
+    font_size : float, optional
+        The size of every text in points (>= 1). Default: in pyvista, a size that follows the height of the image (the
+        title and the legend at 1/32 of it, the colour bar at 0.8 and 0.7 of that). pyvista renders at 72 dpi: one point
+        is one pixel of the image.
+    text_color : colour, default black
+        The title, the colour bar and the numbers.
+    background : colour or None, default white
+        None: transparent (a PNG with an alpha channel; refused by `film`, a GIF, and by a JPEG).
+    bar : {"auto", "right", "left", "bottom", "top"} or None, default "auto"
+        Where the colour bar goes. ``"auto"``: on the right or at the bottom, the side that leaves the model larger.
+        None: no bar.
+    bar_format : str, default "%.3g"
+        The printf format of its numbers.
+    bar_ticks : int or sequence of float, default 5
+        How many numbers it shows, evenly spread over the range, or their values (those within the range are shown).
+    legend : {"auto", "upper left", "upper right", "lower left", "lower right"} or None, default "auto"
+        The corner of the legend. ``"auto"``: the corner over the fewest points of the model, the upper left on a tie;
+        above the view, on the left, in the html page. None: no legend.
+    colors : dict, optional
+        ``{name: colour}``, over `ANNOTATION_COLORS`: the supports (``fixed``) and the contacts (``slave``, ``master``);
+        a field name gives the colour of its arrows (``loads``, ``imposed`` and the others).
+    set_colors : sequence of colours or dict, optional
+        The colours of the sets, in turn (default `SET_COLORS`), or ``{set name: colour}``, the sets not named taking
+        `SET_COLORS` in turn.
+    mesh_color : colour, default `GREY`
+        The mesh without a coloured field.
+    nan_color : colour, default `GREY`
+        The items without value of the coloured field.
+    ghost_color, ghost_opacity : colour and float, default `GREY` and 0.3
+        The faded mesh under the cell sets when no field is coloured, and the model outside of a selection.
+    edge_color : colour, default black
+        The edges of the cells.
+    edge_width : float, optional
+        Their width in points. Default: 1 pixel in pyvista.
+    point_size : float, optional
+        The diameter of the dots in points (> 0): the node sets, the slave nodes of the contacts, the nodes selected
+        alone by ``on=``; 1.2 times it the nodes of a field drawn on its nodes (``contact_pressure``) and the nodes
+        alone coloured by a node field. Default: 1/64 of the height of the image in pyvista (at least 8 pixels), 3
+        points in a figure (2D, and the image of a 3D one).
+    line_width : float, optional
+        The width of the lines of the contacts (the master facets, the rigid line of a 2D scene) in points (> 0).
+        Default: 3 pixels in pyvista, 1 point in a figure (2D, and the image of a 3D one).
+    names : dict, optional
+        ``{field name: text}`` shown in place of a field's name (the title of the colour bar), e.g. ``{"von_mises":
+        r"$\sigma_\mathrm{VM}$"}``.
+    latex : bool, default False
+        True typesets the texts of a matplotlib figure with LaTeX (usetex, which always runs ``latex``, whatever
+        ``texsystem``); False: matplotlib's mathtext, which reads ``$...$`` too.
+    texsystem : {"pdflatex", "lualatex", "xelatex"}, default "pdflatex"
+        The TeX engine that measures the texts of a PGF figure: that of the document which inputs it.
+    preamble : str, default ""
+        LaTeX lines added to the preamble of a PGF figure and of the texts of ``latex=True``
+        (``r"\usepackage{siunitx}"``).
+    """
 
     font: str | None = None
     font_size: float | None = None
@@ -327,6 +347,11 @@ class Style:
         ----------
         name : str
             An annotation (``"fixed"``, ``"slave"``, ``"master"``) or an arrow field (``"loads"``, ``"imposed"``, ...).
+
+        Returns
+        -------
+        str or None
+            ``#rrggbb``.
         """
         return self.colors.get(name, ANNOTATION_COLORS.get(name))
 
@@ -339,6 +364,11 @@ class Style:
             Position of the set among those drawn.
         name : str
             Name of the set.
+
+        Returns
+        -------
+        str
+            ``#rrggbb``: the colour given to ``name``, else the ``index``-th of the palette, in turn.
         """
         if isinstance(self.set_colors, Mapping):
             return self.set_colors.get(name) or SET_COLORS[index % len(SET_COLORS)]

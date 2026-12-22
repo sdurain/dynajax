@@ -560,3 +560,38 @@ Example::
 
     settings = modal_settings(sigma=2j * jnp.pi * 3000.0, symmetric=False)   # unsymmetric, near 3 kHz
     flutter = modal_analysis(K_t, M, 12, C=C, settings=settings)
+
+## LinearizedSystem
+
+The linearized equations of motion of a structure about a static equilibrium (`linearize`): M_T ddu + C_T du' + K_T du =
+0 on the n_free free dofs.
+
+* ``stiffness``: `linalg.SparseMatrix` [n_free, n_free], K_T: the stiffness of the structure and that of its closed
+  contact pairs at the equilibrium (stuck, or sliding steadily under a drive: not symmetric), projected on the bonds of
+  the contacts of methods ``"lagrange"`` and ``"augmented"`` (their spurious modes at `SPURIOUS` times the largest diag
+  K / diag M, its `NORM`-norm, on the eliminated dofs; see the module)
+* ``mass``: `linalg.SparseMatrix`, M_T, on the pattern of K_T: M (consistent, or lumped), projected as K_T
+* ``damping``: `linalg.SparseMatrix` on the pattern of K_T, C_T (the dampings of ``Setup.damping`` and, with
+  ``slip_damping=True``, that of the slip of the pairs, mu N / |PV| (P - s s^T) on their relative motions; then
+  projected), None without a damping declared nor the damping of the slip
+* ``values``: the named values of the computation: those of the static result (its values, and the last increment of its
+  path) and the ``values`` given to `linearize`
+* ``symmetric``: False when a contact declares friction and a drive (its steady sliding makes K_T, and M_T with bonds,
+  not symmetric; from the declarations, not the statuses: the matrices may still be symmetric, every pair open or
+  still): the complex modes, ``modal_analysis(..., settings=modal_settings(symmetric=False))``; True otherwise (K_T, M_T
+  and C_T symmetric, M_T positive definite)
+
+``free_dofs(q)`` maps unknowns q [n_free, ...] (the modes of these matrices) to the free dofs of the structure, the
+eliminated dofs set by the bonds; the identity without a bonded contact. A JAX pytree (under ``jax.vmap`` of
+`linearize`, every array with the leading axis of the cases: map ``free_dofs`` too).
+
+**Of a reduced model** (`reduction.ReducedModel`): the unknowns are its m reduced coordinates q (u = B q),
+the three matrices dense JAX arrays [m, m] (K_T = K_r - W^T blockdiag(D) W, W the rows of the pairs on q; M_r; C_r, None
+without damping), for the dense methods of `modal_analysis`; ``free_dofs(q)`` [n_kept, d, ...] is the motion of its kept
+nodes (``reduced.nodes``, the rows of a region ``reduced.rows(region)``), as the fields of its analyses, zero on their
+prescribed dofs.
+
+**On a basis** (``linearize(..., basis=V)``): the unknowns are the m coordinates y of q = Q y (Q = V
+without the dofs eliminated at this equilibrium), the three matrices dense JAX arrays [m, m] (Q^T K_T Q, Q^T M_T Q, Q^T
+C_T Q), for the dense methods of `modal_analysis`; ``free_dofs(y)`` [n_free, ...] is P_T Q y, the motion of the free
+dofs as for the whole tangent.

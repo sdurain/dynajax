@@ -475,38 +475,34 @@ def _texts(values, text, kind: str):
 
 
 class StaticResult(NamedTuple):
-    """Equilibrium of a structure; on a load path, one per increment, stacked on a leading axis of increments
-    (``displacement`` [n_increments, n_nodes, d], ``iterations`` [n_increments], the fields of ``contact`` too). The
-    start of another analysis: ``static_analysis(structure, values, path, result)``, ``transient_analysis`` likewise,
-    and ``linearize(structure, result)``.
+    """The equilibrium of a structure: what `static_analysis` returns, and a start of the other analyses.
 
-    displacement : [n_nodes, d], the solution on the free dofs and the imposed values on the prescribed ones
-    reactions : [n_nodes, d], the forces the supports apply on the prescribed dofs, and on the nodes that a
-       displacement holds in a frame (``Setup.frame``), in global components (zero elsewhere): the internal
-        and contact forces minus the external ones there
-    contact : `model.ContactState` of the displacement (the declared contacts), None without contact
-    iterations : number of Newton steps, the predictor included (int, one per case under ``jax.vmap``, one per
-        increment on a path); with a contact of method ``"augmented"``, those of the equilibria of every update of its
-        multipliers and of the last one; with a contact of method ``"lagrange"``, the factorizations of the bordered
-        system (the steps of the semi-smooth Newton, its rejected trials and with friction the linear solves of its
-        predictor; none when the start of an increment is its equilibrium)
-    values : the named values given to `static_analysis` (``{"<declaration>.<keyword>": float64 array}``, {} when
-        none; under ``jax.vmap`` with a leading axis of cases): the scene of the result merges them with the declared
-        ones, so that they are never given twice
-    path : the load path given to `static_analysis` (the same dict, its values float64 arrays with their leading
-        axis of increments), {} without path; under ``jax.vmap`` with a leading axis of cases before it, as the values,
-        also when the cases share the path (``in_axes=(None, 0, None)``: each case holds a copy)
-    state : the internal state of the contact at the end of the increment, the start of the next one: the plastic
-        slips of the friction, the candidate facets and the contact points of large sliding, the multipliers of the
-        methods ``"augmented"`` and ``"lagrange"`` (the private types of `model.contact`; ``()`` for the frictionless
-        penalty, None without contact); on a path every array of it with the leading axis of increments, so that
-        ``jax.tree.map(lambda a: a[i], result._replace(values={}))`` is the increment i (the ``values`` have no axis of
-        increments); under ``jax.vmap`` with a leading axis of cases. A field added after ``path``
+    On a load path, every array but ``values`` has a leading axis of increments (``displacement`` [n_increments,
+    n_nodes, d]); under ``jax.vmap``, a leading axis of cases before it.
 
-    Two properties read a static and a transient result alike (`TransientResult.ok`; task E8): ``ok``, whether the
-    equilibrium of each case (of each increment of a path) is finite, and ``message``, its text. `static_analysis`
-    raises every failure of its equilibrium with its message (it has no ``throw``), so that a result it returns is
-    ``ok``; a failure is NaN only where equinox is told not to raise (``EQX_ON_ERROR=nan``).
+    Attributes
+    ----------
+    displacement : array [n_nodes, d]
+        u: the solution on the free dofs, the imposed values on the prescribed ones.
+    reactions : array [n_nodes, d]
+        The forces that the supports apply, on the prescribed dofs and on the nodes held in a frame (``Setup.frame``),
+        in global components; zero elsewhere.
+    contact : ContactState or None
+        The gaps, pressures and forces of the declared contacts. None without contact.
+    iterations : int array
+        The number of Newton steps, one per increment of a path.
+    values : dict
+        The named values given, ``{"<declaration>.<keyword>": float64 array}``, {} when none.
+    path : dict
+        The load path given, {} without.
+    state : pytree or None
+        The internal state of the contact at the end of the increment (slips, multipliers), the start of the next one.
+        None without contact.
+
+    Notes
+    -----
+    The increment i of a path is ``jax.tree.map(lambda a: a[i], result._replace(values={}))``. What ``iterations``
+    counts per contact method and what ``state`` holds: ``docs/guide/static-analysis.md#staticresult``.
     """
 
     displacement: jax.Array
@@ -1344,7 +1340,7 @@ def static_analysis(structure: Structure | ReducedModel | MatrixModel, values: d
         Preconditioner of the conjugate gradient. ``"auto"``: the factorization on the CPU, Jacobi on the GPU.
     backend : str, optional
         Sparse direct solver of the factorization (`linalg.backend_names`). Default: the best of the device.
-    contact_tol : float, default `CONTACT_TOL`
+    contact_tol : float, default 1e-4
         Tolerance in (0, 1) of the contacts of method ``"augmented"``, relative to the size of their slave facets.
 
     Returns

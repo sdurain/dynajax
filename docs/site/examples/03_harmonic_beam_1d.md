@@ -1,6 +1,8 @@
 <!-- Written by tools/site/examples.py from examples/basic_examples/03_harmonic_beam_1d.ipynb (run 69e5ec9e73ff4a1c): edit the notebook. -->
 # Harmonic response of a beam in 1D elements
 
+{repo}`Notebook on GitHub <examples/basic_examples/03_harmonic_beam_1d.ipynb>` · {download}`Download it <../../../examples/basic_examples/03_harmonic_beam_1d.ipynb>` · {repo}`beam_1d.msh <examples/geom_basic/beam_1d.msh>` · {repo}`beam_1d.geo <examples/geom_basic/beam_1d.geo>`
+
 A 1 m clamped-free steel beam, cross-section 50 mm × 10 mm, meshed with 20 beam elements
 (`../geom_basic/beam_1d.geo`). A 1 N harmonic force along z, applied at the free end, makes
 it vibrate in its weak plane. The tip displacement per newton is the **receptance**
@@ -11,8 +13,6 @@ $$H(\omega) = \frac{\sin\beta L \cosh\beta L - \cos\beta L \sinh\beta L}
 
 Its poles are the bending natural frequencies, $f_n = \dfrac{(\beta_n L)^2}{2\pi L^2}
 \sqrt{\dfrac{EI}{\rho A}}$ with $\beta_n L$ = 1.8751; 4.6941; 7.8548; 10.9955...
-
-Download the notebook: {download}`examples/basic_examples/03_harmonic_beam_1d.ipynb <../../../examples/basic_examples/03_harmonic_beam_1d.ipynb>`.
 
 ```{code-block} python
 
@@ -217,6 +217,6 @@ for k in range(3):
 
 ## See also
 
-* {doc}`/howto/modes_and_frf`
-* {doc}`/user_guide/dynamics`
+* {doc}`/analyses/harmonic`
+* {doc}`/materials/damping`
 * {doc}`/theory/frequency_response`

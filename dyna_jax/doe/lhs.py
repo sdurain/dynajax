@@ -62,7 +62,13 @@ class Design:
         return f"Design({self.method}, {len(self)} points: {laws})"
 
     def fingerprint(self) -> str:
-        """SHA-256 of the parameter names and values: two designs with the same points share it."""
+        """SHA-256 of the parameter names and values: two designs with the same points share it.
+
+        Returns
+        -------
+        str
+            64 hexadecimal digits.
+        """
         digest = hashlib.sha256()
         for name in self.names:
             digest.update(name.encode() + b"\0")
@@ -76,6 +82,12 @@ class Design:
         ----------
         arrays : bool, default True
             False leaves out ``unit`` and ``samples`` (stored apart).
+
+        Returns
+        -------
+        dict
+            ``method``, ``names``, ``space``, ``settings``, ``n_samples`` and, with ``arrays``, ``unit`` and ``samples``
+            as lists.
         """
         out = {"method": self.method, "names": list(self.names),
                "space": {name: law.to_mapping() for name, law in self.space.items()},
@@ -93,6 +105,11 @@ class Design:
         ----------
         mapping : dict
             The mapping, with its arrays.
+
+        Returns
+        -------
+        Design
+            The same points: its `fingerprint` is that of the design written.
         """
         unit = mapping.get("unit")
         return cls(None if unit is None else np.asarray(unit, dtype=np.float64),

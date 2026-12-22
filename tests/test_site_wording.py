@@ -60,8 +60,10 @@ def test_the_api_pages_leave_out_the_notes_and_link_the_guides():
         "of a sliding contact, task T02.4): the left": "of a sliding contact): the left",
         "the eigenvalues (\n    task P4), elsewhere": "the eigenvalues, elsewhere",
         "the crossing measured by task E0 (a": "the crossing measured (a",
-        "The details: ``docs/guide/setup.md#setupmaterial``.": "The details: :doc:`/user_guide/materials`.",
-        "see ``docs/guide/viewer.md#shot``": "see :doc:`/user_guide/postprocessing`",
+        "The details: ``docs/guide/setup.md#setupmaterial``.": "The details: :doc:`/materials/index`.",
+        "see ``docs/guide/viewer.md#shot``": "see :doc:`/mesh/results`",
+        "``docs/guide/spectral-analyses.md#harmonic_analysis``": ":doc:`/analyses/harmonic`",
+        "``docs/guide/setup.md#setupforce``": ":doc:`/models/supports_and_loads`",
         "public\nsince task T09.4 for the second order": "public for the second order",
         "(`exact_motion`, `motion`: task TR4), from": "(`exact_motion`, `motion`), from",
         "the factors (task T02.1, decision ``docs/decisions/2026-12-02-harmonic.md``).": "the factors.",
@@ -76,6 +78,38 @@ def test_the_api_pages_leave_out_the_notes_and_link_the_guides():
     }
     for given, expected in cases.items():
         assert docs.public_text(given) == expected, given
+    for page in {*docs._GUIDES.values(), *docs._PARTS.values()}:
+        assert (ROOT / "docs/site" / f"{page}.md").is_file(), page
+
+
+def test_the_api_pages_keep_the_emphasis_and_the_types_of_the_docstrings():
+    """`_escaped`, `literal_types` and `left_over_markup` of the extension: a pair of stars stays emphasis, the star of
+    an argument and a bar are text, a shape is one literal with the word before it; skipped without docutils."""
+    pytest.importorskip("docutils")
+    spec = importlib.util.spec_from_file_location("dyna_jax_docs", ROOT / "docs/site/_ext/dyna_jax_docs.py")
+    docs = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(docs)
+    cases = {
+        "**The frame** (`f`): |v|": r"**The frame** (`f`): \|v\|",
+        "the title, *A note\non mass*, 1976": "the title, *A note\non mass*, 1976",
+        "psi(eps, *parameters), **options": r"psi(eps, \*parameters), \*\*options",
+        "**the field ``x``**: 2 * 2**30": "the field ``x``: 2 * 2**30",
+        "``*args`` and *b\n\nc*": "``*args`` and \\*b\n\nc*",
+    }
+    for given, expected in cases.items():
+        assert docs._escaped(given) == expected, given
+    types = {
+        ":type a: dict[str, dict[str, array [n, ...]]] or None":
+            ":type a: ``dict[str, dict[str, array [n, ...]]]`` or None",
+        ":type b: (xmin, xmax[, zmin]) or 0.5": ":type b: (xmin, ``xmax[, zmin]``) or ``0.5``",
+        ':type c: strings: ``"pad[12].z"``': ':type c: strings: ``"pad[12].z"``',
+    }
+    for given, expected in types.items():
+        lines = [given]
+        docs.literal_types(None, None, None, None, None, lines)
+        assert lines == [expected]
+    assert docs.left_over_markup("<p>a **b** and dict``[n]</p><pre>**c**</pre>") and not docs.left_over_markup(
+        "<p>f(**parameters), <code>``x``</code> 2**30</p>")
 
 
 def _public_docstrings():
@@ -99,11 +133,11 @@ def _public_docstrings():
 
 def test_the_public_docstrings_name_no_note_once_rewritten():
     """`without_notes` on every docstring that the API pages show: no task, no name of a decision or of a plan, no
-    work package of hytwin, no private application. Over 300 docstrings."""
+    work package, no code of the author that is not public. Over 300 docstrings."""
     spec = importlib.util.spec_from_file_location("public_text", ROOT / "docs/site/_ext/public_text.py")
     rules = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(rules)
-    internal = re.compile(INTERNAL.pattern.replace(r"|\bSacha\b", "") + r"|\bD-\d{3}\b|\bWP\d+|the app")
+    internal = re.compile(INTERNAL.pattern.replace(r"|\bSacha\b", "") + r"|\bD-\d{3}\b|\bWP\d+|(?i:hytwin)")
     docstrings = [(name, text) for name, text in _public_docstrings() if isinstance(text, str)]
     assert len(docstrings) > 300, len(docstrings)
     found = [f"{name}: {match.group(0)!r}" for name, text in docstrings

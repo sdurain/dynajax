@@ -38,12 +38,18 @@ library, an instrument (decision ``docs/decisions/2026-11-28-performance-harness
 Every number of a measure is scalar and stable from a device to the other (``check``), to compare campaigns; the
 tests (``tests/test_bench.py``) and the oracles (``Measured.oracle``: finite differences, a residual, the hand loop)
 say that it is right.
+
+The cases ``scaling_*`` (the page Performance of the site, ``docs/site/performance.md``) time three phases apart, from
+about 1 000 free dofs to the budget or the memory: the setup (a mesh to a `Structure`), the forward analysis and the
+backward pass alone, for the gradient of one number with respect to the modulus of every cell (`_scaling`). Their
+campaigns are in ``bench/results/scaling/``; a campaign of the suite runs them only when ``--cases`` names them.
 """
 from __future__ import annotations
 
 import logging
 import os
 import re
+import statistics
 import sys
 import time
 from dataclasses import dataclass, field
@@ -116,8 +122,10 @@ class Measured:
 @dataclass(frozen=True)
 class Case:
     """A registered case: its preparation, its variants, its sizes per device (``sizes``, the campaign without
-    ``--quick``) and those of ``--quick`` (the two smallest by default), the devices, and ``when``, which skips a
-    measure before its subprocess (a reason, or None)."""
+    ``--quick``) and those of ``--quick`` (the two smallest by default), the devices, ``when``, which skips a
+    measure before its subprocess (a reason, or None), and ``stops``: once a size of a variant fails or runs over the
+    budget on a device, its larger sizes are skipped, the reason noted; such a case runs only when ``--cases`` names
+    it."""
 
     name: str
     prepare: Callable
@@ -128,6 +136,7 @@ class Case:
     quick: dict
     devices: tuple
     when: Callable | None = None
+    stops: bool = False
 
     def plan(self, device: str, quick: bool) -> list:
         return list((self.quick if quick else self.sizes).get(device, ()))
@@ -136,7 +145,8 @@ class Case:
 CASES: dict[str, Case] = {}
 
 
-def case(name, *, what, size="n", variants=({},), sizes, quick=None, devices=("cpu", "gpu"), when=None):
+def case(name, *, what, size="n", variants=({},), sizes, quick=None, devices=("cpu", "gpu"), when=None,
+         stops=False):
     """Register ``prepare(n, variant, device) -> Measured`` under ``name``. ``sizes``: a list for both devices or
     ``{"cpu": [...], "gpu": [...]}``; ``quick``: the same, default the first two of each."""
     sizes = sizes if isinstance(sizes, dict) else {d: list(sizes) for d in devices}
@@ -146,7 +156,7 @@ def case(name, *, what, size="n", variants=({},), sizes, quick=None, devices=("c
         quick = {d: list(quick) for d in devices}
 
     def register(prepare):
-        CASES[name] = Case(name, prepare, what, size, tuple(variants), sizes, quick, tuple(devices), when)
+        CASES[name] = Case(name, prepare, what, size, tuple(variants), sizes, quick, tuple(devices), when, stops)
         return prepare
 
     return register
@@ -177,17 +187,26 @@ def beam(n: int) -> Model:
     setup.material("steel", **STEEL)
     setup.displacement("clamp", nodes="x0", x=0.0, y=0.0, z=0.0)
     setup.force("tip", nodes="x1", z=TIP_FORCE, total=True)
-    structure = setup.build()
+    structure = jax.block_until_ready(setup.build())
     built = time.perf_counter() - began
+    return Model(mesh, structure, built, beam_tip(mesh))
+
+
+def beam_tip(mesh) -> int:
+    """The observed node of the beam: the node of ``"x1"`` nearest to y = z = 0.5."""
     nodes = np.asarray(mesh.nodes)
     x1 = np.asarray(mesh.node_sets["x1"])
-    tip = int(x1[np.argmin(np.abs(nodes[x1, 1] - 0.5) + np.abs(nodes[x1, 2] - 0.5))])
-    return Model(mesh, structure, built, tip)
+    return int(x1[np.argmin(np.abs(nodes[x1, 1] - 0.5) + np.abs(nodes[x1, 2] - 0.5))])
 
 
 def beam_free_dofs(n: int) -> int:
     """The free dofs of the beam of n (the nodes beyond x = 0, three each), without building it."""
     return 3 * 4 * n * (n + 1) ** 2
+
+
+def block_free_dofs(n: int) -> int:
+    """The free dofs of the pressed block of n (its nodes but those of the face z1, held, three each)."""
+    return 3 * n * (2 * n + 1) ** 2
 
 
 def block(n: int, *, friction=None, method="penalty", dropped=False, beta=False) -> Model:
@@ -208,7 +227,7 @@ def block(n: int, *, friction=None, method="penalty", dropped=False, beta=False)
     if beta:
         setup.damping(stiffness=0.0)
     setup.contact("touch", slave="z0", master="floor", method=method, friction=friction)
-    structure = setup.build()
+    structure = jax.block_until_ready(setup.build())
     return Model(mesh, structure, time.perf_counter() - began, np.asarray(mesh.node_sets["z1"]))
 
 
@@ -1169,6 +1188,189 @@ def _compile_cache(n, variant, device):
                            "shared_probe": lambda out: out["probe"] and {"tau": out["probe"]["tau"],
                                                                          "k": out["probe"]["k"]},
                            "hinted": lambda out: out["hinted"]})
+
+
+# ------------------------------------------------------------------------------------------------- the scaling cases
+#: The calls of each phase after its first one (the median and the range of the page Performance): at least so many,
+#: and more, up to the second number, while they took less than ``SCALING_S`` seconds together.
+SCALING_REPEATS, SCALING_MOST, SCALING_S = 3, 15, 2.0
+#: The sizes of the beam (1 200 to 3.2 million free dofs) and of the block (972 to 3.2 million): a campaign goes up to
+#: the first one that fails or runs over the budget (``stops``).
+SCALING_SIZES = [4, 6, 8, 12, 16, 20, 24, 32, 40, 48, 64]
+
+
+def _peaks(device) -> dict:
+    """The memory peaks since the start of the process: its resident memory, and what JAX held on the GPU."""
+    import resource
+    stats = device.memory_stats() or {}
+    return {"host_peak_bytes": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024,
+            "device_peak_bytes": stats.get("peak_bytes_in_use")}
+
+
+def _timed(compilation, call, seconds=None, before=None):
+    """``call()`` once, then again (`SCALING_REPEATS`): ``(last result, {"first_s", "warm_s", "compile_s"})``, the
+    compilation (tracing, lowering, XLA) that of the first call. ``seconds(result)`` gives the time of a call that
+    times itself. A result is dropped before the next call, and ``before()`` called, untimed."""
+    compilation.reset()
+    times = []
+    while len(times) <= SCALING_REPEATS or (len(times) <= SCALING_MOST and sum(times[1:]) < SCALING_S):
+        out = None
+        if before is not None:
+            before()
+        start = time.perf_counter()
+        out = jax.block_until_ready(call())
+        spent = time.perf_counter() - start
+        times.append(spent if seconds is None else seconds(out))
+        if len(times) == 1:
+            compile_s = compilation.union([span for spans in compilation.spans.values() for span in spans])
+    return out, {"first_s": times[0], "warm_s": times[1:], "compile_s": round(compile_s, 4)}
+
+
+def _scaling(build, objective, modulus: float, device: str, *, homogeneous=None) -> Measured:
+    """A case ``scaling_*``: the phases of ``objective(structure, E) -> (value, counts)`` and of its gradient in E, the
+    modulus of every cell (``modulus`` everywhere).
+
+    * ``setup``: ``build() -> Model``, from the mesh to a `Structure` (the mesh is made before);
+    * ``forward``: the compiled objective;
+    * ``recorded``: the same call by ``jax.vjp``, which keeps what the backward pass reads (`jax.value_and_grad` runs
+      this one, then the backward pass): close to ``forward``, kept to show it;
+    * ``backward``: the function that ``jax.vjp`` returns, compiled, called alone; where that call loses the
+      factorizations of the recorded call (the store full: the transient by cuDSS), the phase ``gradient``
+      (`jax.value_and_grad`) is measured instead and ``backward`` is its calls minus the median of ``forward``
+      (``"by_difference"``).
+
+    The factorizations that the library keeps (`linalg.STORE`) are dropped before each call of the forward and the
+    recorded phases: a call holds those of its own analysis only, as a user's, and the backward pass finds those of
+    the call it follows (else the factorizations of the earlier calls fill the budget of the store: on the GPU by
+    cuDSS its 4 GiB, and the backward pass loses its own). The INFO of dyna_jax is off while the phases run, as it
+    is for a user: their steps would else be reported by host callbacks. The path taken is read after, on a trace.
+    The peaks of memory are read after each phase, before the oracle: ``homogeneous`` is the degree p of the value
+    in E (the sum of E dvalue/dE over the cells is then p times the value, Euler's theorem); None takes central
+    finite differences along E."""
+    import suite
+    from dyna_jax.linalg.factor_cache import STORE
+    compilation = suite.Compilation()
+    place = on(device)
+    phases, peaks = {}, {"start": _peaks(place)}
+    logger = logging.getLogger("dyna_jax")
+    model, phases["setup"] = _timed(compilation, build, seconds=lambda model: model.build_s)
+    peaks["setup"] = _peaks(place)
+    structure = model.structure
+    E = jnp.full(structure.n_cells, modulus)
+    forward = jax.jit(objective)
+    record = jax.jit(lambda s, E: jax.vjp(lambda E: objective(s, E), E, has_aux=True))
+    backward = jax.jit(lambda pull: pull(jnp.ones(()))[0])
+    both = jax.jit(jax.value_and_grad(objective, argnums=1, has_aux=True))
+
+    def run():
+        level = logger.level
+        logger.setLevel(logging.WARNING)
+        phase = "forward"
+        try:
+            (value, counts), phases["forward"] = _timed(compilation, lambda: forward(structure, E), before=STORE.clear)
+            peaks["forward"] = _peaks(place)
+            phase = "recorded forward"
+            (_, pull, _), phases["recorded"] = _timed(compilation, lambda: record(structure, E),
+                                                   before=STORE.clear)
+            phase = "backward"
+            try:
+                gradient, phases["backward"] = _timed(compilation, lambda: backward(pull))
+            except Exception as err:
+                if "FactorizationEvictedError" not in str(err):
+                    raise
+                pull = None                             # the backward pass alone lost its factors: by difference
+                phase = "gradient"
+                (_, gradient), phases["gradient"] = _timed(compilation, lambda: both(structure, E),
+                                                           before=STORE.clear)
+                alone = statistics.median(phases["forward"]["warm_s"])
+                phases["backward"] = {"first_s": None, "warm_s": [t - alone for t in phases["gradient"]["warm_s"]],
+                                      "compile_s": 0.0, "by_difference": "jax.value_and_grad minus the forward phase"}
+            peaks["backward"] = _peaks(place)
+        except Exception as err:
+            lines = [line.strip() for line in str(err).splitlines() if line.strip()] or [type(err).__name__]
+            cause = lines[0] if len(lines) == 1 else f"{lines[0]} ... {lines[-1]}"      # a callback: its cause last
+            raise RuntimeError(f"in the {phase} phase: {cause}") from err
+        finally:
+            logger.setLevel(level)
+        jax.eval_shape(lambda s, E: objective(s, E), structure, E)    # a new function, traced again: its INFO
+        return {"value": value, "counts": counts, "gradient": gradient}
+
+    def oracle(out):
+        value, slope = float(out["value"]), float(out["gradient"] @ E)
+        if homogeneous is not None:
+            name, reference = f"the sum of E dvalue/dE is {homogeneous:g} times the value", homogeneous * value
+        else:
+            h = 1e-5
+            name = f"central finite differences along E (relative step {h:g})"
+            reference = float(forward(structure, (1 + h) * E)[0] - forward(structure, (1 - h) * E)[0]) / (2 * h)
+        return {"name": name, "value": slope, "reference": reference, "gap": abs(slope - reference) / abs(reference),
+                "tol": 1e-5}
+
+    return Measured(run=run, free_dofs=model.free_dofs, nnz=model.nnz, check=lambda out: float(out["value"]),
+                    check_rtol=1e-6, oracle=oracle,
+                    iterations=lambda out: int(out["counts"]["newton"]) if "newton" in out["counts"] else None,
+                    timed=lambda out: (phases["forward"]["first_s"], phases["forward"]["warm_s"]),
+                    extra={"build_s": model.build_s, "cells": structure.n_cells, "phases": lambda out: phases,
+                           "peaks": lambda out: peaks,
+                           "counts": lambda out: {k: np.asarray(v).tolist() for k, v in out["counts"].items()}})
+
+
+@case("scaling_static", what="static_analysis of the beam, its tip deflection; setup, forward and backward apart",
+      variants=({"preconditioner": "auto"}, {"preconditioner": "factorization"}), sizes=SCALING_SIZES, quick={},
+      stops=True, when=lambda n, variant, device: _same_as_auto(variant, device))
+def _scaling_static(n, variant, device):
+    def deflection(structure, E, tip=beam_tip(box(4 * n, n, n, 4.0, 1.0, 1.0))):
+        result = dj.analysis.static_analysis(structure, {"steel.E": E}, **variant)
+        return result.displacement[tip, 2], {"newton": jnp.sum(result.iterations)}
+
+    return _scaling(lambda: beam(n), deflection, STEEL["E"], device, homogeneous=-1)
+
+
+@case("scaling_modal", what="modal_analysis of the beam, the sum of its 10 first frequencies; the phases apart",
+      sizes=SCALING_SIZES, quick={}, stops=True)
+def _scaling_modal(n, variant, device):
+    def frequencies(structure, E):
+        K, M = structure.stiffness({"steel.E": E}), structure.mass()
+        return dj.analysis.modal_analysis(K, M, 10).frequencies.sum(), {}
+
+    return _scaling(lambda: beam(n), frequencies, STEEL["E"], device, homogeneous=0.5)
+
+
+@case("scaling_transient",
+      what="transient_analysis of the beam, generalized-alpha, 50 steps, its last tip deflection; the phases apart",
+      variants=({"preconditioner": "auto"}, {"preconditioner": "factorization"}), sizes=SCALING_SIZES, quick={},
+      stops=True, when=lambda n, variant, device: _same_as_auto(variant, device))
+def _scaling_transient(n, variant, device):
+    settings = dj.analysis.transient_settings(**variant)
+    observe = observe_tip(beam_tip(box(4 * n, n, n, 4.0, 1.0, 1.0)))
+    path = {"time": jnp.linspace(0.0, 0.02, 51)}
+
+    def deflection(structure, E):
+        result = dj.analysis.transient_analysis(structure, {"steel.E": E}, path, settings=settings, observe=observe)
+        return result.observed["tip"][-1], {"steps": jnp.sum(result.steps)}
+
+    return _scaling(lambda: beam(n), deflection, STEEL["E"], device)
+
+
+@case("scaling_contact",
+      what="static_analysis of the pressed block, friction 0.3, the force of the press; the phases apart",
+      variants=({"preconditioner": "auto"}, {"preconditioner": "factorization"}), sizes=SCALING_SIZES, quick={},
+      stops=True, when=lambda n, variant, device: _same_as_auto(variant, device))
+def _scaling_contact(n, variant, device):
+    top = np.asarray(box(2 * n, 2 * n, n, 1.0, 1.0, 0.5).node_sets["z1"])
+
+    def press(structure, E):
+        result = dj.analysis.static_analysis(structure, {"polymer.E": E}, **variant)
+        return result.reactions[top, 2].sum(), {"newton": jnp.sum(result.iterations),
+                                                "open_stuck_sliding": jnp.bincount(result.contact.status, length=3)}
+
+    return _scaling(lambda: block(n, friction=0.3), press, POLYMER["E"], device, homogeneous=1)
+
+
+def _same_as_auto(variant, device):
+    if device == "cpu" and variant["preconditioner"] == "factorization":
+        return "on the CPU 'auto' is the factorization: measured by the variant {'preconditioner': 'auto'}"
+    return None
 
 
 # ------------------------------------------------------------------------------------------------- the readers

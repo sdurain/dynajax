@@ -901,8 +901,8 @@ def test_the_derivatives_of_a_shrink_fit_on_a_rigid_shaft():
     """The shrink fit in penalty (hex20), P the resultant along x of the contact forces on the slave: P is linear in
     the interference FIT + R - R0 (every pair closed), so that FIT dP/dR = P at R0 to 1e-8 (measured 6.6e-13); grad in
     the radius, the point and the axis against central differences (steps 1e-6) to 1e-6 of the largest (measured
-    4.0e-11); jvp = grad . v (1e-10; 6.3e-13); vmap over the radius equals the loop (1e-12; 6.9e-14); new values
-    compile nothing."""
+    4.0e-11); jvp = grad . v (1e-9; 6.3e-13, 3.1e-10 with the instructions AVX2 alone); vmap over the radius equals the
+    loop (1e-12; 6.9e-14); new values compile nothing."""
     mesh, structure = shaft_fit("hex8")
     slave = mesh.node_sets["inner"]
 
@@ -925,7 +925,7 @@ def test_the_derivatives_of_a_shrink_fit_on_a_rigid_shaft():
     np.testing.assert_allclose(flat, np.array(differences), rtol=0, atol=1e-6 * np.abs(flat).max())
     tangents = (jnp.asarray(0.3), jnp.array([0.2, -0.1, 0.4]), jnp.array([0.5, 0.1, -0.2]))
     _, along = jax.jvp(resultant, args, tangents)
-    np.testing.assert_allclose(along, sum(jnp.vdot(g, v) for g, v in zip(grads, tangents)), rtol=1e-10)
+    np.testing.assert_allclose(along, sum(jnp.vdot(g, v) for g, v in zip(grads, tangents)), rtol=1e-9)
     radii = B_TUBE + jnp.array([-2e-4, 0.0, 3e-4])
     swept = jax.vmap(lambda r: resultant(r, *args[1:]))(radii)
     np.testing.assert_allclose(swept, [resultant(r, *args[1:]) for r in radii], rtol=1e-12)

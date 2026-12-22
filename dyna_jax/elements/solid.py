@@ -73,18 +73,20 @@ HYPOTHESES = ("plane_strain", "plane_stress", "axisymmetric")
 
 # ------------------------------------------------------------------------------------------ geometry
 def geometry(ref: ReferenceElement, x_e):
-    """Physical shape-function gradients and parent measure of one cell.
+    """Return the gradients of the shape functions and the integration weights of one cell.
 
     Parameters
     ----------
-    ref : reference element (dimension d = ``ref.dim``)
-    x_e : [n_nodes, d] node coordinates of the cell
+    ref : ReferenceElement
+        The reference element, from `reference_element`.
+    x_e : array [n_nodes, d]
+        The coordinates of the nodes of the cell; (r, z) in axisymmetry.
 
     Returns
     -------
-    dN_dx : [n_points, n_nodes, d]
-    dV : [n_points], quadrature weight times det(J): a volume in 3D, an area for a planar cell (the
-        measure of the hypothesis, `measure`, is applied by the caller)
+    tuple of array
+        ``(dN_dx, dV)``: the gradients [n_points, n_nodes, d], and the weights times det(J) [n_points], a volume in 3D,
+        an area for a planar cell (`measure` gives the factor of the hypothesis).
     """
     J = jnp.einsum("ai,qaj->qij", x_e, ref.dN)               # J_ij = dx_i / dxi_j
     dN_dx = jnp.einsum("qaj,qji->qai", ref.dN, jnp.linalg.inv(J))
@@ -92,9 +94,26 @@ def geometry(ref: ReferenceElement, x_e):
 
 
 def measure(hypothesis, radius=None):
-    """Factor of the integration weights of a cell or a facet under ``hypothesis``: 1 in 3D (None) and in plane
+    """Return the factor of the integration weights of a planar or solid cell.
+
+    Parameters
+    ----------
+    hypothesis : {"plane_strain", "plane_stress", "axisymmetric"} or None
+        That of the planar model; None for a solid.
+    radius : array, optional
+        The radius of the points, in axisymmetry.
+
+    Returns
+    -------
+    float or array
+        1, or 2 pi r in axisymmetry.
+
+    Notes
+    -----
+    Factor of the integration weights of a cell or a facet under ``hypothesis``: 1 in 3D (None) and in plane
     (per unit thickness: the thickness is a value of the elements, applied by the caller), ``2 pi r`` in
-    axisymmetry (``radius`` of the points, 360 degrees)."""
+    axisymmetry (``radius`` of the points, 360 degrees).
+    """
     if hypothesis is None:
         return 1.0
     if hypothesis not in HYPOTHESES:
@@ -119,8 +138,20 @@ def _block_geometry(ref: ReferenceElement, coords, hypothesis=None):
 
 
 def jacobian_determinants(ref: ReferenceElement, coords: np.ndarray) -> np.ndarray:
-    """det(J) at every quadrature point, [n_cells, n_points] (NumPy, used to check meshes on the host);
-    ``coords`` [n_cells, n_nodes, ref.dim]."""
+    """Return det(J) at the quadrature points of cells, to check a mesh.
+
+    Parameters
+    ----------
+    ref : ReferenceElement
+        The reference element, from `reference_element`.
+    coords : array [n_cells, n_nodes, d]
+        The coordinates of the nodes of the cells (NumPy).
+
+    Returns
+    -------
+    numpy.ndarray [n_cells, n_points]
+        Positive for a valid cell.
+    """
     return np.linalg.det(np.einsum("eai,qaj->eqij", coords, ref.dN))
 
 
@@ -145,12 +176,28 @@ def _at_points(fn, frame, *arrays):
 
 
 def material_tangent(grad_u, *parameters, density=isotropic_elastic, frame=None):
-    """Tangent C [3, 3, 3, 3] of the law ``density`` at the displacement gradient ``grad_u`` [3, 3], with the
-    ``parameters`` of the law (``E, nu`` for the default), in the global axes.
+    """Return the tangent of a law, the fourth-order elasticity tensor.
 
-    ``frame`` [3, 3] (None: the global axes): the axes of the material as columns; the law reads R^T eps R, and C is
-    the Hessian of that density, the tangent of the material axes turned to the global ones (C_ijkl = R_ia R_jb R_kc
-    R_ld C_m,abcd, by the automatic differentiation)."""
+    Parameters
+    ----------
+    grad_u : array [3, 3]
+        The displacement gradient where it is taken.
+    *parameters : float
+        The parameters of the law, in its order (``E, nu`` for the default).
+    density : callable, default `materials.isotropic_elastic`
+        The law: its strain energy per volume, ``density(eps, *parameters)``.
+    frame : array [3, 3], optional
+        The axes of the material as columns. Default None: the global axes.
+
+    Returns
+    -------
+    array [3, 3, 3, 3]
+        C, in the global axes.
+
+    Notes
+    -----
+    See ``docs/guide/elements.md#solidmaterial_tangent``.
+    """
     _check_parameters(density, parameters)
     psi = lambda G: density(_turned(0.5 * (G + G.T), frame), *parameters)
     return jax.hessian(psi)(grad_u)
@@ -210,18 +257,33 @@ def _solid_only(d: int, hoop) -> None:
 
 # ----------------------------------------------------------------------------------- element matrices
 def stiffness_matrix(dN_dx, dV, *parameters, density=isotropic_elastic, hoop=None, mean=None, frame=None):
-    """Stiffness [d n, d n] of one cell from its geometry, for a linear law ``density`` and its ``parameters``
-    (``E, nu`` for the default; d = ``dN_dx.shape[-1]``).
+    """Return the stiffness matrix of one cell for a linear law.
 
-    A linear law has the same tangent everywhere: it is evaluated once, at zero strain. A planar cell
-    uses its in-plane block; ``hoop`` [n_points, n_nodes] (N_a / r, axisymmetric) adds the terms of the
-    hoop strain, which acts on the radial component 0. ``mean`` [n_nodes, 3] (a solid cell; `_mean_gradients` of
-    its geometry) gives the stiffness of the mean dilatation (the module): with P_q[a, i] = (mean[a, i] -
-    dN_a/dx_i (q)) / 3, the change of the dilatation of point q by u_ai, the full stiffness gains the terms of P I
-    in the strain, through C : I and I : C : I.
+    Parameters
+    ----------
+    dN_dx : array [n_points, n_nodes, d]
+        The gradients of the shape functions, from `geometry`.
+    dV : array [n_points]
+        The integration weights, from `geometry`.
+    *parameters : float
+        The parameters of the law, in its order (``E, nu`` for the default).
+    density : callable, default `materials.isotropic_elastic`
+        The law: its strain energy per volume, ``density(eps, *parameters)``.
+    hoop : array [n_points, n_nodes], optional
+        N_a / r, in axisymmetry only. Default None.
+    mean : array [n_nodes, 3], optional
+        The mean gradients of a solid cell, for the mean dilatation (B-bar). Default None: full integration.
+    frame : array [3, 3] or [n_points, 3, 3], optional
+        The axes of the material as columns. Default None: the global axes.
 
-    ``frame`` [3, 3]: the axes of the material (`material_tangent`; None: the global axes), the tangent evaluated once;
-    [n_points, 3, 3], those of each point, one tangent per point (`_point_stiffness`).
+    Returns
+    -------
+    array [d n, d n]
+        Symmetric, node by node.
+
+    Notes
+    -----
+    See ``docs/guide/elements.md#solidstiffness_matrix``.
     """
     n, d = dN_dx.shape[1:]
     if frame is not None and frame.ndim == 3:
@@ -263,8 +325,24 @@ def _point_stiffness(dN_dx, dV, C, hoop=None, mean=None):
 
 
 def mass_matrix(N, dV, rho, dim: int):
-    """Consistent mass [dim n, dim n] of one cell: the scalar mass rho N_a N_b times the identity of the
-    ``dim`` components (3, or 2 for a planar cell: ``ref.dim``)."""
+    """Return the consistent mass matrix of one cell.
+
+    Parameters
+    ----------
+    N : array [n_points, n_nodes]
+        The shape functions at the points of the mass rule.
+    dV : array [n_points]
+        The integration weights of this rule.
+    rho : float
+        Density (mass per volume).
+    dim : int
+        The number of components, 2 or 3.
+
+    Returns
+    -------
+    array [dim n, dim n]
+        rho int N_a N_b dV times the identity of the components.
+    """
     n = N.shape[1]
     scalar = jnp.einsum("qa,qb,q->ab", N, N, rho * dV)
     return jnp.einsum("ab,ik->aibk", scalar, jnp.eye(dim, dtype=dV.dtype)).reshape(dim * n, dim * n)
@@ -298,20 +376,35 @@ def _mass_matrices(ref: ReferenceElement, dV, rho):
 # ------------------------------------------------------------------------------------------ stresses
 def strain_and_stress(dN_dx, u_e, *parameters, density=isotropic_elastic, hoop=None, hypothesis=None, mean=None,
                       frame=None):
-    """Strain and stress of one cell at its points, [n_points, 3, 3] each, for nodal displacements ``u_e``
-    [n_nodes, d]: eps = sym(grad u) completed to 3x3 (`_displacement_gradient`: eps_zz = 0 in plane, the hoop
-    strain with ``hoop`` in axisymmetry, the dilatation of the mean with ``mean`` [n_nodes, 3], a solid cell),
-    then sigma = d psi / d eps with ``density``, the law of 3D, and its ``parameters`` (the gradient of psi(sym(G))
-    at G = eps, the one whose Hessian is `material_tangent`).
+    """Return the strain and the stress of one cell at its points.
 
-    Under ``hypothesis="plane_stress"``, eps_zz is the one that makes sigma_zz vanish, by the step of the
-    condensed law (`materials.plane_stress`): the strain gains its zz entry, the stress has none. ``density`` is
-    then the law before its condensation. eps is the tensor strain (eps_xy = gamma_xy / 2).
+    Parameters
+    ----------
+    dN_dx : array [n_points, n_nodes, d]
+        The gradients of the shape functions, from `geometry`.
+    u_e : array [n_nodes, d]
+        The nodal displacements.
+    *parameters : float
+        The parameters of the law, in its order (``E, nu`` for the default).
+    density : callable, default `materials.isotropic_elastic`
+        The law: its strain energy per volume, ``density(eps, *parameters)``.
+    hoop : array [n_points, n_nodes], optional
+        N_a / r, in axisymmetry only. Default None.
+    hypothesis : {"plane_strain", "plane_stress", "axisymmetric"}, optional
+        That of the planar model. Default None: a solid.
+    mean : array [n_nodes, 3], optional
+        The mean gradients of a solid cell, for the mean dilatation (B-bar). Default None: full integration.
+    frame : array [3, 3] or [n_points, 3, 3], optional
+        The axes of the material as columns. Default None: the global axes.
 
-    ``frame`` [3, 3] or [n_points, 3, 3] (task T03.4): the axes of the material, the same at every point or those of
-    each, the law read on R^T eps R (`material_tangent`); the strain and the stress returned stay in the global axes (in
-    those of the material: R^T eps R and R^T sigma R). Under plane stress the zz strain that makes sigma_zz vanish is
-    that of the material axes, which keep z.
+    Returns
+    -------
+    tuple of array
+        Strain and stress in the global axes, [n_points, 3, 3] each.
+
+    Notes
+    -----
+    See ``docs/guide/elements.md#solidstrain_and_stress``.
     """
     _check_parameters(density, parameters)
     eps = _strain(dN_dx, u_e, hoop, mean)
@@ -331,11 +424,36 @@ def _plane_stress_turned(density, eps, parameters, frame):
 
 # ------------------------------------------------------------------------------------------ energies
 def strain_energy(dN_dx, dV, u_e, *parameters, density=isotropic_elastic, hoop=None, mean=None, frame=None):
-    """Strain energy of one cell from its geometry (`geometry`) for nodal displacements ``u_e`` [n_nodes, d]:
-    the sum over its points of ``psi(eps(u)) dV``, with the law ``density`` and its ``parameters``, eps that of the
-    mean dilatation with ``mean`` [n_nodes, 3] (a solid cell). Its Hessian in ``u_e`` is `stiffness_matrix` (same
-    geometry, law, ``hoop`` and ``mean``); `model.Structure.strain_energy` sums it over the cells. ``frame`` [3, 3]
-    or [n_points, 3, 3]: the axes of the material (`material_tangent`; None: the global axes)."""
+    """Return the strain energy of one cell.
+
+    Parameters
+    ----------
+    dN_dx : array [n_points, n_nodes, d]
+        The gradients of the shape functions, from `geometry`.
+    dV : array [n_points]
+        The integration weights, from `geometry`.
+    u_e : array [n_nodes, d]
+        The nodal displacements.
+    *parameters : float
+        The parameters of the law, in its order (``E, nu`` for the default).
+    density : callable, default `materials.isotropic_elastic`
+        The law: its strain energy per volume, ``density(eps, *parameters)``.
+    hoop : array [n_points, n_nodes], optional
+        N_a / r, in axisymmetry only. Default None.
+    mean : array [n_nodes, 3], optional
+        The mean gradients of a solid cell, for the mean dilatation (B-bar). Default None: full integration.
+    frame : array [3, 3] or [n_points, 3, 3], optional
+        The axes of the material as columns. Default None: the global axes.
+
+    Returns
+    -------
+    scalar array
+        The sum over the points of psi dV.
+
+    Notes
+    -----
+    See ``docs/guide/elements.md#solidstrain_energy``.
+    """
     _check_parameters(density, parameters)
     eps = _turned(_strain(dN_dx, u_e, hoop, mean), frame)
     psi = jax.vmap(lambda e: density(e, *parameters))(eps)
@@ -344,20 +462,26 @@ def strain_energy(dN_dx, dV, u_e, *parameters, density=isotropic_elastic, hoop=N
 
 # --------------------------------------------------------------------------------------------- loads
 def nodal_volumes(ref: ReferenceElement, x_e, hypothesis=None):
-    """The nodal volumes ``V_a = int N_a dV`` of one cell, [n_nodes]: a uniform force per unit volume ``b``
-    (``rho g`` for gravity) loads node ``a`` with ``b V_a``. Their sum is the volume of the cell, the integral of
-    det J by its rule: exact for the default rule of every cell of this library, curved or in axisymmetry too.
-    A corner of a quadratic cell takes a share of opposite sign or none (on an affine cell: hex20 -V/8, quad8
-    -V/12, tet10 -V/20, tri6 0). They are the row sums of the consistent mass of a unit density (`mass_matrix`),
-    the shape functions summing to one.
+    """Return the nodal volumes of one cell, int N_a dV.
 
     Parameters
     ----------
-    ref : reference element of the cell (dimension d = ``ref.dim``)
-    x_e : [n_nodes, d] node coordinates of the cell; (r, z) in axisymmetry
-    hypothesis : that of a planar cell (`HYPOTHESES`): per unit thickness in plane (the thickness is applied by
-        the caller), ``2 pi r`` in axisymmetry (the whole revolution, `measure`); None for a solid cell (and
-        accepted for a planar one: per unit thickness)
+    ref : ReferenceElement
+        The reference element, from `reference_element`.
+    x_e : array [n_nodes, d]
+        The coordinates of the nodes of the cell; (r, z) in axisymmetry.
+    hypothesis : {"plane_strain", "plane_stress", "axisymmetric"}, optional
+        That of the planar model: per unit thickness in plane, 2 pi r in axisymmetry. Default None: a solid cell.
+
+    Returns
+    -------
+    array [n_nodes]
+        The share of each node: a uniform force per volume ``b`` (``rho g`` for gravity) loads node ``a`` with ``b
+        V_a``.
+
+    Notes
+    -----
+    See ``docs/guide/elements.md#solidnodal_volumes``.
     """
     x_e = jnp.asarray(x_e)
     if x_e.shape != (ref.n_nodes, ref.dim):

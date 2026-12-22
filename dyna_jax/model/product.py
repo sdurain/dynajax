@@ -128,17 +128,18 @@ def _reference(kind: str, value):
 
 @dataclass(eq=False)
 class Zone:
-    """What a tree node occupies in the finite-element model.
+    """What a part or an assembly occupies in the finite-element model. It names elements, nodes or faces.
 
-    Each field is None, the **name** of a set of the mesh (an ``*ELSET``, a CMBLOCK, a gmsh physical
-    group, ``PID_7``...), a list of names (their union), or file ids. At least one field is given:
-    ``elements`` (the cells of the zone), ``nodes`` (its nodes), ``faces`` (its facets, the surface of a
-    contact or a pressure), and ``excluded``, see below.
-
-    ``excluded`` names element sets whose cells the zone leaves out: the zones of the parts that took
-    cells from this one (`ProductTree.with_node` with ``take_from``). It needs ``elements`` and never
-    names one of them. It leaves cells out, not nodes: the nodes on the cut belong to both parts, and a
-    ``nodes`` zone stays as given. The mesh must hold the excluded sets too (`Mesh.with_sets`).
+    Parameters
+    ----------
+    elements, nodes, faces : str, list of str or array of int, optional
+        The cells, the nodes and the facets (the surface of a contact or a pressure) of the zone: the **name** of a set
+        of the mesh (an ``*ELSET``, a CMBLOCK, a gmsh physical group, ``PID_7``...), a list of names (their union), or
+        file ids.
+    excluded : str or list of str, optional
+        Element sets whose cells the zone leaves out, for the parts that took cells from this one
+        (`ProductTree.with_node` with ``take_from``). It needs ``elements`` and never names one of them. It leaves cells
+        out, not nodes: the nodes on the cut belong to both parts. The mesh must hold these sets too (`Mesh.with_sets`).
     """
 
     elements: object = None
@@ -174,6 +175,10 @@ class Zone:
     def names(self) -> list:
         """Return ``[(kind, set name)]`` of the named sets, then the excluded element sets (kind ``"excluded"``).
 
+        Returns
+        -------
+        list of tuple
+            Empty when the zone holds ids only.
         """
         out = []
         for kind in ZONE_KINDS:
@@ -188,10 +193,22 @@ class Zone:
 # --------------------------------------------------------------------------------------- tree nodes
 @dataclass(eq=False)
 class Part:
-    """A part: a leaf of the tree. ``definition`` names a `PartDefinition` it instantiates.
+    """A part: a leaf of the product tree.
 
-    ``name`` is the name of the part in the tree, ``zone`` (`Zone`) the cells and nodes it occupies, ``material``
-    the name of its material (None: that of its definition), ``properties`` and ``metadata`` free dicts.
+    Parameters
+    ----------
+    name : str
+        Its name in the tree.
+    definition : str, optional
+        The name of the `PartDefinition` that it instantiates.
+    zone : Zone, optional
+        The cells and nodes it occupies.
+    material : str, optional
+        The name of its material. Default: that of its definition.
+    properties : dict, optional
+        Free data.
+    metadata : dict, optional
+        Free data.
     """
 
     name: str
@@ -212,10 +229,22 @@ class Part:
 
 @dataclass(eq=False)
 class Assembly:
-    """An assembly: its children (`Assembly` or `Part`, unique names) and an optional own zone.
+    """An assembly: a node of the product tree that has children.
 
-    ``name`` is its name in the tree, ``material`` the name of a material it gives (None: none), ``properties``
-    and ``metadata`` free dicts.
+    Parameters
+    ----------
+    name : str
+        Its name in the tree.
+    children : list of Assembly or Part
+        Its children, with unique names.
+    zone : Zone, optional
+        Its own zone, beside those of its children.
+    material : str, optional
+        The name of a material it gives.
+    properties : dict, optional
+        Free data.
+    metadata : dict, optional
+        Free data.
     """
 
     name: str
@@ -242,9 +271,18 @@ class Assembly:
 
 @dataclass(eq=False)
 class PartDefinition:
-    """What the instances of one part share (an Abaqus ``*Part``): material, properties, metadata.
+    """What the instances of one part share (an Abaqus ``*Part``).
 
-    ``name`` is the name of the definition, the one the parts name in their ``definition``.
+    Parameters
+    ----------
+    name : str
+        The name that the parts give in their ``definition``.
+    material : str, optional
+        The name of the material of the instances that give none.
+    properties : dict, optional
+        Free data.
+    metadata : dict, optional
+        Free data.
     """
 
     name: str
@@ -270,11 +308,19 @@ def _check_node(node, cls: str) -> None:
 # --------------------------------------------------------------------------------------------- tree
 @dataclass(eq=False)
 class ProductTree:
-    """The product structure: a root (`Assembly`, or `Part` for a one-part product), the shared part
-    definitions, and free metadata (what the reader did: ``by``, ``ignored_sets``...).
+    """The product structure: a root and the shared part definitions.
 
-    Construction checks unique paths, the same object in two places, known definitions, and zones that
-    would name a tree path. Zones are checked against a mesh by `check`.
+    The construction checks unique paths, the same object in two places, known definitions, and zones that would name a
+    tree path. `check` checks the zones against a mesh.
+
+    Parameters
+    ----------
+    root : Assembly or Part
+        The product; a `Part` for a product of one part.
+    definitions : dict, optional
+        ``{name: PartDefinition}``.
+    metadata : dict, optional
+        Free data (what a reader did: ``by``, ``ignored_sets``...).
     """
 
     root: object
@@ -329,6 +375,11 @@ class ProductTree:
         ----------
         path : str
             Absolute path. A wrong one raises ``KeyError`` naming the children of the nearest ancestor.
+
+        Returns
+        -------
+        Part or Assembly
+            The node itself, not a copy: to change the tree, use its ``with_`` methods.
         """
         if path in self._nodes:
             return self._nodes[path]
@@ -346,6 +397,11 @@ class ProductTree:
         ----------
         under : str, optional
             Path of the subtree root. Default None: the whole tree.
+
+        Returns
+        -------
+        list of tuple
+            ``(path, node)``, an assembly before its children.
         """
         top = self.root.name if under is None else under
         self.node(top)
@@ -360,6 +416,11 @@ class ProductTree:
             Default None: all nodes.
         under : str, optional
             Only the nodes under this path (itself included).
+
+        Returns
+        -------
+        list of str
+            Absolute paths, in prefix order: the names of the regions of `Setup`.
         """
         if kind not in (None, "assembly", "part"):
             raise ValueError(f"kind must be 'assembly', 'part' or None, got {kind!r}")
@@ -372,6 +433,11 @@ class ProductTree:
         ----------
         path : str
             Path of the node.
+
+        Returns
+        -------
+        str or None
+            An absolute path.
         """
         self.node(path)
         return self._parent[path]
@@ -383,6 +449,11 @@ class ProductTree:
         ----------
         path : str
             Path of the node.
+
+        Returns
+        -------
+        list of str
+            Absolute paths.
         """
         node = self.node(path)
         return [path + SEPARATOR + c.name for c in node.children] if isinstance(node, Assembly) else []
@@ -394,6 +465,11 @@ class ProductTree:
         ----------
         definition : str
             Name of a part definition.
+
+        Returns
+        -------
+        list of str
+            Absolute paths, in prefix order.
         """
         if definition not in self.definitions:
             raise KeyError(f"definition {definition!r} unknown; definitions: {sorted(self.definitions)}")
@@ -406,6 +482,11 @@ class ProductTree:
         ----------
         path : str
             Path of the node.
+
+        Returns
+        -------
+        str or None
+            The name of a material.
         """
         node = self.node(path)
         if node.material is None and isinstance(node, Part) and node.definition is not None:
@@ -419,6 +500,11 @@ class ProductTree:
         ----------
         path : str
             Path of the node.
+
+        Returns
+        -------
+        dict
+            ``{name: value}``.
         """
         node = self.node(path)
         out = {}
@@ -436,6 +522,11 @@ class ProductTree:
             A node path, or a definition name for all its instances. Both at once is refused as ambiguous.
         material : str or None
             Name of the material. None removes it.
+
+        Returns
+        -------
+        ProductTree
+            A new tree; this one does not change.
         """
         _optional_name("material", material)
         is_definition, is_node = target in self.definitions, target in self._nodes
@@ -461,6 +552,11 @@ class ProductTree:
         take_from : sequence of str, default ()
             Paths of the nodes that give it its cells (a partition): their zones exclude its element sets, so that a
             cell changes part instead of belonging to two. An assembly takes nothing: add its parts one by one.
+
+        Returns
+        -------
+        ProductTree
+            A new tree; this one does not change.
         """
         if not isinstance(node, (Assembly, Part)):
             raise TypeError(f"with_node: a Part or an Assembly is expected, got {type(node).__name__}")
@@ -506,6 +602,11 @@ class ProductTree:
             Name of the new assembly, which takes the place of the first member.
         members : list of str
             Paths of children of ``parent``. Their paths become ``parent/name/<member>``.
+
+        Returns
+        -------
+        ProductTree
+            A new tree; this one does not change.
         """
         _name("with_group: name", name)
         self._assembly(parent, "with_group")
@@ -541,9 +642,15 @@ class ProductTree:
         keep_children : bool, default False
             Only the assembly goes; its children take its place in its parent (the inverse of `with_group`).
 
+        Returns
+        -------
+        ProductTree
+            A new tree; this one does not change.
+
         Notes
         -----
-        The cells the node took (``take_from`` of `with_node`) go back to the nodes that gave them. """
+        The cells the node took (``take_from`` of `with_node`) go back to the nodes that gave them.
+        """
         parent = self.parent(path)
         if parent is None:
             raise ValueError(f"without: {path!r} is the root; a tree keeps its root")
@@ -603,6 +710,11 @@ class ProductTree:
             Path of the node.
         mesh : Mesh
             The mesh. The indices are in its global cell order, sorted and unique.
+
+        Returns
+        -------
+        array of int
+            Cell indices in the global order; empty for a node without element zone.
         """
         pieces = [_zone_indices(node.zone, "elements", mesh, p) for p, node in self.walk(path)]
         return np.unique(np.concatenate(pieces)) if pieces else np.zeros(0, np.int64)
@@ -614,6 +726,11 @@ class ProductTree:
         ----------
         mesh : Mesh
             The mesh. A cell in several parts (see `check`) takes the first in the order of the tree.
+
+        Returns
+        -------
+        tuple
+            ``paths``, a list of str, and ``index`` [n_cells], -1 for a cell in no part.
         """
         paths = self.paths("part")
         index = np.full(mesh.n_cells, -1, dtype=np.int64)
@@ -629,6 +746,11 @@ class ProductTree:
         mesh : Mesh
             The mesh. Raises when a cell belongs to two parts with different materials. Index -1: no part or no
             material.
+
+        Returns
+        -------
+        tuple
+            ``names``, a list of str, and ``index`` [n_cells].
         """
         names, index = [], np.full(mesh.n_cells, -1, dtype=np.int64)
         for path in self.paths("part"):
@@ -698,8 +820,12 @@ class ProductTree:
 
     # -- mapping (JSON / YAML) --------------------------------------------------------------------
     def to_mapping(self) -> dict:
-        """Return the tree as plain data (lists, strings, numbers): hytwin's mapping format.
+        """Return the tree as plain data (lists, strings, numbers).
 
+        Returns
+        -------
+        dict
+            JSON-ready; `from_mapping` reads it back.
         """
         return {"root": _node_mapping(self.root),
                 "definitions": {n: {k: copy.deepcopy(getattr(d, k)) for k in ("material", "properties", "metadata")}
@@ -714,6 +840,11 @@ class ProductTree:
         ----------
         mapping : dict
             A node is an assembly when it has a ``"children"`` key.
+
+        Returns
+        -------
+        ProductTree
+            The tree, checked as at its construction.
         """
         if not isinstance(mapping, dict) or "root" not in mapping:
             raise ValueError("a mapping with a 'root' key is expected")
@@ -736,10 +867,16 @@ class ProductTree:
         root : str, optional
             Name of a root created above everything.
 
+        Returns
+        -------
+        ProductTree
+            Its zones name the sets of ``Mesh.from_deck(deck)``.
+
         Notes
         -----
         ``tree.metadata`` records the mode applied (``"by"``), the element sets that made no part, the elements in no
-        part and the link elements not read as joints. """
+        part and the link elements not read as joints.
+        """
         from dyna_jax.model._product_deck import read_tree
         return read_tree(cls, deck, by, root)
 

@@ -237,3 +237,96 @@ speed, the axis, rho...) and the coordinates (`with_nodes`); use ``jax.vmap`` ov
     G = structure.gyroscopic({"disc.speed": 300.0})
     modes = dj.analysis.modal_analysis(structure.stiffness({"disc.speed": 300.0}), structure.mass(), 6, C=G,
                                        settings=dj.analysis.modal_settings(symmetric=False))
+
+## ContactState
+
+The contact of a displacement field: `Structure.contact_state`, ``StaticResult.contact`` and ``TransientResult.contact``
+(the same fields for a structure and a reduced model, but ``force``).
+
+The fields per pair [n_pairs, ...] hold the pairs of the contacts in their order of declaration: ``state[name]`` is the
+state of the pairs of the contact ``name`` alone (``state["rub"].normal.sum()`` its normal force; below),
+``Structure.contact_pairs(name)`` the slice of its pairs, ``Structure.contact_nodes`` the slave node of each pair.
+
+* ``gap``: [n_pairs], the normal gap of each pair (negative: penetration). On a slave surface of a solid that is
+  quadratic (tri6, quad8) or faces a quadratic master, the mean of the gap field over its facets, weighted by the
+  positive basis (see the module)
+* ``pressure``: [n_pairs], kappa <-g> (zero where the pair is open); with the multipliers L of method ``"augmented"``,
+  <L - k g> / w (w = k / kappa the weight of the pair), the gap then about zero where it is closed; on the quadratic
+  facets of a solid, the value at the slave node of the pressure field whose coefficients in the positive basis are
+  those of the pairs (at a middle node, a share of those of the corners of its edge: see the module)
+* ``force``: [n_nodes, d], the contact forces on the nodes, -grad E_c without friction, (dg/du)^T N + (de/du)^T t with
+  it (slave and master nodes; their sum is zero for a deformable master; with a rigid master, minus the force on the
+  rigid); a reduced model gives them at its kept nodes [n_kept, d] (``reduced.nodes``), the pairs of ``normal`` and
+  ``tangential`` being the same as those of the structure
+* ``energy``: scalar, E_c: the elastic energy of the springs of the pairs, N^2 / (2 k) per pair, plus |t|^2 / (2 k) with
+  friction (the work dissipated by sliding is not in it); N and t those of the law with the multipliers of method
+  ``"augmented"``
+* ``traction``: [n_pairs, d], the tangential traction of each pair, t / w (w its weight: the pressure is N / w), on the
+  slave (opposed to its elastic slip); zero without friction; on the quadratic facets of a solid the field at the slave
+  node, as the pressure
+* ``slip``: [n_pairs, d], the plastic slip of each pair at the end of the increment (the state of the friction: the
+  tangential motion of the slave relative to the master where it last slid); without friction its tangential motion.
+  Relative to the matter of a rigid master moved by its values (its point, its angle), in the global axes and along the
+  master at its current orientation
+* ``status``: [n_pairs] int32, the index of the status of each pair in `STATUSES`: `OPEN` (0), `STUCK` (1) or `SLIDING`
+  (2) (a closed pair without friction slides); with the multipliers of method ``"augmented"``, closed where its normal
+  force is positive. Counted by ``np.bincount(status, minlength=3)``. Observed in a transient analysis (``observe=``),
+  an integer keeps its dtype with ``throw=True`` (the default); with ``throw=False`` it comes back as floats, NaN at the
+  instants that a failed case did not reach (``np.asarray(x).astype(int)`` where the case succeeded:
+  `analysis.transient_analysis`)
+* ``normal``: [n_pairs], the normal force of each pair, in force units (N): N = k <-g> = w pressure on the linear facets
+  (w the weight of the pair), positive in compression, zero where the pair is open; the multiplier of the pair at the
+  solution of method ``"lagrange"``, <L - k g> with those of method ``"augmented"``. The force of the pair on its slave
+  along the normal of the master, whose sum over the pairs of a contact,
+  ``normal[structure.contact_pairs(name)].sum()``, is its normal force (the normal component of the sum of ``force``
+  over its slave nodes on a plane master). On the quadratic facets of a solid, the force of the pair in the positive
+  basis (not the field at its node, as the pressure: a middle node takes a share of the force of its corners), its sum
+  still the normal force; in large sliding, the share of the pair facing the master. The same for a structure and its
+  reduced model; differentiable
+* ``tangential``: [n_pairs, d], the tangential force of each pair on its slave, t (opposed to its elastic slip; the
+  traction times the weight on the linear facets), zero without friction and where the pair is open; its sum over the
+  pairs of a contact the friction force on the slave
+* ``contacts``: static (no leaf: hashed by ``jax.jit``, not mapped by ``jax.vmap``), the names of the contacts and the
+  slices of their pairs, what ``state[name]`` reads
+
+## StressState
+
+The stresses and strains of a displacement field: `Structure.stress_state`.
+
+* ``stress``: [n_nodes, 3, 3], the Cauchy stress (small strains) at the nodes: the extrapolation of the point values of
+  each cell to its nodes, averaged over the cells that touch the node, across parts and materials (no average per part
+  in this version: the jump of stress at an interface of two materials is smoothed); zero at a node of no cell. A shell
+  gives its **middle layer** (the membrane stress and the transverse shear: no bending, which is in the layers of
+  ``point_stress``), averaged with the solid cells that share the node
+* ``strain``: [n_nodes, 3, 3], the tensor strain (eps_xy = gamma_xy / 2) at the nodes, by the same average
+* ``point_stress``: one [n_cells, n_points, 3, 3] per block of cells (the cells of one elements declaration, one law and
+  one type, in the order of `Structure.topology.cells`), at the quadrature points of `Structure.topology.references`;
+  then one [n_cells, n_points, 3, 3, 3] per block of shells (the first blocks of `Structure.topology.discrete`), the
+  axis 2 the layers bottom (z = -t/2), middle and top (+t/2) along the normal of the cell, in global axes, at the points
+  of `elements.shell.REFERENCES` (4 for a quad4, 1 for a tri3, 9 for a quad8, 7 for a tri6; the normal of a curved cell
+  is that of each point)
+* ``point_strain``: the same for the strain
+* ``resultants``: one entry per block, the continuous blocks (`Structure.topology.cells`) then the discrete ones
+  (`Structure.topology.discrete`); None for a continuous block and a point mass; for a block of springs [n_cells, d] the
+  force that the spring exerts on its first node, in global axes: K_s (u_b - u_a) for two nodes (towards the second node
+  when it is stretched), -K_s u_a for a spring to the ground; for a block of trusses [n_cells, 1] the normal force N,
+  positive in tension (`elements.beam.axial_force`); for a block of beams [n_cells, 2, 6] the section forces (N, V2, V3,
+  T, M2, M3) at their two ends, in the local axes of each cell: the force and the moment that the part beyond the cut
+  (towards the second node) exerts on the part before it (`elements.beam.section_forces`; N > 0 in tension; a cantilever
+  clamped at its first node under a tip force P e2 has V2 = P and M3 = P L there), exact without a distributed load on
+  the beam; for a block of shells [n_cells, n_points, 8] (N11, N22, N12, M11, M22, M12, Q1, Q2) per unit length, in the
+  frame of each cell (`elements.shell.frame`: axis 1 the global x projected on the cell, or its first edge where x is
+  its normal, axis 3 the normal; those of each point on a curved cell, `elements.shell.frames`, ``jax.vmap`` over the
+  coordinates of the cells; M11 > 0 stretches the top along axis 1), at the index that the block has in
+  ``point_stress``. The springs, masses, trusses and beams are left out of the stress and strain at the nodes (their
+  average counts the continuous cells and the shells), and have no entry in ``point_stress`` and ``point_strain``.
+
+Planar models: index 2 is z (plane strain: eps_zz = 0, sigma_zz = nu (sigma_xx + sigma_yy) for the isotropic law; plane
+stress: sigma_zz = 0, eps_zz from the law) or the hoop direction theta (axisymmetric: eps_tt = u_r / r, sigma_tt); x, y
+are r, z in axisymmetry.
+
+The axes are the global ones, but with ``Structure.stress_state(u, frame="material")``: then the continuous
+cells give R^T sigma R and R^T eps R, R the axes of the material of each cell (those of ``Setup.assign(..., frame=)``;
+the identity, the global axes, for a cell without a frame), at the points and at the nodes (the mean of these tensors
+over the cells of the node: across two frames, a mean of tensors in different axes); the shells and the resultants stay
+as above. In axisymmetry the axes of a cylindrical frame are (r, hoop, axis): index 1 is then the hoop direction.

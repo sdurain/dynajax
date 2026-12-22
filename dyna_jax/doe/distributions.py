@@ -34,7 +34,13 @@ class _Law:
 
 @dataclass(frozen=True)
 class Uniform(_Law):
-    """Uniform law on [low, high]."""
+    """Uniform law on [low, high].
+
+    Parameters
+    ----------
+    low, high : float
+        The bounds, low < high.
+    """
 
     low: float
     high: float
@@ -49,13 +55,26 @@ class Uniform(_Law):
         ----------
         u : float or array
             Quantile, in [0, 1].
+
+        Returns
+        -------
+        jax.Array
+            The value, of the shape of ``u``, in the unit of the parameter.
         """
         return self.low + (self.high - self.low) * u
 
 
 @dataclass(frozen=True)
 class Normal(_Law):
-    """Normal law of mean ``mean`` and standard deviation ``std``."""
+    """Normal law.
+
+    Parameters
+    ----------
+    mean : float
+        Its mean.
+    std : float
+        Its standard deviation, > 0.
+    """
 
     mean: float
     std: float
@@ -70,6 +89,11 @@ class Normal(_Law):
         ----------
         u : float or array
             Quantile, in (0, 1).
+
+        Returns
+        -------
+        jax.Array
+            The value, of the shape of ``u``, in the unit of the parameter.
         """
         return self.mean + self.std * ndtri(u)
 
@@ -79,6 +103,13 @@ class LogNormal(_Law):
     """Lognormal law given by the mean and standard deviation of X itself (not of ln X).
 
     ln X is normal with ``sigma^2 = ln(1 + (std / mean)^2)`` and ``mu = ln(mean) - sigma^2 / 2``.
+
+    Parameters
+    ----------
+    mean : float
+        The mean of X, > 0.
+    std : float
+        The standard deviation of X, > 0.
     """
 
     mean: float
@@ -94,6 +125,11 @@ class LogNormal(_Law):
         ----------
         u : float or array
             Quantile, in (0, 1).
+
+        Returns
+        -------
+        jax.Array
+            The value, of the shape of ``u``, in the unit of the parameter.
         """
         s2 = jnp.log1p((self.std / self.mean) ** 2)
         return jnp.exp(jnp.log(self.mean) - 0.5 * s2 + jnp.sqrt(s2) * ndtri(u))

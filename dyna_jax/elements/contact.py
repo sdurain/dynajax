@@ -96,30 +96,93 @@ _SMALL = 1e-6
 
 
 def penetration(gap):
-    """<-g>: the penetration of each pair, 0 where it is open; the open branch at g = 0 (zero derivative)."""
+    """Return the penetration of each pair, zero where it is open.
+
+    Parameters
+    ----------
+    gap : array
+        The normal gaps (negative: penetration).
+
+    Returns
+    -------
+    array
+        max(-gap, 0), in the shape of ``gap``.
+
+    Notes
+    -----
+    <-g>: the penetration of each pair, 0 where it is open; the open branch at g = 0 (zero derivative).
+    """
     return jnp.where(gap < 0.0, -gap, 0.0)
 
 
 def penalty(c, E, length):
-    """kappa = c E / h, the penalty of a pair (force per unit area and per unit penetration): ``c``
+    """Return the penalty of a pair, c E / h.
+
+    Parameters
+    ----------
+    c : float
+        The dimensionless penalty factor.
+    E : float
+        Young's modulus (stress).
+    length : float or array
+        h, the size of the slave facet.
+
+    Returns
+    -------
+    float or array
+        kappa, a pressure per unit penetration.
+
+    Notes
+    -----
+    kappa = c E / h, the penalty of a pair (force per unit area and per unit penetration): ``c``
     dimensionless, ``E`` Young's modulus, ``length`` h the size of the slave facets (a length in plane, the side
-    of the square of their area in 3D: `model.contact`)."""
+    of the square of their area in 3D: `model.contact`).
+    """
     return c * E / length
 
 
 def energy(gap, stiffness):
-    """E_c = sum_i 1/2 k_i <-g_i>^2 of the pairs, gaps ``gap`` [n] and stiffnesses ``stiffness`` [n] (k_i, a
-    force per unit penetration). Its derivative in g_i is -k_i <-g_i>: the normal force of the pair."""
+    """Return the elastic energy of the pairs.
+
+    Parameters
+    ----------
+    gap : array [n]
+        The normal gaps.
+    stiffness : array [n]
+        The stiffness of each pair (force per unit penetration).
+
+    Returns
+    -------
+    scalar array
+        The sum over the pairs.
+
+    Notes
+    -----
+    E_c = sum_i 1/2 k_i <-g_i>^2 of the pairs, gaps ``gap`` [n] and stiffnesses ``stiffness`` [n] (k_i, a
+    force per unit penetration). Its derivative in g_i is -k_i <-g_i>: the normal force of the pair.
+    """
     return 0.5 * jnp.sum(stiffness * penetration(gap) ** 2)
 
 
 def coulomb(trial, limit):
-    """Coulomb's friction of the pairs by the radial return (see the module): ``trial`` [p, d], the trial force -k e
-    of each pair (stuck); ``limit`` [p], mu N >= 0, the radius of its disc. Returns the tangential force t [p, d]
-    and whether each pair slides [p] (|t*| >= mu N, an open pair or one without friction included). Differentiable in
-    both (also at t* = 0: the norm is taken where it is positive only). A limit that is not a number (a friction NaN,
-    a traced value under ``jax.vmap``) slides, its force NaN: the case fails, where ``|t*| >= NaN``, False, held it
-    stuck by its trial force (task T09.7)."""
+    """Return the friction force of each pair by Coulomb's law.
+
+    Parameters
+    ----------
+    trial : array [p, d]
+        The trial force of each pair, as if it stuck.
+    limit : array [p]
+        mu N >= 0, the largest tangential force.
+
+    Returns
+    -------
+    tuple of array
+        The tangential forces [p, d], and whether each pair slides [p].
+
+    Notes
+    -----
+    See ``docs/guide/elements.md#contactcoulomb``.
+    """
     square = jnp.sum(trial * trial, axis=-1)
     positive = square > 0.0
     size = jnp.where(positive, jnp.sqrt(jnp.where(positive, square, 1.0)), 0.0)
@@ -129,27 +192,26 @@ def coulomb(trial, limit):
 
 
 def projection(ref, y, x):
-    """The closest point of a facet to a point: its parent coordinates, and whether the point is beyond the facet.
+    """Return the closest point of a facet to a point, and whether the point is beyond the facet.
 
     Parameters
     ----------
-    ref : the reference element of the facet (`elements.reference_element`): line2, line3, tri3, quad4, tri6 or
-        quad8
-    y : [n_nodes, D] the coordinates of the nodes of the facet, in the order of its reference element (D = 2 for a
-        segment in plane, 3 in space)
-    x : [D] the point
+    ref : ReferenceElement
+        That of the facet: line2, line3, tri3, quad4, tri6 or quad8.
+    y : array [n_nodes, D]
+        The coordinates of the nodes of the facet (D = 2 in plane, 3 in space).
+    x : array [D]
+        The point.
 
     Returns
     -------
-    xi : [ref.dim], the parent coordinates of the closest point of the facet (in its parent domain, on a node
-        within `SNAP`), differentiable in ``y`` and ``x`` (see the module): the point is
-        ``ref.shape_functions(xi)[0] @ y``. It is the limit of `ITERATIONS` iterations, converged to round-off for a
-        point near the facet (measured: see `ITERATIONS`), not certainly for a point far from a curved facet, whose
-        derivative (that of the stationarity) is then approximate
-    outside : bool, the closest point is on the boundary of the facet and the unconstrained one beyond it by more
-        than `XI_TOLERANCE`
+    tuple of array
+        ``(xi, outside)``: the parent coordinates [ref.dim] of the closest point, and whether the unconstrained one lies
+        beyond the boundary of the facet by more than `XI_TOLERANCE`.
 
-    One point and one facet: ``jax.vmap`` maps it over pairs, or over the facets of a surface.
+    Notes
+    -----
+    See ``docs/guide/elements.md#contactprojection``.
     """
     domain = _domain(ref)
     y, x = jnp.asarray(y, dtype=jnp.float64), jnp.asarray(x, dtype=jnp.float64)

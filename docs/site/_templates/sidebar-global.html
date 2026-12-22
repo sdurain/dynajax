@@ -1,0 +1,16 @@
+{# The menu of the whole site, on every page: the table of contents from its root (the theme's own sidebar starts
+   below the current section). Its sections are closed but that of the page. #}
+<nav class="bd-docs-nav bd-links dj-menu" aria-label="{{ _('Site navigation') }}">
+  <div class="bd-toc-item navbar-nav">
+    {{- generate_toctree_html(
+      "sidebar",
+      startdepth=0,
+      show_nav_level=theme_show_nav_level | int,
+      maxdepth=theme_navigation_depth | int,
+      collapse=theme_collapse_navigation | tobool,
+      includehidden=theme_sidebar_includehidden | tobool,
+      titles_only=True
+      )
+    -}}
+  </div>
+</nav>

@@ -154,16 +154,16 @@ def _members(cls):
     return found
 
 
-#: The sections of a numpydoc docstring (task MD6): ``Parameters`` and ``Raises`` list their entries, ``Returns`` too,
-#: ``Examples`` is code.
-_ENTRIES = ("Parameters", "Returns", "Raises")
+#: The sections of a numpydoc docstring (task MD6): ``Parameters``, ``Attributes`` and ``Raises`` list their entries,
+#: ``Returns`` too, ``Examples`` is code.
+_ENTRIES = ("Parameters", "Attributes", "Returns", "Raises")
 #: Stands for the fence of a code block while the double backquotes are converted.
 _FENCE = "\x00"
 
 
 def _convert(doc, linker):
     """A docstring as Markdown: a rule under a title makes it bold; in the sections of a numpydoc docstring
-    (``Parameters``, ``Returns``, ``Raises``) each entry ``name : type`` is a list item with its text under it, and
+    (`_ENTRIES`) each entry ``name : type`` is a list item with its text under it, and
     ``Examples`` is a Python block; double backquotes become single ones, a backquoted name that resolves becomes a
     link. Nothing else changes."""
     if not doc:

@@ -509,9 +509,10 @@ def test_the_refusals():
         dj.reduction.static_basis(structure, [])
     with raises(TypeError, "static_basis: takes a Structure (setup.build()), got SparseMatrix"):
         dj.reduction.static_basis(structure.stiffness(), "loads")
-    with raises(ValueError, "static_basis: backend='cudss' is a backend of the GPU, but the static modes are computed "
-                            "on the host"):
-        dj.reduction.static_basis(structure, "touch", backend="cudss")
+    if "cudss" in dj.linalg.backend_names():
+        with raises(ValueError, "static_basis: backend='cudss' is a backend of the GPU, but the static modes are "
+                                "computed on the host"):
+            dj.reduction.static_basis(structure, "touch", backend="cudss")
     with raises(ValueError, "concatenate_basis: the blocks are on the same dofs, got 192 rows for the block 0 and 191 "
                             "for the block 1"):
         dj.reduction.concatenate_basis([B, B[1:]], orthonormal=None)

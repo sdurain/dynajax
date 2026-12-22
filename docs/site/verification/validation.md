@@ -10,29 +10,22 @@ verified solver can still carry a wrong model, and only a test on the real struc
 As of December 2026, **the repository holds no comparison of a DynaJAX result with an experimental measurement.**
 No test, no case of the verification suite, no notebook and no benchmark reads a measured curve and sets it against a
 computed one. Every comparison quoted on these pages is a verification: against a closed form, a published
-benchmark, or another code (ANSYS matrices, SciPy, Abaqus simulations, TensorMesh, hytwin_solver, the author's
-earlier PyTorch finite-element solver, and the code of the pin-disc friction bench of the author's PhD thesis):
-{doc}`/verification/verification`.
+benchmark, or another code: {doc}`/verification/verification`.
 
-Three things can look like a validation and are not one:
+Two things can look like a validation and are not one:
 
-* **The pin-disc bench.** Its deck (`HYTWIN_PINDISC`) models a real friction bench, but its references
-  (`HYTWIN_PINDISC_REFERENCE`) are the results of the thesis code and of ANSYS on the same deck: the agreement of
+* **The pin-disc bench.** Its deck models a real friction bench, but its references are the results of two
+  other codes, one of them ANSYS, on the same deck: the agreement of
   the frequencies, of the complex eigenvalues and of the squeal transient is a comparison between codes.
 * **The bolted specimens of Studer and Taras** (the use case `static_bolt`, P. Studer and A. Taras, *Data in Brief*
   53 (2024) 110127). DynaJAX's force-displacement curve is compared with the curve that Abaqus *simulated* for the same
   specimen, never with the curve measured in the laboratory, although both ship with the use case.
-* **The "measurements" of earlier inverse-problem notebooks** (the hybrid twin, the constitutive-relation error,
-  the neural field of moduli; not part of this release): they were computed by a model and perturbed by noise, and
-  the notebooks said so. They verified an identification method on data whose truth is known; they
-  validated no model.
 
 ## Experimental datasets read by the slow tests
 
 Some experimental datasets are kept outside the repository. The slow tests reach them through the environment
-variable `HYTWIN_USECASES` (a folder holding `static_bolt/` and `structural_dynamic/`), which
-`tools/check.sh --full` reads from `~/.config/dyna_jax/env`. None of these measurements is compared with
-DynaJAX today; the table says what each is and how far DynaJAX goes with it.
+variable `HYTWIN_USECASES`, a folder that holds `static_bolt/` and `structural_dynamic/`. None of these measurements
+is compared with DynaJAX today; the table says what each is and how far DynaJAX goes with it.
 
 | Data (inside the folder of its variable) | Kind | Variable | What DynaJAX does with it |
 |---|---|---|---|

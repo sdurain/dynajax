@@ -137,22 +137,34 @@ _STATUSES = {
 # ------------------------------------------------------------------------------------------------ the settings
 @dataclass(frozen=True)
 class TransientSettings:
-    """The settings of `transient_analysis`, checked and normalised: what `transient_settings` returns, and what
-    ``transient_analysis(..., settings=)`` takes. Build them by `transient_settings` (`transient_analysis` checks them
-    again).
+    """The settings of `transient_analysis`, checked: what `transient_settings` returns and ``settings=`` takes.
 
-    Fields (``dataclasses.asdict(settings)`` gives them by name, JSON-ready: ``transient_settings(**mapping)`` builds
-    them again): ``scheme``, ``rho_inf``, ``substeps``, ``mass``, ``derivatives``, ``checkpoints``, ``tol``,
-    ``preconditioner``, ``backend``, ``throw``, ``rtol``, ``atol``, ``max_steps``, ``contact_tol``, ``modes``,
-    ``residual``, ``modal``, as Python values (``float`` rho_inf, tol, rtol, atol and contact_tol, ``int``
-    substeps, checkpoints, max_steps and modes, ``bool`` throw and residual), None where the default applies
-    (``mass=None``: the mass
-    of the scheme, ``checkpoints=None``: automatic, ``backend=None``: that of `linalg.factorize`, ``rtol=None`` and
-    ``atol=None``: those of an adaptive solver of Diffrax; ``modes=None``: every free dof, then ``residual`` and
-    ``modal`` None). With ``modes``, ``residual`` is a bool and ``modal`` the settings of the modes, from
-    `analysis.modal_settings` (``asdict`` unfolds them into the dict of their fields, taken by ``transient_settings``).
-    an instance of a solver of Diffrax: the one field that JSON does not hold (``asdict`` unfolds it into the dict of
-    its fields, which ``transient_settings`` does not take). Frozen and compared by value."""
+    Frozen and compared by value. ``dataclasses.asdict(settings)`` gives the fields by name, JSON-ready:
+    ``transient_settings(**mapping)`` builds them again, but for a ``scheme`` that is a solver of Diffrax.
+
+    Attributes
+    ----------
+    scheme : str or diffrax solver
+        As given to `transient_settings`, which describes each keyword.
+    derivatives, preconditioner : str
+        As given.
+    mass, backend : str or None
+        None: the mass of the scheme, the default factorization.
+    rho_inf, tol, contact_tol : float
+        As given, or their defaults.
+    rtol, atol : float or None
+        The tolerances of an adaptive solver of Diffrax. None: 1e-7 and 1e-9.
+    substeps, max_steps : int
+        As given, or their defaults.
+    checkpoints, modes : int or None
+        None: automatic checkpoints, every free dof.
+    throw : bool
+        Whether a failure raises.
+    residual : bool or None
+        A bool with ``modes``, None without.
+    modal : ModalSettings or None
+        The settings of the modes with ``modes``; ``asdict`` unfolds them into the dict of their fields.
+    """
 
     scheme: Any
     rho_inf: float
@@ -329,36 +341,27 @@ def _modal_settings_of(scheme, preconditioner, backend, modes, residual, modal) 
 
 # --------------------------------------------------------------------------------------- the state and the result
 class TransientState(NamedTuple):
-    """The complete state of a transient analysis at an instant, what a restart needs (the y of its scheme):
-    `TransientResult.state`, stacked per instant; ``jax.tree.map(lambda a: a[k], result.state)`` is the state at
-    the instant k, which ``transient_analysis(structure, values, path, start=state)`` continues exactly, and from which
-    ``static_analysis(structure, values, path, state)`` finds the equilibrium (the history of the contact kept).
+    """The complete state of a transient analysis at an instant, what an exact restart needs: `TransientResult.state`.
 
-    displacement, velocity, acceleration : [n_nodes, d], every dof (the held ones: their imposed motion)
-    forces : [n_nodes, d], the forces without inertia F = K u + C v - f - c of the end of the step (generalized-
-        alpha interpolates them)
-    history : a dict of floats: ``"applied"`` [n_nodes, d], the applied forces of the end of the step (loads,
-        correction, supports); ``"energy"`` [3], the mechanical energy of the start of the analysis, the work of the
-        applied forces and the energy dissipated by the damping since then ([4] with contact: and the energy
-        dissipated by the friction; [5] with a drive: and the work of the drives); with a correction ``"correction"``
-        [n_nodes, d], the correction of the start of
-        the next step; with contact ``"contact"``, the state of the contact at the start of the next step (per contact
-        the plastic slips of the friction [p, d], in large sliding its contact points, the master facet of each an
-        exact float, with the multipliers of the methods ``"augmented"`` and ``"lagrange"``: ``StaticResult.state``
-        as floats), and ``"contact_step"``, that of the equilibrium of the step (its start with the multipliers of
-        its solution: the `model.ContactState` of the instant is computed from it); with a drive (``Setup.contact(...,
-        drive=)``) ``"contact_time"``, the instant of ``"contact"`` (where the anchors of the slips are; a restart
-        takes it at its first instant, so that the times of a window may be relative to its start); with a rigid that
-        turns under friction (``Setup.rigid(..., angle=)``) ``"contact_turn"`` [n, d, d], its rotation at the instant
-        since its declared angle, one per such contact (a restart whose path begins at another angle says so: a
-        WARNING). The candidate facets of large sliding are no state: a restart searches them again
-    counts : [2] (floats), the Newton steps and the steps since the start of the analysis
+    In a result it is stacked per instant: ``jax.tree.map(lambda a: a[k], result.state)`` is the state at the instant k.
+    Give it as ``start=`` to `transient_analysis` (exact) or to `static_analysis` (the equilibrium from there). Of a
+    reduced model, the arrays are [m + n_lifts]: its coordinates, then the values of its imposed displacements.
 
-    Of a reduced model (``transient_analysis(reduced, ...)``), the state of its unknowns: displacement, velocity,
-    acceleration and forces [m + n_lifts], the reduced coordinates q then the values of its imposed displacements; its
-    history has no ``"correction"`` and, with contact, ``"factorizations"`` [2] (the tangents inverted and updated by
-    a low-rank correction since the start, floats) and ``"rubbed"`` [2] (the friction dissipated and the work of the
-    drives in the last step).
+    Attributes
+    ----------
+    displacement, velocity, acceleration : array [n_nodes, d]
+        u, v and a of every dof, the held ones their imposed motion.
+    forces : array [n_nodes, d]
+        The forces without inertia at the end of the step, K u + C v - f - c, c the force of ``correction=``.
+    history : dict
+        Floats: the applied forces, the energies since the start and, with contact, the state of the friction and of the
+        multipliers.
+    counts : float array [2]
+        The Newton steps and the time steps since the start of the analysis.
+
+    Notes
+    -----
+    Every key of ``history``: ``docs/guide/transient-analysis.md#transientstate``.
     """
 
     displacement: jax.Array
@@ -370,72 +373,50 @@ class TransientState(NamedTuple):
 
 
 class TransientResult(NamedTuple):
-    """The motion of a structure at the instants of the path (``path["time"]``, [n_t]); under ``jax.vmap`` every
-    field with a leading axis of cases.
+    """The motion of a structure at the instants of a path: what `transient_analysis` returns.
 
-    time : [n_t], the instants
-    displacement, velocity, acceleration : [n_t, n_nodes, d], every dof: the held ones their imposed motion (u the
-        path interpolated, v and a those of the scheme on that u; given as functions of time, u, v and a those of the
-        functions, `reactions`); None with ``observe``
-    reactions : [n_t, n_nodes, d], the forces of the supports on the prescribed dofs and on the nodes held in a frame
-        (``Setup.frame``), in global components, M a + K u + C v - f - c - f_c along what they hold (zero elsewhere;
-        f_c the contact forces); of the order of the acceleration of the scheme (second order at rho_inf = 1, first
-        order below: the acceleration of generalized-alpha is of second order at t + (alpha_m - alpha_f) h); with a
-        moving support given per instant at rho_inf = 1, the accelerations of the held dofs (Newmark's relations on the
-        sampled motion, the trapezoidal rule) keep an oscillation of period 2h that does not decay, and so do the
-        reactions (off by 0.18 on a test beam, whatever the step) and with the consistent mass the
-        accelerations of the free dofs, not their displacements: take rho_inf < 1 for them (at 0.5 they converge), or
-        give the support as a function of time (below: 1.3e-3 at 1600 steps on that beam); with central differences
-        and the solvers of Diffrax the accelerations of the held dofs on samples are zero (the path interpolated
-        linearly), so that the reactions lack the inertia of the held masses, M u'' there (1.5e-2 of the reactions on a
-        test beam), which a function of time gives them. A moving support given as a function of time: v and a of the
-        held dofs those of the function (generalized-alpha: a at t + (alpha_m - alpha_f) h, the time where its
-        accelerations are of second order); None with ``observe``
-    contact : the `model.ContactState` of the contacts at each instant ([n_t, ...] each: gaps, pressures, contact
-        forces, the energy of their springs, tractions, slips, statuses (int32: 0, `model.OPEN`, at an instant not
-        reached), normal and tangential forces of the pairs), computed at each saved instant from its
-        displacements and the state of the equilibrium of its step, as ``StaticResult.contact`` (a slip is the plastic
-        slip at the end of the step); None without contact, and with ``observe`` (its fields are those of observe)
-    energy : a dict of [n_t] (also with ``observe``): ``"kinetic"`` v . M v / 2 and ``"strain"`` W(u) (every dof; of a
-        `model.MatrixModel` u . K u / 2, no energy when its K is not symmetric: the work of its antisymmetric part is
-        then in ``"numerical"``), with contact ``"contact"`` the elastic energy of its springs
-        (`model.ContactState.energy`), ``"external"`` the work of the applied forces since the start of the analysis
-        (the loads, the correction and the supports: Delta u . (P_n + P_n+1) / 2 over each step), ``"damping"`` the
-        energy dissipated by the damping (Delta u . C (v_n + v_n+1) / 2; with central differences Delta u . C v_n+1/2,
-        the work of their damping force of the step), with contact ``"friction"`` the energy dissipated by the friction
-        (the work of the tangential forces of the pairs on the increments of their plastic slips, against the matter of
-        the master with a drive: |t . (s_n+1 - s_n - Delta D)|, Delta D the motion of the matter over the step), with a
-        drive ``"drive"`` the work that the matter of the masters gives to the pairs (t . Delta D), and ``"numerical"``
-        the rest, the energy of the start plus the works minus the dissipated and the energy of the instant: the
-        numerical dissipation of the scheme (zero to round-off on a linear structure at rho_inf = 1, positive and
-        decreasing with the step below; with contact also what the springs of the pairs that close or open within a step
-        gain or lose, and the work of a rigid master that the path moves or turns: the energy that its friction
-        dissipates is in ``"friction"``)
-    observed : ``{name: [n_t, ...]}``, the choices of ``observe`` at each instant (an integer or a boolean in its
-        dtype with ``throw=True``, as floats with ``throw=False``: ``observe`` below); None without
-    iterations : [n_t] int, the Newton steps between the previous instant and this one (0 at the start; 1 per step
-        of generalized-alpha without contact, a linear solve; with contact those of the equilibrium of each step, its
-        predictor included; 0 with central differences and the solvers of Diffrax)
-    steps : [n_t] int, the steps between the previous instant and this one (``substeps``; with central differences
-        the most of ``substeps`` and those of the stable step; the accepted ones of an adaptive solver of Diffrax; 0
-        at the start)
-    status : ``diffrax.RESULTS``, ``diffrax.RESULTS.successful`` or the failure that stopped the case (with
-        ``throw=False``; read it by ``result.ok`` and ``result.message`` below, without importing Diffrax); the
-        fields NaN from the instant of the step that failed, ``iterations`` and ``steps`` 0 after it, and with
-        ``observe`` the state NaN. With contact, the failure of the equilibrium of a step: ``nonfinite``,
-        ``nonlinear_max_steps_reached`` (its Newton, or the multipliers of ``method="augmented"``, beyond
-        ``max_steps``), ``max_steps_reached`` (a linear solve of the step beyond its iterations: the steps of the
-        analysis never run out, Diffrax's ``max_steps`` is the number of steps of the path), ``breakdown``,
-        ``stagnation`` (BiCGStab), ``internal_error`` (a pair of a contact of method ``"lagrange"`` held by the
-        displacements)
-    values : the named values given (checked, float64), {} when none
-    path : the path given (checked, float64), ``"time"`` included
-    state : `TransientState` stacked per instant ([n_t, ...] each); with ``observe`` the state of the last instant
-        alone (no leading axis): the start of the next window
+    Under ``jax.vmap`` every array has a leading axis of cases. With ``observe`` the nodal fields and ``contact`` are
+    None and ``observed`` holds the choices.
 
-    Two properties read ``status`` (task E8): ``ok``, whether the case succeeded (a boolean, one per case under
-    ``jax.vmap``; always True with ``throw=True``, where a failure raises), and ``message``, the text of the status in
-    the terms of dyna_jax (`_STATUSES`: what failed and what to do).
+    Attributes
+    ----------
+    time : array [n_t]
+        The instants, ``path["time"]``.
+    displacement : array [n_t, n_nodes, d] or None
+        u, every dof: the held ones their imposed motion.
+    velocity : array [n_t, n_nodes, d] or None
+        v.
+    acceleration : array [n_t, n_nodes, d] or None
+        a. On a moving support given per instant, take ``rho_inf`` < 1 or a function of time (Notes).
+    reactions : array [n_t, n_nodes, d] or None
+        The forces of the supports, M a + K u + C v - f - f_c - c (c the force of ``correction=``), on the prescribed
+        dofs and on the nodes held in a frame (``Setup.frame``), in global components; zero elsewhere.
+    contact : ContactState or None
+        The contacts at each instant, [n_t, ...] each. None without contact.
+    energy : dict of arrays [n_t]
+        ``"kinetic"``, ``"strain"``, ``"external"`` (work of the loads and supports since the start), ``"damping"``
+        (dissipated) and ``"numerical"`` (dissipated by the scheme); with contact ``"contact"`` (its springs) and
+        ``"friction"`` (dissipated); with a drive ``"drive"`` (its work). Kept with ``observe``.
+    observed : dict or None
+        ``{name: array [n_t, ...]}``, the choices of ``observe`` at each instant. None without.
+    iterations : int array [n_t]
+        The Newton steps since the previous instant (0 at the start, and for an explicit scheme).
+    steps : int array [n_t]
+        The time steps since the previous instant (0 at the start).
+    status : diffrax.RESULTS
+        ``successful``, or the failure that stopped the case with ``throw=False``. Read it by ``ok`` and ``message``.
+    values : dict
+        The named values given (checked, float64), {} when none.
+    path : dict
+        The path given (checked, float64), ``"time"`` included.
+    state : TransientState
+        The state at each instant, [n_t, ...] each; with ``observe``, that of the last instant alone. A start of the
+        next analysis.
+
+    Notes
+    -----
+    After a failure the fields are NaN from the failed step. The order of the reactions and accelerations, each term of
+    the energy and each status: ``docs/guide/transient-analysis.md#transientresult``.
     """
 
     time: jax.Array

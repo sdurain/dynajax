@@ -264,6 +264,11 @@ def shot(
     triad : bool, default True
         Show the x, y, z axes in a corner.
 
+    Returns
+    -------
+    Path
+        The file written.
+
     Examples
     --------
     >>> dj.view.shot(scene, "result.png", step=0, field="von_mises")
@@ -379,6 +384,11 @@ def film(
         at its nodes (at most 200 of each: ``dj.view.scene(..., frames=200)``).
     triad : bool, default True
         Show the x, y, z axes in a corner.
+
+    Returns
+    -------
+    Path or IPython.display.Image
+        The file written, or the image when ``path`` is None.
 
     Examples
     --------
@@ -557,6 +567,7 @@ def figure(
     Returns
     -------
     matplotlib.figure.Figure
+        Displayed by a notebook as is; ``fig.savefig(...)`` writes it.
 
     Examples
     --------

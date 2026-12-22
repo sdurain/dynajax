@@ -265,11 +265,23 @@ class Mesh:
         return sum(conn.shape[0] for conn in self.cells.values())
 
     def used_nodes(self) -> np.ndarray:
-        """Indices of the nodes that belong to at least one cell."""
+        """Indices of the nodes that belong to at least one cell.
+
+        Returns
+        -------
+        array of int
+            Sorted node indices.
+        """
         return np.unique(np.concatenate([conn.ravel() for conn in self.cells.values()]))
 
     def cell_centers(self) -> np.ndarray:
-        """Centroid of the nodes of every cell, [n_cells, 3], in the global cell order."""
+        """Centroid of the nodes of every cell, [n_cells, 3], in the global cell order.
+
+        Returns
+        -------
+        array [n_cells, 3]
+            The mean of the coordinates of the nodes of each cell.
+        """
         return np.concatenate([self.nodes[conn].mean(axis=1) for conn in self.cells.values()])
 
     def nodes_where(self, predicate: Callable) -> np.ndarray:
@@ -279,6 +291,11 @@ class Mesh:
         ----------
         predicate : callable
             ``predicate(x, y, z) -> bool array`` over the nodes.
+
+        Returns
+        -------
+        array of int
+            Sorted node indices: a region of `Setup`, or a set of `with_sets`.
         """
         return _where(predicate, self.nodes, "nodes")
 
@@ -289,6 +306,11 @@ class Mesh:
         ----------
         predicate : callable
             ``predicate(x, y, z) -> bool array`` over the cell centres.
+
+        Returns
+        -------
+        array of int
+            Sorted cell indices: a region of `Setup`, or a set of `with_sets`.
 
         Examples
         --------
@@ -303,6 +325,11 @@ class Mesh:
         ----------
         cells : array of int
             Cell indices (global order), for example ``tree.cells(path, mesh)``.
+
+        Returns
+        -------
+        array of int
+            Sorted node indices.
         """
         cells = _as_indices(cells, "nodes_of: cells").ravel()
         if cells.size and (cells.min() < 0 or cells.max() >= self.n_cells):

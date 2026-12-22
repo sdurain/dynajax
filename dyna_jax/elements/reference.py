@@ -96,6 +96,11 @@ class ReferenceElement:
         ----------
         xi : array [n, dim]
             Parent points. NumPy or lists give NumPy; a JAX array gives JAX (differentiable in ``xi``).
+
+        Returns
+        -------
+        array [n, n_nodes]
+            ``N_a(xi)``, NumPy or JAX as ``xi``. Each row sums to 1.
         """
         return self.family(self.nodes, _points(xi, self.dim))[0]
 
@@ -106,6 +111,11 @@ class ReferenceElement:
         ----------
         xi : array [n, dim]
             Parent points, NumPy or JAX as `shape_functions`.
+
+        Returns
+        -------
+        array [n, n_nodes, dim]
+            ``dN_a / dxi_d``, NumPy or JAX as ``xi``.
         """
         return self.family(self.nodes, _points(xi, self.dim))[1]
 

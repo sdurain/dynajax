@@ -51,7 +51,7 @@ Branches, commits, decisions, reviews and licences.
 :::{grid-item-card} Writing the documentation
 :link: writing_docs
 :link-type: doc
-Where each page lives, the format of the scripts and the tutorials, the build.
+Where each page lives, the format of the scripts and of the examples, the build.
 :::
 ::::
 

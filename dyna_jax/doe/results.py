@@ -75,7 +75,13 @@ class Results:
     def table(self) -> dict:
         """Return the flat columns ``{name: [n]}``: parameters, outputs (``f[0]``) and gradients (``d(f[0])/d(E)``).
 
-        Points not computed hold NaN. Ready for ``pandas.DataFrame(results.table())`` or a CSV file. """
+        Points not computed hold NaN. Ready for ``pandas.DataFrame(results.table())`` or a CSV file.
+
+        Returns
+        -------
+        dict
+            One column [n] per scalar; an array output gives one column per entry.
+        """
         arrays = [(name, self.samples[name]) for name in self.design.names]
         arrays += list(self.outputs.items())
         for out, per in (self.gradients or {}).items():
@@ -106,6 +112,11 @@ class Results:
         ----------
         index : array of bool [n] or of int
             A mask, or the indices of the points.
+
+        Returns
+        -------
+        Results
+            The chosen points, in the order of ``index``, as arrays in memory.
         """
         index = np.asarray(index)
         index = np.flatnonzero(index) if index.dtype == bool else index.astype(np.int64).reshape(-1)

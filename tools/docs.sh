@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The DynaJAX documentation site (docs/site; decision docs/decisions/2026-12-15-documentation-site.md).
+# The DynaJAX documentation site (docs/site; decision docs/decisions/2026-12-19-site-like-torch-fem.md).
 #
 #   tools/docs.sh               build the site, the examples executed (incremental: an unchanged script is not run
 #                               again), every warning an error; the pages in docs/site/_build/html/index.html
@@ -45,10 +45,12 @@ if ! "$PY" -c "import sphinx, sphinx_gallery, pydata_sphinx_theme, myst_parser, 
     exit 2
 fi
 
+# What a build before 19/12/2026 left: these galleries are gone, and Sphinx would read their pages as orphans.
+rm -rf "$SITE/getting_started" "$SITE/learn" "$SITE/gallery" "$SITE"/verification/checks/*plot_04_*
+
 if [[ $clean == 1 ]]; then
     rm -rf "$SITE/_build" "$SITE/api/generated" "$SITE/api/modules" "$SITE/api/backreferences" \
-           "$SITE/getting_started/first_steps" "$SITE/learn" "$SITE/verification/checks" "$SITE/sg_execution_times.rst" \
-           "$SITE/sg_api_usage.rst" "$SITE/gallery"     # gallery: the pages of a build before 19/12/2026
+           "$SITE/verification/checks" "$SITE/sg_execution_times.rst" "$SITE/sg_api_usage.rst"
     find "$SITE/api" -maxdepth 1 -name "*.rst" ! -name index.rst -delete
 fi
 
@@ -58,11 +60,10 @@ if [[ $fast == 1 ]]; then export DYNA_JAX_DOCS_EXECUTE=0; fi
 cd "$ROOT"
 
 if [[ $serve == 1 ]]; then
-    # The folders the build writes are ignored (anchored on the site: the sources of docs/site/sources/learn and
-    # docs/site/sources/checks are watched), else each build would trigger the next.
+    # The folders the build writes are ignored (anchored on the site: the sources of docs/site/sources/checks are
+    # watched), else each build would trigger the next.
     exec "$PY" -m sphinx_autobuild "$SITE" "$out" --watch "$ROOT/dyna_jax" --port 8000 --host 127.0.0.1 \
-        --ignore "$SITE/_build/*" --ignore "$SITE/learn/*" --ignore "$SITE/verification/checks/*" \
-        --ignore "$SITE/getting_started/first_steps/*" --ignore "$SITE/api/generated/*" \
+        --ignore "$SITE/_build/*" --ignore "$SITE/verification/checks/*" --ignore "$SITE/api/generated/*" \
         --ignore "$SITE/api/modules/*" --ignore "$SITE/api/backreferences/*" \
         --ignore "$SITE/sg_*.rst"
 fi

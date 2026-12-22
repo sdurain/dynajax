@@ -1,9 +1,9 @@
 # Implementing gradients
 
-Every public analysis of DynaJAX is differentiable with respect to its named values, to any order, in forward and
-reverse mode, under `jax.vmap` and `jax.jit`. That property is not obtained by differentiating through the solvers: it
-is designed, operation by operation, with a small number of mechanisms. A new operation uses one of them; it never
-differentiates a solver's iterations.
+The analyses of DynaJAX are differentiable with respect to their named values, in forward and reverse mode, under
+`jax.vmap` and `jax.jit`; {doc}`/api/transformations` lists the exceptions and the orders. That property is not
+obtained by differentiating through the solvers: it is designed, operation by operation, with a small number of
+mechanisms. A new operation uses one of them; it never differentiates a solver's iterations.
 
 ## The rule: differentiate the equation, never the algorithm
 
@@ -18,9 +18,9 @@ $$
 \qquad\text{(reverse)}.
 $$
 
-The derivative is then exact at the converged solution, costs one linear solve with the matrix the algorithm already
-factorized, and does not depend on how many iterations the algorithm took, nor on its tolerances, restarts and line
-searches (which JAX could not differentiate anyway when they run on the host).
+The derivative is then as accurate as the converged solution and costs one linear solve with the matrix the algorithm
+already factorized. The path of the iterations, their number, the restarts and the line searches do not enter it (JAX
+could not differentiate them anyway when they run on the host).
 
 ## The mechanisms, and where they are used
 
@@ -59,7 +59,7 @@ searches (which JAX could not differentiate anyway when they run on the host).
 
 **One derivative rule per mathematical object.** The eigenpairs of the symmetric problem have one rule
 (`linalg/eigen.py`), shared by the Lanczos, LOBPCG and dense methods; the complex modes have one
-(`linalg/eigen_complex.py`). A second rule for the same object is a bug waiting to diverge from the first.
+(`linalg/eigen_complex.py`). A second rule for the same object can diverge from the first.
 
 ## A host callback is never differentiated
 
@@ -78,7 +78,7 @@ factorization. The same holds for a backend registered by `register_backend` ({d
 differentiated without a line of derivative code.
 
 Every host callback goes through `linalg._devices.callback`, which raises a clear error at the trace when JAX has no
-CPU platform, and which knows the device rule of {doc}`/user_guide/gpu`.
+CPU platform, and which knows the device rule of {doc}`/solvers/devices`.
 
 ## What cannot be differentiated, and what the library does
 
@@ -92,7 +92,7 @@ CPU platform, and which knows the device rule of {doc}`/user_guide/gpu`.
   `linalg/eigen.py`); the eigenvalue derivatives are right only along perturbations that keep the symmetry, and the
   bordered system of a mode-shape derivative is singular there: with Lanczos it raises `SingularMatrixError` (whose
   message, written for a structure that is not held, misleads in this case), with the dense and LOBPCG methods it
-  returns finite but meaningless values. A known limit, measured on 15 December 2026.
+  returns finite but meaningless values.
 
 ## Adding a differentiable operation: the checklist
 

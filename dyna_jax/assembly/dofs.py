@@ -232,17 +232,21 @@ def _apart(C_S: sp.csc_matrix) -> tuple:
 
 @dataclass(frozen=True, eq=False)
 class DofMap:
-    """Numbering of the free dofs of a mesh (static data, compared by identity).
+    """Numbering of the free dofs of a mesh (static data, compared by identity). Build it by `DofMap.build`.
 
     Attributes
     ----------
     n_nodes : int
-    fixed : bool [n_dofs], True for an eliminated dof whose displacement is imposed (prescribed, or on a node of no
-        cell); the slaves of the relations are not fixed (see ``_dependent``)
-    free : int [n_free], global index of each free dof
-    index : int [n_dofs], free index of each global dof, -1 when fixed or dependent
-    dofs_per_node : int, 3 (solids), 2 (planar cells) or 6 (a model with rotations, `dimension` 3)
-    _relations : `_Dependent` of the linear relations (private), None without relation
+        The number of nodes.
+    fixed : bool array [n_dofs]
+        True for an eliminated dof whose displacement is imposed (prescribed, or on a node of no cell). The slaves of
+        the relations are not fixed.
+    free : int array [n_free]
+        The global index of each free dof.
+    index : int array [n_dofs]
+        The free index of each global dof, -1 when fixed or dependent.
+    dofs_per_node : int
+        3 (solids), 2 (planar cells) or 6 (a model with rotations, whose `dimension` is 3).
     """
 
     n_nodes: int
@@ -269,6 +273,11 @@ class DofMap:
             2, 3 or 6.
         relations : tuple, optional
             Private (`Setup.constraint`): ``(C, slaves)``, eliminated master-slave.
+
+        Returns
+        -------
+        DofMap
+            The numbering: ``free`` [n_free] and ``index`` [n_dofs].
         """
         if dofs_per_node not in (2, 3, 6):
             raise ValueError(f"dofs_per_node must be 2 (planar cells), 3 (solids) or 6 (with rotations), "
@@ -336,6 +345,11 @@ class DofMap:
             Node indices.
         component : str
             A letter, or ``"rx"``, ... with rotations. Raises if a dof is fixed or the slave of a relation.
+
+        Returns
+        -------
+        array of int [n]
+            Positions among the free dofs, in the order of ``nodes``.
         """
         idx = self.index[self._global_dofs(nodes, component)]
         if np.any(idx < 0):

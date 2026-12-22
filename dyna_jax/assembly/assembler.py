@@ -54,16 +54,21 @@ def _node_pairs(blocks: list[np.ndarray], n_nodes: int):
 
 @register_pytree_node_class
 class Assembler:
-    """Maps the element matrices of several blocks to the values [nnz] of one pattern on the free dofs.
+    """Maps the element matrices of several blocks to the values [nnz] of one sparsity pattern on the free dofs.
 
-    Attributes (pytree leaves, so jitted functions receive them as arguments)
+    Build it by `Assembler.build`. The attributes are pytree leaves, so that jitted functions receive them as arguments.
+
+    Attributes
     ----------
-    pattern : SparsePattern on the free dofs
-    gather : int [m], positions of the kept terms in the concatenation of the flattened element
-        matrices of all blocks (terms that touch a fixed dof are dropped)
-    slots : int [m], position of each kept term in the values of the pattern
-    weights : float [m], the weight T_ai T_bj of each kept term with linear relations; None without (each term
-        taken as it is)
+    pattern : SparsePattern
+        The pattern of the free dofs.
+    gather : int array [m]
+        The positions of the kept terms in the concatenation of the flattened element matrices of all blocks (the terms
+        that touch a fixed dof are dropped).
+    slots : int array [m]
+        The position of each kept term in the values of the pattern.
+    weights : float array [m] or None
+        The weight T_ai T_bj of each kept term with linear relations. None without (each term taken as it is).
     """
 
     def __init__(self, pattern: SparsePattern, gather, slots, weights=None):
@@ -104,6 +109,11 @@ class Assembler:
         components : sequence of tuple, optional
             Per block, the components that its element matrices carry, node-major. A tuple of tuples gives groups
             coupled within themselves only, for a spring. Default: all ``dofs_per_node``.
+
+        Returns
+        -------
+        Assembler
+            Its pattern is that of the free dofs; `assemble` fills it.
         """
         pair_col, pair_row, pair_of_term = _node_pairs(blocks, dofmap.n_nodes)
         ptr = np.searchsorted(pair_col, np.arange(dofmap.n_nodes + 1))
@@ -214,6 +224,11 @@ class Assembler:
         ----------
         element_matrices : list of array
             One [n_cells, d, d] array per block, in block order.
+
+        Returns
+        -------
+        SparseMatrix
+            [n_free, n_free], differentiable in the element matrices.
         """
         terms = jnp.concatenate([m.reshape(-1) for m in element_matrices])[self.gather]
         if self.weights is not None:

@@ -9,8 +9,7 @@ setup of the file (``DeckData.setup``, schema ``SETUP_SCHEMA``), which
 ``dyna_jax.model.Setup.from_deck(deck)`` declares: the Abaqus reader today (decisions
 ``docs/decisions/2026-12-04-deck-setup.md`` and ``2026-12-04-abaqus-setup-reader.md``).
 
-The readers come from hytwin (decision D-018), ported from
-PyTorch to NumPy. Each format has its own private module behind ``read_deck``, the one entry of the reading (the
+Each format has its own private module behind ``read_deck``, the one entry of the reading (the
 extensions it recognizes: ``EXTENSIONS``):
 
 =========  =======================================  ==========================================

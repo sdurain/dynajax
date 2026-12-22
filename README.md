@@ -17,7 +17,7 @@ so `jax.grad`, `jax.jvp` and `jax.vmap` go through statics, modes, complex eigen
 - **Linear algebra**: sparse direct solvers (SuperLU, MKL PARDISO, cuDSS on the GPU), Lanczos and LOBPCG
   eigensolvers, all with exact derivatives (implicit differentiation, factors reused).
 
-**Documentation, tutorials and examples: [sdurain.github.io/dynajax](https://sdurain.github.io/dynajax/)**
+**Documentation and examples: [sdurain.github.io/dynajax](https://sdurain.github.io/dynajax/)**
 
 ## Install
 
@@ -69,8 +69,8 @@ print(batch)                                  # 2.57e-4, 1.84e-4, 1.29e-4 m
 assert abs(dw * 210e9 / -w - 1) < 1e-6
 ```
 
-Then [`docs/getting-started.md`](docs/getting-started.md): statics, modes, derivatives, transients, a model read
-from a file, contact and the choice of the device.
+Then [Getting Started](https://sdurain.github.io/dynajax/dev/getting_started.html): statics,
+modes, derivatives, transients, a model read from a file, contact and the choice of the device.
 
 ## Examples
 
@@ -85,8 +85,8 @@ Their meshes are in `examples/geom_basic/` (with their `.geo`) and `examples/geo
 
 ## Documentation
 
-- [The site](https://sdurain.github.io/dynajax/): tutorials, how-to guides, examples, API reference, theory,
-  verification. Its sources are in `docs/site/`, built by `tools/docs.sh` and published from `main` by `.github/workflows/docs.yml`.
+- [The site](https://sdurain.github.io/dynajax/): a page per subject, examples, theory, verification, API
+  reference. Its sources are in `docs/site/`, built by `tools/docs.sh` and published from `main` by `.github/workflows/docs.yml`.
 - [`docs/guide/`](docs/guide/): one guide per family of analyses; [`docs/architecture.md`](docs/architecture.md): the
   packages and their layers, checked by `.importlinter`.
 - The comments of the code name files of `docs/decisions/` and `docs/plans/`: the notes of its development, which are

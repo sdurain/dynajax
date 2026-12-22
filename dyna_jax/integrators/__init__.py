@@ -70,7 +70,7 @@ The Duffing oscillator m a + c v + k u + k3 u^3 = cos(t) and its own Newton (run
     out.ys.u                    # [101, 1]; out.ys.counts[-1]: [2400, 400], the Newton steps and the steps
 
 The protocol of the first order (``_system._FirstOrderSystem``, its state, the theta method ``_schemes._Theta``)
-stays private until a physics of the first order comes back to the plan. The systems of the library
+is private. The systems of the library
 (``_system._MatrixSystem``, those of ``analysis``) stay private: matrices go through ``transient_analysis`` of a
 ``model.MatrixModel``.
 """

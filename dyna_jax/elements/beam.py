@@ -14,7 +14,7 @@ mass rho A L / 6 [[2, 1], [1, 2]] (x) I_d, the lumped one rho A L / 2 on each tr
 normal force N = E A / L n . (u_b - u_a), positive in tension.
 
 **The beam** (``formulation="beam"``): the 3D Timoshenko beam of two nodes and six dofs per node (u_x, u_y, u_z, r_x,
-r_y, r_z, small rotations about the global axes), the beam of hytwin_solver (``preprocess/elements/beam3d.py``):
+r_y, r_z, small rotations about the global axes):
 
 - **The local frame** (`frame`): e1 = (x_b - x_a) / L, e2 the part of the orientation vector v orthogonal to e1,
   normed, e3 = e1 x e2; R has the rows (e1, e2, e3), u_local = R u_global for the translations and the rotations of
@@ -50,8 +50,9 @@ r_y, r_z, small rotations about the global axes), the beam of hytwin_solver (``p
 References: J.S. Przemieniecki, *Theory of Matrix Structural Analysis*, McGraw-Hill 1968, ch. 5 and 11 (the stiffness
 and the mass of the beam with shear); Z. Friedman, J.B. Kosmatka, *An improved two-node Timoshenko beam finite
 element*, Computers & Structures 47 (1993) 473-481, doi:10.1016/0045-7949(93)90243-7 (the interdependent
-interpolation). The code of hytwin (the author) is the oracle (``tests/data/hytwin_beam_reference.npz``).
+interpolation).
 """
+# Its oracle in the tests: the beam of hytwin_solver (tests/data/hytwin_beam_reference.npz).
 from __future__ import annotations
 
 import jax.numpy as jnp
@@ -82,11 +83,24 @@ _GAUSS = tuple(np.polynomial.legendre.leggauss(4) * np.array([[0.5], [0.5]]) + n
 
 
 def frame(x_e, orientation=None):
-    """``(R, L)`` of one cell of nodes ``x_e`` [2, d]: L = |x_b - x_a|, and with ``orientation`` v [3] the rotation
-    R [3, 3] of rows (e1, e2, e3), e1 = (x_b - x_a) / L, e2 = (v - (v . e1) e1) / |...|, e3 = e1 x e2 (a beam); without
-    ``orientation`` the unit vector e1 [d] alone (a truss). Differentiable in ``x_e`` and ``orientation`` for a length
-    and a part of v orthogonal to the axis that are not zero (a ``where`` keeps the gradient finite at zero, where the
-    frame is undefined: `model.Setup` refuses such cells)."""
+    """Return the local axes and the length of a truss or a beam.
+
+    Parameters
+    ----------
+    x_e : array [2, d]
+        The coordinates of the two nodes.
+    orientation : array [3], optional
+        A vector that sets the local y axis. Default None: a truss, its axis alone.
+
+    Returns
+    -------
+    tuple
+        ``(R, L)``: the rotation [3, 3] of rows (e1, e2, e3), or the unit vector e1 [d] of a truss, and the length.
+
+    Notes
+    -----
+    See ``docs/guide/elements.md#beamframe``.
+    """
     delta = x_e[1] - x_e[0]
     length = _root(jnp.sum(delta * delta, axis=-1))           # its gradient finite at zero length
     e1 = delta / jnp.where(length > 0.0, length, 1.0)
@@ -101,15 +115,55 @@ def frame(x_e, orientation=None):
 
 
 def truss_stiffness(x_e, E, area):
-    """The stiffness [2 d, 2 d] of a truss of nodes ``x_e`` [2, d], node-major: E A / L [[n n^T, -n n^T], [-n n^T,
+    """Return the stiffness matrix of a truss.
+
+    Parameters
+    ----------
+    x_e : array [2, d]
+        The coordinates of the two nodes.
+    E : float
+        Young's modulus (stress).
+    area : float
+        Area of the section.
+
+    Returns
+    -------
+    array [2 d, 2 d]
+        Node by node, in the global axes.
+
+    Notes
+    -----
+    The stiffness [2 d, 2 d] of a truss of nodes ``x_e`` [2, d], node-major: E A / L [[n n^T, -n n^T], [-n n^T,
     n n^T]], n the unit vector of the first node to the second: the axial spring of stiffness E A / L
-    (`elements.discrete.spring_matrix`)."""
+    (`elements.discrete.spring_matrix`).
+    """
     return spring_matrix(x_e, E * area / frame(x_e)[1])
 
 
 def truss_mass(x_e, rho, area, lumped: bool = False):
-    """The mass [2 d, 2 d] of a truss of nodes ``x_e`` [2, d], node-major: consistent rho A L / 6 [[2, 1], [1, 2]] (x)
-    I_d, or with ``lumped`` diagonal, rho A L / 2 on each translation."""
+    """Return the mass matrix of a truss.
+
+    Parameters
+    ----------
+    x_e : array [2, d]
+        The coordinates of the two nodes.
+    rho : float
+        Density (mass per volume).
+    area : float
+        Area of the section.
+    lumped : bool, default False
+        A diagonal matrix, half of the mass on each node.
+
+    Returns
+    -------
+    array [2 d, 2 d]
+        Node by node, in the global axes.
+
+    Notes
+    -----
+    The mass [2 d, 2 d] of a truss of nodes ``x_e`` [2, d], node-major: consistent rho A L / 6 [[2, 1], [1, 2]] (x)
+    I_d, or with ``lumped`` diagonal, rho A L / 2 on each translation.
+    """
     d = x_e.shape[-1]
     _, length = frame(x_e)
     m = rho * area * length
@@ -118,8 +172,29 @@ def truss_mass(x_e, rho, area, lumped: bool = False):
 
 
 def axial_force(x_e, u_e, E, area):
-    """The normal force N of a truss of nodes ``x_e`` [2, d] and displacements ``u_e`` [2, d]: E A / L n . (u_b -
-    u_a), positive in tension."""
+    """Return the normal force of a truss.
+
+    Parameters
+    ----------
+    x_e : array [2, d]
+        The coordinates of the two nodes.
+    u_e : array [2, d]
+        The nodal displacements.
+    E : float
+        Young's modulus (stress).
+    area : float
+        Area of the section.
+
+    Returns
+    -------
+    scalar array
+        N, positive in tension.
+
+    Notes
+    -----
+    The normal force N of a truss of nodes ``x_e`` [2, d] and displacements ``u_e`` [2, d]: E A / L n . (u_b -
+    u_a), positive in tension.
+    """
     n, length = frame(x_e)
     return E * area / length * jnp.dot(n, u_e[1] - u_e[0])
 
@@ -175,9 +250,36 @@ def _placed(blocks):
 
 
 def beam_stiffness(length, E, G, area, inertia_y, inertia_z, torsion, shear_y=None, shear_z=None):
-    """The local stiffness [12, 12] of a Timoshenko beam (see the module): tension, torsion and the bending of the two
+    """Return the stiffness matrix of a Timoshenko beam in its local axes.
+
+    Parameters
+    ----------
+    length : float
+        Length of the cell.
+    E : float
+        Young's modulus (stress).
+    G : float
+        Shear modulus (stress).
+    area : float
+        Area of the section.
+    inertia_y, inertia_z : float
+        Second moments of area about the local axes y and z (length^4).
+    torsion : float
+        Torsion constant of the section (length^4).
+    shear_y, shear_z : float, optional
+        Shear factors of the section. Default None: rigid in shear (Euler-Bernoulli).
+
+    Returns
+    -------
+    array [12, 12]
+        Symmetric; three translations and three rotations per node.
+
+    Notes
+    -----
+    The local stiffness [12, 12] of a Timoshenko beam (see the module): tension, torsion and the bending of the two
     planes; ``shear_y``, ``shear_z`` the shear factors k (None: rigid in shear, Euler-Bernoulli). Symmetric, of rank 6
-    (the rigid motions of the cell)."""
+    (the rigid motions of the cell).
+    """
     phi_y = _phi(length, E, G, area, inertia_z, shear_y)
     phi_z = _phi(length, E, G, area, inertia_y, shear_z)
     pair = jnp.array([[1.0, -1.0], [-1.0, 1.0]])
@@ -188,8 +290,35 @@ def beam_stiffness(length, E, G, area, inertia_y, inertia_z, torsion, shear_y=No
 
 
 def beam_mass(length, E, G, rho, area, inertia_y, inertia_z, shear_y=None, shear_z=None):
-    """The local consistent mass [12, 12] of a Timoshenko beam with its rotary inertia (see the module); phi depends on
-    E, G, the section and the shear factors as in `beam_stiffness`. Symmetric, positive definite when rho > 0."""
+    """Return the consistent mass matrix of a Timoshenko beam in its local axes.
+
+    Parameters
+    ----------
+    length : float
+        Length of the cell.
+    E : float
+        Young's modulus (stress).
+    G : float
+        Shear modulus (stress).
+    rho : float
+        Density (mass per volume).
+    area : float
+        Area of the section.
+    inertia_y, inertia_z : float
+        Second moments of area about the local axes y and z (length^4).
+    shear_y, shear_z : float, optional
+        Shear factors of the section. Default None: rigid in shear (Euler-Bernoulli).
+
+    Returns
+    -------
+    array [12, 12]
+        Symmetric; three translations and three rotations per node.
+
+    Notes
+    -----
+    The local consistent mass [12, 12] of a Timoshenko beam with its rotary inertia (see the module); phi depends on
+    E, G, the section and the shear factors as in `beam_stiffness`. Symmetric, positive definite when rho > 0.
+    """
     phi_y = _phi(length, E, G, area, inertia_z, shear_y)
     phi_z = _phi(length, E, G, area, inertia_y, shear_z)
     pair = jnp.array([[2.0, 1.0], [1.0, 2.0]]) / 6.0
@@ -201,9 +330,32 @@ def beam_mass(length, E, G, rho, area, inertia_y, inertia_z, shear_y=None, shear
 
 
 def lumped_mass(rotation, length, rho, area, inertia_y, inertia_z):
-    """The lumped mass of a beam [12], the diagonal of its 12 dofs in the global axes: rho A L / 2 on each translation,
+    """Return the lumped mass of a beam in the global axes.
+
+    Parameters
+    ----------
+    rotation : array [3, 3]
+        The local axes as rows, from `frame`.
+    length : float
+        Length of the cell.
+    rho : float
+        Density (mass per volume).
+    area : float
+        Area of the section.
+    inertia_y, inertia_z : float
+        Second moments of area about the local axes y and z (length^4).
+
+    Returns
+    -------
+    array [12]
+        The diagonal.
+
+    Notes
+    -----
+    The lumped mass of a beam [12], the diagonal of its 12 dofs in the global axes: rho A L / 2 on each translation,
     and on the rotations of each node the diagonal of R^T diag(rho J_0 L / 2, rho I_y L / 2, rho I_z L / 2) R, J_0 =
-    I_y + I_z (``rotation`` R the frame of `frame`)."""
+    I_y + I_z (``rotation`` R the frame of `frame`).
+    """
     half = rho * length / 2.0
     local = half * jnp.stack([inertia_y + inertia_z, inertia_y, inertia_z])
     turning = jnp.einsum("ki,k->i", rotation ** 2, local)                  # diag(R^T D R)
@@ -212,16 +364,49 @@ def lumped_mass(rotation, length, rho, area, inertia_y, inertia_z):
 
 
 def to_global(local, rotation):
-    """The matrix of a beam in the global axes [12, 12]: T^T ``local`` T, T = blockdiag(R, R, R, R), R ``rotation``
-    (`frame`)."""
+    """Turn the matrix of a beam from its local axes to the global ones.
+
+    Parameters
+    ----------
+    local : array [12, 12]
+        The matrix in the local axes.
+    rotation : array [3, 3]
+        The local axes as rows, from `frame`.
+
+    Returns
+    -------
+    array [12, 12]
+        The matrix in the global axes.
+
+    Notes
+    -----
+    The matrix of a beam in the global axes [12, 12]: T^T ``local`` T, T = blockdiag(R, R, R, R), R ``rotation``
+    (`frame`).
+    """
     T = jnp.kron(jnp.eye(4, dtype=rotation.dtype), rotation)
     return T.T @ local @ T
 
 
 def section_forces(local, rotation, u_e):
-    """The section forces of a beam at its two ends [2, 6], (N, V2, V3, T, M2, M3) in its local axes (the force and
-    the moment of the part beyond the cut on the part before it, see the module): f = ``local`` T u_e (``local`` the
-    local stiffness, ``rotation`` R, ``u_e`` [12] the global displacements and rotations of the two nodes), -f[:6] at
-    the first node, f[6:] at the second."""
+    """Return the section forces of a beam at its two ends.
+
+    Parameters
+    ----------
+    local : array [12, 12]
+        The local stiffness, from `beam_stiffness`.
+    rotation : array [3, 3]
+        The local axes as rows, from `frame`.
+    u_e : array [12]
+        The global displacements and rotations of the two nodes.
+
+    Returns
+    -------
+    array [2, 6]
+        (N, V2, V3, T, M2, M3) at each end, in the local axes.
+
+    Notes
+    -----
+    See ``docs/guide/elements.md#beamsection_forces``.
+    """
     f = local @ (jnp.kron(jnp.eye(4, dtype=rotation.dtype), rotation) @ u_e)
     return jnp.stack([-f[:6], f[6:]])

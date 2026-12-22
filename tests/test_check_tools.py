@@ -13,6 +13,7 @@ detached worktree that an edit or a commit during the run does not touch, remove
 The runs of pytest are subprocesses on a small project written in ``tmp_path``, with a copy of this conftest; the
 runs of check.sh on a clone of this repository (its objects shared) or on a small repository of their own.
 """
+import datetime
 import fcntl
 import json
 import os
@@ -265,7 +266,8 @@ def test_check_refuses_a_bad_delay_of_the_watchdog(name, value):
 
 
 def test_check_without_xdist_runs_in_series_or_refuses_an_explicit_number(tmp_path):
-    """A Python whose ``import xdist`` fails (a package on its path that raises ImportError)."""
+    """A Python whose ``import xdist`` fails (a package on its path that raises ImportError), on a machine of 32
+    processors (an ``nproc`` first on the path: under 6 of them, auto is one process and xdist is not asked for)."""
     fake = tmp_path / "site" / "xdist"
     fake.mkdir(parents=True)
     (fake / "__init__.py").write_text("raise ImportError('no xdist here')\n")
@@ -273,7 +275,11 @@ def test_check_without_xdist_runs_in_series_or_refuses_an_explicit_number(tmp_pa
     assert done.returncode == 2
     assert f"pytest-xdist is not installed in {sys.executable}:" in done.stderr
     assert "or --jobs 1" in done.stderr
-    done = _check(PYTHONPATH=str(tmp_path / "site"))
+    nproc = tmp_path / "bin" / "nproc"
+    nproc.parent.mkdir()
+    nproc.write_text("#!/bin/sh\necho 32\n")
+    nproc.chmod(0o755)
+    done = _check(PYTHONPATH=str(tmp_path / "site"), PATH=f"{nproc.parent}:{os.environ['PATH']}")
     assert "pytest-xdist is not installed" in done.stdout and "the tests run in series" in done.stdout
     assert "-n" not in _command(done)
 
@@ -977,9 +983,10 @@ def test_locks_shows_the_holder_and_the_queue_of_a_lock(tmp_path):
     waiters then take it in turn and end). Another lock of the folder is free."""
     lock = tmp_path / "perf.lock"
     (tmp_path / "integrate.lock").touch()
+    since = datetime.datetime.fromisoformat("2026-12-03T09:00:00+01:00")
     with open(lock, "a+") as held:
         fcntl.flock(held, fcntl.LOCK_EX)
-        held.write(f"pid {os.getpid()} in {ROOT} (a test) since 2026-12-03T09:00:00+01:00\n")
+        held.write(f"pid {os.getpid()} in {ROOT} (a test) since {since.isoformat()}\n")
         held.flush()
         waiters = []
         for _ in range(2):
@@ -994,7 +1001,8 @@ def test_locks_shows_the_holder_and_the_queue_of_a_lock(tmp_path):
         lines = done.stdout.splitlines()
         assert lines[0] == f"{tmp_path / 'integrate.lock'}: free"
         assert lines[1] == f"{lock}: held"
-        assert lines[2].startswith(f"  held by pid {os.getpid()} since 03/12 09:00 (") and sys.executable in lines[2]
+        assert lines[2].startswith(f"  held by pid {os.getpid()} since {since.astimezone():%d/%m %H:%M} (")
+        assert sys.executable in lines[2]
         assert lines[3] == f"  its text: pid {os.getpid()} in {ROOT} (a test) since 2026-12-03T09:00:00+01:00"
         for rank, waiter in enumerate(waiters, 1):
             assert re.fullmatch(rf"  waiting {rank}: pid {waiter.pid}, started \d\d/\d\d \d\d:\d\d \(\d+ min ago\): "

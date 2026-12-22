@@ -104,14 +104,21 @@ def _deterministic_gpu() -> bool:
 
 @register_pytree_node_class
 class SparsePattern:
-    """Fixed sparsity pattern: entry ``p`` sits at ``(rows[p], cols[p])``, in CSC order.
+    """Fixed sparsity pattern of a square matrix: entry ``p`` sits at ``(rows[p], cols[p])``, in CSC order.
 
-    ``csr`` (private, optional): the compressed-row layout of the product (`_row_layout`), int32 leaves ``(by_row,
-    indptr)``, and ``(by_row, indptr, indices)`` for a pattern that is not structurally symmetric (on a symmetric one
-    the columns of the rows are the leaf ``rows``, passed again by the product: no second copy, carried or counted);
-    4 bytes per entry beside the 8 of ``rows`` and ``cols``. Built with the pattern on the host (`from_coordinates`,
-    `assembly.Assembler`), None for a pattern computed in JAX (the bordered systems of `linalg.eigen` and of
-    `analysis.static`, factorized on the host), whose product is the scatter-add."""
+    Build it by `from_coordinates`, or take that of an assembled matrix.
+
+    Parameters
+    ----------
+    rows, cols : int32 array [nnz]
+        The row and the column of each entry, in CSC order.
+    csc : _CSCStructure
+        The compressed-column structure on the host (static).
+    csr : tuple of int32 arrays, optional
+        The compressed-row layout of the product, ``(by_row, indptr)``, and ``(by_row, indptr, indices)`` for a pattern
+        that is not structurally symmetric: 4 bytes per entry beside the 8 of ``rows`` and ``cols``. Default None, for a
+        pattern computed in JAX: its product is a scatter-add.
+    """
 
     def __init__(self, rows, cols, csc: _CSCStructure, csr=None):
         self.rows = rows
@@ -238,9 +245,16 @@ def _by_rows(values, rows, cols, x, by_row, indptr, *columns):
 
 @register_pytree_node_class
 class SparseMatrix:
-    """Square sparse matrix: a values array [nnz] on a `SparsePattern`.
+    """Square sparse matrix: an array of values on a `SparsePattern`.
 
     Matrices on the same pattern combine linearly (``a * M + b * K``) by combining their values.
+
+    Parameters
+    ----------
+    values : array [nnz]
+        The value of each entry of the pattern, real or complex.
+    pattern : SparsePattern
+        The positions of the entries.
     """
 
     def __init__(self, values, pattern: SparsePattern):
@@ -288,6 +302,11 @@ class SparseMatrix:
         ----------
         values : array [nnz]
             The stored entries, in the order of the pattern.
+
+        Returns
+        -------
+        SparseMatrix
+            A matrix [n, n] on the same pattern object.
         """
         return SparseMatrix(values, self.pattern)
 
@@ -326,16 +345,34 @@ class SparseMatrix:
     def diagonal(self) -> jax.Array:
         """Return the diagonal [n], read from the stored entries (zero where the pattern has none).
 
-        JAX, on the device of the values, differentiable in the values, under ``jit`` and ``vmap``. """
+        JAX, on the device of the values, differentiable in the values, under ``jit`` and ``vmap``.
+
+        Returns
+        -------
+        jax.Array [n]
+            The diagonal entries.
+        """
         rows, cols = self.pattern.rows, self.pattern.cols
         return jax.ops.segment_sum(jnp.where(rows == cols, self.values, 0), rows, num_segments=self.n)
 
     def todense(self) -> jax.Array:
-        """Dense copy [n, n] (small matrices only: tests and debugging)."""
+        """Dense copy [n, n] (small matrices only: tests and debugging).
+
+        Returns
+        -------
+        jax.Array [n, n]
+            The matrix with its zeros: 8 n^2 bytes.
+        """
         return jnp.zeros(self.shape, self.values.dtype).at[self.pattern.rows, self.pattern.cols].add(self.values)
 
     def to_scipy(self) -> sp.csc_matrix:
-        """SciPy CSC copy (host, concrete values only)."""
+        """SciPy CSC copy (host, concrete values only).
+
+        Returns
+        -------
+        scipy.sparse.csc_matrix
+            The stored entries, the explicit zeros of the pattern included.
+        """
         return self.pattern.csc.matrix(np.asarray(self.values))
 
     # -- linear combinations on a shared pattern ------------------------------------------------

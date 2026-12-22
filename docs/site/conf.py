@@ -1,5 +1,5 @@
 """Sphinx configuration of the DynaJAX documentation site (decision
-``docs/decisions/2026-12-15-documentation-site.md``).
+``docs/decisions/2026-12-19-site-like-torch-fem.md``).
 
 Build: ``tools/docs.sh`` (``--help`` for its options). The site documents the ``dyna_jax`` of this tree (first on
 ``sys.path``), on the CPU, in float64. Executable pages are Sphinx-Gallery scripts under ``docs/site/sources/``: they
@@ -36,6 +36,7 @@ extensions = [
     "sphinx.ext.autosummary",
     "sphinx.ext.napoleon",
     "sphinx.ext.mathjax",
+    "sphinx.ext.extlinks",
     "sphinx.ext.viewcode",
     "myst_parser",
     "sphinx_design",
@@ -47,11 +48,16 @@ extensions = [
 
 source_suffix = {".rst": "restructuredtext", ".md": "markdown"}
 root_doc = "index"
-exclude_patterns = ["_build", "sources", "gallery", "**/GALLERY_HEADER.rst", "**.ipynb_checkpoints", "api/_audit"]
+exclude_patterns = ["_build", "sources", "**/GALLERY_HEADER.rst", "**.ipynb_checkpoints", "api/_audit"]
 templates_path = ["_templates"]
 default_role = "dj"                       # `name` in the docstrings: a link when it resolves, code otherwise
 nitpicky = False
 suppress_warnings = ["myst.header", "config.cache", "ref.python"]
+
+#: The repository on GitHub: the icon of the top bar and the role ``repo``, a link to a file of its branch ``main`` (a
+#: fork gives its own by the workflow of the documentation).
+REPOSITORY = (os.environ.get("DYNA_JAX_DOCS_REPOSITORY") or "https://github.com/sdurain/dynajax").rstrip("/")
+extlinks = {"repo": (f"{REPOSITORY}/blob/main/%s", "%s")}
 
 # -- MyST ---------------------------------------------------------------------------------------------------------
 myst_enable_extensions = ["dollarmath", "amsmath", "colon_fence", "deflist", "fieldlist", "attrs_inline",
@@ -91,14 +97,14 @@ napoleon_use_ivar = True
 bibtex_bibfiles = ["references.bib"] + sorted(str(p.relative_to(HERE)) for p in (HERE / "_bib").glob("*.bib"))
 bibtex_default_style = "unsrt"
 bibtex_reference_style = "author_year"
-bibtex_footbibliography_header = ".. rubric:: References"
+bibtex_footbibliography_header = "**References**"      # read by docutils and by MyST alike
 
 # -- Sphinx-Gallery -----------------------------------------------------------------------------------------------
 EXECUTE = os.environ.get("DYNA_JAX_DOCS_EXECUTE", "1") != "0"
 
 sphinx_gallery_conf = {
-    "examples_dirs": ["sources/first_steps", "sources/learn", "sources/checks"],
-    "gallery_dirs": ["getting_started/first_steps", "learn", "verification/checks"],
+    "examples_dirs": ["sources/checks"],
+    "gallery_dirs": ["verification/checks"],
     "filename_pattern": r"/(plot|tutorial)_",
     "ignore_pattern": r"/_",
     "plot_gallery": EXECUTE,
@@ -147,9 +153,8 @@ html_theme_options = {
         "alt_text": "DynaJAX: differentiable structural dynamics in JAX",
     },
     "navbar_align": "left",
-    "header_links_before_dropdown": 7,
     "navbar_start": ["navbar-logo"],
-    "navbar_center": ["navbar-nav"],
+    "navbar_center": [],                       # one menu, on the left (_templates/sidebar-global.html)
     "navbar_persistent": [],                   # the search as an icon (Ctrl+K still opens it)
     "navbar_end": (["version-switcher"] if BASEURL else []) + ["search-button", "theme-switcher",
                                                                "navbar-icon-links"],
@@ -170,11 +175,8 @@ html_theme_options = {
 if BASEURL:                               # one switcher.json at the root of the published site, for every version
     html_theme_options.update(switcher={"json_url": f"{BASEURL}/switcher.json", "version_match": version},
                               check_switcher=False)
-html_sidebars = {"index": [], "**": ["sidebar-nav-bs"]}
-#: The repository on GitHub: the icon of the top bar (a fork gives its own by the workflow of the documentation).
-REPOSITORY = os.environ.get("DYNA_JAX_DOCS_REPOSITORY", "https://github.com/sdurain/dynajax").rstrip("/")
-if REPOSITORY:
-    html_theme_options["icon_links"] = [{"name": "GitHub", "url": REPOSITORY, "icon": "fa-brands fa-github"}]
+html_sidebars = {"**": ["sidebar-global"]}
+html_theme_options["icon_links"] = [{"name": "GitHub", "url": REPOSITORY, "icon": "fa-brands fa-github"}]
 python_maximum_signature_line_length = 88  # one parameter per line on the API pages when the signature is long
 html_context = {"default_mode": "auto"}
 

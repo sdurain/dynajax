@@ -41,25 +41,22 @@ from dyna_jax.linalg.factorization import _factorize
 
 
 class SecondOrderState(NamedTuple):
-    """y of the second-order schemes (`GeneralizedAlpha`, `CentralDifference`): what a restart must keep, floats only.
+    """The state of the second-order schemes (`GeneralizedAlpha`, `CentralDifference`): what a restart must keep.
 
-    ``u``, ``v``, ``a`` and ``forces`` are arrays of one shape, [n] or another (a structure: [n_nodes, d]), on every
-    unknown of the system (its free and held dofs), in its units (``forces`` in those of M a). Floats only, the
-    history too: Diffrax interpolates y and differentiates it, an integer there would have no tangent (the integers of
-    a system, the candidates of a contact search, are its cache: `SecondOrderSystem.prepare`). ``history`` is any
-    pytree of floats, or None; ``counts`` float [2], the Newton steps and the steps so far (``jnp.zeros(2)`` at the
-    start).
+    Parameters
+    ----------
+    u, v, a : array [n] or of another shape
+        Displacement, velocity and acceleration of every unknown of the system, free and held.
+    forces : array, the shape of u
+        The forces without inertia at the end of the step, in the units of M a.
+    history : pytree of float arrays or None
+        What the system remembers (slips, multipliers, energies). Floats only.
+    counts : float array [2]
+        The Newton steps and the time steps so far; ``jnp.zeros(2)`` at the start.
 
-    The start at t0 from u0 and v0 (a0 from the equation; the cache None, or ``system.prepare(t0, None, u0,
-    history0, None)`` when the forces read it)::
-
-        F0 = system.forces(t0, u0, v0, history0, None)
-        y0 = SecondOrderState(u0, v0, system.inverse_mass(-F0), F0, history0, jnp.zeros(2))
-
-    A state saved at an instant of `PathSteps` (``diffrax.SaveAt(ts=ts)``: the end of a step, exact) is the ``y0`` of
-    an exact restart from that instant. The state of an analysis, `analysis.TransientState` (displacement, velocity,
-    acceleration, forces, history, counts), holds the same six fields for a structure, a reduced model or a matrix
-    model; a `SecondOrderState` is that of a system of one's own.
+    Notes
+    -----
+    See ``docs/guide/numerics.md#secondorderstate``.
     """
 
     u: jax.Array        #: displacements of the unknowns of the system (its free and held dofs)
@@ -75,13 +72,28 @@ class SecondOrderState(NamedTuple):
 
 
 class StepSolution(NamedTuple):
-    """What `SecondOrderSystem.step_solver` returns: the solution of an implicit step of `GeneralizedAlpha` at t (the
-    private theta method of the first order takes it too, ``du`` then the correction of x).
+    """The solution of an implicit step: what `SecondOrderSystem.step_solver` returns to `GeneralizedAlpha`.
 
-    ``du``, ``forces`` and ``history`` are the step's (the scheme builds y of the end of the step from them), the other
-    fields tell the scheme and Diffrax how it went: ``iterations`` its Newton steps, ``result`` its status (a solution
-    that is not finite is the step's to say: `GeneralizedAlpha` does not check it). ``cache`` and ``reach`` may be left
-    out (None).
+    Parameters
+    ----------
+    du : array, the shape of u
+        The correction of the predicted displacement; on the held dofs, the imposed motion minus the predicted one.
+    forces : array, the shape of u
+        The forces without inertia at the solution.
+    history : pytree of float arrays or None
+        The history at the end of the step.
+    iterations : int array
+        The Newton steps (1 for a linear system).
+    result : diffrax.RESULTS
+        ``successful``, or the failure of the Newton.
+    cache : pytree, optional
+        The cache left to the next step. Default None: that of ``prepare``.
+    reach : float array, optional
+        A bound carried to the end of the solve, the largest of the steps. Default None.
+
+    Notes
+    -----
+    See ``docs/guide/numerics.md#stepsolution``.
     """
 
     #: the correction of the predicted u^ (u_n+1 = advance(u^, du)); on the held dofs, imposed(t) - u^
@@ -177,71 +189,20 @@ class _FirstOrderSystem(eqx.Module):
 
 
 class SecondOrderSystem(eqx.Module):
-    """The protocol of a second-order system, M a + F(t, u, v; h) = 0, that `GeneralizedAlpha` and
-    `CentralDifference` integrate through ``diffrax.diffeqsolve`` (the system is its ``args``, the term `TERM`):
-    n unknowns, M the mass, F the forces without inertia (internal, damping, contact, a correction, minus the loads),
-    h the history (floats) of the start of the step. The units are the system's own, consistent (F in those of M a);
-    u, v, a and F are arrays of one shape (`SecondOrderState`).
+    """The protocol of a second-order system, M a + F(t, u, v; h) = 0, for `GeneralizedAlpha` and `CentralDifference`.
 
-    A subclass is an ``eqx.Module``: its arrays (matrices, parameters, a learned correction) are leaves, so that
-    ``jax.grad`` of a solve reaches them and a new instance of the same shapes compiles nothing again. A number given
-    as a Python float is static for ``diffrax.diffeqsolve`` (``eqx.filter_jit``): each new value compiles again, so
-    give the numbers that change as arrays (``jnp.asarray(0.5)``). Its other attributes are
-    ``eqx.field(static=True)``, hashable (a tuple, not a NumPy array). It implements `inertia`, `inverse_mass`,
-    `forces` and `step_solver`; the other members have defaults.
+    A subclass is an ``eqx.Module`` whose arrays are its inputs. It implements `inertia`, `inverse_mass`, `forces` and
+    `step_solver`; the other members have defaults.
 
-    **held.** An ``eqx.AbstractVar``: None, or a bool mask of the shape of u, the dofs whose motion is imposed (moving
-    supports); whether it is None is decided when the program is traced. A subclass realizes it as a class variable
-    (``held: ClassVar[None] = None``: no held dof), or as a field; a field that realizes an ``eqx.AbstractVar`` of the
-    parent is the *first* field of the subclass, so such a system is built by keywords (``System(held=mask, K=K)``: by
-    position its fields shift by one). A system with held dofs implements `imposed` (checked at its construction);
-    its `inverse_mass` is zero there and its `step_solver` puts imposed(t) - u^ in ``du`` there. A system whose
-    imposed motion is a function of time with exact derivatives (task TR4, decision
-    ``docs/decisions/2026-12-04-imposed-motion-function.md``) says so by `exact_motion` and gives them by `motion`:
-    the schemes then take its velocity and acceleration on the constrained part of the unknowns (`constrained`)
-    instead of deriving them from the imposed displacements.
+    Attributes
+    ----------
+    held : bool array, the shape of u, or None
+        The dofs whose motion is imposed. A subclass defines it as a field or as a class variable (``held:
+        ClassVar[None] = None``: no held dof).
 
-    **Who calls what.** `GeneralizedAlpha`, at each step: `prepare`, `advance`, `inertia`, `step_solver` (which calls
-    `forces` and `update` itself), `exact_motion` (then `motion` and `constrained`). `CentralDifference`: `prepare`
-    (coefficients None), `advance`, `imposed` or `motion` on the held dofs, `forces_and_damping` (`forces` by
-    default), `inverse_mass`, `update`. The start, `SecondOrderState`: `forces` and `inverse_mass`.
-
-    **Floats in y, integers in the solver state.** y, a `SecondOrderState`, holds what a restart keeps, its history
-    floats only. What a restart recomputes, the factorization of a step matrix, the candidates of a contact search
-    (integers), is the *cache*: made by `prepare`, held by the scheme in its solver state without gradient, passed to
-    `forces`, `update` and `step_solver`.
-
-    **The guard t1 > t0.** Under ``jax.vmap`` the cases whose time is done still step, masked, with t0 = t1: the
-    schemes then make the step of the last live size from the state and drop it, so the members must stay finite
-    there (they do when they are finite at the live steps).
-
-    **The adjoints.** ``diffrax.RecursiveCheckpointAdjoint`` (the default), ``ForwardMode`` and ``DirectAdjoint``;
-    ``BacksolveAdjoint`` is refused (the schemes have no adjoint equation of their own, y holds the forces of the step
-    and the history). The gradient reaches the leaves through `step_solver`: a Newton of a fixed number of steps
-    (``lax.fori_loop``) or differentiated by the implicit function theorem (``lax.custom_root``) is exact; a
-    ``lax.while_loop`` has no reverse mode.
-
-    A Duffing oscillator m a + c v + k u + k3 u^3 = cos(t) and its scalar Newton (the example of the package,
-    ``dyna_jax.integrators``, run by ``tests/test_public_protocol.py``)::
-
-        class Duffing(SecondOrderSystem):
-            m: jax.Array                    # arrays: a new value compiles nothing again
-            c: jax.Array
-            k: jax.Array
-            k3: jax.Array
-            held: ClassVar[None] = None
-
-            def inertia(self, a):
-                return self.m * a
-
-            def inverse_mass(self, r):
-                return r / self.m
-
-            def forces(self, t, u, v, history, cache):
-                return self.c * v + self.k * u + self.k3 * u**3 - jnp.cos(t)
-
-            def step_solver(self, start, t, coefficients, predicted, b, history, cache):
-                ...         # c_a m du + c_u F(t, u^ + du, v^ + (c_v / c_u) du) + b = 0, by Newton
+    Notes
+    -----
+    See ``docs/guide/numerics.md#secondordersystem``.
     """
 
     held: eqx.AbstractVar[np.ndarray | None]
@@ -258,6 +219,11 @@ class SecondOrderSystem(eqx.Module):
         ----------
         a : array [n]
             Accelerations.
+
+        Returns
+        -------
+        array [n]
+            ``M a``, in the unit of the forces.
         """
 
     @abc.abstractmethod
@@ -268,6 +234,11 @@ class SecondOrderSystem(eqx.Module):
         ----------
         r : array [n]
             A residual. Used for the accelerations of central differences and of the start.
+
+        Returns
+        -------
+        array [n]
+            ``M^-1 r``: accelerations, 0 on the held dofs.
         """
 
     def imposed(self, t: float) -> jax.Array:
@@ -277,13 +248,24 @@ class SecondOrderSystem(eqx.Module):
         ----------
         t : float
             Time.
+
+        Returns
+        -------
+        array [n]
+            The imposed displacements at ``t``.
         """
         raise NotImplementedError(f"{type(self).__name__} holds no dof: imposed(t) has no meaning")
 
     def exact_motion(self) -> bool:
         """Return whether the imposed motion is a function of time with exact velocity and acceleration (`motion`).
 
-        A Python bool. False by default: the schemes derive them from the imposed displacements. """
+        A Python bool. False by default: the schemes derive them from the imposed displacements.
+
+        Returns
+        -------
+        bool
+            True: `motion` gives the velocity and the acceleration.
+        """
         return False
 
     def motion(self, t: float) -> tuple:
@@ -295,6 +277,11 @@ class SecondOrderSystem(eqx.Module):
         ----------
         t : float
             Time.
+
+        Returns
+        -------
+        tuple of array
+            ``(u, v, a)`` at ``t``, [n] each.
         """
         raise NotImplementedError(f"{type(self).__name__} has no exact imposed motion")
 
@@ -305,6 +292,11 @@ class SecondOrderSystem(eqx.Module):
         ----------
         x : array [n]
             A vector on the dofs: its held dofs, and those of the slaves of linear relations.
+
+        Returns
+        -------
+        array [n]
+            ``x`` on the constrained dofs, 0 on the others.
         """
         return jnp.where(self.held, x, 0.0)
 
@@ -322,6 +314,11 @@ class SecondOrderSystem(eqx.Module):
             The history at the start of the step (None in the first-order form).
         cache : object
             The cache of `prepare`.
+
+        Returns
+        -------
+        array [n]
+            Internal, damping and contact forces minus the loads, in the unit of ``M a``.
         """
 
     def forces_and_damping(self, t: float, u: jax.Array, v: jax.Array, history: object, cache: object) -> tuple:
@@ -356,6 +353,11 @@ class SecondOrderSystem(eqx.Module):
             The history of the start.
         cache : object
             The cache of `prepare`.
+
+        Returns
+        -------
+        object
+            A pytree of floats of the structure of ``history``.
         """
         return history
 
@@ -399,6 +401,11 @@ class SecondOrderSystem(eqx.Module):
             The unknowns.
         du : array [n]
             The increment.
+
+        Returns
+        -------
+        array [n]
+            The unknowns after the increment.
         """
         return u + du
 
@@ -420,9 +427,15 @@ class SecondOrderSystem(eqx.Module):
         cache : object
             The previous cache; None for one from scratch.
 
+        Returns
+        -------
+        object
+            The cache given to `forces`, `update` and `step_solver`, or None.
+
         Notes
         -----
-        A system decides what to recompute by ``lax.cond`` on ``equinox.internal.unvmap_any``. """
+        A system decides what to recompute by ``lax.cond`` on ``equinox.internal.unvmap_any``.
+        """
         return None
 
 

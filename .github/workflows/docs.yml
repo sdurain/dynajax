@@ -1,4 +1,4 @@
-# The documentation site of DynaJAX: on every push and pull request, the examples of the site and the guide are tested and the site is built with every warning an error;
+# The documentation site of DynaJAX: on every push and pull request, the code of its pages is tested and the site is built with every warning an error;
 # from main (version "dev") and from the tags v* (their version), the site is published to the branch gh-pages, one
 # folder per version, with one switcher.json at its root. GitHub Pages
 # serves that branch (Settings, Pages). In the public repository only (tools/release/export.py).
@@ -35,8 +35,8 @@ jobs:
         uses: pyvista/setup-headless-display-action@v3
       - name: Install dyna_jax with the extras of the documentation and of the tests
         run: python -m pip install -e ".[docs,dev,meshio]"
-      - name: Test the examples of the site and the guide
-        run: python -m pytest tests/test_docs_site.py tests/test_getting_started.py -q -n 4
+      - name: Test the code of the pages of the site
+        run: python -m pytest tests/test_docs_site.py -q -n 4
       - name: Version
         id: version
         run: |

@@ -743,7 +743,7 @@ def test_z_goes_to_superlu_where_pardiso_is_the_default_of_the_cpu(monkeypatch, 
     C = RAYLEIGH["mass"] * M.values + RAYLEIGH["stiffness"] * K.values
     Z = K.with_values(K.values - w**2 * M.values + 1j * w * C).to_scipy().tocsc()
     expected = spla.spsolve(Z, tip_force(structure))
-    for variable in (None, "pardiso"):
+    for variable in (None, "pardiso") if "pardiso" in dj.linalg.backend_names() else (None,):
         if variable is not None:
             monkeypatch.setenv("DYNA_JAX_SOLVER", variable)
         caplog.clear()

@@ -277,14 +277,11 @@ CASES = [
          _bracket),
     Case("abaqus-ex3-force-displacement", "force-displacement curves simulated by Abaqus (EX3, 72 specimens)",
          "cross-code", {"initial_slope": Reference(0.0, "kN/mm", "Abaqus-EX3")}, pending=(
-             "dyna_jax has no rigid bolt: Setup.rigid takes shape plane or sphere only, and the R3D4 facets of the "
-             "deck "
-             "are refused (read_deck(..., skip_elements={'R3D4'})); no task of the index adds a rigid master of facets "
-             "or shape='cylinder' (STATUT of T13.2 asks it). Then, for the whole curve, the plasticity of the "
-             "hardening table of 02_Material and large transformations (nlgeom=YES), both not in dyna_jax 1.0; the "
-             "slope of "
-             "the start (u < 0.05 mm, elastic) needs the bolt alone. The simulated force is not zero at u = 0 "
-             "(1.65 kN for SB_10_15 in S355J2N): to understand first (a contact closing at the first increment?). "
+             "the elastic slope of one specimen is compared by tests/test_contact_3d.py::"
+             "test_ex3_the_bolt_of_a_bearing_specimen_against_abaqus (the bolt a rigid cylinder). The whole curve "
+             "needs the plasticity of the hardening table of 02_Material and large transformations (nlgeom=YES), both "
+             "not in dyna_jax 1.0. The simulated force is not zero at u = 0 (1.65 kN for SB_10_15 in S355J2N): to "
+             "understand first (a contact closing at the first increment?). "
              "The kinematic coupling of S_TOP on RP-1 is a displacement of the nodes of TOP: Setup.displacement "
              "is enough.")),
     Case("hytwin-box", "console 6x2x3 in hex8, tet4, hex20, tet10 against hytwin_solver: K, M, frequencies, deflection",

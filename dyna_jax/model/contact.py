@@ -511,56 +511,40 @@ _PER_PAIR = {"gap": 0, "pressure": 0, "traction": 1, "slip": 1, "status": 0, "no
 
 
 class ContactState(NamedTuple):
-    """The contact of a displacement field: `Structure.contact_state`, ``StaticResult.contact`` and
-    ``TransientResult.contact`` (the same fields for a structure and a reduced model, but ``force``).
+    """The contacts of a displacement field: `Structure.contact_state`, ``StaticResult.contact``,
+    ``TransientResult.contact``.
 
-    The fields per pair [n_pairs, ...] hold the pairs of the contacts in their order of declaration:
-    ``state[name]`` is the state of the pairs of the contact ``name`` alone (``state["rub"].normal.sum()`` its normal
-    force; below), ``Structure.contact_pairs(name)`` the slice of its pairs, ``Structure.contact_nodes`` the slave node
-    of each pair.
+    The arrays per pair hold the pairs of every contact in their order of declaration: ``state["rub"]`` is the state of
+    the pairs of the contact ``"rub"`` alone.
 
-    gap : [n_pairs], the normal gap of each pair (negative: penetration). On a slave surface of a solid
-        that is quadratic (tri6, quad8) or faces a quadratic master, the mean of the gap field over its facets,
-        weighted by the positive basis (see the module)
-    pressure : [n_pairs], kappa <-g> (zero where the pair is open); with the multipliers L of method ``"augmented"``,
-        <L - k g> / w (w = k / kappa the weight of the pair), the gap then about zero where it is closed; on the
-        quadratic facets of a solid, the value at the slave node of the pressure field whose coefficients in the
-        positive basis are those of the pairs (at a middle node, a share of those of the corners of its edge: see the
-        module)
-    force : [n_nodes, d], the contact forces on the nodes, -grad E_c without friction, (dg/du)^T N + (de/du)^T t
-        with it (slave and master nodes; their sum is zero for a deformable master; with a rigid master, minus the
-        force on the rigid); a reduced model gives them at its kept nodes [n_kept, d] (``reduced.nodes``), the pairs
-        of ``normal`` and ``tangential`` being the same as those of the structure
-    energy : scalar, E_c: the elastic energy of the springs of the pairs, N^2 / (2 k) per pair, plus |t|^2 / (2 k)
-        with friction (the work dissipated by sliding is not in it); N and t those of the law with the multipliers of
-        method ``"augmented"``
-    traction : [n_pairs, d], the tangential traction of each pair, t / w (w its weight: the pressure is N / w), on
-        the slave (opposed to its elastic slip); zero without friction; on the quadratic facets of a solid the field at
-        the slave node, as the pressure
-    slip : [n_pairs, d], the plastic slip of each pair at the end of the increment (the state of the friction: the
-        tangential motion of the slave relative to the master where it last slid); without friction its tangential
-        motion. Relative to the matter of a rigid master moved by its values (its point, its angle), in the global axes
-        and along the master at its current orientation
-    status : [n_pairs] int32, the index of the status of each pair in `STATUSES`: `OPEN` (0), `STUCK` (1) or
-        `SLIDING` (2) (a closed pair without friction slides); with the multipliers of method ``"augmented"``, closed
-        where its normal force is positive. Counted by ``np.bincount(status, minlength=3)``. Observed in a transient
-        analysis (``observe=``), an integer keeps its dtype with ``throw=True`` (the default); with ``throw=False`` it
-        comes back as floats, NaN at the instants that a failed case did not reach
-        (``np.asarray(x).astype(int)`` where the case succeeded: `analysis.transient_analysis`)
-    normal : [n_pairs], the normal force of each pair, in force units (N): N = k <-g> = w pressure on the linear
-        facets (w the weight of the pair), positive in compression, zero where the pair is open; the multiplier of the
-        pair at the solution of method ``"lagrange"``, <L - k g> with those of method ``"augmented"``. The force of the
-        pair on its slave along the normal of the master, whose sum over the pairs of a contact,
-        ``normal[structure.contact_pairs(name)].sum()``, is its normal force (the normal component of the sum of
-        ``force`` over its slave nodes on a plane master). On the quadratic facets of a solid, the force of the pair in
-        the positive basis (not the field at its node, as the pressure: a middle node takes a share of the force of
-        its corners), its sum still the normal force; in large sliding, the share of the pair facing the master. The
-        same for a structure and its reduced model; differentiable
-    tangential : [n_pairs, d], the tangential force of each pair on its slave, t (opposed to its elastic slip; the
-        traction times the weight on the linear facets), zero without friction and where the pair is open; its sum
-        over the pairs of a contact the friction force on the slave
-    contacts : static (no leaf: hashed by ``jax.jit``, not mapped by ``jax.vmap``), the names of the contacts and the
-        slices of their pairs, what ``state[name]`` reads (task TR1, decision ``2026-12-04-one-transient.md``)
+    Attributes
+    ----------
+    gap : array [n_pairs]
+        The normal gap, a length (negative: penetration).
+    pressure : array [n_pairs]
+        The contact pressure, zero where the pair is open.
+    force : array [n_nodes, d]
+        The contact forces on the slave and master nodes. Of a reduced model, at its kept nodes [n_kept, d].
+    energy : scalar array
+        The elastic energy of the springs of the pairs, without the work dissipated by sliding.
+    traction : array [n_pairs, d]
+        The tangential traction on the slave, a force per area. Zero without friction.
+    slip : array [n_pairs, d]
+        The slip of each pair relative to the master, a length: the plastic slip with friction, the tangential motion
+        without.
+    status : int32 array [n_pairs]
+        `OPEN` (0), `STUCK` (1) or `SLIDING` (2), the index in `STATUSES`. A closed pair without friction slides.
+    normal : array [n_pairs]
+        The normal force of each pair, positive in compression, zero where it is open.
+    tangential : array [n_pairs, d]
+        The tangential force of each pair on its slave node. Zero without friction and where the pair is open.
+    contacts : static data
+        The names of the contacts and the slices of their pairs, what ``state[name]`` reads.
+
+    Notes
+    -----
+    ``state["rub"].normal.sum()`` is the normal force of a contact. Quadratic facets, methods with multipliers and
+    moving masters: ``docs/guide/model.md#contactstate``.
     """
 
     gap: jax.Array

@@ -108,8 +108,17 @@ def _host_solve(trans: str, handles, rhs):
 # ----------------------------------------------------------------------------------------- JAX side
 @register_pytree_node_class
 class Factorization:
-    """A sparse matrix and the handle of its factors in the store, made by the backend named ``backend`` (static
-    data of the pytree: the solves take its way, the host's or the device's)."""
+    """A factorized sparse matrix: what `factorize` returns and `solve` takes.
+
+    Parameters
+    ----------
+    matrix : SparseMatrix
+        The matrix.
+    handle : int array
+        The handle of its factors in the store (`STORE`).
+    backend : str, default "superlu"
+        The name of the backend that made them (static).
+    """
 
     def __init__(self, matrix: SparseMatrix, handle, backend: str = "superlu"):
         self.matrix = matrix

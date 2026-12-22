@@ -88,7 +88,9 @@ def load(path: str | os.PathLike) -> Results:
 
     Returns
     -------
-    Results """
+    Results
+        The design, the outputs and the gradients, as `run` returned them.
+    """
     path = Path(path)
     if path.is_dir():
         return _storage.open_folder(path)

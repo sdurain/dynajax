@@ -1,6 +1,8 @@
 <!-- Written by tools/site/examples.py from examples/usecase/CEA_temporal_comparaison.ipynb (run 2333a01e7f25be58): edit the notebook. -->
 # Squeal of a pin-on-disc: complex eigenvalues against a reduced transient analysis
 
+{repo}`Notebook on GitHub <examples/usecase/CEA_temporal_comparaison.ipynb>` · {download}`Download it <../../../examples/usecase/CEA_temporal_comparaison.ipynb>` · {repo}`pin_disc.msh <examples/geom_usecase/pin_disc.msh>`
+
 A laboratory bench that squeals: a cast-iron disc turning at 200 rpm, an aluminium blade
 pressed at both ends, a steel mass and an orthotropic friction pad, with the measured
 topography of the contact interface as an initial gap. The mesh is
@@ -14,8 +16,6 @@ Two ways to predict the squeal are compared on the same model:
    itself. The full model is too large for it: a reduced model is integrated, on the GPU.
 
 If both are right, the transient must grow at the frequency and at the rate of the CEA.
-
-Download the notebook: {download}`examples/usecase/CEA_temporal_comparaison.ipynb <../../../examples/usecase/CEA_temporal_comparaison.ipynb>`.
 
 ```{code-block} python
 
@@ -315,7 +315,8 @@ it is run long enough.
 
 ## See also
 
-* {doc}`/howto/brake_squeal`
-* {doc}`/howto/run_on_a_gpu`
+* {doc}`/analyses/complex_modes`
+* {doc}`/analyses/transient`
+* {doc}`/solvers/devices`
 * {doc}`/theory/contact`
 * {doc}`/theory/time_integration`

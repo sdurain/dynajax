@@ -188,7 +188,13 @@ class Select:
         """Return a JSON-ready form of the selection.
 
         A selection of a reduced model adds ``"rows"`` and ``"kept"``; one of a structure keeps node numbers and the
-        check of the bounds only. """
+        check of the bounds only.
+
+        Returns
+        -------
+        dict
+            ``select`` (the name), ``nodes``, ``components`` and ``reduce``, as strings, numbers and lists.
+        """
         mapping = {"select": self.name, "nodes": None if self.nodes is None else self.nodes.tolist(),
                    "components": list(self.components) if isinstance(self.components, tuple)
                    else self.components, "reduce": self.reduce}
@@ -204,6 +210,11 @@ class Select:
         ----------
         mapping : dict
             Nodes come back as numbers (no structure); the rows of a reduced model are checked against its kept nodes.
+
+        Returns
+        -------
+        Select
+            The same choice, its nodes as numbers.
         """
         select = cls(mapping["select"], mapping.get("nodes"), mapping.get("components"), mapping.get("reduce"))
         if mapping.get("rows") is not None:

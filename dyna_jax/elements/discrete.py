@@ -59,10 +59,28 @@ def _stiffness(x_e, axial=None, components=None):
 
 
 def spring_matrix(x_e, axial=None, components=None, rotations=None):
-    """The element matrix of a spring [m d, m d], node-major: [[K_s, -K_s], [-K_s, K_s]] for two nodes ``x_e`` [2, d]
-    (`_stiffness`), K_s alone for a spring to the ground, ``x_e`` [1, d] (``axial`` is then refused by `Setup`: no
-    direction). ``rotations`` [3] (task T04.3): the rotational stiffnesses about the global axes, a model with
-    rotations: the matrix is then of 6 dofs per node, K_s = diag(K_translation, k_rx, k_ry, k_rz)."""
+    """Return the stiffness matrix of a spring, between two nodes or to the ground.
+
+    Parameters
+    ----------
+    x_e : array [m, d]
+        The coordinates of its nodes, m = 2, or 1 to the ground.
+    axial : float, optional
+        The stiffness along the line of the two nodes (force per length).
+    components : array [d], optional
+        The stiffnesses along the global axes (force per length).
+    rotations : array [3], optional
+        The stiffnesses about the global axes (moment per radian), in a model with rotations.
+
+    Returns
+    -------
+    array [m d, m d]
+        Node by node; 6 dofs per node with ``rotations``.
+
+    Notes
+    -----
+    See ``docs/guide/elements.md#discretespring_matrix``.
+    """
     K = _stiffness(x_e if x_e.shape[0] == 2 else jnp.zeros((2, x_e.shape[-1]), x_e.dtype), axial, components)
     if rotations is not None:
         K = jax.scipy.linalg.block_diag(K, jnp.diag(rotations))
@@ -72,8 +90,27 @@ def spring_matrix(x_e, axial=None, components=None, rotations=None):
 
 
 def point_mass_matrix(mass, dim: int, inertia=None):
-    """The matrix of a point mass [d, d]: m I (the same on every translation of its node); with ``inertia`` [3] (a
-    model with rotations, task T04.3) [d + 3, d + 3], diag(m I, I_x, I_y, I_z)."""
+    """Return the matrix of a point mass.
+
+    Parameters
+    ----------
+    mass : float
+        The mass.
+    dim : int
+        The number of translations, 2 or 3.
+    inertia : array [3], optional
+        The moments of inertia about the global axes, in a model with rotations.
+
+    Returns
+    -------
+    array [d, d]
+        Diagonal; [d + 3, d + 3] with ``inertia``.
+
+    Notes
+    -----
+    The matrix of a point mass [d, d]: m I (the same on every translation of its node); with ``inertia`` [3] (a
+    model with rotations, task T04.3) [d + 3, d + 3], diag(m I, I_x, I_y, I_z).
+    """
     M = mass * jnp.eye(dim)
     if inertia is not None:
         M = jax.scipy.linalg.block_diag(M, jnp.diag(inertia))

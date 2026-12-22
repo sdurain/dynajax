@@ -308,69 +308,37 @@ def log(level: str = "normal", file: str | PathLike | None = None, *, console: b
         stream: TextIO | None = None, every: int | None = None, show=None) -> None:
     """Show the messages of dyna_jax, one short block per step of a computation.
 
-    Sets the logger ``dyna_jax`` only: the messages of JAX, of XLA and of the other libraries stay as they are, and the
-    root logger is left alone (so ``logging.basicConfig`` is not needed, and does not wake JAX up). Without a call, the
-    library writes nothing. A second call replaces the first (its ``every`` too).
+    Without a call, the library writes nothing. A second call replaces the first. Only the logger ``dyna_jax`` is set:
+    those of JAX, of the other libraries and of the program stay as they are.
 
     Parameters
     ----------
-    level : ``"quiet"`` (the warnings and the errors alone), ``"normal"`` (the default: the journal, a line per
-        step of a computation: the file read, the model, the contact, the analysis, its table while it runs, its
-        end; lines of at most `WIDTH` columns), ``"detailed"`` (also the details: the solvers in full, the sparse
-        factorizations and their cost, the cuDSS library, the backward errors of the modes, the stiffnesses of the
-        pairs, the cards of a file that are not read), or ``"off"``: the state before the first call (nothing
-        written, the logger as it was).
-    file : a path: the same lines are also written there (appended, UTF-8).
-    console : ``False`` writes no line to ``stream``, for ``file`` alone (refused without ``file``: nothing would show).
-    stream : where the lines go, ``sys.stderr`` by default (looked up at each call).
-    every : an integer N >= 1: while a static analysis (its increments) or a transient
-        analysis (its time steps: generalized-alpha, central differences) runs, one line every N of them, the first,
-        then the (1 + N)-th, the (1 + 2N)-th..., numbered from 1 in each analysis (a static of one increment: one
-        line). A step that fails is always written, with its last residuals, at WARNING. Under ``jax.vmap``, one
-        line per case, ``case i of n``; under ``jax.grad`` the lines of the forward pass alone (none again in the
-        reverse one). Needs ``"normal"`` or ``"detailed"``. None (the default): the journal of ``"normal"`` and
-        ``"detailed"`` (task MD7), a table while an analysis runs: in statics a row per Newton iteration (the
-        predictor the first; a row per increment for the multipliers of ``"lagrange"`` and ``"augmented"``, large
-        strains and a reduced model), its residual, its correction max|du| / max|u|, the statuses of
-        the pairs and the time elapsed; in a transient a row where the time crosses each hundredth of its span (about
-        100 rows, the first step too), its t, its step, its Newton iterations, the time elapsed and left; under
-        ``jax.vmap`` one row for the batch, the case of the largest residual (the latest in time). Its warnings, once
-        per cause and per analysis: a residual that grows over two iterations after the whole steps of the damped
-        Newton, an increment near ``max_steps``, an increment or a step that does not converge
-        (its last residual). With ``"quiet"`` or without a call, nothing of it is compiled. The journal follows the
-        rule of `logging`: it is on where the level of the logger ``dyna_jax.analysis.steps`` lets its INFO through
-        (``isEnabledFor(logging.INFO)``, that of ``dyna_jax`` inherited), whatever the handlers that would write it:
-        the level decides, not the handler (a logger at INFO with no handler of its own compiles the rows too).
-    show : what the lines show, one or several of ``"iterations"`` (the Newton steps; in statics with a contact of
-        method ``"augmented"``, also the updates of its multipliers), ``"residual"`` (the largest force out of balance
-        on the free dofs, in force units: of the equilibrium of the increment, of the equation of the step of
-        generalized-alpha; none in central differences, which solve nothing), ``"contact"`` (the largest
-        penetration, ``max(0, -gap)``, and the pairs open, stuck and sliding of every contact, those of
-        ``ContactState``), ``"energy"`` (statics: the strain energy, and the energy of the contact springs;
-        transient: the kinetic, strain, contact and numerical energies of ``TransientResult.energy``). By default
-        all but ``"energy"``; a column that an analysis has not (the contact of a structure without one) is left
-        out. The columns are aligned, in the order of `SHOWN`.
+    level : {"quiet", "normal", "detailed", "off"}, default "normal"
+        ``"quiet"``: the warnings and the errors. ``"normal"``: also the file read, the model, the contact, the analysis
+        and its iterations. ``"detailed"``: also the factorizations and their cost, the backward errors of the modes,
+        the cards of a file that are not read. ``"off"``: the state before the first call.
+    file : str or Path, optional
+        A file where the same lines are added (UTF-8). Default None: none.
+    console : bool, default True
+        False writes no line to ``stream``; it needs ``file``.
+    stream : file object, optional
+        Where the lines go. Default None: ``sys.stderr``.
+    every : int, optional
+        N >= 1: one line every N increments of a static analysis or N time steps of a transient one. Default None: a
+        table of the Newton iterations in statics, about 100 rows over a transient.
+    show : str or list of str, optional
+        The columns of the lines of ``every``, among ``"iterations"``, ``"residual"`` (the largest force out of
+        balance), ``"contact"`` (the penetration, the pairs open, stuck and sliding) and ``"energy"``. Default None: all
+        but ``"energy"``.
 
-    The lines of dyna_jax do not go on to the handlers of the root logger while this is on (they would be written
-    twice). A handler put on ``dyna_jax`` itself (``the app``) is left as it is and receives the records of the
-    level chosen here; each line of ``every`` is a record of the logger ``dyna_jax.analysis.steps``, its values in
-    full precision in ``record.monitored`` (a dict).
+    Notes
+    -----
+    ``every`` and ``show`` are read when an analysis is traced: call ``log`` before tracing a function of yours under
+    ``jax.jit``. The table, the batches and the cost of a line: ``docs/guide/numerics.md#log``.
 
-    ``logging.basicConfig(level=logging.INFO)`` (or a handler of the application at INFO) shows the same records,
-    the journal's rows included, in its own format; at DEBUG, the details.
-
-    **When it is read.** ``every`` and ``show`` are read when an analysis is traced: a call of `static_analysis` or
-    `transient_analysis` from Python compiles again after a change of them (they are static arguments of its
-    compiled parts), but a function of yours under ``jax.jit`` keeps what it was traced with: call ``log`` before
-    tracing it, or trace it again: a new function under ``jax.jit`` (a new ``lambda`` or ``def``), or
-    ``jax.clear_caches()``; a new ``jax.jit`` of the same function takes its trace from the cache of JAX, and writes
-    no line. Each line costs one round trip to the host (about 0.5 ms on a loaded CPU, 0.35 ms from the GPU, whatever
-    it shows) and its columns (on a reduced model, products by its dense matrices); the steps not written cost nothing
-    on the CPU (a ``lax.cond`` on the step), about 0.03 ms each in a transient on the GPU: take N so that N steps take
-    much longer than a line (decision ``2026-12-15-solver-monitoring``, its figures).
-
-        dj.log("normal", every=10, show=["residual", "contact"])   # a line every 10 increments or steps
-        result = dj.analysis.static_analysis(structure, None, {"press.y": -1e6 * t})
+    Examples
+    --------
+    >>> dj.log("normal", every=10, show=["residual", "contact"])
     """
     if not isinstance(level, str) or level not in (*LEVELS, "off"):
         raise ValueError(f"log: level must be one of 'quiet', 'normal', 'detailed' or 'off', got {level!r}")

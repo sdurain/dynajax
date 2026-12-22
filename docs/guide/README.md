@@ -16,7 +16,8 @@ reasons, the cases and the measures.
 | [exchange.md](exchange.md) | `read_deck`, `write_deck`, `write_scene` |
 | [doe.md](doe.md) | `doe.run`, `doe.lhs` |
 | [reduction.md](reduction.md) | `reduce`, `static_basis`, `concatenate_basis`, `ReducedModel.rows` |
-| [numerics.md](numerics.md) | `linalg.factorize`, `reference_element`, the solver protocol of `integrators` |
+| [elements.md](elements.md) | the functions of one cell, in the modules of `elements`: `solid`, `shell`, `beam`, `discrete`, `materials`, `contact`, `surface` |
+| [numerics.md](numerics.md) | `linalg.factorize`, `Pardiso`, `SuperLU`, `reference_element`, the schemes and the solver protocol of `integrators`, `log` |
 | [short-docstrings.md](short-docstrings.md) | the former text of 15 short docstrings that lost a detail: `Mesh.with_sets`, `ProductTree` (`from_deck`, `without`, `cells`), `linalg` (`get_backend`, `register_backend`, `SparsePattern.from_coordinates`), `DofMap` (`build`, `dimension`), `Assembler.build`, `integrators` (`init`, `prepare`), `read_scene`, `Structure.contact_pairs` |
 
 A page title `## name` gives the anchor that the docstrings link: `docs/guide/setup.md#setupcontact`.

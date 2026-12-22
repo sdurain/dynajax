@@ -35,10 +35,8 @@ round-off.
 ## Per analysis
 
 The tests named below state their tolerance and their measured figure in their docstrings; "tolerance / measured"
-quotes them. "(slow)" marks a test that only `tools/check.sh --full` runs. The figures were measured on the CPU of
-the reference workstation when each test was written, between 14/11 and 15/12/2026 (the inventory of 15/12/2026 counted 291 test
-functions that call a derivative transformation; 236 of them remain since the nonlinear mechanics was archived, on
-16/12/2026).
+quotes them. "(slow)" marks a test that only `tools/check.sh --full` runs. The figures were measured on
+the CPU of one workstation when each test was written, in November and December 2026.
 
 | Analysis | Derivative rule | Tests | Tolerance / measured |
 |---|---|---|---|

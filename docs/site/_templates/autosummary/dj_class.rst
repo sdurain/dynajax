@@ -7,5 +7,5 @@
    :show-inheritance:
 
 .. minigallery:: {{ module }}.{{ objname }}
-   :add-heading: Examples using ``{{ objname }}``
+   :add-heading: Checks using ``{{ objname }}``
    :heading-level: -

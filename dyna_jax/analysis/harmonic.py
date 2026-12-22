@@ -105,14 +105,24 @@ DENSE_BYTES = 2**30
 # ------------------------------------------------------------------------------------------------ the settings
 @dataclass(frozen=True)
 class HarmonicSettings:
-    """The settings of `harmonic_analysis`, checked and normalised: what `harmonic_settings` returns, and what
-    ``harmonic_analysis(..., settings=)`` takes (`harmonic_analysis` checks them again).
+    """The settings of `harmonic_analysis`, checked: what `harmonic_settings` returns and ``settings=`` takes.
 
-    Fields (``dataclasses.asdict(settings)`` gives them by name, JSON-ready: ``harmonic_settings(**mapping)`` builds
-    them again): ``method``, ``solver``, ``backend``, ``mass``, ``chunk``, ``modes``, ``residual``, ``modal``, as
-    Python values (None where the default applies; with ``method="modal"`` ``residual`` is a bool and ``modal`` the
-    settings of the modes from `modal_settings`, ``asdict`` unfolds it into the dict of its fields). Frozen and
-    compared by value."""
+    Frozen and compared by value. ``dataclasses.asdict(settings)`` gives the fields by name, JSON-ready:
+    ``harmonic_settings(**mapping)`` builds them again.
+
+    Attributes
+    ----------
+    method, solver : str
+        As given to `harmonic_settings`, which describes each keyword.
+    backend, mass : str or None
+        None: the default applies.
+    chunk, modes : int or None
+        None: the default applies.
+    residual : bool or None
+        A bool with ``method="modal"``, None otherwise.
+    modal : ModalSettings or None
+        The settings of the modes with ``method="modal"``; ``asdict`` unfolds them into the dict of their fields.
+    """
 
     method: str
     solver: str
@@ -232,21 +242,33 @@ jax.tree_util.register_pytree_node(_Names, lambda names: ((), tuple(names)), lam
 
 
 class HarmonicResult(NamedTuple):
-    """The steady response of a structure at the frequencies of the path (``path["frequency"]``, [n_f]); under
-    ``jax.vmap`` every field with a leading axis of cases. The fields are complex amplitudes: the motion of a dof is
-    Re(u e^{i omega t}) = |u| cos(omega t + angle(u)).
+    """The steady response of a structure at the frequencies of a path: what `harmonic_analysis` returns.
 
-    frequency : [n_f], the frequencies (Hz)
-    displacement : [n_f, (n_in,) n_nodes, d] complex, u: the free dofs solved, the held ones their imposed value
-        (complex: amplitude and phase); None with ``observe``
-    velocity, acceleration : the same shape, i omega u and -omega^2 u; None with ``observe``
-    reactions : the same shape, the forces of the supports on the prescribed dofs, [Z(omega) u]_p - f_p, and on the
-        nodes held in a frame (``Setup.frame``), in global components (zero elsewhere); None with ``observe``
-    observed : ``{name: [n_f, (n_in,) ...]}``, the choices of ``observe`` at each frequency (and input); None without
-    inputs : the names of the inputs given (``inputs=``), () without: the axis n_in of the fields exists only with
-        them, in their order (a tuple, static under ``jax.vmap`` and ``jax.jit``)
-    values : the named values given (checked, float64), {} when none
-    path : the path given (checked, float64), ``"frequency"`` included
+    The fields are complex amplitudes: the motion of a dof is Re(u e^{i omega t}) = |u| cos(omega t + angle(u)). Under
+    ``jax.vmap`` every array has a leading axis of cases.
+
+    Attributes
+    ----------
+    frequency : array [n_f]
+        The frequencies, ``path["frequency"]`` (Hz).
+    displacement : complex array [n_f, (n_in,) n_nodes, d] or None
+        u: the free dofs solved, the held ones their imposed value (amplitude and phase). None with ``observe``.
+    velocity : complex array, the shape of ``displacement``, or None
+        i omega u. None with ``observe``.
+    acceleration : complex array, the shape of ``displacement``, or None
+        -omega^2 u. None with ``observe``.
+    reactions : complex array, the shape of ``displacement``, or None
+        The forces of the supports on the prescribed dofs, [Z(omega) u]_p - f_p, and on the nodes held in a frame
+        (``Setup.frame``), in global components; zero elsewhere. None with ``observe``.
+    observed : dict or None
+        ``{name: array [n_f, (n_in,) ...]}``, the choices of ``observe`` at each frequency (and input). None without.
+    inputs : tuple of str
+        The names of the inputs given (``inputs=``), () without: the axis n_in of the fields exists only with them, in
+        their order. Static under ``jax.vmap`` and ``jax.jit``.
+    values : dict
+        The named values given (checked, float64), {} when none.
+    path : dict
+        The path given (checked, float64), ``"frequency"`` included.
     """
 
     frequency: jax.Array

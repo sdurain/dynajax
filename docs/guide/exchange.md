@@ -116,3 +116,105 @@ Path of the file, written whole or not at all (a temporary file in the same fold
 
 The ranges and the maximum norms of each field (overall, per component, per step) go into the JSON document
 of ``/dyna_jax``; the module docstring describes the file.
+
+## DeckData
+
+The mesh read from a finite-element model file, in neutral form (see the module
+conventions).
+
+``node_ids`` and ``coords`` are passed by position; the other fields by name.
+
+Specific fields: ``instances`` (``{name: {"part": str, "node_offset": int,
+"element_offset": int}}``, plus, if the file gives them, ``"translation"``: 3 numbers
+(x, y, z), and ``"rotation"``: 7 numbers (xa, ya, za, xb, yb, zb, angle): axis from a to
+b, angle in degrees (right hand), the data lines of the Abaqus ``*Instance``, which applies
+the translation then the rotation; the reader stores the nodes and elements of the instance
+in ``node_sets`` and ``element_sets`` under the instance name),
+``frames`` (``{name: {"origin": (x, y, z), "axes": array [3, 3]}}``, rows = axes:
+rectangular coordinate systems only; a cylindrical or spherical coordinate system (CORD2C,
+CORD2S, cylindrical ``*TRANSFORM``...) goes to ``unsupported``),
+``node_frames`` (``{coordinate system name: ids of the nodes whose DOFs are expressed in
+it}``; the names: ``CORD2R_<CID>`` in Nastran, ``<set>_FRAME`` in Abaqus, ``ROTATED_<k>`` in
+Ansys, one per distinct orientation), ``assemblies`` (``{name: [member names]}``: the product structure the file
+declares, root included (Abaqus ``*Assembly`` and its instances, HyperMesh components,
+Ansys CMGRP groups); a member is an instance, an element set or another assembly, never a
+node set (the reader removes it and reports it); an assembly name differs from those of
+the instances and of the element sets).
+
+**From a frame read to** ``Setup.frame``: the supports and the loads of these nodes have their
+components along the axes of the frame, which the file gives and dyna_jax does not declare. One
+frame, on the nodes of a set that has it (in a planar model, its first two rows and columns)::
+
+    setup.frame("ramp", axes=deck.frames["RAMP_FRAME"]["axes"])
+    setup.displacement("slide", nodes="RAMP", z=0.0, frame="ramp")
+
+Or all of them in one frame, with one set of axes per node (the global ones elsewhere), when each
+node has its own, such as the rotated nodes of an Ansys cylinder::
+
+    axes = np.tile(np.eye(3), (mesh.n_nodes, 1, 1))              # mesh = Mesh.from_deck(deck)
+    for name, ids in deck.node_frames.items():
+        axes[np.isin(mesh.node_ids, ids)] = deck.frames[name]["axes"]
+    setup.frame("nodal", axes=axes)
+
+``surfaces`` (``{name: faces}``, int array [n, 2]: the element id and its face, ``-1`` the positive face
+and ``-2`` the negative one, as in the module conventions): the named surfaces of the file, and the faces
+of its contacts. ``units`` (``length``, ``mass``, ``time``, ``force``, ``temperature``: the units the file
+gives, a missing key unknown; no value converted).
+
+``element_sets`` (``{name: element ids}``): the named sets of the file, and the groups by
+element attribute, under names ``<ATTRIBUTE>_<n>``: ``MAT_<n>``, ``REAL_<n>``,
+``TYPE_<n>``, ``SECNUM_<n>`` (Ansys MAT, REAL, TYPE, SECNUM), ``PID_<n>`` (Nastran PID;
+UNV 2412 property table), ``MAT_<n>`` also for the UNV 2412 material table.
+``ElementBlock.property`` names one of them.
+
+``materials`` (``{name: {"card": str, "constants": {label: value}, "element_sets": [names],
+"location": "file:line"}}``): the constants of the material cards, as data in the convention
+of the file, never declared in the model (the materials are declared with
+``dyna_jax.model.Setup.material``; copy them from here). ``name``: ``MAT_<n>`` for an Ansys
+material number (the name of its element set) and a Nastran MID, the name of an Abaqus
+``*MATERIAL``. ``card``: the card that gives it (``"MP"`` or ``"MPDATA"``, ``"MAT1"``,
+``"MATERIAL"``). ``constants``: an Ansys label and its value (``"EX"``, ``"PRXY"`` or
+``"NUXY"``, ``"DENS"``, ``"ALPD"``...; constant properties only, a temperature table is
+reported in ``unsupported``), a field of the Nastran MAT1 (``"E"``, ``"G"``, ``"NU"``,
+``"RHO"``...), an Abaqus material option (``"ELASTIC"``, ``"ELASTIC, TYPE=ENGINEERING
+CONSTANTS"``, ``"DENSITY"``: its keyword line without ``*``, the parameters as written) and the
+tuple of the numbers of its data lines. The meaning of each value is that of the file (the
+Poisson ratio of an Ansys ``NUXY`` is not that of a ``PRXY``: see
+``dyna_jax.elements.materials.orthotropic_elastic``). ``element_sets``: the sets whose elements
+carry the material, when the file says it (``MAT_<n>`` in Ansys, the ``PID_<n>`` of the Nastran
+properties that name the MID, the ``ELSET`` of the Abaqus sections that name the material;
+empty otherwise). The UNV and meshio readers read no material.
+
+``setup`` (None by default; read by ``read_deck(..., setup=True)``): the model setup of the
+file as plain data, which ``dyna_jax.model.Setup.from_deck`` declares::
+
+    {"schema": SETUP_SCHEMA,
+     "declarations": [...],   # the model data, active in every step unless a step makes it inactive
+     "steps": [{"name", "analysis", "declarations", "inactive", "path", "times", "settings",
+                "source"}, ...],
+     "sets": {"node": [...], "element": [...], "surface": [...]}}   # the sets the reader added
+
+A declaration is a body of ``Setup.to_mapping()["declarations"]`` (``kind``, ``name``, the
+descriptors, ``values``) plus its ``source`` (``file``, ``line``, and ``values``: the place
+``[line, field]`` of each value as written, a list of places for a field by id or a number
+written on several lines). A value is a number, a list of numbers (a vector) or a field by id
+``{"ids": [file ids], "values": [...]}``. A step: ``analysis`` among ``"static"``, ``"modal"``,
+``"transient"``; ``declarations``, its supports and loads as active in it; ``inactive``, the
+model declarations it removes; ``path``, the named values of its increments as its analysis
+takes them, ``times`` their step times; ``settings``, the keywords of its analysis that the
+file gives. A list of nodes, elements or faces written in a card becomes a set added to
+``node_sets``, ``element_sets`` or ``surfaces``, named as the declaration that takes it and
+listed in ``setup["sets"]``. ``check()`` verifies these sets and the regions of the
+declarations; ``setup`` is left out of the repr (a field by id may hold thousands of numbers).
+
+``source`` (free dict; conventional keys): ``"format"`` (``"abaqus-inp"``,
+``"nastran-bdf"``, ``"ansys-cdb"``, ``"unv"``, ``"gmsh"``, ``"med"``...), ``"path"``
+(file read), ``"files"`` (list of the INCLUDE files read); other keys beyond these. For the formats that
+``write_deck`` writes (Abaqus, Ansys) ``read_deck`` adds ``"encoding"`` (the text encoding used) and
+``"sha256"`` (``{file: hex digest}`` of the main file and of the included ones, as read), which ``write_deck``
+compares before copying the file.
+
+``check()`` lists the broken references (unknown node, element, set, surface, property
+group, coordinate system or assembly member, assembly that contains itself or has the name
+of an instance, duplicate member, malformed instance placement); construction only raises
+on the form of the fields.

@@ -17,7 +17,7 @@ The flat facets
   rows (e1, e2, n).
 - **A warped quad4** is computed flat, its projected corners tied to its nodes by rigid arms along n (`operators`): a
   corner at the height -h of its node moves by u - h r x n, so that the six rigid motions strain no cell. Without them
-  a rigid rotation strains a warped cell (the projection alone, as hytwin_solver does): the twisted beam of MacNeal and
+  a rigid rotation strains a warped cell (the projection alone): the twisted beam of MacNeal and
   Harder in 12 x 2 cells, out of their planes by 2.4 % of their size, then bends 0.27 times what it should. The
   curvature of the warping within a cell stays neglected (`warping`).
 - **The dofs**: (u, v, w, tx, ty, tz) of each node in the frame, small rotations by the right-hand rule: the
@@ -47,7 +47,7 @@ The flat facets
   consistent one by a rule exact on a flat tri3 and a parallelogram, the lumped one its shares by node. The rotation
   about the normal has no inertia in the theory; it takes ``drilling`` times rho t^3 / 12, which keeps M regular and
   the modes of the penalty alone above those of the plate, at omega^2 = 12 G / (rho t^2), the order of the first mode of
-  shear through the thickness. With rho t^3 / 12 whole on it (hytwin_solver) they are at ``drilling`` times that: ten of
+  shear through the thickness. With rho t^3 / 12 whole on it they are at ``drilling`` times that: ten of
   them hide the first mode of a clamped plate of a / t = 10.
 - **The layers** (`strain_and_stress`): the bottom (z = -t/2), the middle and the top (z = t/2) along n: the in-plane
   strain eps + z kappa, the transverse shear stress of the equilibrium, parabolic: 3/2 Q / t in the middle, zero on the
@@ -110,10 +110,11 @@ Reissner-Mindlin plates*, the same journal 28 (1989) 1787-1801, doi:10.1002/nme.
 *Development of MITC isotropic triangular shell finite elements*, Computers & Structures 82 (2004) 945-962,
 doi:10.1016/j.compstruc.2004.02.004; E. Hinton, T. Rock, O.C. Zienkiewicz, *A note on mass lumping and related processes
 in the finite element method*, Earthquake Engineering & Structural Dynamics 4 (1976) 245-249,
-doi:10.1002/eqe.4290040305. The formulation of the flat facets is that of hytwin_solver (the author,
-``preprocess/elements/shells.py``, the oracle ``tests/data/hytwin_shell_reference.npz``) but the rigid arms and the
-inertia of the normal rotation, itself after torch-fem 0.13.0 (N. Meyer, MIT licence).
+doi:10.1002/eqe.4290040305. The flat facets, but the rigid arms and the inertia of the normal rotation, are
+after torch-fem 0.13.0 (N. Meyer, MIT licence).
 """
+# Their code comes from hytwin_solver (preprocess/elements/shells.py), the oracle of the tests
+# (tests/data/hytwin_shell_reference.npz).
 from __future__ import annotations
 
 from typing import NamedTuple
@@ -173,28 +174,53 @@ _RELAXATION = SHEAR_FACTOR / (2.0 * (1.0 + 0.5))
 
 
 class Operators(NamedTuple):
-    """The operators of one cell (`operators`), on its displacements u_e [6 n] in the global axes, node-major (u_x,
-    u_y, u_z, r_x, r_y, r_z); the strains in the frame of the cell, shears gamma."""
-    #: [3, 3], the rows (e1, e2, n) of the frame (`frame`)
+    """The operators of one cell, what `operators` returns: they act on its displacements u_e [6 n].
+
+    u_e is in the global axes, node after node (u_x, u_y, u_z, r_x, r_y, r_z); the strains are in the frame of the cell,
+    the shears as gamma.
+
+    Attributes
+    ----------
+    rotation : array [3, 3]
+        The rows (e1, e2, n) of the frame (`frame`).
+    area : array [n_points]
+        The quadrature weight times the area element: their sum is the area of the projected cell.
+    membrane : array [n_points, 3, 6 n]
+        Gives the membrane strain (11, 22, 12).
+    bending : array [n_points, 3, 6 n]
+        Gives the curvature (11, 22, 12).
+    shear : array [n_points, 2, 6 n]
+        Gives the transverse shear (1, 2).
+    drilling : array [n, 6 n]
+        Gives at each node the rotation about the normal minus that of the membrane.
+    """
+
     rotation: jax.Array
-    #: [n_points], quadrature weight times the area element: their sum is the area of the projected cell
     area: jax.Array
-    #: [n_points, 3, 6 n], the membrane strain (11, 22, 12)
     membrane: jax.Array
-    #: [n_points, 3, 6 n], the curvature (11, 22, 12)
     bending: jax.Array
-    #: [n_points, 2, 6 n], the transverse shear (1, 2)
     shear: jax.Array
-    #: [n, 6 n], at each node the rotation about the normal minus that of the membrane
     drilling: jax.Array
 
 
 # ------------------------------------------------------------------------------------------ geometry
 def frame(x_e):
-    """``(R, y)`` of one cell of nodes ``x_e`` [n, 3]: the rotation R [3, 3] of rows (e1, e2, n) and the coordinates
-    [n, 2] of the nodes along e1, e2 from node 0 (the cell projected on its mean plane, see the module). Differentiable
-    in ``x_e`` for a cell of non-zero area (`model.Setup` refuses the others); where the normal crosses the global x
-    (`PARALLEL`), the axes 1 and 2 jump (the resultants change of axes, not the stiffness of an isotropic law)."""
+    """Return the axes of a shell cell and its nodes in them.
+
+    Parameters
+    ----------
+    x_e : array [n, 3]
+        The coordinates of the nodes of the cell.
+
+    Returns
+    -------
+    tuple of array
+        ``(R, y)``: the rotation [3, 3] of rows (e1, e2, n), and the coordinates [n, 2] along e1 and e2 from node 0.
+
+    Notes
+    -----
+    See ``docs/guide/elements.md#shellframe``.
+    """
     d = x_e - jnp.mean(x_e, axis=0)
     S = jnp.sum(jnp.cross(d, jnp.roll(d, -1, axis=0)), axis=0)
     n = S / _positive(_root(jnp.dot(S, S)))
@@ -215,10 +241,22 @@ def _axes(n, edge):
 
 
 def frames(x_e):
-    """The axes [n_points, 3, 3] of one cell of nodes ``x_e`` [n, 3] at its points (`REFERENCES`), the rows (e1, e2,
-    n): those of its `resultants`. The same at every point of a flat cell (`frame`); those of the surface at each point
-    of a curved one: n its normal, e1 the global x projected on its tangent plane, or dx / dxi where the global x is
-    normal to it (`PARALLEL`)."""
+    """Return the axes of a shell cell at each of its points.
+
+    Parameters
+    ----------
+    x_e : array [n, 3]
+        The coordinates of the nodes of the cell.
+
+    Returns
+    -------
+    array [n_points, 3, 3]
+        The rows (e1, e2, n) at each point.
+
+    Notes
+    -----
+    See ``docs/guide/elements.md#shellframes``.
+    """
     ref = _STIFFNESS[x_e.shape[0]]
     if ref.name not in CURVED:
         return jnp.broadcast_to(frame(x_e)[0], (ref.n_points, 3, 3))
@@ -232,11 +270,22 @@ def _unit(v):
 
 
 def corner_determinants(coords: np.ndarray) -> np.ndarray:
-    """det(J) at the corners of the cells ``coords`` [n_cells, n, 3] projected on their mean planes, [n_cells, n]
-    (NumPy, used to check meshes on the host), relative to the size of the cell (the mean of |x_a - c|^2): positive at
-    every corner for a convex quad4 (det J is then positive everywhere) and a tri3 of non-zero area. For a curved cell
-    (n = 8, 6), at its nodes then at its points [n_cells, n + n_points]: the area elements of its surface projected on
-    its mean plane (that of int n dA), positive when its normal turns by less than 90 degrees from the mean one."""
+    """Return the area elements at the corners of shell cells, to check a mesh.
+
+    Parameters
+    ----------
+    coords : array [n_cells, n, 3]
+        The coordinates of the nodes of the cells (NumPy).
+
+    Returns
+    -------
+    numpy.ndarray [n_cells, n]
+        Relative to the size of the cell, positive for a valid cell; [n_cells, n + n_points] for curved cells.
+
+    Notes
+    -----
+    See ``docs/guide/elements.md#shellcorner_determinants``.
+    """
     d = coords - coords.mean(axis=1, keepdims=True)
     size = np.maximum((d * d).sum(axis=-1).mean(axis=-1, keepdims=True), np.finfo(float).tiny)
     if coords.shape[1] in _ASSUMED:
@@ -259,15 +308,45 @@ def _elements(ref: ReferenceElement, coords: np.ndarray) -> np.ndarray:
 
 
 def normals(coords: np.ndarray) -> np.ndarray:
-    """The directors of the curved cells ``coords`` [n_cells, n, 3] (n = 8, 6), [n_cells, n, 3] (NumPy, used to check
-    meshes on the host): the unit normals of each cell at its nodes."""
+    """Return the unit normals of curved shell cells at their nodes.
+
+    Parameters
+    ----------
+    coords : array [n_cells, n, 3]
+        The coordinates of the nodes of the cells (NumPy).
+
+    Returns
+    -------
+    numpy.ndarray [n_cells, n, 3]
+        One normal per node of each cell.
+
+    Notes
+    -----
+    The directors of the curved cells ``coords`` [n_cells, n, 3] (n = 8, 6), [n_cells, n, 3] (NumPy, used to check
+    meshes on the host): the unit normals of each cell at its nodes.
+    """
     S = _elements(_STIFFNESS[coords.shape[1]], coords)[:, :coords.shape[1]]
     return S / np.maximum(np.linalg.norm(S, axis=-1, keepdims=True), np.finfo(float).tiny)
 
 
 def curvature(coords: np.ndarray) -> np.ndarray:
-    """The largest principal curvature 1 / R, in absolute value, of the curved cells ``coords`` [n_cells, n, 3] (n = 8,
-    6) at their points, [n_cells] (NumPy, on the host): a thickness of 2 R or more folds the section on itself."""
+    """Return the largest curvature of curved shell cells.
+
+    Parameters
+    ----------
+    coords : array [n_cells, n, 3]
+        The coordinates of the nodes of the cells (NumPy).
+
+    Returns
+    -------
+    numpy.ndarray [n_cells]
+        1 / R, the largest over the points, in absolute value.
+
+    Notes
+    -----
+    The largest principal curvature 1 / R, in absolute value, of the curved cells ``coords`` [n_cells, n, 3] (n = 8,
+    6) at their points, [n_cells] (NumPy, on the host): a thickness of 2 R or more folds the section on itself.
+    """
     ref = _STIFFNESS[coords.shape[1]]
     a, change = (np.einsum("qki,ekc->eqic", ref.dN, v) for v in (coords, normals(coords)))
     metric, second = (np.einsum("eqic,eqjc->eqij", v, a) for v in (a, change))
@@ -277,8 +356,23 @@ def curvature(coords: np.ndarray) -> np.ndarray:
 
 
 def warping(coords: np.ndarray) -> np.ndarray:
-    """The warping of the flat cells ``coords`` [n_cells, n, 3] (n = 4, 3), [n_cells] (NumPy, on the host): the largest
-    distance of a node to the mean plane over the square root of the area; 0 for a flat cell and every tri3."""
+    """Return the warping of quadrilateral shell cells.
+
+    Parameters
+    ----------
+    coords : array [n_cells, n, 3]
+        The coordinates of the nodes of the cells (NumPy).
+
+    Returns
+    -------
+    numpy.ndarray [n_cells]
+        0 for a flat cell and every tri3.
+
+    Notes
+    -----
+    The warping of the flat cells ``coords`` [n_cells, n, 3] (n = 4, 3), [n_cells] (NumPy, on the host): the largest
+    distance of a node to the mean plane over the square root of the area; 0 for a flat cell and every tri3.
+    """
     d = coords - coords.mean(axis=1, keepdims=True)
     S = np.cross(d, np.roll(d, -1, axis=1)).sum(axis=1)
     size = np.maximum(np.linalg.norm(S, axis=-1), np.finfo(float).tiny)                           # twice the area
@@ -335,9 +429,24 @@ def _dsg3(y, det):
 
 
 def operators(x_e) -> Operators:
-    """The `Operators` of one cell of nodes ``x_e`` [n, 3] (n = 4: quad4, 3: tri3) at the points of `REFERENCES`: the
+    """Return the strain operators of one shell cell at its points.
+
+    Parameters
+    ----------
+    x_e : array [n, 3]
+        The coordinates of the nodes of the cell.
+
+    Returns
+    -------
+    Operators
+        The frame, the area elements, and the operators of the membrane, bending, shear and drilling strains.
+
+    Notes
+    -----
+    The `Operators` of one cell of nodes ``x_e`` [n, 3] (n = 4: quad4, 3: tri3) at the points of `REFERENCES`: the
     frame, the area elements, and the operators of the membrane strain, the curvature, the transverse shear (MITC4 or
-    the averaged DSG3) and the drilling rotation, on the global dofs of the cell (a warped quad4 by its rigid arms)."""
+    the averaged DSG3) and the drilling rotation, on the global dofs of the cell (a warped quad4 by its rigid arms).
+    """
     R, y = frame(x_e)
     n = x_e.shape[0]
     ref = _STIFFNESS[n]
@@ -592,9 +701,26 @@ _HEIGHTS = (-0.5 / np.sqrt(3.0), 0.5 / np.sqrt(3.0))
 
 # ------------------------------------------------------------------------------------------ section
 def tangents(*parameters, density=isotropic_elastic):
-    """``(C, G)`` of the law ``density`` (its ``parameters``: ``E, nu`` for the default) at zero strain, in its axes:
+    """Return the section tangents of a law for a shell.
+
+    Parameters
+    ----------
+    *parameters : float
+        The parameters of the law, in its order (``E, nu`` for the default).
+    density : callable, default `materials.isotropic_elastic`
+        The law: its strain energy per volume, ``density(eps, *parameters)``.
+
+    Returns
+    -------
+    tuple of array
+        ``(C, G)``: the plane-stress tangent [3, 3] and the transverse shear tangent [2, 2].
+
+    Notes
+    -----
+    ``(C, G)`` of the law ``density`` (its ``parameters``: ``E, nu`` for the default) at zero strain, in its axes:
     the plane-stress tangent C [3, 3] on (eps_11, eps_22, gamma_12) and the transverse shear tangent G [2, 2] on
-    (gamma_13, gamma_23), from `materials.plane_stress` and `solid.material_tangent` (one definition of each law)."""
+    (gamma_13, gamma_23), from `materials.plane_stress` and `solid.material_tangent` (one definition of each law).
+    """
     full = material_tangent(jnp.zeros((3, 3)), *parameters, density=plane_stress(density))
     i, j = np.array([0, 1, 0]), np.array([0, 1, 1])
     C = full[i[:, None], j[:, None], i[None, :], j[None, :]]
@@ -602,9 +728,28 @@ def tangents(*parameters, density=isotropic_elastic):
 
 
 def shear_factor(n_nodes: int, thickness, area):
-    """The factor k of Q = k t G gamma: 5/6, but for a tri3 (``n_nodes`` 3) relaxed (Krysl 2022), 5/6 t^2 / (t^2 +
+    """Return the transverse shear factor of a cell.
+
+    Parameters
+    ----------
+    n_nodes : int
+        The number of nodes of the cell.
+    thickness : float
+        Thickness of the shell (length).
+    area : float
+        Area of the cell.
+
+    Returns
+    -------
+    float
+        k of Q = k t G gamma.
+
+    Notes
+    -----
+    The factor k of Q = k t G gamma: 5/6, but for a tri3 (``n_nodes`` 3) relaxed (Krysl 2022), 5/6 t^2 / (t^2 +
     alpha h^2), h^2 = 2 ``area`` and alpha = (5/6) / 3: it tends to 5/6 as the mesh is refined, and bounds the shear
-    stiffness of a triangle large before its thickness."""
+    stiffness of a triangle large before its thickness.
+    """
     if n_nodes != 3:
         return SHEAR_FACTOR * jnp.ones_like(thickness)
     return SHEAR_FACTOR * thickness ** 2 / (thickness ** 2 + _RELAXATION * 2.0 * area)
@@ -618,15 +763,30 @@ def _section(x_e, ops: Operators, C, G, thickness):
 
 # ------------------------------------------------------------------------------------------ matrices
 def stiffness_matrix(x_e, C, G, thickness, drilling=DRILLING):
-    """The stiffness [6 n, 6 n] of one cell of nodes ``x_e`` [n, 3] in the global axes, of section tangents ``C``, ``G``
-    (`tangents`): int (B_m^T t C B_m + B_b^T t^3/12 C B_b + B_s^T k t G B_s) dA, plus the penalty ``drilling`` t (G_11 +
-    G_22) / 2 times A / n sum_a (tz_a - (v,x - u,y)_a / 2)^2. Symmetric; with ``drilling`` > 0 of rank 18 for a quad4
-    (its kernel: the 6 rigid motions) and 11 for a tri3, whose constant shear leaves one more motion without energy: two
-    triangles that share an edge have 6 (the motion does not pass from a cell to the next).
+    """Return the stiffness matrix of one shell cell in the global axes.
 
-    A curved cell (quad8, tri6) has the same energy, its in-plane part int B^T C B dA dz summed over the two Gauss
-    heights of the thickness (`_layer`), the bubble of a tri6 eliminated (`_condensed`; it has no mass); its kernel is
-    the 6 rigid motions."""
+    Parameters
+    ----------
+    x_e : array [n, 3]
+        The coordinates of the nodes of the cell.
+    C : array [3, 3]
+        Plane-stress tangent on (eps_11, eps_22, gamma_12), from `tangents`.
+    G : array [2, 2]
+        Transverse shear tangent on (gamma_13, gamma_23), from `tangents`.
+    thickness : float
+        Thickness of the shell (length).
+    drilling : float, default 0.01
+        Factor of the stiffness that holds the rotation about the normal.
+
+    Returns
+    -------
+    array [6 n, 6 n]
+        Symmetric; three translations and three rotations per node.
+
+    Notes
+    -----
+    See ``docs/guide/elements.md#shellstiffness_matrix``.
+    """
     quadratic = lambda B, S, dA: jnp.einsum("q,qia,ij,qjb->ab", dA, B, S, B, optimize="optimal")
     if x_e.shape[0] in _ASSUMED:
         cell = _condensed(_curve(x_e), C, G, thickness)
@@ -656,23 +816,53 @@ def _areas(x_e):
 
 
 def nodal_areas(x_e):
-    """``int N_a dA`` [n] of one cell of nodes ``x_e`` [n, 3] (a flat one projected on its mean plane): the share of
+    """Return the share of each node of a uniform load per area on a shell cell.
+
+    Parameters
+    ----------
+    x_e : array [n, 3]
+        The coordinates of the nodes of the cell.
+
+    Returns
+    -------
+    array [n]
+        Their sum is the area of the cell.
+
+    Notes
+    -----
+    ``int N_a dA`` [n] of one cell of nodes ``x_e`` [n, 3] (a flat one projected on its mean plane): the share of
     each node of a load per unit area (the weight rho t g) and, but for a curved cell, of the lumped mass; their sum is
-    the area. Negative at the corners of a quad8 (-A / 12 on a flat square), zero at those of a flat tri6."""
+    the area. Negative at the corners of a quad8 (-A / 12 on a flat square), zero at those of a flat tri6.
+    """
     ref, dA = _areas(x_e)
     return jnp.einsum("qa,q->a", ref.N, dA)
 
 
 def mass_matrix(x_e, rho, thickness, drilling=DRILLING, lumped: bool = False):
-    """The mass of one cell of nodes ``x_e`` [n, 3] in the global axes, [6 n, 6 n]: int N_a N_b dA times rho t on the
-    translations and rho t^3 / 12 (1 - (1 - d) n n^T) on the rotations, n the normal and d = ``drilling`` between 1e-6
-    and 1 (see the module). With ``lumped``, the diagonal [6 n], positive: int N_a dA times the diagonal of
-    these densities, exact for a cell normal to a global axis (an inclined one mixes the inertia of its normal rotation
-    with the others, and the modes of the penalty come back lower: take the consistent mass).
+    """Return the mass matrix of one shell cell in the global axes.
 
-    On a curved cell the rotations of two nodes turn the fibre about their own directors: rho t^3 / 12 ((d_a . d_b) 1 -
-    d_b d_a^T + d d_a d_b^T); its lumped mass shares the mass of the cell as int N_a^2 dA (the row sums, `nodal_areas`,
-    are negative or zero at the corners), n the director of each node."""
+    Parameters
+    ----------
+    x_e : array [n, 3]
+        The coordinates of the nodes of the cell.
+    rho : float
+        Density (mass per volume).
+    thickness : float
+        Thickness of the shell (length).
+    drilling : float, default 0.01
+        The share of the rotary inertia about the normal.
+    lumped : bool, default False
+        Return the diagonal mass.
+
+    Returns
+    -------
+    array [6 n, 6 n]
+        The consistent mass; with ``lumped``, its diagonal [6 n].
+
+    Notes
+    -----
+    See ``docs/guide/elements.md#shellmass_matrix``.
+    """
     d = jnp.clip(drilling, *_TURNING)
     ref, dA = _areas(x_e)
     if ref.name in CURVED:
@@ -700,15 +890,30 @@ def mass_matrix(x_e, rho, thickness, drilling=DRILLING, lumped: bool = False):
 
 # ------------------------------------------------------------------------------------------ results
 def resultants(x_e, u_e, C, G, thickness):
-    """The stress resultants [n_points, 8] of one cell at its points (`RESULTANTS`), per unit length, in its frame, for
-    the displacements ``u_e`` [6 n]: the membrane forces N = t C eps (N11 > 0 in tension), the moments M = t^3 / 12 C
-    kappa (M11 > 0 stretches the top, the side of the normal, along axis 1), the transverse shear forces Q = k t G
-    gamma.
+    """Return the section forces of one shell cell at its points.
 
-    On a curved cell, in the axes of each point (`frames`), N and M are those of the equilibrium of the section: the
-    integrals of sigma n(z) dl(z) and of z times it over the fibre, per unit length of the surface of the nodes (the
-    section opens or closes with the curvature), by the two Gauss heights; N12 and M12 the means of the two off-diagonal
-    terms, which differ by M / R."""
+    Parameters
+    ----------
+    x_e : array [n, 3]
+        The coordinates of the nodes of the cell.
+    u_e : array [6 n]
+        The displacements and rotations of the nodes, node by node.
+    C : array [3, 3]
+        Plane-stress tangent on (eps_11, eps_22, gamma_12), from `tangents`.
+    G : array [2, 2]
+        Transverse shear tangent on (gamma_13, gamma_23), from `tangents`.
+    thickness : float
+        Thickness of the shell (length).
+
+    Returns
+    -------
+    array [n_points, 8]
+        (N11, N22, N12, M11, M22, M12, Q1, Q2) per unit length, in the axes of the cell.
+
+    Notes
+    -----
+    See ``docs/guide/elements.md#shellresultants``.
+    """
     if x_e.shape[0] in _ASSUMED:
         cell = _condensed(_curve(x_e), C, G, thickness)
         N = M = 0.0
@@ -727,14 +932,31 @@ def resultants(x_e, u_e, C, G, thickness):
 
 
 def strain_and_stress(x_e, u_e, *parameters, thickness, density=isotropic_elastic):
-    """Strain and stress of one cell at its points and `LAYERS`, [n_points, 3, 3, 3] each (bottom, middle, top, then
-    the tensor in the global axes), for the displacements ``u_e`` [6 n] and the law ``density`` of ``parameters``.
+    """Return the strain and the stress of one shell cell, in three layers.
 
-    In the frame of the cell the in-plane strain is eps + z kappa and the stress that of the law with sigma_33 = 0
-    (eps_33 is that of the law); the transverse shear stress is that of the equilibrium, 3/2 Q / t (1 - (2 z / t)^2):
-    3/2 Q / t in the middle, zero on the two faces, and the shear strain the one that the law gives it, not the
-    kinematic one of the theory (constant through the thickness). On a curved cell the in-plane strain is that of each
-    layer, whose fibres are longer or shorter than those of the middle (not linear in z: larger on the inner side)."""
+    Parameters
+    ----------
+    x_e : array [n, 3]
+        The coordinates of the nodes of the cell.
+    u_e : array [6 n]
+        The displacements and rotations of the nodes, node by node.
+    *parameters : float
+        The parameters of the law, in its order (``E, nu`` for the default).
+    thickness : float
+        Thickness of the shell (length).
+    density : callable, default `materials.isotropic_elastic`
+        The law: its strain energy per volume, ``density(eps, *parameters)``.
+
+    Returns
+    -------
+    tuple of array
+        Strain and stress, [n_points, 3, 3, 3] each: the layers bottom, middle and top, then the tensor in the global
+        axes.
+
+    Notes
+    -----
+    See ``docs/guide/elements.md#shellstrain_and_stress``.
+    """
     z = jnp.asarray(LAYERS)
     if x_e.shape[0] in _ASSUMED:
         ops, k = _condensed(_curve(x_e), *tangents(*parameters, density=density), thickness), SHEAR_FACTOR

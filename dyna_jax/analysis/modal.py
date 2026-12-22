@@ -81,25 +81,34 @@ def _scale_to_max_jvp(primals, tangents):
 
 
 class ModalResult(NamedTuple):
-    """Eigenvalues omega^2 [k] (rad^2/s^2), modes [n, k] (normalised as asked), frequencies [k] (Hz) and the scale
-    of the spectrum ``spectrum_scale``, ``max(diag K / diag M)`` over the dofs with a positive mass (rad^2/s^2).
+    """The modes of a structure: what `modal_analysis` returns.
 
-    The scale is at most the largest eigenvalue (each ratio is the Rayleigh quotient of one dof), and of its order on
-    finite-element matrices: the default shift is ``-linalg.eigen.SHIFT_FRACTION`` times it. Compare the eigenvalues
-    to it rather than to an absolute value, which depends on the units: an eigenvalue many decades below it is zero
-    up to round-off (a rigid-body mode). A scalar (one per case under ``jax.vmap``), computed in JAX with the modes;
-    None in a ``ModalResult`` built by hand.
+    Under ``jax.vmap`` every array has a leading axis of cases.
 
-    **Complex modes** (`modal_analysis` with ``C=`` or ``modal_settings(symmetric=False)``): ``eigenvalues`` [k]
-    complex128, lambda = sigma + i omega in rad/s, ``Re lambda`` the growth rate (1/s; unstable when positive, the
-    squeal of a brake) and ``-Re lambda / |lambda|`` the damping ratio; ``modes`` [n, k] complex128, the right modes
-    phi; ``frequencies`` [k] real, ``max(Im lambda, 0) / 2 pi`` (Hz; 0 for an overdamped, real, root);
-    ``left_modes`` [n, k] complex128, the left modes psi (psi^T T(lambda) = 0), normalized by
-    psi^T (2 lambda M + C) phi = 1, also when K, C and M are symmetric (psi = phi / (phi^T T' phi) then).
-    ``left_modes`` is None for the real problem. Example::
+    Attributes
+    ----------
+    eigenvalues : array [k]
+        omega^2 (rad2/s2), in increasing order. Complex modes: lambda = sigma + i omega (rad/s), sorted by omega;
+        ``Re lambda`` is the growth rate (unstable when positive), ``-Re lambda / |lambda|`` the damping ratio.
+    modes : array [n, k]
+        One mode per column, normalized as asked. Complex modes: the right modes phi (complex).
+    frequencies : array [k]
+        omega / 2 pi (Hz). Complex modes: ``max(Im lambda, 0) / 2 pi``, 0 for an overdamped (real) root.
+    spectrum_scale : scalar array or None
+        ``max(diag K / diag M)`` over the dofs with a positive mass (rad2/s2), at most the largest eigenvalue. An
+        eigenvalue many decades below it is zero up to round-off: a rigid-body mode. None in a result built by hand.
+    left_modes : complex array [n, k] or None
+        The left modes psi of complex modes, with psi^T (2 lambda M + C) phi = 1. None for real modes.
 
-        damped = modal_analysis(K, M, 6, C=structure.damping())
-        unstable = damped.eigenvalues.real > 0                 # one bool per mode
+    Notes
+    -----
+    The default shift is ``-linalg.eigen.SHIFT_FRACTION`` times ``spectrum_scale``. With K, C and M symmetric, the left
+    modes are psi = phi / (phi^T T'(lambda) phi).
+
+    Examples
+    --------
+    >>> damped = dj.analysis.modal_analysis(K, M, 6, C=structure.damping())
+    >>> unstable = damped.eigenvalues.real > 0                  # one boolean per mode
     """
 
     eigenvalues: jax.Array
@@ -111,15 +120,25 @@ class ModalResult(NamedTuple):
 
 @dataclass(frozen=True)
 class ModalSettings:
-    """The settings of `modal_analysis`, checked and normalised: what `modal_settings` returns, and what
-    ``modal_analysis(..., settings=)`` takes. Build them by `modal_settings` (`modal_analysis` checks them again).
+    """The settings of `modal_analysis`, checked: what `modal_settings` returns and ``settings=`` takes.
 
-    Fields (``dataclasses.asdict(settings)`` gives them by name): ``method``, ``sigma``, ``normalization``, ``tol``,
-    ``max_iterations``, ``lanczos_vectors``, ``backend``, ``symmetric``, ``homotopy_order``, ``real_modes``, as Python
-    values (``float`` sigma and tol, ``complex`` a complex sigma, ``int`` max_iterations, lanczos_vectors,
-    homotopy_order and real_modes, ``bool`` symmetric), None where the default applies (``method=None``: for sparse
-    matrices Lanczos on the CPU and LOBPCG on the GPU, dense for dense ones; for complex modes Arnoldi for sparse
-    matrices on the CPU). Frozen and compared by value."""
+    Frozen and compared by value. ``dataclasses.asdict(settings)`` gives the fields by name.
+
+    Attributes
+    ----------
+    method, backend : str or None
+        As given to `modal_settings`, which describes each keyword. None: the default applies.
+    sigma : float, complex or None
+        The shift. None: the default applies.
+    normalization : str
+        ``"mass"`` or ``"max"``.
+    tol : float or None
+        None: the default applies.
+    max_iterations, lanczos_vectors, homotopy_order, real_modes : int or None
+        None: the default applies.
+    symmetric : bool
+        False for the complex modes.
+    """
 
     method: str | None
     sigma: float | complex | None

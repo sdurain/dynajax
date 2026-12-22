@@ -34,19 +34,23 @@ def _normal_density(ref: ReferenceElement, x_e):
 
 
 def geometry(ref: ReferenceElement, x_e):
-    """Area element and outward normal of one facet of a solid cell at its quadrature points.
+    """Return the area elements and the outward normals of one facet of a solid cell at its points.
 
     Parameters
     ----------
-    ref : reference element of the facet type, `reference_element("tri3" | "quad4" | "tri6" | "quad8")`
-    x_e : [n_nodes, 3] node coordinates of the facet, in the order of `model.Boundary.facets`
+    ref : ReferenceElement
+        That of the facet, ``reference_element("tri3" | "quad4" | "tri6" | "quad8")``.
+    x_e : array [n_nodes, 3]
+        The coordinates of its nodes, in the order of `model.Boundary.facets`.
 
     Returns
     -------
-    dS : [n_points], quadrature weight times the area element |t_xi x t_eta|: their sum is the area of the
-        facet
-    normal : [n_points, 3], unit normal t_xi x t_eta / |t_xi x t_eta|, outward of the cell that owns the facet
+    tuple of array
+        ``(dS, normal)``: the weights times the area element [n_points], whose sum is the area, and the unit normals
+        [n_points, 3], outward of the cell that owns the facet.
 
+    Notes
+    -----
     The facet has a non-zero area at its points (the face of a cell of positive Jacobian): the normal divides by
     it. `area_vectors` does not, on a facet of a solid cell.
     """
@@ -56,28 +60,26 @@ def geometry(ref: ReferenceElement, x_e):
 
 
 def area_vectors(ref: ReferenceElement, x_e, hypothesis=None):
-    """The nodal area vectors ``A_a = int N_a n dS`` of one facet, [n_nodes, d]: a uniform pressure ``p`` (positive
-    when it pushes on the facet) loads node ``a`` with the force ``-p A_a``; their sum is the vector area
-    ``int n dS``, and ``sum_a x_a . A_a`` is ``int x . n dS``.
+    """Return the nodal area vectors of one facet, int N_a n dS.
 
     Parameters
     ----------
-    ref : reference element of the facet type: a segment (``"line2"``, ``"line3"``) for a planar cell, a
-        triangle or a quadrilateral (``"tri3"``, ``"tri6"``, ``"quad4"``, ``"quad8"``) for a solid cell
-    x_e : [n_nodes, d] node coordinates of the facet, d = ``ref.dim + 1``: (x, y), or (r, z) in axisymmetry, for a
-        segment, (x, y, z) for a facet of a solid cell; in the order of `model.Boundary.facets`
-    hypothesis : that of the planar cell (`solid.HYPOTHESES`): per unit thickness in plane (the thickness is
-        applied by the caller), ``2 pi r`` in axisymmetry (the whole revolution, as `solid.measure`); None for a
-        facet of a solid cell (and accepted for a segment: per unit thickness)
+    ref : ReferenceElement
+        That of the facet: a segment (``"line2"``, ``"line3"``) for a planar cell, ``"tri3"``, ``"tri6"``, ``"quad4"``
+        or ``"quad8"`` for a solid cell.
+    x_e : array [n_nodes, d]
+        The coordinates of its nodes, in the order of `model.Boundary.facets`; (r, z) in axisymmetry.
+    hypothesis : {"plane_strain", "plane_stress", "axisymmetric"}, optional
+        That of the planar cell: per unit thickness in plane, 2 pi r in axisymmetry. Default None: a solid cell.
 
-    The rule of each facet type integrates ``A_a`` exactly (see the module). Over a closed skin, to round-off:
-    ``sum x_a . A_a`` is ``d`` times the volume it encloses (the area per unit thickness in plane), 3 times the
-    volume of revolution in axisymmetry; the vector areas sum to zero in 3D and in plane, but not in
-    axisymmetry, where the radial components sum to the integral of div e_r = 1 / r over the volume, ``2 pi``
-    times the area of the section (the axial ones to zero).
+    Returns
+    -------
+    array [n_nodes, d]
+        A uniform pressure ``p`` (positive when it pushes on the facet) loads node ``a`` with the force ``-p A_a``.
 
-    The facet has a non-zero area at its points (the face of a cell of positive Jacobian): `geometry` and
-    `segment.geometry` divide by it.
+    Notes
+    -----
+    See ``docs/guide/elements.md#surfacearea_vectors``.
     """
     x_e = jnp.asarray(x_e)
     if ref.dim == 1:

@@ -75,27 +75,32 @@ class _Facts(NamedTuple):
 
 @register_pytree_node_class
 class MatrixModel:
-    """M a + C v + K u = sum_j s_j f_j on matrices given (see the module): the model of ``static_analysis`` and
-    ``transient_analysis`` that is no structure.
+    """A model given by its matrices, M a + C v + K u = sum_j s_j f_j, for `static_analysis` and `transient_analysis`.
 
     Parameters
     ----------
-    K, M : [n, n], real: `linalg.SparseMatrix`, a matrix of ``scipy.sparse`` (converted on the host, its stored
-        entries) or a dense array; all sparse or all dense. M symmetric positive definite.
-    C : [n, n] of the same kind, or None (no damping).
-    loads : ``{"<name>": f}``, f [n] the shape of a load, its named value ``"<name>.scale"`` (1 by default) the factor
-        of the analyses (a number, per instant on a path, or a function of time); None: no load.
+    K, M : SparseMatrix, scipy.sparse matrix or array [n, n]
+        Real stiffness and mass, all sparse or all dense. M is symmetric positive definite.
+    C : the same kind as K and M, optional
+        The damping. Default None: no damping.
+    loads : dict, optional
+        ``{"<name>": f}``, f [n] the shape of a load. Its named value ``"<name>.scale"`` (1 by default) is the factor of
+        the analyses: a number, one per instant of a path, or a function of time. Default None: no load.
 
-    Raises TypeError for a type that is no matrix or a mix of sparse and dense, ValueError for shapes that differ, a
-    complex matrix, values that are not finite, an M that is not symmetric or not definite (concrete values), and a
-    shape of load that is not [n].
+    Raises
+    ------
+    TypeError
+        A type that is no matrix, or a mix of sparse and dense.
+    ValueError
+        Shapes that differ, a complex matrix, values that are not finite, an M that is not symmetric or not definite
+        (concrete values), a shape of load that is not [n].
 
-    Example::
-
-        n, k, m = 20, 1e4, 1.0                                   # a chain of masses and springs, both ends fixed
-        K = k * (2 * np.eye(n) - np.eye(n, k=1) - np.eye(n, k=-1))
-        model = dj.model.MatrixModel(K, m * np.eye(n), loads={"push": np.eye(n)[-1]})
-        static = dj.analysis.static_analysis(model, {"push.scale": 10.0})     # static.displacement [n]
+    Examples
+    --------
+    >>> n, k, m = 20, 1e4, 1.0                              # a chain of masses and springs, both ends fixed
+    >>> K = k * (2 * np.eye(n) - np.eye(n, k=1) - np.eye(n, k=-1))
+    >>> model = dj.model.MatrixModel(K, m * np.eye(n), loads={"push": np.eye(n)[-1]})
+    >>> result = dj.analysis.static_analysis(model, {"push.scale": 10.0})     # result.displacement [n]
     """
 
     def __init__(self, K, M, C=None, *, loads=None):
@@ -179,15 +184,33 @@ class MatrixModel:
 
     # -- the names of a structure -------------------------------------------------------------------------------
     def stiffness(self) -> SparseMatrix | jax.Array:
-        """K [n, n], as given (a `linalg.SparseMatrix` on the pattern of the model, or a dense array)."""
+        """K [n, n], as given (a `linalg.SparseMatrix` on the pattern of the model, or a dense array).
+
+        Returns
+        -------
+        SparseMatrix or jax.Array
+            K [n, n].
+        """
         return self._K
 
     def mass(self) -> SparseMatrix | jax.Array:
-        """M [n, n], as given (on the pattern of the model)."""
+        """M [n, n], as given (on the pattern of the model).
+
+        Returns
+        -------
+        SparseMatrix or jax.Array
+            M [n, n].
+        """
         return self._M
 
     def damping(self) -> SparseMatrix | jax.Array | None:
-        """C [n, n] (on the pattern of the model), or None without damping."""
+        """C [n, n] (on the pattern of the model), or None without damping.
+
+        Returns
+        -------
+        SparseMatrix, jax.Array or None
+            C [n, n], None without damping.
+        """
         return self._C
 
     def load(self, values: dict | None = None) -> jax.Array:

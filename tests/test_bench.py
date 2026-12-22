@@ -490,6 +490,42 @@ def test_a_tiny_campaign_on_the_cpu(tmp_path):
 
 
 @pytest.mark.slow
+def test_the_scaling_cases_time_their_phases_apart(tmp_path):
+    """The four cases ``scaling_*`` (the page Performance of the site) on the models of n = 2, on the CPU: each has its
+    phases (setup, forward, recorded forward, backward), at least three calls after the first of each, a compilation,
+    and growing peaks of memory; the path taken is in its settings; its gradient meets its oracle (tolerance 1e-5;
+    measured 2.6e-9 at most) and the forward value of the static is that of `static_analysis` in this process (rtol
+    1e-12)."""
+    cases = ("scaling_static", "scaling_modal", "scaling_transient", "scaling_contact")
+    data, _ = _suite(tmp_path, "--cases", ",".join(cases), "--sizes", "2", "--variants", "{}")
+    found = [r for r in data["runs"] if r["status"] != "skipped"]
+    assert [(r["case"], r["status"]) for r in found] == [(c, "ok") for c in cases], [r["reason"] for r in found]
+    for run in found:
+        phases, peaks = run["extra"]["phases"], run["extra"]["peaks"]
+        assert list(phases) == ["setup", "forward", "recorded", "backward"]
+        for times in phases.values():
+            assert len(times["warm_s"]) >= 3 and min(times["warm_s"]) > 0 and 0 < times["compile_s"] < times["first_s"]
+        host = [peaks[name]["host_peak_bytes"] for name in ("start", "setup", "forward", "backward")]
+        assert host == sorted(host) and host[0] > 0
+        assert run["warm_s"] == phases["forward"]["warm_s"]
+        assert run["settings"] and "on cpu" in run["settings"][0], run["settings"]
+        assert run["oracle"]["gap"] <= run["oracle"]["tol"] == 1e-5
+    assert found[0]["check"] == pytest.approx(_deflection_of_the_beam_of_2(), rel=1e-12)
+
+
+@pytest.mark.slow
+def test_a_scaling_case_stops_at_the_first_size_over_the_budget(tmp_path):
+    """``--budget 2`` (less than the import of JAX): the first size is killed, the second is skipped, not measured, and
+    its reason names the first and why it ended. The suite without ``--cases`` runs none of these cases."""
+    data, _ = _suite(tmp_path, "--cases", "scaling_modal", "--sizes", "2,4", "--budget", "2")
+    assert [(r["n"], r["status"]) for r in data["runs"]] == [(2, "timeout"), (4, "skipped")]
+    assert data["runs"][1]["reason"] == "not measured: n = 2 ended by over the budget of 2 s (killed)"
+    suite, cases = _module("suite"), _module("cases")
+    args = type("Args", (), dict(cases=None, devices="cpu,gpu", variants=None, sizes=None, quick=False))
+    assert not [m for m in suite.plan(cases, args) if m[0].startswith("scaling_")]
+
+
+@pytest.mark.slow
 def test_a_measure_over_its_budget_is_noted_timeout_and_the_campaign_goes_on(tmp_path):
     """``--budget 40`` on the static of n = 20 (105 840 free dofs) by SuperLU (``DYNA_JAX_SOLVER=superlu``: its
     factorization alone takes about 95 s; PARDISO, the default when MKL is installed since task E0, makes the whole

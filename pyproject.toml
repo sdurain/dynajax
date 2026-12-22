@@ -45,9 +45,10 @@ nastran = ["pyNastran @ git+https://github.com/SteveDoyle2/pyNastran@252eb607cfc
 ansys = ["ansys-mapdl-reader==0.56.0"]
 readers = ["dyna-jax[meshio,nastran,ansys]"]
 # pytest-xdist 3.8.0 and its execnet 2.1.2, MIT both (tools/licenses.py): tools/check.sh --jobs N
-# (decision docs/decisions/2026-11-28-parallel-check.md).
+# (decision docs/decisions/2026-11-28-parallel-check.md). pytest before 9.2, which no longer reads the id that
+# pytest-xdist 3.8.0 gives to a grouped test: the tests marked gpu or render would run side by side.
 # pyflakes 4.1.0 (MIT) and import-linter 2.16 (BSD-2): the gates of tools/check.sh.
-dev = ["pytest", "pytest-xdist==3.8.0", "pyflakes==4.1.0", "import-linter==2.16"]
+dev = ["pytest<9.2", "pytest-xdist==3.8.0", "pyflakes==4.1.0", "import-linter==2.16"]
 # The viewer (dyna_jax.view) and the scene files (exchange.write_scene, read_scene): imported inside the functions
 # that use them, never by `import dyna_jax` (decision docs/decisions/2026-11-20-viewer-pyvista.md). matplotlib draws
 # the vector figures (view.figure; PDF, SVG, EPS, PGF) and is pinned: the figure leans on its PGF and Gouraud backends

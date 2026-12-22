@@ -5,15 +5,18 @@ force, and the gradient of the frequency of that mode with respect to the thickn
     JAX_PLATFORMS=cpu python tools/site/hero_image.py      # about a minute on the CPU
 """
 import logging
+import sys
 from pathlib import Path
 
 import jax
 import jax.numpy as jnp
 import numpy as np
 
-import dyna_jax as dj
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))                      # the dyna_jax of this tree, not the installed one
+import dyna_jax as dj  # noqa: E402
 
-STATIC = Path(__file__).resolve().parents[2] / "docs" / "site" / "_static"
+STATIC = ROOT / "docs" / "site" / "_static"
 _log = logging.getLogger("hero_image")
 THICKNESS = 0.012                  # m
 MODE = 4                           # the mode shown, counted from 0: bending and torsion together

@@ -447,37 +447,44 @@ class _MaterialFrame(NamedTuple):
 
 @register_pytree_node_class
 class Structure:
-    """Cached cell geometry, assembler, dof numbering and named values of a solid model (see the module).
+    """A built model: cached cell geometry, assembler, dof numbering and named values. Built by `Setup.build`.
+
+    A JAX pytree: pass it as an argument of a jitted function.
 
     Attributes
     ----------
-    geometry : tuple of (dN_dx [n_cells, n_points, n_nodes, d], dV [n_cells, n_points]), one per block; d = `dim`.
-        dV is the area in plane (the thickness, a value, multiplies it at the use), carries 2 pi r in axisymmetry.
-        The points are those of the rule of the stiffness (``topology.references``): the reduced one of a block in
-        reduced integration
-    full_dV : tuple, one per block: the integration weights dV [n_cells, n_points of the full rule] of a block in
-        reduced integration, by its full rule (``topology.full_references``: the mass, the gravity, `cell_volume`),
-        as ``geometry``'s (area in plane, 2 pi r in axisymmetry); None for a block in full integration, whose
-        ``geometry`` dV serves
-    radii : tuple of r [n_cells, n_points], one per block, the radius of the quadrature points of the stiffness
-        (axisymmetric); None otherwise
-    assembler : `Assembler`
-    topology : static data (`_Topology`: the blocks, the `DofMap`, the contact pairs, the declarations)
-    contact_geometry : one entry per contact, the arrays of its pairs computed from the node coordinates; () without
-        contact
-    load_geometry : the integrals of the distributed loads (`elements.surface.area_vectors`,
-        `elements.solid.nodal_volumes`), per unit thickness in plane: (the area vectors int N_a n dS [f, n, d] of the
-        facets of every entry of ``topology.pressures``, the nodal volumes int N_a dV [n_cells, n] of every block
-        when the structure has a gravity, else ())
-    discrete_nodes : per block of ``topology.discrete``, the coordinates of the nodes of its cells [n_cells, k, d]
-        (a spring: its direction and its length; a truss or a beam: its axis and its length), None for a point mass;
-        () without discrete cells
-    cell_nodes : per block, the coordinates of the nodes of its cells [n_cells, n, d] for a block with cells that
-        spin (their centrifugal load, `_centrifugal`: task T06.1), None for another; () without such a block
-    frame_points : per block, the coordinates of the points of the rule of the stiffness of each cell [n_cells,
-        n_points, d] (those of ``geometry``) for a block with cells in a cylindrical frame of a material
-        (``Setup.assign(..., frame=)``, task T03.4: the radial direction at each point), None for another; () without
-        such a frame
+    values : dict
+        The declared named values, ``{"<declaration>.<keyword>": float64 array}``.
+    geometry : tuple of (array, array)
+        One ``(dN_dx [n_cells, n_points, n_nodes, d], dV [n_cells, n_points])`` per block of cells, d = `dim`. dV is the
+        area in plane (the thickness, a value, multiplies it at the use) and carries 2 pi r in axisymmetry. The points
+        are those of the rule of the stiffness (``topology.references``): the reduced one of a block in reduced
+        integration.
+    full_dV : tuple of array or None
+        Per block in reduced integration, the weights dV of its full rule (``topology.full_references``: the mass, the
+        gravity, `cell_volume`). None for a block in full integration, whose ``geometry`` serves.
+    radii : tuple of array [n_cells, n_points] or None
+        Per block, the radius of the quadrature points of the stiffness (axisymmetric). None otherwise.
+    assembler : Assembler
+        The scatter map of the element matrices.
+    topology : _Topology
+        Static data: the blocks, the `DofMap`, the contact pairs, the declarations.
+    contact_geometry : tuple
+        Per contact, the arrays of its pairs computed from the node coordinates. () without contact.
+    load_geometry : tuple
+        The integrals of the distributed loads, per unit thickness in plane: the area vectors int N_a n dS [f, n, d] of
+        the facets of every entry of ``topology.pressures`` (`elements.surface.area_vectors`), then the nodal volumes
+        int N_a dV [n_cells, n] of every block when the structure has a gravity, else ()
+        (`elements.solid.nodal_volumes`).
+    discrete_nodes : tuple of array [n_cells, k, d] or None
+        Per block of ``topology.discrete``, the coordinates of the nodes of its cells (a spring: its direction and its
+        length; a truss or a beam: its axis and its length). None for a point mass, () without discrete cells.
+    cell_nodes : tuple of array [n_cells, n, d] or None
+        Per block, the coordinates of the nodes of its cells, for a block with cells that spin (their centrifugal load).
+        None for another, () without such a block.
+    frame_points : tuple of array [n_cells, n_points, d] or None
+        Per block, the coordinates of the points of ``geometry``, for a block with cells in a cylindrical frame of a
+        material (``Setup.assign(..., frame=)``). None for another, () without such a frame.
     """
 
     def __init__(self, geometry: tuple, radii, assembler: Assembler, topology: _Topology, contact_geometry=(),

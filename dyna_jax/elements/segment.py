@@ -22,20 +22,22 @@ NODES = {"line2": np.array([[-1.0], [1.0]]), "line3": np.array([[-1.0], [1.0], [
 
 
 def geometry(ref: ReferenceElement, x_e, hypothesis=None):
-    """Measure and outward normal of one facet at its quadrature points.
+    """Return the length elements and the outward normals of one planar facet at its points.
 
     Parameters
     ----------
-    ref : reference segment (``reference_element("line2" | "line3")``)
-    x_e : [n_nodes, 2] node coordinates of the facet (x, y; r, z in axisymmetry), in the order of
-        `model.Boundary.facets`
-    hypothesis : that of the cells (`solid.measure`): per unit thickness in plane (the thickness, a value of the
-        elements, is applied by the caller), 2 pi r in axisymmetry (360 degrees)
+    ref : ReferenceElement
+        ``reference_element("line2" | "line3")``.
+    x_e : array [n_nodes, 2]
+        The coordinates of its nodes, (r, z) in axisymmetry, in the order of `model.Boundary.facets`.
+    hypothesis : {"plane_strain", "plane_stress", "axisymmetric"}, optional
+        That of the cells: per unit thickness in plane, 2 pi r in axisymmetry. Default None: per unit thickness.
 
     Returns
     -------
-    dS : [n_points], quadrature weight times the length element |dx / dxi| times the measure
-    normal : [n_points, 2], unit normal, the tangent turned clockwise (outward for a facet of `model.Mesh.boundary`)
+    tuple of array
+        ``(dS, normal)``: the weights times the length element times the measure [n_points], and the unit normals
+        [n_points, 2], outward for a facet of `model.Mesh.boundary`.
     """
     tangent = jnp.einsum("ai,qa->qi", x_e, ref.dN[..., 0])                  # dx / dxi
     length = jnp.linalg.norm(tangent, axis=-1)

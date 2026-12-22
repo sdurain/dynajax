@@ -647,15 +647,19 @@ def operators():
             "frequencies": np.asarray(dj.analysis.modal_analysis(K, M, 6).frequencies)}
 
 
-def test_the_operators_are_those_of_main_bit_for_bit():
+def test_the_operators_are_those_of_main():
     """K, M (consistent and lumped), C, the load (with its lifting, now by `Structure._internal_force`) and the modal
-    frequencies of a mixed hex8 and tet4 model, bit for bit those of main before this task (``MAIN``, on the CPU)."""
+    frequencies of a mixed hex8 and tet4 model, those of main before this task (``MAIN``, on the CPU): to 1e-14 of the
+    largest value, 1e-10 for the frequencies (measured 0, bit for bit, on the machine that wrote the file; with the
+    instructions AVX2 alone 1.5e-17 for K and 4.6e-16 for the frequencies)."""
     with jax.default_device(jax.devices("cpu")[0]):
         got = operators()
     main = np.load(MAIN)
     assert sorted(main.files) == sorted(got)
     for key, value in got.items():
-        assert np.array_equal(value, main[key]), key
+        error = np.abs(value - main[key]).max() / np.abs(main[key]).max()
+        print(f"{key}: {error:.1e}")
+        assert error <= (1e-10 if key == "frequencies" else 1e-14), key
 
 
 def test_the_case_internal_force_of_the_harness():

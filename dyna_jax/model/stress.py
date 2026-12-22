@@ -40,46 +40,29 @@ from dyna_jax.elements import beam, shell, solid
 class StressState(NamedTuple):
     """The stresses and strains of a displacement field: `Structure.stress_state`.
 
-    stress : [n_nodes, 3, 3], the Cauchy stress (small strains) at the nodes: the extrapolation of the point values of
-        each cell to its nodes, averaged over the cells that touch the node, across parts and materials (no average per
-        part in this version: the jump of stress at an interface of two materials is smoothed); zero at a node of no
-        cell. A shell gives its **middle layer** (the membrane stress and the transverse shear: no bending, which is in
-        the layers of ``point_stress``), averaged with the solid cells that share the node
-    strain : [n_nodes, 3, 3], the tensor strain (eps_xy = gamma_xy / 2) at the nodes, by the same average
-    point_stress : one [n_cells, n_points, 3, 3] per block of cells (the cells of one elements declaration, one law
-        and one type, in the order of `Structure.topology.cells`), at the quadrature points of
-        `Structure.topology.references`; then one [n_cells, n_points, 3, 3, 3] per block of shells (the first blocks of
-        `Structure.topology.discrete`), the axis 2 the layers bottom (z = -t/2), middle and top (+t/2) along the normal
-        of the cell, in global axes, at the points of `elements.shell.REFERENCES` (4 for a quad4, 1 for a tri3, 9 for
-        a quad8, 7 for a tri6; the normal of a curved cell is that of each point)
-    point_strain : the same for the strain
-    resultants : one entry per block, the continuous blocks (`Structure.topology.cells`) then the discrete ones
-        (`Structure.topology.discrete`); None for a continuous block and a point mass; for a block of springs
-        [n_cells, d] the force that the spring exerts on its first node, in global axes: K_s (u_b - u_a) for two
-        nodes (towards the second node when it is stretched), -K_s u_a for a spring to the ground; for a block of
-        trusses [n_cells, 1] the normal force N, positive in tension (`elements.beam.axial_force`); for a block of
-        beams [n_cells, 2, 6] the section forces (N, V2, V3, T, M2, M3) at their two ends, in the local axes of each
-        cell: the force and the moment that the part beyond the cut (towards the second node) exerts on the part
-        before it (`elements.beam.section_forces`; N > 0 in tension; a cantilever clamped at its first node under a
-        tip force P e2 has V2 = P and M3 = P L there), exact without a distributed load on the beam; for a block of
-        shells [n_cells, n_points, 8] (N11, N22, N12, M11, M22, M12, Q1, Q2) per unit length, in the frame of each cell
-        (`elements.shell.frame`: axis 1 the global x projected on the cell, or its first edge where x is its normal,
-        axis 3 the normal; those of each point on a curved cell, `elements.shell.frames`, ``jax.vmap`` over the
-        coordinates of the cells; M11 > 0 stretches the top along axis 1), at the index that the block has in
-        ``point_stress``. The springs, masses, trusses and beams are left out of the stress and strain at the nodes
-        (their average counts the continuous cells and the shells), and have no entry in ``point_stress`` and
-        ``point_strain``.
+    Global axes, or those of the material of each cell with ``frame="material"``. In a planar model the index 2 is z, or
+    the hoop direction in axisymmetry (where x, y are r, z).
 
-    Planar models: index 2 is z (plane strain: eps_zz = 0, sigma_zz = nu (sigma_xx + sigma_yy) for the isotropic
-    law; plane stress: sigma_zz = 0, eps_zz from the law) or the hoop direction theta (axisymmetric: eps_tt =
-    u_r / r, sigma_tt); x, y are r, z in axisymmetry.
+    Attributes
+    ----------
+    stress : array [n_nodes, 3, 3]
+        The Cauchy stress at the nodes: the mean over the cells that touch the node, across parts and materials. A shell
+        gives its middle layer.
+    strain : array [n_nodes, 3, 3]
+        The tensor strain (eps_xy = gamma_xy / 2) at the nodes, by the same mean.
+    point_stress : tuple of arrays [n_cells, n_points, 3, 3]
+        The stress at the quadrature points, one array per block of cells. A block of shells has an axis of three
+        layers, [n_cells, n_points, 3, 3, 3]: bottom, middle and top.
+    point_strain : tuple of arrays
+        The strain at the quadrature points, in the same shapes.
+    resultants : tuple of arrays or None
+        The section forces, one entry per block: springs [n_cells, d], trusses [n_cells, 1] (N), beams [n_cells, 2, 6]
+        (N, V2, V3, T, M2, M3 at both ends), shells [n_cells, n_points, 8] (N11, N22, N12, M11, M22, M12, Q1, Q2 per
+        unit length). None for a block of solids or masses.
 
-    The axes are the global ones, but with ``Structure.stress_state(u, frame="material")`` (task T03.4): then the
-    continuous cells give R^T sigma R and R^T eps R, R the axes of the material of each cell (those of
-    ``Setup.assign(..., frame=)``; the identity, the global axes, for a cell without a frame), at the points and at
-    the nodes (the mean of these tensors over the cells of the node: across two frames, a mean of tensors in different
-    axes); the shells and the resultants stay as above. In axisymmetry the axes of a cylindrical frame are (r, hoop,
-    axis): index 1 is then the hoop direction.
+    Notes
+    -----
+    The order of the blocks, the local axes and the signs: ``docs/guide/model.md#stressstate``.
     """
 
     stress: jax.Array

@@ -78,19 +78,23 @@ class _Host:
 
 @register_pytree_node_class
 class ReducedModel:
-    """The reduced model of a structure on a basis (`reduction.reduce`): u = sum_j v_j L_j + B q.
+    """The reduced model of a structure on a basis, u = sum_j v_j L_j + B q. Built by `reduce`.
+
+    A JAX pytree: its reduced operators are arrays, its host data static (compared by identity). Pass it as an argument
+    of a jitted function: ``jax.vmap(static_analysis, in_axes=(None, 0))(reduced, values)``.
 
     Attributes
     ----------
-    structure : the `model.Structure` it reduces (its contacts, its named values, its dof numbering)
-    values : the named values given to `reduce` (checked, float64), under which the declared ones: those of the
-        reduction; an analysis of the reduced model takes them, the live ones changed by its own ``values``
-    nodes : [n_kept] the kept nodes, sorted: the fields of the results of its analyses are given there (`rows`: the
-        rows of a region among them; ``doe.Select(..., structure=reduced)`` reads a field by region)
-    n_dofs : the size m of the basis (its columns)
-
-    A JAX pytree: its reduced operators are arrays, its host data static (compared by identity); pass it as an
-    argument of a jitted function, ``jax.vmap(static_analysis, in_axes=(None, 0))(reduced, values)``.
+    structure : Structure
+        The structure it reduces: its contacts, its named values, its dof numbering.
+    values : dict
+        The named values given to `reduce` (checked, float64), over the declared ones: those of the reduction. An
+        analysis of the reduced model takes them, the live ones changed by its own ``values``.
+    nodes : int array [n_kept]
+        The kept nodes, sorted: the fields of the results of its analyses are given there. `rows` gives the rows of a
+        region among them; ``doe.Select(..., structure=reduced)`` reads a field by region.
+    n_dofs : int
+        The size m of the basis (its columns).
     """
 
     def __init__(self, structure: Structure, values: dict, mass, damping, stiffness, rows, loads, inertia, damped,

@@ -83,4 +83,4 @@ A new law is written the same way and checked the same way: its stress against a
 
 The law is a public name of `dyna_jax.elements.materials`: it appears in the {doc}`API reference
 </api/elements>` from its docstring, gets a line in the table of laws of
-{doc}`/user_guide/materials`, and its theory in {doc}`/theory/constitutive_laws`.
+{doc}`/materials/index`, and its theory in {doc}`/theory/constitutive_laws`.

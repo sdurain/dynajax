@@ -148,9 +148,8 @@ render probe in a subprocess, `tests/conftest.py`), `examples/` (the notebooks o
 `usecase/`, each reading a gmsh mesh of `geom_basic/` or `geom_usecase/`; their files in `<folder>/results/`, ignored
 by git; their lines of code in 88 characters, `tests/test_examples.py`),
 `bench/`, `tools/api_reference.py` (the reference of the public API, generated from the docstrings into
-`docs/reference/`, ignored by git; no dependency), `docs/getting-started.md` (its code run by
-`tests/test_getting_started.py`), `docs/site/` (the documentation site in Sphinx: its pages, its example scripts
-`sources/`, its extension `_ext/dyna_jax_docs.py` that writes the API pages with `tools/api_reference.py`; built by
+`docs/reference/`, ignored by git; no dependency), `docs/site/` (the documentation site in Sphinx: its pages, its scripts of verification
+`sources/checks/`, its extension `_ext/dyna_jax_docs.py` that writes the API pages with `tools/api_reference.py`; built by
 `tools/docs.sh`, its scripts and blocks run by `tests/test_docs_site.py`), `meshes/` (test meshers `box`, `rectangle`, made quadratic by `Mesh.with_degree`; `disc`, `block`, `combine` for
 contact; `bracket`, an Abaqus deck of hex20 for the oracle; `brake`, the brake of Sadet et al., T02.11), `oracle/` (exports of hytwin_solver references, run in the PyTorch environment; `transient_contact_2d.py`, the
 schemes of a transient with frictional contact in 2D written by hand, the reference of the transient analyses;

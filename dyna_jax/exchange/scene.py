@@ -88,19 +88,25 @@ _log = logging.getLogger(__name__)
 class Field:
     """A field of a scene: its values on the nodes or the cells, at every step or once for all.
 
-    values : array [n_steps, n, ...] (``static=False``) or [n, ...] (``static=True``), n the nodes or the cells
-        (global cell order: the blocks of ``Scene.cells`` in their order); the item shape is ``()`` (a scalar),
-        ``(c,)`` (c components) or ``(3, 3)`` (a symmetric tensor, to `SYMMETRY_ULPS` eps of its dtype; its
-        symmetric part is written: its own values when it is exactly symmetric). Real values: float, integer or
-        bool (a complex mode is given as two fields, its real and imaginary parts). NumPy or JAX arrays (kept as
-        NumPy).
-    location : ``"node"`` or ``"cell"``
-    static : True for a field that does not change over the steps (written once)
-    components : names of the components: ``()`` for a scalar; by default ``("x", "y", "z")[:c]`` for c <= 3
-        components, ``("0", "1", ...)`` beyond, `TENSOR_COMPONENTS` for a tensor (6 names)
-    unit : free text (dyna_jax converts no unit: those of the mesh and the parameters)
-    categories : names of the integer values 0, 1, ... of a categorical scalar field (integer dtype); a value
-        outside ``[0, len(categories))`` (-1, say) has no category
+    Parameters
+    ----------
+    values : array [n_steps, n, ...], or [n, ...] with ``static=True``
+        n the nodes or the cells (global cell order: the blocks of ``Scene.cells`` in their order). The shape of an item
+        is ``()`` (a scalar), ``(c,)`` (c components) or ``(3, 3)`` (a symmetric tensor, to `SYMMETRY_ULPS` eps of its
+        dtype; its symmetric part is written). Float, integer or bool; a complex mode is given as two fields, its real
+        and imaginary parts. Kept as NumPy.
+    location : {"node", "cell"}, default "node"
+        Where the values are.
+    static : bool, default False
+        True for a field that does not change over the steps (written once).
+    components : tuple of str, optional
+        The names of the components. Default: ``("x", "y", "z")[:c]`` for c <= 3 components, ``("0", "1", ...)`` beyond,
+        `TENSOR_COMPONENTS` for a tensor (6 names), ``()`` for a scalar.
+    unit : str, default ""
+        Free text: dyna_jax converts no unit.
+    categories : tuple of str, optional
+        The names of the integer values 0, 1, ... of a categorical scalar field (integer dtype). A value outside ``[0,
+        len(categories))`` has no category.
     """
 
     values: np.ndarray
@@ -172,7 +178,12 @@ class Field:
         Parameters
         ----------
         step : int, optional
-            The step. Ignored for a static field.
+            The step, counted from 0: required for a field over steps, ignored for a static one.
+
+        Returns
+        -------
+        array [n] or [n, c]
+            The values of the step, in the dtype of the field.
         """
         if self.static:
             values = self.values
@@ -209,19 +220,27 @@ def _components(item: tuple, given) -> tuple:
 class Scene:
     """A model or its results as plain arrays: what the viewer draws and `write_scene` writes.
 
-    nodes : float [n_nodes, 3] (or [n_nodes, 2], completed by z = 0, as ``Mesh`` does)
-    cells : {cell type: int [n_cells_of_type, n_nodes_per_cell]}, node indices in the node order of ``Mesh.cells``
-        (VTK's: `VTK_CELLS` lists the types); the global cell order is the blocks in their order
-    steps : float [n_steps], strictly increasing (ParaView animates them by value): instants, mode numbers, load
-        cases; empty for a scene without steps (a model, static fields only)
-    fields : {name: `Field`}; a name is a non-empty string without "/", not starting with ``"set:"``
-    sets : ``{"node": {name: node indices}, "cell": {name: cell indices}}`` (either key may be left out); kept
-        sorted and unique, as ``Mesh`` keeps its sets; two names of one location that differ by "/" and "|" only
-        are refused (their 0/1 fields would share a name in ParaView)
-    meta : a JSON document (dict) with string keys, normalised to JSON types (tuples become lists, NumPy scalars
-        numbers); NaN and infinities are refused. ``meta["dimension"]`` (2 or 3) is required; ``meta["schema"]``
-        is set to `SCHEMA`. The other keys of the schema: ``hypothesis``, ``title``, ``steps``, ``contacts``; the
-        per-step positions of a rigid master (``contacts[i]["master"]["steps"]``) hold one dict per step.
+    Parameters
+    ----------
+    nodes : float array [n_nodes, 3] or [n_nodes, 2]
+        The coordinates; two columns are completed by z = 0, as ``Mesh`` does.
+    cells : dict
+        ``{cell type: int array [n_cells_of_type, n_nodes_per_cell]}``, node indices in the node order of ``Mesh.cells``
+        (VTK's: `VTK_CELLS` lists the types). The global cell order is the blocks in their order.
+    steps : float array [n_steps], optional
+        Strictly increasing (ParaView animates them by value): instants, mode numbers, load cases. Default: empty, a
+        scene without steps (static fields only).
+    fields : dict, optional
+        ``{name: Field}``. A name is a non-empty string without "/", not starting with ``"set:"``.
+    sets : dict, optional
+        ``{"node": {name: node indices}, "cell": {name: cell indices}}``, either key may be left out. Kept sorted and
+        unique, as ``Mesh`` keeps its sets. Two names of one location that differ by "/" and "|" only are refused (their
+        0/1 fields would share a name in ParaView).
+    meta : dict
+        A JSON document with string keys, normalised to JSON types; NaN and infinities are refused. ``"dimension"`` (2
+        or 3) is required, ``"schema"`` is set to `SCHEMA`. The other keys of the schema: ``"hypothesis"``, ``"title"``,
+        ``"steps"``, ``"contacts"`` (the positions of a rigid master per step, ``contacts[i]["master"]["steps"]``, hold
+        one dict per step).
     """
 
     nodes: np.ndarray
@@ -294,7 +313,13 @@ class Scene:
     def vtk_cells(self) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
         """Return the cells as VTK holds them: ``(types uint8, offsets int64 [n_cells + 1], connectivity int64)``.
 
-        In the global cell order. It is what `write_scene` writes and what the viewer gives to VTK. """
+        In the global cell order. It is what `write_scene` writes and what the viewer gives to VTK.
+
+        Returns
+        -------
+        tuple of array
+            ``(types [n_cells], offsets [n_cells + 1], connectivity)``.
+        """
         types, connectivity, widths = [], [], []
         for cell_type, conn in self.cells.items():
             vtk_type, width = VTK_CELLS[cell_type]
@@ -640,7 +665,7 @@ def read_scene(path: str | os.PathLike) -> Scene:
     Parameters
     ----------
     path : str or Path
-        The ``.vtkhdf`` file. Another schema (hytwin's, an older one, a VTKHDF written elsewhere) raises ``ValueError``.
+        The ``.vtkhdf`` file. Another schema (an older one, a VTKHDF written elsewhere) raises ``ValueError``.
 
     Returns
     -------

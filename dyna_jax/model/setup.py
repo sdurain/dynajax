@@ -310,15 +310,27 @@ class _Declaration:
 
 
 class Setup:
-    """The declarations of a model on ``mesh`` (`model.Mesh`) and its product tree ``tree`` (`model.ProductTree`,
-    optional), filled one call per line: each method adds its declaration and returns nothing (see the module).
+    """The declarations of a model on a mesh, one call per line: each method adds its declaration and returns nothing.
 
-    Every cell of the mesh enters the model, so the mesh is checked here, in this order: every cell type has an
-    element, and no linear cell shares an edge with a quadratic one (``mesh.with_degree(2)``). Planar cells alone in z
-    = 0 are a planar model until a ``formulation="shell"``; any other mesh is 3D (see the module). The regions of the
-    tree are its part paths (``tree.part_index``); a tree whose element zones name sets unknown to the mesh is refused
-    here, as two overlapping parts of different materials (``tree.check(mesh)`` lists every problem of a tree, its face
-    zones included)."""
+    Every cell of the mesh enters the model. Planar cells alone in z = 0 are a planar model until a
+    ``formulation="shell"``; any other mesh is 3D.
+
+    Parameters
+    ----------
+    mesh : Mesh
+        Every cell type must have an element, and no linear cell may share an edge with a quadratic one
+        (``mesh.with_degree(2)`` makes them all quadratic).
+    tree : ProductTree, optional
+        The product tree: its part paths become regions of the declarations. Refused when a zone names a set unknown to
+        the mesh, or when two parts of different materials overlap (``tree.check(mesh)`` lists every problem).
+
+    Examples
+    --------
+    >>> setup = dj.model.Setup(mesh)
+    >>> setup.material("steel", E=210e9, nu=0.3, rho=7850.0)
+    >>> setup.displacement("clamp", nodes="clamp", x=0.0, y=0.0, z=0.0)
+    >>> structure = setup.build()
+    """
 
     def __init__(self, mesh: Mesh, tree: ProductTree | None = None):
         if not isinstance(mesh, Mesh):

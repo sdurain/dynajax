@@ -267,8 +267,8 @@ def test_the_mean_connection_gives_the_rigid_motion_of_the_nodes_to_the_referenc
 def test_a_force_on_a_mean_reference_at_the_centre_is_a_total_force_on_the_face():
     """A console loaded by F on the reference node (at the centre of its end face) of a mean connection with equal
     weights equals the same console loaded by ``force(..., total=True)`` on the face: the displacements of the nodes
-    agree to 1e-12 relative (measured 7.4e-13 at the default solver tolerance, ``tol=1e-12`` here), the nodal
-    forces F / n being the same."""
+    agree to 1e-11 relative (measured 7.4e-13 at the default solver tolerance, ``tol=1e-12`` here; 2.4e-12 on the
+    runner of GitHub), the nodal forces F / n being the same."""
     mesh = box(10, 2, 2, 1.0, 0.1, 0.1).with_points("TIP", [[1.0, 0.05, 0.05]])
     setup = Setup(mesh)
     setup.material("steel", **STEEL)
@@ -279,7 +279,7 @@ def test_a_force_on_a_mean_reference_at_the_centre_is_a_total_force_on_the_face(
     other.force("tip", nodes="x1", z=-100.0, total=True)
     u = np.asarray(dj.analysis.static_analysis(setup.build(), tol=1e-12).displacement)[:-1, :3]
     v = np.asarray(dj.analysis.static_analysis(other.build(), tol=1e-12).displacement)[:-1, :3]
-    np.testing.assert_allclose(u, v, rtol=0, atol=1e-12 * np.abs(v).max())
+    np.testing.assert_allclose(u, v, rtol=0, atol=1e-11 * np.abs(v).max())
 
 
 # ------------------------------------------------------------------------------------------ 5: energy and reaction
@@ -438,9 +438,10 @@ def test_a_node_of_two_rigid_connections_is_refused_unless_they_have_one_referen
 # ------------------------------------------------------------------------------------------ 8: derivatives, mapping
 def test_derivatives_of_the_reference_displacement_and_the_batch():
     """The derivative of the displacement of the reference node of a mean connection in the modulus ``steel.E`` and
-    in the force equals the central finite difference to 1e-8 relative (measured 4.3e-9 with the step 3e-5, a function
-    of 1 / E whose error is h^2, and 2.7e-11 with the step 1e-2, linear; the solver at ``tol=1e-12``), and ``jax.vmap``
-    over 4 forces equals the loop to 1e-12 relative (measured 1.3e-13)."""
+    in the force equals the central finite difference: to 1e-7 relative in E (step 3e-5: the residual 1e-12 of the
+    solver over h, 3e-8, and h^2 of a function of 1 / E; measured 4.3e-9, and 4.6e-8 on the runner of GitHub), to 1e-8
+    in the force (step 1e-2, linear; measured 2.7e-11); the solver at ``tol=1e-12``. ``jax.vmap`` over 4 forces equals
+    the loop to 1e-11 relative (measured 1.3e-13, 1.3e-12 with the instructions AVX2 alone)."""
     mesh = box(4, 2, 2, 1.0, 0.1, 0.1).with_points("TIP", [[1.0, 0.05, 0.05]])
     setup = Setup(mesh)
     setup.material("steel", **STEEL)
@@ -454,15 +455,15 @@ def test_derivatives_of_the_reference_displacement_and_the_batch():
 
     values = {"steel.E": jnp.asarray(E), "push.z": jnp.asarray(-100.0)}
     grad = jax.grad(tip)(values)
-    for key, base, h in (("steel.E", E, 3e-5), ("push.z", -100.0, 1e-2)):    # u is 1 / E: h^2 is its FD error
+    for key, base, h, rtol in (("steel.E", E, 3e-5, 1e-7), ("push.z", -100.0, 1e-2, 1e-8)):
         up, down = dict(values), dict(values)
         up[key], down[key] = jnp.asarray(base * (1 + h)), jnp.asarray(base * (1 - h))
         fd = (float(tip(up)) - float(tip(down))) / (2 * base * h)
-        assert abs(float(grad[key]) - fd) <= 1e-8 * abs(fd)
+        assert abs(float(grad[key]) - fd) <= rtol * abs(fd)
     forces = jnp.asarray([-100.0, -50.0, 25.0, 80.0])
     batch = jax.vmap(lambda f: tip({"push.z": f}))(forces)
     loop = jnp.stack([tip({"push.z": f}) for f in forces])
-    np.testing.assert_allclose(np.asarray(batch), np.asarray(loop), rtol=1e-12)
+    np.testing.assert_allclose(np.asarray(batch), np.asarray(loop), rtol=1e-11)
 
 
 def test_the_mapping_round_trips_the_connections():

@@ -181,3 +181,38 @@ multiplier (`UNMOVED`), and its law must give it no force at the solution (a pai
 master raises); kinematics of the pairs that the held dofs make dependent (a slab of quadratic cells, one cell thick
 and held on both faces, with friction: more pairs stuck along its thickness than free dofs there) make the bordered
 matrix singular (the factorization raises): take ``method="augmented"`` there.
+
+## StaticResult
+
+Equilibrium of a structure; on a load path, one per increment, stacked on a leading axis of increments (``displacement``
+[n_increments, n_nodes, d], ``iterations`` [n_increments], the fields of ``contact`` too). The start of another
+analysis: ``static_analysis(structure, values, path, result)``, ``transient_analysis`` likewise, and
+``linearize(structure, result)``.
+
+* ``displacement``: [n_nodes, d], the solution on the free dofs and the imposed values on the prescribed ones
+* ``reactions``: [n_nodes, d], the forces the supports apply on the prescribed dofs, and on the nodes that a
+  displacement holds in a frame (``Setup.frame``), in global components (zero elsewhere): the internal and contact
+  forces minus the external ones there
+* ``contact``: `model.ContactState` of the displacement (the declared contacts), None without contact
+* ``iterations``: number of Newton steps, the predictor included (int, one per case under ``jax.vmap``, one per
+  increment on a path); with a contact of method ``"augmented"``, those of the equilibria of every update of its
+  multipliers and of the last one; with a contact of method ``"lagrange"``, the factorizations of the bordered system
+  (the steps of the semi-smooth Newton, its rejected trials and with friction the linear solves of its predictor; none
+  when the start of an increment is its equilibrium)
+* ``values``: the named values given to `static_analysis` (``{"<declaration>.<keyword>": float64 array}``, {} when none;
+  under ``jax.vmap`` with a leading axis of cases): the scene of the result merges them with the declared ones, so that
+  they are never given twice
+* ``path``: the load path given to `static_analysis` (the same dict, its values float64 arrays with their leading axis
+  of increments), {} without path; under ``jax.vmap`` with a leading axis of cases before it, as the values, also when
+  the cases share the path (``in_axes=(None, 0, None)``: each case holds a copy)
+* ``state``: the internal state of the contact at the end of the increment, the start of the next one: the plastic slips
+  of the friction, the candidate facets and the contact points of large sliding, the multipliers of the methods
+  ``"augmented"`` and ``"lagrange"`` (the private types of `model.contact`; ``()`` for the frictionless penalty, None
+  without contact); on a path every array of it with the leading axis of increments, so that ``jax.tree.map(lambda a:
+  a[i], result._replace(values={}))`` is the increment i (the ``values`` have no axis of increments); under ``jax.vmap``
+  with a leading axis of cases. A field added after ``path``
+
+Two properties read a static and a transient result alike (`TransientResult.ok`): ``ok``, whether the
+equilibrium of each case (of each increment of a path) is finite, and ``message``, its text. `static_analysis` raises
+every failure of its equilibrium with its message (it has no ``throw``), so that a result it returns is ``ok``; a
+failure is NaN only where equinox is told not to raise (``EQX_ON_ERROR=nan``).
